@@ -1,7 +1,7 @@
 // 비공개 원본 3-F 교사 PDF 17–24쪽 「그림자 살펴보기」의 탐구 흐름(수수께끼 → 가설 → 그림자 놀이 상자 → 결과·결론 → 햇빛 확장 → 창의 → 원인과 결과)을 바탕으로 새로 작성.
 // 9–16쪽 바늘구멍 사진기(빛의 직진)와 25–32쪽 해시계(햇빛과 그림자)는 개념 정리·읽을거리로 잇는다. 칼 대신 미리 만든 상자, 촛불 대신 손전등.
 import { shadowReading } from '../reading/s42-u03.reading.js';
-const photo = (name, alt, cap) => `<figure class="water-photo"><img src="../assets/photos/s42-u03-${name}.webp" alt="${alt}" width="1536" height="1024"><figcaption>${cap}<small>설명 자료 그림</small></figcaption></figure>`;
+const photo = (name, alt, cap) => `<figure class="water-photo"><img src="../assets/photos/s42-u03-${name}.webp" alt="${alt}" width="1536" height="1024"><figcaption>${cap}<small>AI 실사형 설명 이미지</small></figcaption></figure>`;
 const S = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" font-family="Pretendard, sans-serif">${body}</svg>`;
 const INK = '#1f3b63', BEAM = '#ffe9a8';
 // 손전등 그림(왼쪽 x에서 오른쪽을 비춤)

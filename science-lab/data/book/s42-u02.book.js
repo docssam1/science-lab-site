@@ -2,7 +2,7 @@
 // 원본 24쪽의 기화·액화 표제 오기는 교정. 불꽃·칼·염화코발트 대신 안전한 응결 관찰.
 import { humidifierReading } from '../reading/s42-u02.reading.js';
 export { media } from '../media/s42-u02.media.js';
-const photo=(name,alt,cap)=>`<figure class="water-photo"><img src="../assets/photos/s42-u02-${name}.webp" alt="${alt}" width="1536" height="1024"><figcaption>${cap}<small>설명 자료 그림</small></figcaption></figure>`;
+const photo=(name,alt,cap)=>`<figure class="water-photo"><img src="../assets/photos/s42-u02-${name}.webp" alt="${alt}" width="1536" height="1024"><figcaption>${cap}<small>AI 실사형 설명 이미지</small></figcaption></figure>`;
 const S=body=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" font-family="Pretendard, sans-serif">${body}</svg>`;
 export const art={
  opener:photo('cups','실온 물이 든 마른 컵과 얼음물이 든 차가운 컵의 표면 비교','실온의 컵 · 차가운 컵 — 바깥을 자세히 살펴봐요'),

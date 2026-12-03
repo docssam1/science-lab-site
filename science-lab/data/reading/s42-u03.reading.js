@@ -10,7 +10,7 @@ export const shadowReading = {
   "hero": {
     "src": "../assets/photos/s42-u03-pinhole.webp",
     "cap": "바늘구멍 사진기의 기름종이 스크린에 촛불이 거꾸로 맺힌 모습",
-    "credit": "설명 자료 그림",
+    "credit": "AI 실사형 설명 이미지",
     "look": "스크린의 촛불은 어느 쪽이 위로 가 있나요?"
   },
   "sections": [

@@ -1,14 +1,11 @@
-import {revisedTextbook,revisedTextbookPaper,revisedTextbookUnits} from './revised-textbook.js?v=20261025';
 import {photoFigureHtml} from './photo-figure.js';
 // docssam 과학 탐구 랩 v2 — 단원 = 5E 한 단계 한 화면 + 준비물(QR) + 탐구보고서 + 교재 인쇄.
 // 화면과 교재는 같은 단원 데이터(data/units/*.js)를 쓴다.
 import { towerModel } from './lab-ring-tower.js';
 import { mount3D, LABS, mountLabOf } from './mounts.js';
-import { pageHome } from './home.js?v=16';
+import { pageHome } from './home.js?v=14';
 import { escapeInApp } from './inapp.js';
-import { SEMS, BANK, READY } from './units-index.js';
-import { placeLabel, placeNow } from './curriculum-place.js';
-import { withThink, loadJudge } from './think-merge.js';
+import { SEMS, BANK } from './units-index.js';
 import { curriculumBankHtml, catalogNavigation } from './bank-catalog.js';
 import { assessmentPool, assessmentRelated } from './assessment-data.js';
 import {conceptCardsHtml} from './concept-cards.js';
@@ -25,26 +22,26 @@ import { loadPlant, plantReportSections } from './plant-records.js';
 escapeInApp();
 
 const UNITS = {
- 'c22-s52-u04':async()=>({...(await import('../data/units/c22-s52-u04.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s52-u04.lesson.js')),...(await import('../data/units/c22-s52-u04.source.js')),...(await import('../data/units/c22-s52-u04.similar.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s52-u04.taxonomy.js')),misc:await import('../data/units/c22-s52-u04.misc.js')}),
- 'c22-s52-u03':async()=>({...(await import('../data/units/c22-s52-u03.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s52-u03.lesson.js')),...(await import('../data/units/c22-s52-u03.source.js')),...(await import('../data/units/c22-s52-u03.similar.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s52-u03.taxonomy.js')),misc:await import('../data/units/c22-s52-u03.misc.js')}),
- 'c22-s52-u02':async()=>({...(await import('../data/units/c22-s52-u02.js')),...(await import('../data/units/c22-s52-u02.lesson.js')),...(await import('../data/units/c22-s52-u02.similar.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s52-u02.taxonomy.js')),...(await import('../data/units/c22-s52-u02.source.js')),misc:await import('../data/units/c22-s52-u02.misc.js')}),
- 'c22-s52-u01':async()=>({...(await import('../data/units/c22-s52-u01.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s52-u01.lesson.js')),...(await import('../data/units/c22-s52-u01.similar.js')),...(await import('../data/units/c22-s52-u01.taxonomy.js')),source:[],misc:await import('../data/units/c22-s52-u01.misc.js')}),
- 'c22-s51-u04':async()=>({...(await import('../data/units/c22-s51-u04.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s51-u04.lesson.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s51-u04.similar.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s51-u04.source.js')),...(await import('../data/units/c22-s51-u04.taxonomy.js?v=20261203-workbook-review')),misc:await import('../data/units/c22-s51-u04.misc.js?v=20261203-workbook-review')}),
- 'c22-s51-u03':async()=>({...(await import('../data/units/c22-s51-u03.js')),...(await import('../data/units/c22-s51-u03.lesson.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s51-u03.similar.js?v=20261203-workbook-review')),...(await import('../data/units/c22-s51-u03.source.js')),...(await import('../data/units/c22-s51-u03.taxonomy.js')),misc:await import('../data/units/c22-s51-u03.misc.js')}),
+ 'c22-s52-u04':async()=>({...(await import('../data/units/c22-s52-u04.js')),...(await import('../data/units/c22-s52-u04.lesson.js')),...(await import('../data/units/c22-s52-u04.source.js')),...(await import('../data/units/c22-s52-u04.similar.js')),...(await import('../data/units/c22-s52-u04.taxonomy.js')),misc:await import('../data/units/c22-s52-u04.misc.js')}),
+ 'c22-s52-u03':async()=>({...(await import('../data/units/c22-s52-u03.js')),...(await import('../data/units/c22-s52-u03.lesson.js')),...(await import('../data/units/c22-s52-u03.source.js')),...(await import('../data/units/c22-s52-u03.similar.js')),...(await import('../data/units/c22-s52-u03.taxonomy.js')),misc:await import('../data/units/c22-s52-u03.misc.js')}),
+ 'c22-s52-u02':async()=>({...(await import('../data/units/c22-s52-u02.js')),...(await import('../data/units/c22-s52-u02.lesson.js')),...(await import('../data/units/c22-s52-u02.similar.js')),...(await import('../data/units/c22-s52-u02.taxonomy.js')),...(await import('../data/units/c22-s52-u02.source.js')),misc:await import('../data/units/c22-s52-u02.misc.js')}),
+ 'c22-s52-u01':async()=>({...(await import('../data/units/c22-s52-u01.js')),...(await import('../data/units/c22-s52-u01.lesson.js')),...(await import('../data/units/c22-s52-u01.similar.js')),...(await import('../data/units/c22-s52-u01.taxonomy.js')),source:[],misc:await import('../data/units/c22-s52-u01.misc.js')}),
+ 'c22-s51-u04':async()=>({...(await import('../data/units/c22-s51-u04.js')),...(await import('../data/units/c22-s51-u04.lesson.js')),...(await import('../data/units/c22-s51-u04.similar.js')),...(await import('../data/units/c22-s51-u04.source.js')),...(await import('../data/units/c22-s51-u04.taxonomy.js')),misc:await import('../data/units/c22-s51-u04.misc.js')}),
+ 'c22-s51-u03':async()=>({...(await import('../data/units/c22-s51-u03.js')),...(await import('../data/units/c22-s51-u03.lesson.js')),...(await import('../data/units/c22-s51-u03.similar.js')),...(await import('../data/units/c22-s51-u03.source.js')),...(await import('../data/units/c22-s51-u03.taxonomy.js')),misc:await import('../data/units/c22-s51-u03.misc.js')}),
  'c22-s51-u02':async()=>({...(await import('../data/units/c22-s51-u02.js')),...(await import('../data/units/c22-s51-u02.lesson.js')),...(await import('../data/units/c22-s51-u02.similar.js')),...(await import('../data/units/c22-s51-u02.source.js')),...(await import('../data/units/c22-s51-u02.taxonomy.js')),misc:await import('../data/units/c22-s51-u02.misc.js')}),
  'c22-s51-u01':async()=>({...(await import('../data/units/c22-s51-u01.js')),...(await import('../data/units/c22-s51-u01.lesson.js')),...(await import('../data/units/c22-s51-u01.similar.js')),...(await import('../data/units/c22-s51-u01.taxonomy.js')),source:[],misc:await import('../data/units/c22-s51-u01.misc.js')}),
  'c22-s42-fin':async()=>({...(await import('../data/units/c22-s42-fin.js')),...(await import('../data/units/c22-s42-fin.similar.js')),...(await import('../data/units/c22-s42-fin.taxonomy.js')),misc:await import('../data/units/c22-s42-fin.misc.js')}),
  'c22-s42-mid':async()=>({...(await import('../data/units/c22-s42-mid.js')),...(await import('../data/units/c22-s42-mid.similar.js')),...(await import('../data/units/c22-s42-mid.taxonomy.js')),misc:await import('../data/units/c22-s42-mid.misc.js')}),
  'c22-s41-fin':async()=>({...(await import('../data/units/c22-s41-fin.js')),...(await import('../data/units/c22-s41-fin.similar.js')),...(await import('../data/units/c22-s41-fin.taxonomy.js')),misc:await import('../data/units/c22-s41-fin.misc.js')}),
  'c22-s41-mid':async()=>({...(await import('../data/units/c22-s41-mid.js')),...(await import('../data/units/c22-s41-mid.similar.js')),...(await import('../data/units/c22-s41-mid.source.js')),...(await import('../data/units/c22-s41-mid.taxonomy.js')),misc:await import('../data/units/c22-s41-mid.misc.js')}),
- 'c22-s42-u04':async()=>withThink('c22-s42-u04',{...(await import('../data/units/c22-s42-u04.js')),...(await import('../data/units/c22-s42-u04.lesson.js')),...(await import('../data/units/c22-s42-u04.similar.js')),...(await import('../data/units/c22-s42-u04.source.js')),...(await import('../data/units/c22-s42-u04.taxonomy.js')),misc:await import('../data/units/c22-s42-u04.misc.js')}),
+ 'c22-s42-u04':async()=>({...(await import('../data/units/c22-s42-u04.js')),...(await import('../data/units/c22-s42-u04.lesson.js')),...(await import('../data/units/c22-s42-u04.similar.js')),...(await import('../data/units/c22-s42-u04.source.js')),...(await import('../data/units/c22-s42-u04.taxonomy.js')),misc:await import('../data/units/c22-s42-u04.misc.js')}),
  'c22-s42-u03':async()=>({...(await import('../data/units/c22-s42-u03.js')),...(await import('../data/units/c22-s42-u03.lesson.js')),...(await import('../data/units/c22-s42-u03.similar.js')),...(await import('../data/units/c22-s42-u03.source.js')),...(await import('../data/units/c22-s42-u03.taxonomy.js')),misc:await import('../data/units/c22-s42-u03.misc.js')}),
- 'c22-s42-u02':async()=>withThink('c22-s42-u02',{...(await import('../data/units/c22-s42-u02.js')),...(await import('../data/units/c22-s42-u02.lesson.js')),...(await import('../data/units/c22-s42-u02.similar.js')),...(await import('../data/units/c22-s42-u02.source.js')),...(await import('../data/units/c22-s42-u02.taxonomy.js')),misc:await import('../data/units/c22-s42-u02.misc.js')}),
- 'c22-s42-u01':async()=>withThink('c22-s42-u01',{...(await import('../data/units/c22-s42-u01.js')),...(await import('../data/units/c22-s42-u01.lesson.js')),...(await import('../data/units/c22-s42-u01.similar.js')),...(await import('../data/units/c22-s42-u01.source.js')),...(await import('../data/units/c22-s42-u01.taxonomy.js')),misc:await import('../data/units/c22-s42-u01.misc.js')}),
- 'c22-s32-u04':async()=>withThink('c22-s32-u04',{...(await import('../data/units/c22-s32-u04.lesson.js')),...(await import('../data/units/c22-s32-u04.js')),...(await import('../data/units/c22-s32-u04.similar.js')),...(await import('../data/units/c22-s32-u04.taxonomy.js')),source:[],misc:await import('../data/units/c22-s32-u04.misc.js')}),
- 'c22-s32-u03':async()=>withThink('c22-s32-u03',{...(await import('../data/units/c22-s32-u03.lesson.js')),...(await import('../data/units/c22-s32-u03.js')),...(await import('../data/units/c22-s32-u03.similar.js')),...(await import('../data/units/c22-s32-u03.source.js')),...(await import('../data/units/c22-s32-u03.taxonomy.js')),misc:await import('../data/units/c22-s32-u03.misc.js')}),
- 'c22-s32-u02':async()=>withThink('c22-s32-u02',{...(await import('../data/units/c22-s32-u02.lesson.js')),...(await import('../data/units/c22-s32-u02.js')),...(await import('../data/units/c22-s32-u02.similar.js')),...(await import('../data/units/c22-s32-u02.taxonomy.js')),source:[],misc:await import('../data/units/c22-s32-u02.misc.js')}),
- 'c22-s32-u01': async()=>withThink('c22-s32-u01',{...(await import('../data/units/c22-s32-u01.js')),...(await import('../data/units/c22-s32-u01.lesson.js')),...(await import('../data/units/c22-s32-u01.similar.js')),...(await import('../data/units/c22-s32-u01.source.js')),...(await import('../data/units/c22-s32-u01.taxonomy.js')),misc:await import('../data/units/c22-s32-u01.misc.js')}),
+ 'c22-s42-u02':async()=>({...(await import('../data/units/c22-s42-u02.js')),...(await import('../data/units/c22-s42-u02.lesson.js')),...(await import('../data/units/c22-s42-u02.similar.js')),...(await import('../data/units/c22-s42-u02.source.js')),...(await import('../data/units/c22-s42-u02.taxonomy.js')),misc:await import('../data/units/c22-s42-u02.misc.js')}),
+ 'c22-s42-u01':async()=>({...(await import('../data/units/c22-s42-u01.js')),...(await import('../data/units/c22-s42-u01.lesson.js')),...(await import('../data/units/c22-s42-u01.similar.js')),...(await import('../data/units/c22-s42-u01.source.js')),...(await import('../data/units/c22-s42-u01.taxonomy.js')),misc:await import('../data/units/c22-s42-u01.misc.js')}),
+ 'c22-s32-u04':async()=>({...(await import('../data/units/c22-s32-u04.lesson.js')),...(await import('../data/units/c22-s32-u04.js')),...(await import('../data/units/c22-s32-u04.similar.js')),...(await import('../data/units/c22-s32-u04.taxonomy.js')),source:[],misc:await import('../data/units/c22-s32-u04.misc.js')}),
+ 'c22-s32-u03':async()=>({...(await import('../data/units/c22-s32-u03.lesson.js')),...(await import('../data/units/c22-s32-u03.js')),...(await import('../data/units/c22-s32-u03.similar.js')),...(await import('../data/units/c22-s32-u03.source.js')),...(await import('../data/units/c22-s32-u03.taxonomy.js')),misc:await import('../data/units/c22-s32-u03.misc.js')}),
+ 'c22-s32-u02':async()=>({...(await import('../data/units/c22-s32-u02.lesson.js')),...(await import('../data/units/c22-s32-u02.js')),...(await import('../data/units/c22-s32-u02.similar.js')),...(await import('../data/units/c22-s32-u02.taxonomy.js')),source:[],misc:await import('../data/units/c22-s32-u02.misc.js')}),
+ 'c22-s32-u01': async()=>({...(await import('../data/units/c22-s32-u01.js')),...(await import('../data/units/c22-s32-u01.lesson.js')),...(await import('../data/units/c22-s32-u01.similar.js')),...(await import('../data/units/c22-s32-u01.source.js')),...(await import('../data/units/c22-s32-u01.taxonomy.js')),misc:await import('../data/units/c22-s32-u01.misc.js')}),
   's31-u03': async () => ({ ...(await import('../data/units/s31-u03.js')), ...(await import('../data/units/s31-u03.lesson.js')), ...(await import('../data/units/s31-u03.similar.js')), ...(await import('../data/units/s31-u03.source.js')), ...(await import('../data/units/s31-u03.taxonomy.js')), misc: await import('../data/units/s31-u03.misc.js') }),
   's31-u02': async () => ({ ...(await import('../data/units/s31-u02.js')), ...(await import('../data/units/s31-u02.lesson.js')), ...(await import('../data/units/s31-u02.similar.js')), ...(await import('../data/units/s31-u02.source.js')), ...(await import('../data/units/s31-u02.taxonomy.js')), misc: await import('../data/units/s31-u02.misc.js') }),
   's31-u01': async () => ({ ...(await import('../data/units/s31-u01.js')), ...(await import('../data/units/s31-u01.lesson.js')), ...(await import('../data/units/s31-u01.similar.js')), ...(await import('../data/units/s31-u01.source.js')), ...(await import('../data/units/s31-u01.taxonomy.js')), misc: await import('../data/units/s31-u01.misc.js') }),
@@ -62,7 +59,7 @@ const UNITS = {
   ...(await import('../data/units/s41-u01.similar.js')), ...(await import('../data/units/s41-u01.source.js')), ...(await import('../data/units/s41-u01.taxonomy.js')), misc: await import('../data/units/s41-u01.misc.js') }),
   's41-u02': async () => ({ ...(await import('../data/units/s41-u02.js')), ...(await import('../data/units/s41-u02.lesson.js')),
   ...(await import('../data/units/s41-u02.similar.js')), ...(await import('../data/units/s41-u02.source.js')), ...(await import('../data/units/s41-u02.taxonomy.js')), misc: await import('../data/units/s41-u02.misc.js') }),
-  's41-u04': async () => withThink('s41-u04', { ...(await import('../data/units/s41-u04.js')), ...(await import('../data/units/s41-u04.lesson.js')), ...(await import('../data/units/s41-u04.similar.js')), ...(await import('../data/units/s41-u04.source.js')), ...(await import('../data/units/s41-u04.taxonomy.js')), misc: await import('../data/units/s41-u04.misc.js') }),
+  's41-u04': async () => ({ ...(await import('../data/units/s41-u04.js')), ...(await import('../data/units/s41-u04.lesson.js')), ...(await import('../data/units/s41-u04.similar.js')), ...(await import('../data/units/s41-u04.source.js')), ...(await import('../data/units/s41-u04.taxonomy.js')), misc: await import('../data/units/s41-u04.misc.js') }),
   's41-u03': async () => ({ ...(await import('../data/units/s41-u03.js')), ...(await import('../data/units/s41-u03.lesson.js')),
   ...(await import('../data/units/s41-u03.similar.js')), ...(await import('../data/units/s41-u03.source.js')), ...(await import('../data/units/s41-u03.taxonomy.js')), misc: await import('../data/units/s41-u03.misc.js') }),
   's41-u03b': async () => ({ ...(await import('../data/units/s41-u03.js')), ...(await import('../data/units/s41-u03b.lesson.js')),
@@ -432,8 +429,6 @@ function pageKit(u, L) {
     <p class="lead"><a href="#/${u}/1">학습 처음으로</a></p>`);
 }
 
-// 탐구 기록 앱 설정: 기본 실험이 기록 앱인 단원은 lab, 사고력 수업으로 바꾼 단원은 선택 기능 records(2026-10-19)
-const inqOf = (L) => (L.explore?.records?.kind === 'inquiry' ? L.explore.records : L.explore?.lab?.kind === 'inquiry' ? L.explore.lab : null);
 // 탐구보고서 — 자동 채움 + 기기 저장 + 인쇄
 function reportAuto(u, L) {
   const st = store.get(u), h = L.explore.home;
@@ -442,7 +437,7 @@ function reportAuto(u, L) {
   const pred = L.engage.predictions.find((p) => p.id === st.prediction);
   return {
     ...(L.explore.lab.kind === 'animal' ? (() => { try { return animalReportSections(loadAnimal(localStorage)); } catch { return {}; } })() : {}),
-    ...(inqOf(L) ? (()=>{try{return inquirySections(inqOf(L).config,loadInquiry(inqOf(L).config,localStorage));}catch{return {};}})() : {}),
+    ...(L.explore.lab.kind === 'inquiry' ? (()=>{try{return inquirySections(L.explore.lab.config,loadInquiry(L.explore.lab.config,localStorage));}catch{return {};}})() : {}),
     ...(L.explore.lab.kind === 'plant' ? (() => { try { return plantReportSections(loadPlant(localStorage)); } catch { return {}; } })() : {}),
     'engage.question': L.engage.question,
     'engage.prediction': pred ? `${pred.text}(이)라고 예상했어요.` : '',
@@ -454,31 +449,19 @@ function reportAuto(u, L) {
 function pageReport(u, L) {
   const R = L.report, auto = reportAuto(u, L), saved = store.get(u).report || {};
   frame(u, L, null, `<p class="step-label">탐구보고서</p><h2>${esc(R.title)}</h2>
-    <div class="print-bar no-print"><button class="btn" onclick="print()">A4로 인쇄</button><a class="btn" href="#/${u}/${L.explore.records ? 'records' : '4'}" style="display:inline-flex;align-items:center;text-decoration:none">${L.explore.records ? '탐구 기록장으로' : '확장으로 돌아가기'}</a></div>
+    <div class="print-bar no-print"><button class="btn" onclick="print()">A4로 인쇄</button><a class="btn" href="#/${u}/4" style="display:inline-flex;align-items:center;text-decoration:none">확장으로 돌아가기</a></div>
     <form class="report card">${R.sections.map((s) => `<label for="r-${s.key}">${esc(s.label)}</label>${s.hint ? `<p class="hint">${esc(s.hint)}</p>` : ''}
       <textarea id="r-${s.key}" data-k="${s.key}">${esc(saved[s.key] ?? (s.from ? auto[s.from] : s.default) ?? '')}</textarea>`).join('')}
     </form>
     <div class="card"><h3>스스로 점검</h3><ul class="checks">${R.checks.map((c) => `<li><label><input type="checkbox"> ${esc(c)}</label></li>`).join('')}</ul></div>`);
   $app.querySelectorAll('textarea[data-k]').forEach((t) => t.addEventListener('input', () => { const r = store.get(u).report || {}; r[t.dataset.k] = t.value; store.set(u, { report: r }); }));
-  if (inqOf(L) || u === 's31-u01' || u === 's31-u02' || u === 's31-u03') {
+  if (L.explore.lab.kind === 'inquiry' || u === 's31-u01' || u === 's31-u02' || u === 's31-u03') {
     const main = $app.querySelector('main'), printCopy = document.createElement('article');
     main.classList.add('force-report'); if (u === 's31-u02') main.classList.add('animal-report'); if (u === 's31-u03') main.classList.add('plant-report'); printCopy.className = 'force-report-print'; main.append(printCopy);
     // 인쇄에서는 스크롤되는 입력칸 대신 전체 글을 보여 주어 긴 답도 잘리지 않게 한다.
     const prepare = () => { printCopy.innerHTML = `<h1>${esc(R.title)}</h1>` + R.sections.map((s) => `<section><h2>${esc(s.label)}</h2><p>${esc(main.querySelector(`#r-${s.key}`).value || '미기록')}</p></section>`).join(''); };
     prepare(); addEventListener('beforeprint', prepare); releasePage = () => removeEventListener('beforeprint', prepare);
   }
-}
-
-// 탐구 기록장(선택 기능) — 사고력 수업으로 바꾼 단원의 예전 기록 앱. 저장 키(sciLab.inquiry.<단원>·sciLab.v2 행)는 그대로라 예전 기록이 이어진다.
-function pageRecords(u, L) {
-  const R = L.explore?.records; if (!R) { location.replace(`#/${u}/start`); return; }
-  const key = R.rowsKey || 'labRows';
-  $app.innerHTML = `<header class="top"><div class="wrap"><a class="back" href="#/${u}/start">‹ 처음으로</a><h1>${esc(R.title)}</h1></div></header>
-    <main class="wrap records-page"><p class="step-label">${esc(placeLabel(u))} · 선택 기능</p><h2>${esc(L.title)} · 탐구 기록장</h2><p class="lead">${esc(R.note || '')}</p>
-      <p class="start-more"><a href="#/${u}/start">사고력 수업으로 돌아가기</a> · <a href="#/${u}/report">탐구보고서로 정리하기</a> · <a href="#/${u}/records-book/student">기록 교재(학생용)</a> · <a href="#/${u}/records-book/teacher">기록 교재(교사용)</a></p>
-      <div class="lab-host records-host"></div></main>`;
-  let H = null; Promise.resolve(mountLabOf(R.kind)($app.querySelector('.records-host'), { ...R, personal: true, rows: store.get(u)[key] || [], onRecord: (rows) => store.set(u, { [key]: rows }) })).then((h) => { H = h; });
-  releasePage = () => H?.dispose?.(); scrollTo(0, 0);
 }
 
 // 교재 인쇄: student(빈칸) · teacher(정답 포함) · answers(정답·해설만)
@@ -525,10 +508,7 @@ function pageBook(u, L, items, mode) {
 }
 
 // GFIELD 실험 과학 영재 — 실험 교재(웹·A4 인쇄)와 화면 수업 자료(가르치기·스스로 공부하기)
-// 사고력 수업으로 바꾸기 전의 탐구 기록 교재(선택 기능 · #/<단원>/records-book)
-const RECORDS_BOOKS = { 'c22-s42-u02': () => import('../data/book/c22-s42-u02.records-book.js'), 'c22-s42-u01': () => import('../data/book/c22-s42-u01.records-book.js'), 'c22-s42-u04': () => import('../data/book/c22-s42-u04.records-book.js'), 'c22-s32-u04': () => import('../data/book/c22-s32-u04.records-book.js'), 'c22-s32-u01': () => import('../data/book/c22-s32-u01.records-book.js'), 'c22-s32-u02': () => import('../data/book/c22-s32-u02.records-book.js'), 'c22-s32-u03': () => import('../data/book/c22-s32-u03.records-book.js'),
-  's41-u01': () => import('../data/book/s41-u01.inquiry.book.js'), 's41-u02': () => import('../data/book/s41-u02.inquiry.book.js'), 's41-u03': () => import('../data/book/s41-u03.inquiry.book.js'), 's41-u04': () => import('../data/book/s41-u04.inquiry.book.js') };
-const BOOKS = { 'c22-s52-u04':()=>import('../data/book/c22-s52-u04.book.js?v=20261203-workbook-review'), 'c22-s52-u03':()=>import('../data/book/c22-s52-u03.book.js?v=20261203-workbook-review'), 'c22-s52-u02':()=>import('../data/book/c22-s52-u02.book.js?v=20261203-workbook-review'), 'c22-s52-u01':()=>import('../data/book/c22-s52-u01.book.js?v=20261203-workbook-review'), 'c22-s51-u04':()=>import('../data/book/c22-s51-u04.book.js?v=20261203-workbook-review'), 'c22-s51-u03':()=>import('../data/book/c22-s51-u03.book.js?v=20261203-workbook-review'), 'c22-s51-u02':()=>import('../data/book/c22-s51-u02.book.js'), 'c22-s51-u01':()=>import('../data/book/c22-s51-u01.book.js'), 'c22-s42-u04':()=>import('../data/book/c22-s42-u04.book.js?v=20261203-workbook-review'), 'c22-s42-u03':()=>import('../data/book/c22-s42-u03.book.js'), 'c22-s42-u02':()=>import('../data/book/c22-s42-u02.book.js'), 'c22-s42-u01':()=>import('../data/book/c22-s42-u01.book.js'), 's41-u04':()=>import('../data/book/s41-u04.book.js'), 'c22-s32-u04':()=>import('../data/book/c22-s32-u04.book.js'), 'c22-s32-u03':()=>import('../data/book/c22-s32-u03.book.js'), 'c22-s32-u02':()=>import('../data/book/c22-s32-u02.book.js'), 'c22-s32-u01':()=>import('../data/book/c22-s32-u01.book.js'), 's31-u03': () => import('../data/book/s31-u03.book.js'), 's31-u02': () => import('../data/book/s31-u02.book.js'), 's31-u01': () => import('../data/book/s31-u01.book.js'), 's31-u04': () => import('../data/book/s31-u04.book.js'), 's52-u01': () => import('../data/book/s52-u01.book.js'), 's51-u05': () => import('../data/book/s51-u05.book.js'), 's51-u04': () => import('../data/book/s51-u04.book.js'), 's51-u03': () => import('../data/book/s51-u03.book.js'), 's51-u02': () => import('../data/book/s51-u02.book.js'), 's51-u01': () => import('../data/book/s51-u01.book.js'), 's42-u05': () => import('../data/book/s42-u05.book.js'), 's42-u04': () => import('../data/book/s42-u04.book.js'), 's42-u03': () => import('../data/book/s42-u03.book.js?v=20261203-workbook-review'), 's42-u02': () => import('../data/book/s42-u02.book.js?v=20261203-workbook-review'), 's41-u01': () => import('../data/book/s41-u01.book.js'), 's41-u02': () => import('../data/book/s41-u02.book.js'), 's41-u03': () => import('../data/book/s41-u03.book.js'), 's41-u03b': () => import('../data/book/s41-u03b.book.js'), 's42-u01': () => import('../data/book/s42-u01.book.js') };
+const BOOKS = { 'c22-s52-u04':()=>import('../data/book/c22-s52-u04.book.js'), 'c22-s52-u03':()=>import('../data/book/c22-s52-u03.book.js'), 'c22-s52-u02':()=>import('../data/book/c22-s52-u02.book.js'), 'c22-s52-u01':()=>import('../data/book/c22-s52-u01.book.js'), 'c22-s51-u04':()=>import('../data/book/c22-s51-u04.book.js'), 'c22-s51-u03':()=>import('../data/book/c22-s51-u03.book.js'), 'c22-s51-u02':()=>import('../data/book/c22-s51-u02.book.js'), 'c22-s51-u01':()=>import('../data/book/c22-s51-u01.book.js'), 'c22-s42-u04':()=>import('../data/book/c22-s42-u04.book.js'), 'c22-s42-u03':()=>import('../data/book/c22-s42-u03.book.js'), 'c22-s42-u02':()=>import('../data/book/c22-s42-u02.book.js'), 'c22-s42-u01':()=>import('../data/book/c22-s42-u01.book.js'), 's41-u04':()=>import('../data/book/s41-u04.inquiry.book.js'), 'c22-s32-u04':()=>import('../data/book/c22-s32-u04.book.js'), 'c22-s32-u03':()=>import('../data/book/c22-s32-u03.book.js'), 'c22-s32-u02':()=>import('../data/book/c22-s32-u02.book.js'), 'c22-s32-u01':()=>import('../data/book/c22-s32-u01.book.js'), 's31-u03': () => import('../data/book/s31-u03.book.js'), 's31-u02': () => import('../data/book/s31-u02.book.js'), 's31-u01': () => import('../data/book/s31-u01.book.js'), 's31-u04': () => import('../data/book/s31-u04.book.js'), 's52-u01': () => import('../data/book/s52-u01.book.js'), 's51-u05': () => import('../data/book/s51-u05.book.js'), 's51-u04': () => import('../data/book/s51-u04.book.js'), 's51-u03': () => import('../data/book/s51-u03.book.js'), 's51-u02': () => import('../data/book/s51-u02.book.js'), 's51-u01': () => import('../data/book/s51-u01.book.js'), 's42-u05': () => import('../data/book/s42-u05.book.js'), 's42-u04': () => import('../data/book/s42-u04.book.js'), 's42-u03': () => import('../data/book/s42-u03.book.js'), 's42-u02': () => import('../data/book/s42-u02.book.js'), 's41-u01': () => import('../data/book/s41-u01.inquiry.book.js'), 's41-u02': () => import('../data/book/s41-u02.inquiry.book.js'), 's41-u03': () => import('../data/book/s41-u03.inquiry.book.js'), 's41-u03b': () => import('../data/book/s41-u03b.book.js'), 's42-u01': () => import('../data/book/s42-u01.book.js') };
 // 교재·수업 화면 위쪽: 모드를 다시 고르는 메뉴는 두지 않는다(첫 화면에서 이미 골랐다). 처음으로 + 필요하면 인쇄만.
 function labBar(u, { print = false } = {}) {
   return `<div class="bk-bar no-print"><a class="btn" href="#/${u}/start">‹ 처음으로</a>${print ? '<button class="btn primary" onclick="print()">A4 인쇄</button>' : ''}</div>`;
@@ -551,11 +531,11 @@ async function pageCheck(only) {
     } });
 }
 async function pageStart(u, L) {
-  const bookMod = BOOKS[u] ? await BOOKS[u]().then(m=>revisedTextbook(u,m)).catch(() => null) : null, src = BOOKX.source || [];
+  const bookMod = BOOKS[u] ? await BOOKS[u]().catch(() => null) : null, src = BOOKX.source || [];
   const sets = [...new Set(src.map((x) => x.sourceRef.set))];
-  if (!bookMod && (BANK[u]?.bankOnly || READY[u]?.bankOnly) && src.length) {
+  if (!bookMod && BANK[u]?.bankOnly && src.length) {
     const links=[['sub/E1','소단원별 문제'],['print/student','학생 문제지'],['print/teacher','교사 해설'],['print/answers','정답·해설만'],['print/quick','빠른 정답표'],...sets.map(n=>['exam/'+n,groupLabel(BANK[u],n)])];
-    $app.innerHTML=`<header class="top"><div class="wrap"><a class="back" href="#/">‹ 지도로</a><h1>GFIELD · 지필드</h1></div></header><main class="wrap start"><p class="step-label">${esc(placeLabel(u))}</p>${placeNow(u) ? `<p class="start-now">${esc(placeNow(u))}</p>` : ''}<h2>${esc(L.title)}</h2><p>문제와 자료를 골라 학습해요.</p><div class="start-grid">${links.map(([path,label])=>`<a class="start-card" href="#/${u}/${path}"><b>${esc(label)}</b></a>`).join('')}</div><p>관련 원문과 독립 짝문항을 담았어요. 전체 개념·탐구 교재와 탐구 수업은 준비 중이에요.</p></main>`;
+    $app.innerHTML=`<header class="top"><div class="wrap"><a class="back" href="#/">‹ 지도로</a><h1>GFIELD · 지필드</h1></div></header><main class="wrap start"><h2>${esc(L.title)}</h2><p>문제와 자료를 골라 학습해요.</p><div class="start-grid">${links.map(([path,label])=>`<a class="start-card" href="#/${u}/${path}"><b>${esc(label)}</b></a>`).join('')}</div><p>관련 원문과 독립 짝문항을 담았어요. 전체 개념·탐구 교재와 탐구 수업은 준비 중이에요.</p></main>`;
     scrollTo(0,0);return;
   }
   if (!bookMod) { location.replace(`#/${u}`); return; }
@@ -567,7 +547,7 @@ async function pageStart(u, L) {
   const ch = bookMod.chapter, need = (await import('./check.js')).countNeeds([u]);
   const card = (href, ico, t, d, primary) => `<a class="start-card${primary ? ' primary' : ''}" href="${href}"><span class="sc-ico" aria-hidden="true">${ico}</span><b>${t}</b><span>${d}</span></a>`;
   $app.innerHTML = `<header class="top"><div class="wrap"><a class="back" href="#/">‹ 지도로</a><h1>${esc(ch.book)}</h1></div></header>
-    <main class="wrap start"><p class="step-label">${esc(placeLabel(u) || `${ch.link?.course || ''} ${ch.link?.unit || ''}`)}</p>${placeNow(u) ? `<p class="start-now">${esc(placeNow(u))}</p>` : ''}
+    <main class="wrap start"><p class="step-label">${esc(ch.link?.course || '')} ${esc(ch.link?.unit || '')}</p>
       <h2><span class="start-no">${esc(ch.no)}</span>${esc(ch.title)}</h2><p class="lead">무엇을 할까요?</p>
       <div class="start-grid">
         ${card(`#/${u}/lab-class/self/1`, '🧪', esc(ch.sessionLabels?.[0] ? '스스로 공부하기 · '+ch.sessionLabels[0] : '스스로 공부하기 · 1차시'), esc(ch.startDescriptions?.[0] || '「해 보기」 약 20분 — 예상하고, 가설 세우고, 3D 실험실에서 직접 해 봐요.'), true)}
@@ -575,10 +555,9 @@ async function pageStart(u, L) {
         ${card(`#/${u}/daily`, '📝', 'Daily Test · 채점과 첨삭', '확인 문제를 한 문항씩 풀고 한꺼번에 채점해요. 틀린 문제는 독쌤이 먼저 되물어요.', true)}
         ${sets.length ? card(`#/${u}/exam/${sets[0]}`, '🗂️', esc(BANK[u]?.label ? bankLabel(BANK[u]) : `단원평가 · 세트${sets.join('·')}`), BANK[u]?.label ? `원문 ${src.length}문항을 묶음별로 풀고 채점해요. 틀리면 비슷한 문제로 다시 풀어요.` : `시험지 원문 ${src.length}문항을 세트별로 풀고 채점해요. 틀리면 비슷한 문제로 다시 풀어요.`, true) : ''}
         ${card(`#/${u}/lab-class/teach/1`, '🖥️', '가르치기', esc(ch.startDescriptions?.[2] || '전자칠판 수업 화면. 영상·3D 실험·문제, 답은 선생님이 차례로 열어요.'))}
-        ${ch.thinkWorkbook ? card(`#/${u}/workbook/student`, '📗', '학생용 교재', '문제집형 A4 · 개념 정리·유형 연습·자료 해석·단원평가') : card(`#/${u}/lab-book/student`, '📗', '학생용 교재', '웹에서 보기 · A4로 인쇄하기')}
-        ${L.explore?.records ? card(`#/${u}/records`, '🗂️', '탐구 기록장(선택)', '조사·실천을 따로 기록할 때 써요. 예전에 쓴 기록도 그대로 있어요.') : ''}
-        ${ch.thinkWorkbook ? card(`#/${u}/workbook/teacher`, '📕', '교사용 교재', '문항 아래 정답 · 정답·해설 · 빠른 정답표') + card(`#/${u}/lab-book/student`, '📖', '수업 교재(웹)', '수업 화면과 같은 차례 · 3D 실험실이 쪽 옆에 열려요') : card(`#/${u}/lab-book/teacher`, '📕', '교사용 교재', '정답·지도 팁 포함 · A4로 인쇄하기')}
-        ${ch.workbookRoute && !ch.thinkWorkbook ? card(`#/${u}/${ch.workbookRoute}/student`, '📄', '교재 A4 인쇄', '학생용·교사용·해설·빠른 정답표') : ''}
+        ${card(`#/${u}/lab-book/student`, '📗', '학생용 교재', '웹에서 보기 · A4로 인쇄하기')}
+        ${card(`#/${u}/lab-book/teacher`, '📕', '교사용 교재', '정답·지도 팁 포함 · A4로 인쇄하기')}
+        ${ch.workbookRoute ? card(`#/${u}/${ch.workbookRoute}/student`, '📄', '교재 A4 인쇄', '학생용·교사용·해설·빠른 정답표') : ''}
         ${ch.bankPrintLabel ? [['student',ch.bankPrintLabel],['teacher','전체 문항 교사 해설'],['answers','전체 정답·해설만'],['quick','전체 빠른 정답표']].map(([mode,title])=>card(`#/${u}/print/${mode}`, '📄',esc(title),esc(ch.bankPrintDescription||'원문·짝·교재 연계 문항 · A4 인쇄'))).join('') : ''}
       </div>
       <p class="start-more"><a href="#/${u}/1">5단계 탐구 화면으로 보기</a> · <a href="#/${u}/daily/teacher">Daily Test 정답표</a> ·${sets.length ? ` <a href="#/${u}/exam/${sets[0]}/teacher">${esc(bankLabel(BANK[u]))} 정답표</a> ·` : ''} <a href="#/${u}/check">선생님 확인${need ? ` <b class="start-badge">${need}</b>` : ''}</a></p></main>`;
@@ -631,16 +610,15 @@ function bookLine(V, key, { split, live } = {}) {
   return text ? { text } : null;
 }
 let bookToken = 0;
-async function pageLabBook(u, mod, mode, pageNo = 1, seg = 'lab-book') {
-  const my = ++bookToken, stale = () => my !== bookToken || !location.hash.includes(`/${u}/${seg}/${mode}`);
-  const BOOK = seg === 'records-book' ? RECORDS_BOOKS[u] : BOOKS[u];
-  if (!BOOK) { $app.innerHTML = '<main class="wrap"><p>이 단원의 실험 교재는 준비 중이에요.</p></main>'; return; }
-  const bookMod = await BOOK().then(m=>seg==='lab-book'?revisedTextbook(u,m):m).catch(() => null);
+async function pageLabBook(u, mod, mode, pageNo = 1) {
+  const my = ++bookToken, stale = () => my !== bookToken || !location.hash.includes(`/${u}/lab-book/${mode}`);
+  if (!BOOKS[u]) { $app.innerHTML = '<main class="wrap"><p>이 단원의 실험 교재는 준비 중이에요.</p></main>'; return; }
+  const bookMod = await BOOKS[u]().catch(() => null);
   if (!bookMod) { $app.innerHTML = '<main class="wrap"><p>이 단원의 실험 교재는 준비 중이에요.</p></main>'; return; }
   const teacherEd = mode === 'teacher';
-  const [{ chapter, art, media }, { renderChapter }, { mountBookView }] = await Promise.all([bookMod, import('./book.js?terms=20261025'), import('./book-view.js')]);
+  const [{ chapter, art, media }, { renderChapter }, { mountBookView }] = await Promise.all([bookMod, import('./book.js'), import('./book-view.js')]);
   if (stale()) return;
-  const L = seg === 'records-book' && mod.lesson?.explore?.records ? { ...mod.lesson, engage: { ...mod.lesson.engage, scene: null }, explore: { ...mod.lesson.explore, lab: mod.lesson.explore.records } } : mod.lesson;
+  const L = mod.lesson;
   const I = Object.fromEntries([...(mod.similar || []), ...(mod.items || [])].map((i) => [i.id, i]));
   const onAnswer = (kind, p) => {
     if (kind === 'item' && I[p.id]) record(du(u), I[p.id], 'book', p.ok, { picked: p.picked }, MISC);
@@ -654,7 +632,7 @@ async function pageLabBook(u, mod, mode, pageNo = 1, seg = 'lab-book') {
     if (stale()) return;
     guide = d.mountGuide(V, { label: '독쌤' }); sayFor = (key, o) => bookLine(V, key, o);
   }
-  releasePage = mountBookView($app, { u, bookHtml: renderChapter(chapter, art, [...(mod.similar || []), ...(mod.items || [])], { teacher: teacherEd, live: true, media }),
+  releasePage = mountBookView($app, { u, bookHtml: renderChapter(chapter, art, chapter.fieldwork ? [...(mod.similar || []), ...(mod.items || [])] : mod.similar || [], { teacher: teacherEd, live: true, media }),
     title: `${chapter.book} · ${chapter.title}`, teacher: teacherEd, page: pageNo, printHref:chapter.workbookRoute?`#/${u}/${chapter.workbookRoute}/${teacherEd?'teacher':'student'}`:null, backHref: UNITS[u] || BANK[u] ? `#/${u}/start` : '#/',
     scene: L?.engage.scene ? (el) => mount3D(el, L.engage.scene, { autoplay: true }) : null, lab: L ? readingLab(u, L, { personal: !teacherEd }) : null,
     misc: MISC, onAnswer: teacherEd ? null : onAnswer, guide, sayFor });
@@ -666,7 +644,7 @@ async function pageLabClass(u, mod, L, mode, idx) {
   const [{ chapter, art, plan, media }, { renderDeck }, ix] = await Promise.all([bookMod, import('./deck.js'), import(`../data/book/${u}.interact.js`).then((m) => m.interact).catch(() => null)]);
   const I = Object.fromEntries([...(mod.similar || []), ...(mod.items || [])].map((x) => [x.id, x]));
   const handles = []; releasePage = () => handles.forEach((h) => h.dispose?.());
-  renderDeck($app, { u, ch: chapter, art, plan, media, similar: [...(mod.similar || []), ...(mod.items || [])], mode, idx, misc: MISC, ix,
+  renderDeck($app, { u, ch: chapter, art, plan, media, similar: chapter.fieldwork ? [...(mod.similar || []), ...(mod.items || [])] : mod.similar || [], mode, idx, misc: MISC, ix,
     myLab: () => ({ cols: L.explore?.lab?.columns || [], rows: store.get(u)[labRowsKey(L)] || [] }),
     mount3D: (el, o = {}) => mount3D(el, L.engage.scene || L.explore.scene, { autoplay: !!o.autoplay, preview: o.preview || false, from: o.from || null, onDone: o.onDone }),
     mountModel: (el, o={}) => { const handle=mountLabOf(L.explore.modelLab.kind)(el,{...L.explore.modelLab,personal:o.personal!==false,lowPower:!!o.lowPower,fixedSource:!!o.fixedSource,isActive:o.isActive,mode:o.mode,rows:o.personal===false?(o.rows||[]):store.get(u).labRows||[],onRecord:rows=>{if(o.personal!==false)store.set(u,{labRows:rows});o.onRecord?.(rows);}});if(handle?.dispose)handles.push(handle);return handle; },
@@ -675,7 +653,7 @@ async function pageLabClass(u, mod, L, mode, idx) {
       personal: o.personal !== false, tab: o.tab,
       lowPower: !!o.lowPower, fixedSource: !!o.fixedSource, isActive: o.isActive, mode: o.mode,
       rows: o.personal === false ? (o.rows || []) : store.get(u)[labRowsKey(L)] || [],
-      onRecord: (rows, info) => { if (o.personal !== false) store.set(u, { [labRowsKey(L)]: rows }); o.onRecord?.(rows, info); } }); if (handle?.dispose) handles.push(handle); return handle; },
+      onRecord: (rows) => { if (o.personal !== false) store.set(u, { [labRowsKey(L)]: rows }); o.onRecord?.(rows); } }); if (handle?.dispose) handles.push(handle); return handle; },
     // 스스로 공부하기의 확인 문제: 첫 시도만 진단 기록에 남긴다
     onAnswer: (id, ok, picked) => { if (I[id]) record(du(u), I[id], 'deck', ok, { picked }, MISC); } });
 }
@@ -691,7 +669,7 @@ async function pageDaily(u, mod, L, mode) {
   if (!list.length) { $app.innerHTML = '<main class="wrap"><p>이 단원의 Daily Test는 준비 중이에요.</p></main>'; return; }
   const { mountDaily, teacherKeyHtml } = await import('./daily.js');
   if (mode === 'teacher') { $app.innerHTML = teacherKeyHtml({ u, ch, list, misc: MISC }); scrollTo(0, 0); return; }
-  const judge = (await loadJudge(du(u))) || {};
+  const judge = await import(`../data/units/${du(u)}.judge.js`).then((m) => m.judge).catch(() => ({}));
   const pool = [...similar, ...items];
   releasePage = mountDaily({ $app, u, title: `${ch.book} · ${ch.title}`, ch, list, pool, misc: MISC, judge,
     record: (it, stage, ok, detail) => record(du(u), it, stage, ok, detail, MISC),
@@ -725,7 +703,7 @@ async function pageExam(u, mod, L, set, mode, isCurrent = () => true) {
   const { mountDaily, teacherKeyHtml } = await import('./daily.js');
   if (!isCurrent()) return;
   if (mode === 'teacher') { $app.innerHTML = teacherKeyHtml({ u, ch, list, misc: MISC, heading, back: `#/${u}/exam/${set}`, tabs }); scrollTo(0, 0); return; }
-  const judge = (await loadJudge(du(u))) || {};
+  const judge = await import(`../data/units/${du(u)}.judge.js`).then((m) => m.judge).catch(() => ({}));
   if (!isCurrent()) return;
   const pool = [...similar, ...src, ...items];
   const twin = (it) => similar.find((s) => s.sourceRef?.of?.set === it.sourceRef.set && s.sourceRef?.of?.no === it.sourceRef.no);
@@ -771,7 +749,6 @@ async function route() {
   if (!u) return pageHome($app, store, teacher);
   if (u === 'check' || a === 'check') return pageCheck(u === 'check' ? null : u);   // 선생님 확인(v2/check.js)
   if (u === 'bank') return pageBank(a);
-  if(a==='workbook'&&revisedTextbookUnits.has(u)){const paper=await revisedTextbookPaper(u);if(!isCurrent())return;$app.innerHTML=paper.workbookPaper({mode:b||'student'});releasePage=paper.wireWorkbookPaper($app);return;}
   const load = UNITS[u] || (BANK[u] ? bankLoader(u) : a === 'lab-book' && BOOKS[u] ? async()=>({items:[]}) : null); if (!load) { $app.innerHTML = '<main class="wrap"><p>단원을 찾을 수 없어요.</p></main>'; return; }
   const mod = await load(); if (!isCurrent()) return;
   const L = mod.lesson || { title: mod.taxonomy?.title || u }, items = mod.items || []; if (mod.media) L.media = mod.media; FIG = mod.figures || {}; BOOKX = { taxonomy: mod.taxonomy, similar: mod.similar, source: mod.source || [], items, guidance:mod.unit?.sources?.guidance }; MISC = mod.misc || null;
@@ -781,9 +758,6 @@ async function route() {
   if (a === 'kit') return pageKit(u, L);
   if (a === 'diagnose') return MISC ? pageDiagnose(u, L, items, b === 'teacher' ? 'teacher' : 'student') : location.replace(`#/${u}`);
   if (a === 'report') return pageReport(u, L);
-  if (a === 'records') return pageRecords(u, L);
-  if (a === 'records-book' && !b) { location.replace(`#/${u}/records-book/student`); return; }   // 학생용/교사용을 안 적으면 학생용
-  if (a === 'records-book') return pageLabBook(u, mod, b || 'student', +location.hash.split('/')[4] || 1, 'records-book');
   if (a === 'daily') return pageDaily(u, mod, L, b);
   if (a === 'exam') return pageExam(u, mod, L, +b || 1, mode, isCurrent);
   if (a === 'reading') return pageReading(u, L, b);

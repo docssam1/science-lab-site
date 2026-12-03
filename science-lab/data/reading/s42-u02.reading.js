@@ -11,7 +11,7 @@ export const humidifierReading = {
   "hero": {
     "src": "../assets/photos/s42-u02-cups.webp",
     "cap": "실온 컵과 얼음물이 든 컵의 바깥 표면을 비교해요",
-    "credit": "설명 자료 그림",
+    "credit": "AI 실사형 설명 이미지",
     "look": "물방울은 어느 컵의 바깥에 맺혀 있나요?"
   },
   "sections": [
