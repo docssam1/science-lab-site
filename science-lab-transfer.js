@@ -70,7 +70,7 @@
     const requestedPath = safePath(data.path);
     finished = true;
     opener.postMessage({ type: 'science-lab-transfer-result', copied, error: false }, OLD_ORIGIN);
-    location.replace(`${projectPrefix}${safePath}`);
+    location.replace(`${projectPrefix}${safePath(requestedPath)}`);
   });
 
   announceReady();
