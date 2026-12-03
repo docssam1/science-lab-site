@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html .nojekyll _site/
+          cp science-lab-transfer.js _site/science-lab-transfer.js
           cp -R science-lab _site/science-lab
           cp -R world-explorer _site/world-explorer
           mkdir -p _site/number_magic/app/char3d
