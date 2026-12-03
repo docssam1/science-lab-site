@@ -1,0 +1,342 @@
+{
+ "unit": "s41-u03",
+ "curriculum": "2022 개정",
+ "grade": 4,
+ "semester": 1,
+ "title": "땅의 변화",
+ "area": "지구와 우주",
+ "standards": [
+  {
+   "code": "4과11-01",
+   "text": "흐르는 물의 작용과 강 주변 지형의 특징을 관련지을 수 있다.",
+   "verified": true
+  },
+  {
+   "code": "4과11-02",
+   "text": "화산의 의미와 화산 활동으로 나오는 물질을 알고, 화산 활동을 모형으로 표현할 수 있다.",
+   "verified": true
+  },
+  {
+   "code": "4과11-03",
+   "text": "화성암을 관찰하고 분류할 수 있다.",
+   "verified": true
+  },
+  {
+   "code": "4과11-04",
+   "text": "화산 활동과 지진이 우리 생활에 미치는 영향을 조사하여, 대처 방법을 실천할 수 있다.",
+   "verified": true
+  }
+ ],
+ "standardsSource": {
+  "title": "교육부 고시 제2022-33호 [별책9] 과학과 교육과정",
+  "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&boardSeq=93458&lev=0",
+  "attachment": "https://www.moe.go.kr/boardCnts/fileDown.do?fileSeq=1512facbda6c234a1641ac7e9c156ca2&m=&s=moe",
+  "member": "[별책9] 과학과 교육과정.hwp",
+  "sha256": "d049caa5b3e7420a0505345dc70ca325faf65a18468ba393eec103b44b78c790",
+  "section": "초등학교3~4학년 (11) 땅의 변화",
+  "checkedAt": "2026-10-18"
+ },
+ "standardsNote": "현행 필수는 관찰·분류·모형의 표현/한계·영향 조사/대처 실천이다. 기존 원문/짝의 냉각 과정 원인 설명은 연계 심화 자료로 구별한다.",
+ "elements": [
+  {
+   "id": "E1",
+   "name": "흐르는 물에 의한 땅의 변화"
+  },
+  {
+   "id": "E2",
+   "name": "강 주변 지형"
+  },
+  {
+   "id": "E3",
+   "name": "화산과 화산 분출물"
+  },
+  {
+   "id": "E4",
+   "name": "화강암과 현무암"
+  },
+  {
+   "id": "E5",
+   "name": "화산 활동과 지진의 영향"
+  },
+  {
+   "id": "E6",
+   "name": "화산 활동과 지진 대처 방법"
+  }
+ ],
+ "types": [
+  {
+   "id": "T01",
+   "element": "E1",
+   "name": "흙 언덕 실험",
+   "desc": "흙 언덕 위쪽은 깎이고 아래쪽에 쌓이는 모습을 관찰한다.",
+   "sourceCount": 7,
+   "similarCount": 7,
+   "source": [
+    "1-1",
+    "1-2",
+    "2-1",
+    "2-2",
+    "3-1",
+    "4-1",
+    "4-2"
+   ]
+  },
+  {
+   "id": "T02",
+   "element": "E1",
+   "name": "침식·운반·퇴적의 뜻",
+   "desc": "흐르는 물이 깎고, 옮기고, 쌓는 작용을 구별한다.",
+   "sourceCount": 3,
+   "similarCount": 3,
+   "source": [
+    "1-3",
+    "3-2",
+    "4-3"
+   ]
+  },
+  {
+   "id": "T03",
+   "element": "E2",
+   "name": "강 상류와 하류",
+   "desc": "상류는 경사가 급하고 침식이, 하류는 완만하고 퇴적이 활발하다.",
+   "sourceCount": 8,
+   "similarCount": 8,
+   "source": [
+    "1-4",
+    "1-5",
+    "2-3",
+    "2-4",
+    "3-3",
+    "3-4",
+    "4-4",
+    "4-5"
+   ]
+  },
+  {
+   "id": "T04",
+   "element": "E3",
+   "name": "화산의 뜻과 구별",
+   "desc": "마그마가 분출해 생긴 지형인 화산과 분화구를 알고 화산이 아닌 산과 구별한다.",
+   "sourceCount": 10,
+   "similarCount": 10,
+   "source": [
+    "1-6",
+    "1-7",
+    "2-5",
+    "2-6",
+    "2-7",
+    "3-5",
+    "3-6",
+    "4-6",
+    "4-7",
+    "4-8"
+   ]
+  },
+  {
+   "id": "T05",
+   "element": "E3",
+   "name": "화산 분출물",
+   "desc": "화산 가스(기체)·용암(액체)·화산재와 화산 암석 조각(고체)을 구별한다.",
+   "sourceCount": 8,
+   "similarCount": 8,
+   "source": [
+    "1-8",
+    "1-9",
+    "2-8",
+    "2-9",
+    "3-7",
+    "3-8",
+    "4-9",
+    "4-10"
+   ]
+  },
+  {
+   "id": "T06",
+   "element": "E3",
+   "name": "화산 활동 모형 실험",
+   "desc": "제시한 모형의 관찰 자료를 실제 화산과 비교하고 대응/한계를 구별한다. 학생 가열 절차가 아니다.",
+   "sourceCount": 8,
+   "similarCount": 8,
+   "source": [
+    "1-10",
+    "1-11",
+    "2-10",
+    "2-11",
+    "3-9",
+    "3-10",
+    "4-11",
+    "4-12"
+   ]
+  },
+  {
+   "id": "T07",
+   "element": "E4",
+   "name": "화강암과 현무암",
+   "desc": "현무암·화강암의 관찰/분류와 기존 연계 자료의 생성 설명을 구별한다.",
+   "sourceCount": 10,
+   "similarCount": 10,
+   "source": [
+    "1-12",
+    "1-13",
+    "1-14",
+    "2-12",
+    "2-13",
+    "3-11",
+    "3-12",
+    "3-13",
+    "4-13",
+    "4-14"
+   ]
+  },
+  {
+   "id": "T08",
+   "element": "E5",
+   "name": "화산 활동의 영향",
+   "desc": "화산재·용암의 피해와 온천·땅의 양분·지열 발전 같은 이로운 점을 안다.",
+   "sourceCount": 7,
+   "similarCount": 7,
+   "source": [
+    "1-15",
+    "1-16",
+    "2-14",
+    "2-15",
+    "3-14",
+    "3-15",
+    "4-15"
+   ]
+  },
+  {
+   "id": "T09",
+   "element": "E5",
+   "name": "지진과 규모",
+   "desc": "지진의 생활 피해·대비와 규모 자료를 읽되 규모만으로 특정 장소의 피해를 단정하지 않는다.",
+   "sourceCount": 9,
+   "similarCount": 9,
+   "source": [
+    "1-17",
+    "1-18",
+    "2-16",
+    "2-17",
+    "3-16",
+    "3-17",
+    "3-18",
+    "4-16",
+    "4-17"
+   ]
+  },
+  {
+   "id": "T10",
+   "element": "E6",
+   "name": "화산 활동 대처",
+   "desc": "화산재를 피하는 행동과 대피 방법을 안다.",
+   "sourceCount": 4,
+   "similarCount": 4,
+   "source": [
+    "1-19",
+    "2-18",
+    "3-19",
+    "4-18"
+   ]
+  },
+  {
+   "id": "T11",
+   "element": "E6",
+   "name": "장소별 지진 대처",
+   "desc": "집·학교·승강기·밖에서 지진이 났을 때의 대처 방법을 안다.",
+   "sourceCount": 6,
+   "similarCount": 6,
+   "source": [
+    "1-20",
+    "2-19",
+    "2-20",
+    "3-20",
+    "4-19",
+    "4-20"
+   ]
+  },
+  {
+   "id": "T12",
+   "element": "E1",
+   "name": "흙 언덕의 공정한 비교",
+   "desc": "흙 언덕의 공정한 비교의 조건·근거·한계를 검토한다.",
+   "sourceCount": 0,
+   "similarCount": 0,
+   "source": []
+  },
+  {
+   "id": "T13",
+   "element": "E2",
+   "name": "물의 작용과 지형 근거",
+   "desc": "물의 작용과 지형 근거의 조건·근거·한계를 검토한다.",
+   "sourceCount": 0,
+   "similarCount": 0,
+   "source": []
+  },
+  {
+   "id": "T14",
+   "element": "E3",
+   "name": "화산 모형의 표현과 한계",
+   "desc": "화산 모형의 표현과 한계의 조건·근거·한계를 검토한다.",
+   "sourceCount": 0,
+   "similarCount": 0,
+   "source": []
+  },
+  {
+   "id": "T15",
+   "element": "E3",
+   "name": "분출물의 상태와 관찰",
+   "desc": "분출물의 상태와 관찰의 조건·근거·한계를 검토한다.",
+   "sourceCount": 0,
+   "similarCount": 0,
+   "source": []
+  },
+  {
+   "id": "T16",
+   "element": "E4",
+   "name": "암석의 비교 관찰",
+   "desc": "암석의 비교 관찰의 조건·근거·한계를 검토한다.",
+   "sourceCount": 0,
+   "similarCount": 0,
+   "source": []
+  },
+  {
+   "id": "T17",
+   "element": "E4",
+   "name": "암석 분류 기준과 재확인",
+   "desc": "암석 분류 기준과 재확인의 조건·근거·한계를 검토한다.",
+   "sourceCount": 0,
+   "similarCount": 0,
+   "source": []
+  },
+  {
+   "id": "T18",
+   "element": "E5",
+   "name": "영향 자료 조사와 결론",
+   "desc": "영향 자료 조사와 결론의 조건·근거·한계를 검토한다.",
+   "sourceCount": 0,
+   "similarCount": 0,
+   "source": []
+  },
+  {
+   "id": "T19",
+   "element": "E6",
+   "name": "대처 실천의 기록과 개선",
+   "desc": "대처 실천의 기록과 개선의 조건·근거·한계를 검토한다.",
+   "sourceCount": 0,
+   "similarCount": 0,
+   "source": []
+  }
+ ],
+ "formats": [
+  "선택형",
+  "단답형",
+  "서술형"
+ ],
+ "formatCounts": {
+  "선택형": 37,
+  "단답형": 35,
+  "서술형": 8
+ },
+ "sourceTotal": 80,
+ "note": "data/units/s41-u03.taxonomy.js에서 만든 파일이다(bank/taxonomy/build.mjs). 직접 고치지 말고 원본을 고친 뒤 다시 만든다. types[].source는 원문의 세트·번호다 — 원문 문장은 data/units/s41-u03.source.js에 있다."
+}

@@ -1,0 +1,91 @@
+/* 선택 적용: 메모/활동 제목은 손글씨, 본문·문항·수치는 기존 정자체를 유지한다. */
+@font-face{font-family:Gaegu;src:url('../assets/fonts/gaegu-700.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]){
+ --ed-hand:Gaegu,Pretendard,sans-serif;
+ print-color-adjust:exact;-webkit-print-color-adjust:exact;
+}
+/* .ed-full-height는 지면마다 내용의 고유 높이를 보존하고 남은 높이만 나눈다. */
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]).ed-full-height .ed-layout{align-items:stretch}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]).ed-full-height .ed-main{display:flex;flex-direction:column;height:100%;min-height:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) :is(.ed-note h3,.ed-field h3){font-family:var(--ed-hand);font-size:13pt;font-weight:700;line-height:1.3}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-main>:is(.ed-kicker,h2,.ed-lead){flex:none}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-flow{display:flex;flex-direction:column;justify-content:space-between;gap:3mm;flex:1;min-height:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-block{display:flex;flex-direction:column;flex:none;min-height:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) :is(.ed-block-questions,.ed-block-field){flex:1 0 auto}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-block>:first-child{margin-top:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-block>:last-child{margin-bottom:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-questions{display:flex;flex-direction:column;gap:3mm;flex:1}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-question{display:flex;flex-direction:column;flex:1 0 auto;margin-bottom:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-question>*{flex-shrink:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-question::after{content:"";display:block;flex:1;min-height:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - .3mm),#d7dee9 calc(8mm - .3mm),#d7dee9 8mm)}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-field{display:flex;flex-direction:column;flex:1;margin:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-field>:is(h3,.ed-hint){flex-shrink:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-field>.ed-lines{flex:1;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - .3mm),#aebdd2 calc(8mm - .3mm),#aebdd2 8mm)}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-field>.ed-lines i{visibility:hidden;height:8mm}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-rail{display:flex;flex-direction:column;justify-content:space-between;gap:5mm}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-note{margin:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-note:has(.ed-lines){display:flex;flex-direction:column;flex:1}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-note .ed-lines{flex:1;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - .3mm),#c4d0e2 calc(8mm - .3mm),#c4d0e2 8mm)}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-note .ed-lines i{visibility:hidden;height:8mm}
+@media(min-width:701px),print{
+ .bk-editorial[data-unit="c22-s51-u04"] .ed-practice .ed-questions{display:grid;grid-template-columns:1fr 1fr;column-count:auto;gap:4mm}
+ .bk-editorial[data-unit="c22-s51-u04"] .ed-practice .ed-question{display:flex}
+}
+@media screen and (max-width:700px){
+ .bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) :is(.ed-note h3,.ed-field h3){font-size:23px}
+ .bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]).ed-full-height .ed-main{height:auto}
+ .bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-flow{gap:22px}
+ .bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-question{flex:none}
+ .bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-question::after{display:none}
+ .bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-rail{gap:24px}
+}
+/* 문단과 블록의 간격을 중복해서 더하지 않는다. */
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-flow{gap:2mm}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-questions{gap:2mm}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-field>h3{margin-top:0;margin-bottom:1.5mm}
+@media screen and (max-width:700px){.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-flow{gap:22px}}
+/* 내용이 긴 쪽은 필기 줄/본문을 줄이지 않고 블록 사이 중복 간격만 조정한다. */
+.bk-editorial[data-unit="c22-s51-u02"] .ed-questions:has([data-question="light-book-29"]),
+.bk-editorial[data-unit="c22-s51-u02"] .ed-questions:has([data-question="light-book-62"]){gap:1mm}
+.bk-editorial[data-unit="c22-s51-u03"] .ed-inquiry .ed-flow,
+.bk-editorial[data-unit="c22-s51-u03"] .ed-flow:has(>.ed-block-field:nth-child(6)),
+.bk-editorial[data-unit="c22-s52-u01"] .ed-report-process .ed-flow{gap:1mm}
+.bk-editorial[data-unit="c22-s52-u01"] .ed-questions:has([data-question="mixture-book-85"]) .ed-question{padding-bottom:0}
+.bk-editorial:is([data-unit="c22-s51-u02"],[data-unit="c22-s51-u03"],[data-unit="c22-s51-u04"],[data-unit="c22-s52-u01"],[data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-field>.ed-drawing{flex:1 0 auto}
+@media screen and (max-width:700px){
+ .bk-editorial[data-unit="c22-s51-u03"] .ed-inquiry .ed-flow,.bk-editorial[data-unit="c22-s51-u03"] .ed-flow:has(>.ed-block-field:nth-child(6)),.bk-editorial[data-unit="c22-s52-u01"] .ed-report-process .ed-flow{gap:22px}
+}
+
+/* 교과 연결 사고력 편집 교재(c22-s42-u04 기후변화 · c22-s32-u04 감염병) — v2/think-workbook-paper.js */
+.think-workbook-tools{padding:16px;display:flex;flex-wrap:wrap;gap:10px;max-width:1100px;margin:auto;align-items:center}
+.think-workbook-tools p{width:100%;margin:0;color:#4c596c}
+.think-workbook-tools .btn.on{background:#182230;color:#fff;border-color:#182230}
+@media print{.think-workbook-tools{display:none!important}}
+@media screen and (max-width:700px){.think-workbook-print .bk-page{height:auto;overflow:visible}}
+.bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-photo img{max-height:62mm}
+.bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-opener .ed-photo img{max-height:108mm}
+.bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-choices{grid-template-columns:1fr}
+.bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-diagram svg{max-height:62mm}
+/* 교사용: 문항 바로 아래 정답(빨간 글씨). 학생용에는 이 줄이 아예 없다. */
+.bk-editorial .ed-key{margin:1mm 0 0!important;color:#b3261e;font-size:9.5pt;line-height:1.45;border-left:.8mm solid #b3261e;padding-left:2mm;flex-shrink:0}
+.bk-editorial .ed-key b{margin-right:1.5mm}
+@media screen and (max-width:700px){.bk-editorial:not(.a4) .ed-key{font-size:15px}}
+
+/* 지면 배치 다듬기(2026-10-19 원장: 실사 수준·배치) — 사진 줄 · 핵심 낱말 · 짧은 문항 2단 */
+.bk-editorial .ed-gallery{display:grid;grid-template-columns:repeat(var(--gallery-cols),minmax(0,1fr));gap:3mm 4mm;margin:2mm 0}
+.bk-editorial .ed-gallery-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.5mm;background:#eef1f5}
+.bk-editorial .ed-gallery-item p{margin:1.2mm 0 0!important;font-size:9pt;line-height:1.45;color:#2a3442}
+.bk-editorial .ed-gallery.numbered .ed-gallery-item p b{color:var(--bk-theme,#2456c4);font-size:10.5pt}
+.bk-editorial .ed-gallery .ed-photo-credit{grid-column:1/-1;margin-top:-1mm}
+/* 3D 렌더는 가로 2.13:1 이라 16:9 로 자르면 양옆 이름표가 잘린다 → 두 단원 사진 칸을 렌더 비율에 맞춘다 */
+.bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-gallery-item img{aspect-ratio:32/15}
+.bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-gallery:not(.numbered)[style*="--gallery-cols:1"] img{aspect-ratio:3/1}
+.bk-editorial .ed-term{color:var(--bk-theme,#1c489d);font-weight:700;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--bk-theme,#2456c4) 18%,transparent) 62%)}
+/* 단원평가·준비 점검: 짧은 문항(객관식·모두 고르기·빈칸·단답)은 2단, 서술·그림·연결·순서는 한 줄 전체 */
+@media(min-width:701px),print{
+ .bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-layout-two .ed-questions{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;row-gap:3mm;grid-auto-rows:1fr}
+ .bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-layout-two .ed-question:is([data-form="written"],[data-form="draw"],[data-form="match"],[data-form="order"]){grid-column:1/-1}
+ .bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-layout-two .ed-question{border-bottom:none;border-top:.35mm solid #c9d3e2;padding-top:2mm}
+ .bk-editorial:is([data-unit="c22-s42-u04"],[data-unit="c22-s32-u04"]) .ed-layout-two .ed-choices li{font-size:9.6pt;line-height:1.45}
+}
+@media screen and (max-width:700px){.bk-editorial:not(.a4) .ed-gallery{grid-template-columns:1fr 1fr}.bk-editorial:not(.a4) .ed-gallery-item p{font-size:14px}}

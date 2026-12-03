@@ -1,0 +1,211 @@
+{
+ "unit": "s42-u05",
+ "curriculum": "2022 개정",
+ "grade": 4,
+ "semester": 2,
+ "title": "물의 여행",
+ "area": "지구",
+ "standards": [],
+ "standardsNote": "성취기준 문장은 교육부 고시 제2022-33호 [별책 9] 과학과 원문과 아직 대조하지 못했다. 코드만 두고 text는 null·verified:false로 남긴다(추측 금지). 원문을 확인하면 text를 채우고 verified를 true로 바꾼다.",
+ "elements": [
+  {
+   "id": "E1",
+   "name": "물의 순환"
+  },
+  {
+   "id": "E2",
+   "name": "순환 속 증발과 응결"
+  },
+  {
+   "id": "E3",
+   "name": "물의 이용과 중요성"
+  },
+  {
+   "id": "E4",
+   "name": "물 부족과 해결"
+  },
+  {
+   "id": "E5",
+   "name": "물 모으는 장치"
+  }
+ ],
+ "types": [
+  {
+   "id": "T01",
+   "element": "E1",
+   "name": "물의 순환의 뜻과 특징",
+   "desc": "물이 상태를 바꾸며 끊임없이 돌고 돌아도 지구 전체 물의 양은 변하지 않음을 안다.",
+   "sourceCount": 7,
+   "similarCount": 7,
+   "source": [
+    "1-1",
+    "1-6",
+    "2-2",
+    "2-3",
+    "3-1",
+    "3-3",
+    "3-6"
+   ]
+  },
+  {
+   "id": "T02",
+   "element": "E1",
+   "name": "물의 순환 과정",
+   "desc": "바다·공기·구름·비·강·땅속·생물로 이어지는 물의 이동 경로와 순서를 설명한다.",
+   "sourceCount": 4,
+   "similarCount": 4,
+   "source": [
+    "1-3",
+    "1-5",
+    "2-1",
+    "3-5"
+   ]
+  },
+  {
+   "id": "T03",
+   "element": "E2",
+   "name": "순환 속 물의 상태 변화",
+   "desc": "물의 순환 과정 가운데 증발(액체 → 기체)과 응결(기체 → 액체)이 일어나는 곳을 찾는다.",
+   "sourceCount": 5,
+   "similarCount": 5,
+   "source": [
+    "1-2",
+    "1-4",
+    "2-4",
+    "3-2",
+    "3-4"
+   ]
+  },
+  {
+   "id": "T04",
+   "element": "E3",
+   "name": "물을 이용하는 모습",
+   "desc": "농작물 기르기·전기 만들기·물건 운반·관광·음식 보관 등 물을 이용하는 모습을 구별한다.",
+   "sourceCount": 5,
+   "similarCount": 5,
+   "source": [
+    "1-7",
+    "1-9",
+    "2-6",
+    "3-7",
+    "3-8"
+   ]
+  },
+  {
+   "id": "T05",
+   "element": "E3",
+   "name": "물 이용에 대한 바른 이해",
+   "desc": "쓴 물도 순환해 다시 이용할 수 있고, 물로 필요한 것을 얻는다는 것을 안다.",
+   "sourceCount": 3,
+   "similarCount": 3,
+   "source": [
+    "1-8",
+    "2-5",
+    "2-9"
+   ]
+  },
+  {
+   "id": "T06",
+   "element": "E3",
+   "name": "물이 중요한 까닭",
+   "desc": "물이 생명 유지와 생활에 꼭 필요한 까닭을 설명한다.",
+   "sourceCount": 3,
+   "similarCount": 3,
+   "source": [
+    "1-10",
+    "2-7",
+    "2-8"
+   ]
+  },
+  {
+   "id": "T07",
+   "element": "E4",
+   "name": "지구의 물 분포",
+   "desc": "지구의 물은 대부분 바로 쓰기 어려운 바닷물이라 쉽게 쓸 수 있는 물이 적음을 설명한다.",
+   "sourceCount": 2,
+   "similarCount": 2,
+   "source": [
+    "1-12",
+    "3-9"
+   ]
+  },
+  {
+   "id": "T08",
+   "element": "E4",
+   "name": "물 부족의 원인",
+   "desc": "물 이용량 증가·오염·지역과 기후 차이처럼 물 부족이 생기는 까닭을 안다.",
+   "sourceCount": 3,
+   "similarCount": 3,
+   "source": [
+    "1-11",
+    "2-10",
+    "3-10"
+   ]
+  },
+  {
+   "id": "T09",
+   "element": "E4",
+   "name": "물 부족 해결 실천",
+   "desc": "생활 속에서 물을 아끼고 다시 쓰는 방법을 고른다.",
+   "sourceCount": 3,
+   "similarCount": 3,
+   "source": [
+    "1-13",
+    "2-11",
+    "3-12"
+   ]
+  },
+  {
+   "id": "T10",
+   "element": "E4",
+   "name": "물 부족 해결 장치",
+   "desc": "빗물 저금통·안개 수확기·해수 담수화 시설이 하는 일을 구별한다.",
+   "sourceCount": 3,
+   "similarCount": 3,
+   "source": [
+    "1-14",
+    "2-12",
+    "3-11"
+   ]
+  },
+  {
+   "id": "T11",
+   "element": "E5",
+   "name": "물 모으는 장치의 원리",
+   "desc": "와카워터 같은 물 모으는 장치가 증발과 응결을 이용해 물을 모으는 과정을 설명한다.",
+   "sourceCount": 5,
+   "similarCount": 5,
+   "source": [
+    "1-15",
+    "2-13",
+    "2-14",
+    "3-13",
+    "3-14"
+   ]
+  },
+  {
+   "id": "T12",
+   "element": "E5",
+   "name": "물 모으는 장치 설계",
+   "desc": "장치가 필요한 장소의 특성과 설계할 때 생각할 점을 고른다.",
+   "sourceCount": 2,
+   "similarCount": 2,
+   "source": [
+    "2-15",
+    "3-15"
+   ]
+  }
+ ],
+ "formats": [
+  "선택형",
+  "단답형",
+  "서술형"
+ ],
+ "formatCounts": {
+  "단답형": 19,
+  "선택형": 22,
+  "서술형": 4
+ },
+ "sourceTotal": 45,
+ "note": "data/units/s42-u05.taxonomy.js에서 만든 파일이다(bank/taxonomy/build.mjs). 직접 고치지 말고 원본을 고친 뒤 다시 만든다. types[].source는 원문의 세트·번호다 — 원문 문장은 data/units/s42-u05.source.js에 있다."
+}

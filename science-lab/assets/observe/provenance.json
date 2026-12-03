@@ -1,0 +1,2420 @@
+[
+ [
+  "cricket",
+  {
+   "observation": 183451834,
+   "taxon": "Loxoblemmus arietulus",
+   "observed_on": "2021-08-19",
+   "author": "renshuchu",
+   "photo": {
+    "id": 320057675,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/320057675/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/183451834",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "cricket-1.jpg",
+   "name": "알락귀뚜라미",
+   "visible_features": "긴 더듬이·뒷다리·앞날개가 보이는 실제 표본. 사진에서 길이를 재지는 않아요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 68727,
+   "sha256": "92b56062cdb58006445f1b1dc17e6284003714555247cfc585dfdd8124c46daa",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/320057675/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/320057675/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "stripe",
+  {
+   "observation": 327818673,
+   "taxon": "Patanga japonica",
+   "observed_on": "2025-11-22",
+   "author": "renshuchu",
+   "photo": {
+    "id": 593950091,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593950091/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/327818673",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "stripe-1.jpg",
+   "name": "등줄메뚜기(각시메뚜기, Patanga japonica)",
+   "visible_features": "갈색 성체의 등판·앞날개·뒷다리 확인. 사진의 실제 길이·기존 3D와의 동일 종 여부는 확인하지 않음.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 179519,
+   "sha256": "7b72663040dc974ed00858e308c364cd371aaa8b549710a825f54c4ef2c1e9c6",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593950091/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593950091/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "target_name_status": "confirmed-by-rda-genebank",
+   "taxon_identification_status": "iNaturalist research grade; photo visually reviewed; not an independent expert determination",
+   "name_reference": {
+    "url": "https://genebank.rda.go.kr/PB/jw/insectView.bo?page=3&species_id=ZE1AA0021&use_kind=03",
+    "publisher": "농촌진흥청 국립농업과학원 씨앗은행",
+    "checked": "2026-10-25",
+    "finding": "학명 Patanga japonica, 국명 각시메뚜기, 다른 이름에 등줄메뚜기를 명시. 국명 대응 근거이며 사진 라이선스 근거가 아님."
+   }
+  }
+ ],
+ [
+  "alt-entire",
+  {
+   "observation": 279488178,
+   "taxon": "Diospyros kaki",
+   "observed_on": "2025-03-22",
+   "author": "leaf0605",
+   "photo": {
+    "id": 501873494,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/501873494/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/279488178",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "alt-entire-1.jpg",
+   "name": "감나무 — 어긋나기·밋밋한 가장자리",
+   "visible_features": "줄기를 따라 잎 붙는 자리를 찾아요. 잎이 겹친 곳은 확인하기 어려웠다고 적어요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 141986,
+   "sha256": "3928ecf39b74b1049df908caa7df120b3ec25fa17c2a2037a70ee20eef814188",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/501873494/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/501873494/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "opp-serrate",
+  {
+   "observation": 407361979,
+   "taxon": "Perilla frutescens",
+   "observed_on": "2026-10-10",
+   "author": "conhawn",
+   "photo": {
+    "id": 748579833,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/748579833/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/407361979",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "opp-serrate-1.jpg",
+   "name": "들깨 — 마주나기·톱니 가장자리",
+   "visible_features": "사진의 종은 들깨예요. 마주난 잎 두 장과 위 마디의 방향을 비교해요.",
+   "original_download_size": [
+    1024,
+    1024
+   ],
+   "crop": [
+    0,
+    100,
+    1024,
+    868
+   ],
+   "width": 1024,
+   "height": 768,
+   "bytes": 191573,
+   "sha256": "e72cdb52b700a1e6b42fccc60652e5a4ec1c1d7cfb3d2997882e96c40424ab2b",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/748579833/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/748579833/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "rosette",
+  {
+   "observation": 408587039,
+   "taxon": "Taraxacum officinale",
+   "observed_on": "2026-10-15",
+   "author": "terrikoontz",
+   "photo": {
+    "id": 751094668,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/751094668/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/408587039",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "rosette-1.jpg",
+   "name": "서양민들레 — 땅 위 뭉쳐나기",
+   "visible_features": "땅 가까운 한 중심에서 깊게 갈라진 잎들이 퍼진 모습을 보아요.",
+   "original_download_size": [
+    1024,
+    972
+   ],
+   "crop": [
+    0,
+    180,
+    1024,
+    948
+   ],
+   "width": 1024,
+   "height": 768,
+   "bytes": 295546,
+   "sha256": "4ba015f4a963a8a19acea14ae9f30aa00fddb23904340dbe7309dd74a98ba999",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/751094668/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/751094668/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "alt-palmate",
+  {
+   "observation": 409537853,
+   "taxon": "Platanus occidentalis",
+   "observed_on": "2026-10-19",
+   "author": "kzoebel",
+   "photo": {
+    "id": 753024677,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/753024677/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/409537853",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "alt-palmate-1.jpg",
+   "name": "양버즘나무 — 어긋나기·손바닥 모양 잎",
+   "visible_features": "잎몸의 갈라짐과 줄기에서 잎자루가 붙는 자리를 구분해요.",
+   "original_download_size": [
+    768,
+    1024
+   ],
+   "crop": [
+    0,
+    90,
+    768,
+    666
+   ],
+   "width": 768,
+   "height": 576,
+   "bytes": 129527,
+   "sha256": "4049afd50df8c095b482935110253b24e664ea16ba4f9e07c29afa7c97dc33e9",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/753024677/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/753024677/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "alt-compound",
+  {
+   "observation": 408522150,
+   "taxon": "Robinia pseudoacacia",
+   "observed_on": "2026-10-15",
+   "author": "pino_carrasco739",
+   "photo": {
+    "id": 750961098,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/750961098/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/408522150",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "alt-compound-1.jpg",
+   "name": "아까시나무 — 어긋나기·깃꼴겹잎",
+   "visible_features": "작은 잎들의 배열과 겹잎 전체가 가지에 붙는 차례를 구분해요.",
+   "original_download_size": [
+    768,
+    1024
+   ],
+   "crop": [
+    0,
+    150,
+    768,
+    726
+   ],
+   "width": 768,
+   "height": 576,
+   "bytes": 138401,
+   "sha256": "f0e5af3938eb2b84cce96a1822ca3c2a3289ed1454bf2bddbccd9c56c219bacf",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/750961098/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/750961098/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "lily",
+  {
+   "observation": 106210996,
+   "taxon": "Nymphaea tetragona",
+   "observed_on": "2001-07-13",
+   "author": "lallen",
+   "photo": {
+    "id": 178380953,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/178380953/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/106210996",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "lily-1.jpg",
+   "name": "수련",
+   "visible_features": "물 위 잎의 갈라진 틈과 둥근 잎몸을 보아요. 단면·잎 뒷면은 이 사진으로 확인할 수 없어요.",
+   "original_download_size": [
+    1024,
+    670
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 670,
+   "bytes": 164304,
+   "sha256": "89e2a5cab7c780998de8381d93fbb3ed7c93c4e0f08d8fdb481e596c6d1bb4b1",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/178380953/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/178380953/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "duckweed",
+  {
+   "observation": 399632925,
+   "taxon": "Spirodela polyrhiza",
+   "observed_on": "2026-09-12",
+   "author": "olearam",
+   "photo": {
+    "id": 733221040,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/733221040/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/399632925",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "duckweed-1.jpg",
+   "name": "개구리밥",
+   "visible_features": "수면에 뜬 작은 잎몸 무리를 보아요. 뿌리와 뒷면은 이 사진에서 확인하기 어려워요.",
+   "original_download_size": [
+    914,
+    1024
+   ],
+   "crop": [
+    0,
+    140,
+    914,
+    825
+   ],
+   "width": 914,
+   "height": 685,
+   "bytes": 177150,
+   "sha256": "d2d2b8f817995d04aef82d47792d883ca5d7ffbb7d068ca0a6994a75bcfd4441",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/733221040/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/733221040/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "hyacinth",
+  {
+   "observation": 410087778,
+   "taxon": "Pontederia crassipes",
+   "observed_on": "2026-10-21",
+   "author": "chantalhirst",
+   "photo": {
+    "id": 754145914,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/754145914/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/410087778",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "hyacinth-1.jpg",
+   "name": "부레옥잠",
+   "visible_features": "부푼 잎자루와 둥근 잎몸을 보아요. 속의 공기 공간은 이 사진만으로 확인할 수 없어요.",
+   "original_download_size": [
+    768,
+    1024
+   ],
+   "crop": [
+    0,
+    250,
+    768,
+    826
+   ],
+   "width": 768,
+   "height": 576,
+   "bytes": 79626,
+   "sha256": "5007db8852b77af526bdfedb77eb4e35a232d483aed4fbd72e35807d0d34dc32",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/754145914/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/754145914/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "hydrilla",
+  {
+   "observation": 332276850,
+   "taxon": "Hydrilla verticillata",
+   "observed_on": "2025-12-27",
+   "author": "agnestrekker",
+   "photo": {
+    "id": 602981170,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/602981170/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/332276850",
+   "quality_grade": "research",
+   "retrieved": "2026-10-25",
+   "file": "hydrilla-1.jpg",
+   "name": "검정말",
+   "visible_features": "물속 줄기 여러 마디에 좁은 잎이 돌려 붙은 모습을 보아요.",
+   "original_download_size": [
+    683,
+    1024
+   ],
+   "crop": [
+    0,
+    200,
+    683,
+    712
+   ],
+   "width": 683,
+   "height": 512,
+   "bytes": 65746,
+   "sha256": "138cf96d7369cc5e23f34a5ff6958f5f0424f75a5f45b97a03ae9fcf5d781c00",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/602981170/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/602981170/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+ ],
+ [
+  "longhead",
+  {
+   "taxon": "Acrida cinerea",
+   "author": "TekuraDF",
+   "uri": "https://commons.wikimedia.org/wiki/File:Acrida_cinerea(Female,Japan,2017.09.19).jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Acrida_cinerea%28Female%2CJapan%2C2017.09.19%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Acrida_cinerea%28Female%2CJapan%2C2017.09.19%29.jpg/1280px-Acrida_cinerea%28Female%2CJapan%2C2017.09.19%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "metadata": {
+    "DateTime": {
+     "value": "2017-09-19 02:43:33",
+     "source": "mediawiki-metadata",
+     "hidden": ""
+    },
+    "ObjectName": {
+     "value": "Acrida cinerea(Female,Japan,2017.09.19)",
+     "source": "mediawiki-metadata"
+    },
+    "CommonsMetadataExtension": {
+     "value": 1.2,
+     "source": "extension",
+     "hidden": ""
+    },
+    "Categories": {
+     "value": "Acrida cinerea|CC-Zero|Self-published work",
+     "source": "commons-categories",
+     "hidden": ""
+    },
+    "Assessments": {
+     "value": "",
+     "source": "commons-categories",
+     "hidden": ""
+    },
+    "ImageDescription": {
+     "value": "ショウリョウバッタ雌　広島県",
+     "source": "commons-desc-page"
+    },
+    "DateTimeOriginal": {
+     "value": "2017-09-18 15:18:28",
+     "source": "commons-desc-page"
+    },
+    "Credit": {
+     "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+     "source": "commons-desc-page"
+    },
+    "Artist": {
+     "value": "<a href=\"//commons.wikimedia.org/wiki/User:TekuraDF\" title=\"User:TekuraDF\">TekuraDF</a>",
+     "source": "commons-desc-page"
+    },
+    "LicenseShortName": {
+     "value": "CC0",
+     "source": "commons-desc-page",
+     "hidden": ""
+    },
+    "UsageTerms": {
+     "value": "Creative Commons Zero, Public Domain Dedication",
+     "source": "commons-desc-page"
+    },
+    "AttributionRequired": {
+     "value": "false",
+     "source": "commons-desc-page",
+     "hidden": ""
+    },
+    "LicenseUrl": {
+     "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "commons-desc-page"
+    },
+    "Copyrighted": {
+     "value": "True",
+     "source": "commons-desc-page",
+     "hidden": ""
+    },
+    "Restrictions": {
+     "value": "",
+     "source": "commons-desc-page",
+     "hidden": ""
+    },
+    "License": {
+     "value": "cc0",
+     "source": "commons-templates",
+     "hidden": ""
+    }
+   },
+   "retrieved": "2026-10-25",
+   "file": "longhead-1.jpg",
+   "name": "방아깨비",
+   "visible_features": "뾰족한 머리·길쭉한 몸·큰 뒷다리를 비교해요.",
+   "original_download_size": [
+    1280,
+    960
+   ],
+   "crop": null,
+   "width": 1280,
+   "height": 960,
+   "bytes": 283652,
+   "sha256": "5d0421c683ac807898885c90bcf9369e8fdfdc3292ff229f41bddc520e4630d0",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인"
+  }
+ ],
+ [
+  "whorl",
+  {
+   "taxon": "Galium aparine",
+   "author": "AnRo0002",
+   "uri": "https://commons.wikimedia.org/wiki/File:20140319Galium_aparine1.jpg",
+   "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/20140319Galium_aparine1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/20140319Galium_aparine1.jpg/1280px-20140319Galium_aparine1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "metadata": {
+    "DateTime": {
+     "value": "2014-03-21 12:03:39",
+     "source": "mediawiki-metadata",
+     "hidden": ""
+    },
+    "ObjectName": {
+     "value": "20140319Galium aparine1",
+     "source": "mediawiki-metadata"
+    },
+    "CommonsMetadataExtension": {
+     "value": 1.2,
+     "source": "extension",
+     "hidden": ""
+    },
+    "Categories": {
+     "value": "Taken with Canon Digital IXUS 510 HS|CC-Zero|Self-published work|Gentianales in the Schwetzinger Hardt in March 2014|Rubiaceae in the Schwetzinger Hardt|Rhein-Neckar-Kreis photographs taken on 2014-03-19|Galium aparine (leaves)|Rubiaceae in the Northern Hemisphere in March 2014",
+     "source": "commons-categories",
+     "hidden": ""
+    },
+    "Assessments": {
+     "value": "",
+     "source": "commons-categories",
+     "hidden": ""
+    },
+    "ImageDescription": {
+     "value": "Kletten-Labkraut (<i>Galium aparine</i>) in der Schwetzinger Hardt",
+     "source": "commons-desc-page"
+    },
+    "DateTimeOriginal": {
+     "value": "Taken on 19 March 2014",
+     "source": "commons-desc-page"
+    },
+    "Credit": {
+     "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+     "source": "commons-desc-page"
+    },
+    "Artist": {
+     "value": "<a href=\"//commons.wikimedia.org/wiki/User:AnRo0002\" title=\"User:AnRo0002\">AnRo0002</a>",
+     "source": "commons-desc-page"
+    },
+    "LicenseShortName": {
+     "value": "CC0",
+     "source": "commons-desc-page",
+     "hidden": ""
+    },
+    "UsageTerms": {
+     "value": "Creative Commons Zero, Public Domain Dedication",
+     "source": "commons-desc-page"
+    },
+    "AttributionRequired": {
+     "value": "false",
+     "source": "commons-desc-page",
+     "hidden": ""
+    },
+    "LicenseUrl": {
+     "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "source": "commons-desc-page"
+    },
+    "Copyrighted": {
+     "value": "True",
+     "source": "commons-desc-page",
+     "hidden": ""
+    },
+    "Restrictions": {
+     "value": "",
+     "source": "commons-desc-page",
+     "hidden": ""
+    },
+    "License": {
+     "value": "cc0",
+     "source": "commons-templates",
+     "hidden": ""
+    }
+   },
+   "retrieved": "2026-10-25",
+   "file": "whorl-1.jpg",
+   "name": "갈퀴덩굴 — 돌려난 좁은 잎 모양",
+   "visible_features": "한 마디 주위에 좁은 잎 모양 부분이 여럿 모여 있어요. 일부는 잎처럼 보이는 턱잎이에요.",
+   "original_download_size": [
+    1280,
+    960
+   ],
+   "crop": null,
+   "width": 1280,
+   "height": 960,
+   "bytes": 229655,
+   "sha256": "a41aa874d01c24332a7e39ed19898ce20206a9171ddacd0b57e0c29f5249c9ad",
+   "reviewed": "2026-10-25, 실제 이미지 눈으로 확인"
+  }
+ ],
+ [
+  "ceratophyllum",
+  {
+   "observation": "5f2f16b6-f2f2-4540-b45e-f90c66a076f0",
+   "taxon": "Ceratophyllum demersum",
+   "observed_on": "2021-04-23",
+   "author": "ripsawpritchard",
+   "photo": {
+    "id": 122520079,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/122520079/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/5f2f16b6-f2f2-4540-b45e-f90c66a076f0",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "ceratophyllum-1.jpg",
+   "name": "붕어마름(Ceratophyllum demersum)",
+   "visible_features": "흰 쟁반 위 줄기에 가늘게 갈라진 잎이 마디마다 돌려 붙은 모습. 물속에서 찍은 사진은 아니고, 잎의 갈라짐 횟수는 이 크기로 세기 어려워요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 87762,
+   "sha256": "3bfb8407b22e4fe0f3f095fb3af09413dd0aead2b46170de113148cf5ae180e6",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/122520079/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/122520079/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "alisma",
+  {
+   "observation": "d175a9a5-ee24-4d95-8443-a0d66501ed05",
+   "taxon": "Alisma plantago-aquatica",
+   "observed_on": "2020-07-23",
+   "author": "jeanpaulboerekamps",
+   "photo": {
+    "id": 109911317,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109911317/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/d175a9a5-ee24-4d95-8443-a0d66501ed05",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "alisma-1.jpg",
+   "name": "질경이택사(Alisma plantago-aquatica)",
+   "visible_features": "물가에서 긴 잎자루 끝의 달걀꼴 잎과 흰 꽃이 달린 꽃대가 보여요. 사진의 종은 질경이택사예요(택사 Alisma orientale는 아님). 뿌리는 보이지 않아요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 229745,
+   "sha256": "64617628a7d67a90b44ca70759952f1bd74e55ecff3427d58267d5b5fbdcdcd0",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109911317/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109911317/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "typha",
+  {
+   "observation": "3e2fe44c-20dc-4148-b0c8-47a84d7e50eb",
+   "taxon": "Typha latifolia",
+   "observed_on": "2020-07-16",
+   "author": "reuvenm",
+   "photo": {
+    "id": 84750335,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/84750335/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/3e2fe44c-20dc-4148-b0c8-47a84d7e50eb",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "typha-1.jpg",
+   "name": "넓은잎부들(Typha latifolia)",
+   "visible_features": "긴 잎과 갈색 소시지 꼴 이삭이 보여요. 사진의 종은 넓은잎부들이에요(부들 Typha orientalis 사진은 찾지 못했어요). 이삭의 실제 길이는 재지 않았어요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 220339,
+   "sha256": "79147b23e5e0cfec0acce52b1895b8b9c8447663f5a08bc2e646a248a2d82776",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/84750335/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/84750335/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "lk-robinia",
+  {
+   "observation": "af768045-8a68-4499-959c-e2ed598c8f65",
+   "taxon": "Robinia pseudoacacia",
+   "observed_on": "2020-07-19",
+   "author": "steve_mcwilliam",
+   "photo": {
+    "id": 85436670,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/85436670/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/af768045-8a68-4499-959c-e2ed598c8f65",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "lk-robinia-1.jpg",
+   "name": "아까시나무(Robinia pseudoacacia)",
+   "visible_features": "둥근 작은잎이 깃꼴로 늘어선 겹잎이 여러 장 보여요. 겹잎 한 장만 따로 찍은 사진은 아니에요. 기존 alt-compound-1.jpg와 다른 관찰·다른 사진이에요.",
+   "original_download_size": [
+    1024,
+    683
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 683,
+   "bytes": 128302,
+   "sha256": "9c49b27fc2936c7945a96c30c925f727fc04000b707b65601d306d748f2b667a",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/85436670/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/85436670/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "lk-wisteria",
+  {
+   "observation": "f3f7e840-76a4-44b9-bdc6-4fa2dc8ca3d3",
+   "taxon": "Wisteria sinensis",
+   "observed_on": "2019-12-03",
+   "author": "steve_mcwilliam",
+   "photo": {
+    "id": 57413387,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57413387/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/f3f7e840-76a4-44b9-bdc6-4fa2dc8ca3d3",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "lk-wisteria-1.jpg",
+   "name": "등나무류(Wisteria sinensis)",
+   "visible_features": "가을에 노랗게 물든 깃꼴겹잎 — 작은잎 끝이 뾰족한 게 보여요. 사진의 종은 Wisteria sinensis예요(등나무 Wisteria floribunda는 아님). 잎 색은 단풍 든 때라 여름과 달라요.",
+   "original_download_size": [
+    1024,
+    683
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 683,
+   "bytes": 143057,
+   "sha256": "624830add28117ff42cd6263eb9931652f5db1e45a564bdc16fe375341b9220d",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57413387/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/57413387/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "lk-cherry",
+  {
+   "observation": "b716ba94-1735-4479-ad3b-762c596c61c4",
+   "taxon": "Prunus serrulata",
+   "observed_on": "2019-01-26",
+   "author": "kaipatiki_naturewatch",
+   "photo": {
+    "id": 31237998,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31237998/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/b716ba94-1735-4479-ad3b-762c596c61c4",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "lk-cherry-1.jpg",
+   "name": "벚나무(Prunus serrulata)",
+   "visible_features": "홑잎 한 장의 톱니 가장자리와 뾰족한 잎끝이 보여요. 사진의 종은 벚나무(Prunus serrulata)예요 — 왕벚나무 사진은 찾지 못했어요. 겹톱니인지는 이 크기로 가리기 어려워요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 150756,
+   "sha256": "d9e029f45ad1848301f39850211232ec4443067132c894fabb85bc389f56bbdc",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31237998/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31237998/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "lk-zelkova",
+  {
+   "observation": "6b4f5a05-8d01-4128-b572-33bc3ae08448",
+   "taxon": "Zelkova serrata",
+   "observed_on": "2021-06-10",
+   "author": "leaf0605",
+   "photo": {
+    "id": 140565481,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/140565481/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/6b4f5a05-8d01-4128-b572-33bc3ae08448",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "lk-zelkova-1.jpg",
+   "name": "느티나무(Zelkova serrata)",
+   "visible_features": "가지에 어긋나게 붙은 홑잎들의 굵은 톱니가 햇빛에 비쳐 보여요. 잎 한 장의 크기는 재지 않았어요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 86278,
+   "sha256": "bc4a85790df9d0ba55538aa088e51046a2ae68f76e4acd57502823671164229e",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/140565481/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/140565481/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "woodlouse",
+  {
+   "observation": "cc8de44e-04ca-4621-9cc3-91813d19fdfc",
+   "taxon": "Porcellio scaber",
+   "observed_on": "2021-02-03",
+   "author": "bradenjudson",
+   "photo": {
+    "id": 111900016,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/111900016/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/cc8de44e-04ca-4621-9cc3-91813d19fdfc",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "woodlouse-1.jpg",
+   "name": "쥐며느리(Porcellio scaber)",
+   "visible_features": "이끼 위에서 몸을 펴고 있는 모습 — 여러 마디의 등판과 더듬이가 보여요. 건드렸을 때 몸을 마는지는 사진으로 확인할 수 없어요.",
+   "original_download_size": [
+    1024,
+    683
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 683,
+   "bytes": 181568,
+   "sha256": "1a0988c90590b999cabeb8d52f0aa518ab72fa7b11a0ead65dee874b2670a58d",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/111900016/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/111900016/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "millipede",
+  {
+   "observation": "32c4a8bd-5e62-401e-a401-ec3d90af941e",
+   "taxon": "Oxidus gracilis",
+   "observed_on": "2021-07-18",
+   "author": "andywilson",
+   "photo": {
+    "id": 144445403,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/144445403/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/32c4a8bd-5e62-401e-a401-ec3d90af941e",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "millipede-1.jpg",
+   "name": "노래기(Oxidus gracilis)",
+   "visible_features": "옆에서 본 긴 몸과 마디마다 촘촘한 다리가 보여요. 한 마디에 다리가 2쌍인지는 이 크기로 세기 어려워요.",
+   "original_download_size": [
+    1024,
+    683
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 683,
+   "bytes": 136172,
+   "sha256": "1b8443f1c32e87eda718dcb92306d86f6d4c908ed888cc2a95d716427873bf00",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/144445403/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/144445403/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "centipede",
+  {
+   "observation": "cba2283d-34f7-4a07-9767-58405beef344",
+   "taxon": "Scolopendra subspinipes",
+   "observed_on": "2021-01-01",
+   "author": "kbkash",
+   "photo": {
+    "id": 108943563,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/108943563/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/cba2283d-34f7-4a07-9767-58405beef344",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "centipede-1.jpg",
+   "name": "지네(Scolopendra subspinipes)",
+   "visible_features": "납작한 몸의 마디마다 다리가 1쌍씩, 앞의 긴 더듬이와 뒤의 긴 다리가 보여요. 실제 길이는 재지 않았어요.",
+   "original_download_size": [
+    1024,
+    683
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 683,
+   "bytes": 269913,
+   "sha256": "efee03f8d7eaef807c342ccf8223eba67ba8d9c346bbfa40f6c45cb9d138470e",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/108943563/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/108943563/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "worm",
+  {
+   "observation": "46c379dc-27db-4ea0-9519-306e3fad32fd",
+   "taxon": "Lumbricus rubellus",
+   "observed_on": "2021-05-03",
+   "author": "enspring",
+   "photo": {
+    "id": 141204318,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/141204318/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/46c379dc-27db-4ea0-9519-306e3fad32fd",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "worm-1.jpg",
+   "name": "지렁이(Lumbricus rubellus)",
+   "visible_features": "젖은 흙 위의 지렁이 — 몸 앞쪽의 두꺼운 띠(환대)가 보여요. 강모(털)는 이 사진으로 확인하기 어려워요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 296780,
+   "sha256": "303c3a5339619d9ae0f21bdfdbdddf96468a5a015cfbe3eedbfea388a597f3bf",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/141204318/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/141204318/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "clam",
+  {
+   "observation": "5e0558aa-9dd7-4fc3-b78e-b3f7d6241d6f",
+   "taxon": "Ruditapes philippinarum",
+   "observed_on": "2016-07-31",
+   "author": "glmory",
+   "photo": {
+    "id": 4439833,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4439833/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/5e0558aa-9dd7-4fc3-b78e-b3f7d6241d6f",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "clam-1.jpg",
+   "name": "바지락(Ruditapes philippinarum)",
+   "visible_features": "갯벌 위 껍데기 겉면 — 꼭지에서 퍼지는 줄과 가장자리와 나란한 줄이 만든 격자 무늬가 보여요. 살아 있는 개체인지 빈 껍데기인지는 사진으로 알 수 없어요.",
+   "original_download_size": [
+    1024,
+    728
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 728,
+   "bytes": 188892,
+   "sha256": "aaa316db0d98d22a7bc729f78ab59d5a64c1155c7e76791da493ced0da50d8a8",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4439833/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4439833/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "scallop",
+  {
+   "observation": "5e66e064-0914-4faa-ad89-b85e7cf53cf9",
+   "taxon": "Argopecten irradians",
+   "observed_on": "2014-01-27",
+   "author": "toddfolsom",
+   "photo": {
+    "id": 666764,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/666764/square.JPG",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/5e66e064-0914-4faa-ad89-b85e7cf53cf9",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "scallop-1.jpg",
+   "name": "해만가리비(Argopecten irradians)",
+   "visible_features": "부채살 골(방사륵)과 꼭지 양옆의 귀가 보이는 껍데기 한 장. 해변이 아니라 바닥에 놓고 찍은 사진이에요.",
+   "original_download_size": [
+    1024,
+    923
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 923,
+   "bytes": 243047,
+   "sha256": "1272a56cbe6f06dba37694f3d5ea3c375d60a71b3c1391bf5d1ba0bc64b483d8",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/666764/original.JPG",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/666764/large.JPG",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "oyster",
+  {
+   "observation": "9aaddca9-b757-4ab2-a39b-dae940a1ae29",
+   "taxon": "Magallana gigas",
+   "observed_on": "2019-09-09",
+   "author": "al_kordesch",
+   "photo": {
+    "id": 50908026,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/50908026/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/9aaddca9-b757-4ab2-a39b-dae940a1ae29",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "oyster-1.jpg",
+   "name": "굴(참굴, Magallana gigas)",
+   "visible_features": "바위에 붙은 굴 — 껍데기가 층층이 겹쳐 울퉁불퉁한 가장자리와 둘레의 따개비가 보여요. 껍데기 안쪽은 보이지 않아요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 278613,
+   "sha256": "21ae08344a30cb6aae5b8b851db891845e20d1cd35d9a52eecddaf7093ad0610",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/50908026/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/50908026/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "snail",
+  {
+   "observation": "95a52b48-63a7-4248-9ff2-8c4a608cefa1",
+   "taxon": "Batillaria attramentaria",
+   "observed_on": "2021-04-18",
+   "author": "twsummer",
+   "photo": {
+    "id": 121695539,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/121695539/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/95a52b48-63a7-4248-9ff2-8c4a608cefa1",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "snail-1.jpg",
+   "name": "고둥(Batillaria attramentaria)",
+   "visible_features": "바위 위 고둥 껍데기 — 나선으로 감긴 층(바퀴)과 둥근 입구가 보여요. 사진의 종은 Batillaria attramentaria예요. 몇 바퀴인지는 끝이 가려 정확히 세기 어려워요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 186334,
+   "sha256": "46b3358fd87dded8647ed9aade6f0f3aedd3a7e1931f2bc604f91a82a1b4ef7e",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/121695539/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/121695539/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "mold-orange",
+  {
+   "observation": "7deb8877-1cff-4eed-b9a4-c94734e8da19",
+   "taxon": "Penicillium digitatum",
+   "observed_on": "2020-05-29",
+   "author": "megachile",
+   "photo": {
+    "id": 75779399,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75779399/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/7deb8877-1cff-4eed-b9a4-c94734e8da19",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "mold-orange-1.jpg",
+   "name": "푸른곰팡이(Penicillium digitatum)",
+   "visible_features": "귤(감귤류) 껍질 위에 핀 청록색 곰팡이와 흰 가장자리(균사)가 보여요. 원장님 실험의 귤·조건과 같은 사진은 아니에요 — 생김새 참고용이에요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 135463,
+   "sha256": "88006056f43130ebb20985a9322d1cd3a423fe879d1708c835adee12df53b639",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75779399/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75779399/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "marsilea",
+  {
+   "observation": "0c39b70d-c05c-4294-b373-c1f5d4f222b0",
+   "taxon": "Marsilea quadrifolia",
+   "observed_on": "2023-08-27",
+   "author": "cgmayers",
+   "photo": {
+    "id": 314500738,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/314500738/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/0c39b70d-c05c-4294-b373-c1f5d4f222b0",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "marsilea-1.jpg",
+   "name": "네가래(Marsilea quadrifolia)",
+   "visible_features": "물 위에 뜬 네 잎 클로버 꼴 잎이 여럿 보여요. 잎자루가 물밑 땅까지 이어지는지는 이 사진으로 확인할 수 없어요.",
+   "original_download_size": [
+    1024,
+    771
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 771,
+   "bytes": 268817,
+   "sha256": "6053537f8dd54fe0fcdf4f974799c8dd03f48e6283cfe1702d6918e52bed0bc7",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/314500738/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/314500738/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "mold-bread",
+  {
+   "observation": "7cd24ab5-e3f4-46df-93da-e1bb0117080e",
+   "taxon": "Rhizopus stolonifer",
+   "observed_on": "2023-02-11",
+   "author": "bettong-whisperer",
+   "photo": {
+    "id": 255711657,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/255711657/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/7cd24ab5-e3f4-46df-93da-e1bb0117080e",
+   "quality_grade": "research",
+   "retrieved": "2026-10-28",
+   "file": "mold-bread-1.jpg",
+   "name": "털곰팡이류(Rhizopus stolonifer)",
+   "visible_features": "식빵 가장자리에서 가는 실(균사) 끝에 까만 공(포자주머니)이 달린 모습이 보여요. 원장님 실험의 식빵·조건과 같은 사진은 아니에요 — 생김새 참고용이에요.",
+   "original_download_size": [
+    768,
+    1024
+   ],
+   "crop": "세로 사진(768×1024)에서 위 26% 지점부터 768×576 가로로 잘라 곰팡이 가장자리만 남김",
+   "width": 768,
+   "height": 576,
+   "bytes": 91694,
+   "sha256": "52e1999c7327d83ee4a10305c5fd1e4a29c80f4075351372a6de539420a58d36",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/255711657/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/255711657/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 관찰 라이선스가 아니라 사진 라이선스. 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade(Open Data observations.csv quality_grade); photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "mold-rice",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음",
+   "file": "mold-rice-1.jpg",
+   "name": "누룩곰팡이가 핀 쌀(누룩)",
+   "visible_features": "쌀알 겉에 핀 흰색·회녹색 곰팡이(균사·포자)가 보여요. 곰팡이 종을 따로 동정하지 않았어요 — 누룩곰팡이(Aspergillus)라는 것은 원장님 설명 기준이에요. 원장님 실험의 밥과 같은 조건의 사진인지는 확인하지 않았어요.",
+   "original_size": [
+    2000,
+    1500
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 91040,
+   "sha256": "1dc53dc9a501ee75319147e471e681987919ba1764a29738a095d3ec3af67bdf",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 메타데이터(EXIF)는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "bean-sun",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음(원장 「원장 직접 촬영」)",
+   "file": "bean-sun-1.jpg",
+   "name": "창가에서 자라는 강낭콩 새싹",
+   "visible_features": "창가(베란다 창 앞) 종이컵에서 자란 강낭콩 — 떡잎(흙이 묻은 것 포함), 하트 모양 본잎 두 장, 긴 줄기가 보여요. 물을 매일 50 mL 준 화분인지는 확인하지 않았어요.",
+   "original_size": [
+    538,
+    760
+   ],
+   "crop": null,
+   "width": 538,
+   "height": 760,
+   "bytes": 68026,
+   "sha256": "41ec11a0aca2f32fba9a1636202777485dd52204f1b9d572985899f91449b83e",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 세로 사진 그대로(화면은 contain으로 맞춤), 메타데이터 없음",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "bean-sun-2",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음",
+   "file": "bean-sun-2.jpg",
+   "name": "심은 뒤 흙 위로 드러난 씨앗(종이컵)",
+   "visible_features": "흙 위로 갈라진 씨앗 껍질 사이 떡잎이 보여요. 어느 화분(조건)의 사진인지는 기록이 없어 창가 화분의 날짜별 사진에 붙였어요.",
+   "original_size": [
+    671,
+    503
+   ],
+   "crop": null,
+   "width": 671,
+   "height": 503,
+   "bytes": 63679,
+   "sha256": "e21a1fb657f0d68d640df2f40a9a2537e762b99a8fffbc628439f3ab6d596b15",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 메타데이터는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "bean-sun-3",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음",
+   "file": "bean-sun-3.jpg",
+   "name": "갈고리처럼 굽어 올라온 새싹(종이컵)",
+   "visible_features": "굽은 줄기(갈고리)로 흙을 밀고 올라오는 새싹과 떡잎이 보여요. 어느 화분(조건)의 사진인지는 기록이 없어 창가 화분의 날짜별 사진에 붙였어요.",
+   "original_size": [
+    663,
+    498
+   ],
+   "crop": null,
+   "width": 663,
+   "height": 498,
+   "bytes": 41353,
+   "sha256": "a1562812d5e788000060a705395314cb8959f478b421aa65c858b872d44f7362",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 메타데이터는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "bean-shade",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음",
+   "file": "bean-shade-1.jpg",
+   "name": "회색 벽 앞 실내 화분의 강낭콩",
+   "visible_features": "실내 회색 벽 앞 종이컵 — 가늘고 긴 줄기, 아직 떡잎이 달려 있고 본잎이 작아요. 원장님이 「그늘진 복도」 화분으로 고른 사진이에요(빛의 세기는 재지 않았어요).",
+   "original_size": [
+    507,
+    441
+   ],
+   "crop": null,
+   "width": 507,
+   "height": 441,
+   "bytes": 94135,
+   "sha256": "a7a6dfd8e91cb2aa59f72b1e579b8e044fabf64039274b3f2014f327830326fc",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 메타데이터는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "bean-dry",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음",
+   "file": "bean-dry-1.jpg",
+   "name": "베란다 지지대를 타고 오른 강낭콩",
+   "visible_features": "창가(베란다)에서 지지대를 감고 올라간 덩굴 줄기와 잎이 보여요. 원장님이 「물 사흘에 한 번」 화분으로 고른 사진이에요(물 준 날은 사진으로 확인할 수 없어요).",
+   "original_size": [
+    463,
+    683
+   ],
+   "crop": null,
+   "width": 463,
+   "height": 683,
+   "bytes": 77496,
+   "sha256": "da6ce8af12edb666f1f751e8974b1527966ca9dad763faf6d64b57235b638816",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 메타데이터는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "mold-rice-2",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음(화면 캡처본 — 원장 「직접」 확인)",
+   "file": "mold-rice-2.jpg",
+   "name": "하얀 균사가 덮인 쌀(누룩)",
+   "visible_features": "쌀알 사이사이를 덮은 하얀 솜털 같은 균사가 보여요. 곰팡이 종을 따로 동정하지 않았어요 — 누룩곰팡이라는 것은 원장님 설명 기준이에요.",
+   "original_size": [
+    669,
+    445
+   ],
+   "crop": null,
+   "width": 669,
+   "height": 445,
+   "bytes": 41534,
+   "sha256": "c6cc9e482277839634ad523103ea555c636d86ffe8ecace97524a916a2ae5766",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 캡처 메타데이터는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "bean-shade-2",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음",
+   "file": "bean-shade-2.jpg",
+   "name": "회색 벽 앞 화분 — 본잎이 펼쳐진 강낭콩",
+   "visible_features": "같은 회색 벽 앞 종이컵에서 하트(세모) 모양 본잎 두 장이 펼쳐지고 그 아래 새 잎이 나온 모습이 보여요. 원장님이 「그늘진 복도」 화분으로 고른 사진 묶음이에요(빛의 세기는 재지 않았어요).",
+   "original_size": [
+    604,
+    492
+   ],
+   "crop": null,
+   "width": 604,
+   "height": 492,
+   "bytes": 40510,
+   "sha256": "0f1f6553fcca858a4aa0a3b34812d6b5d136d41281035c457edf78c47dbd81e5",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 메타데이터는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "bean-sun-4",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음",
+   "file": "bean-sun-4.jpg",
+   "name": "베란다 화분을 위에서 본 강낭콩 — 잎이 늘어남",
+   "visible_features": "베란다 선반 위 종이컵 화분을 위에서 보면 세모(하트) 모양 본잎이 여러 장 펼쳐져 있어요. 원장님 확인에 따라 창가 화분의 날짜별 사진에 붙였어요. 물 준 양은 사진으로 확인할 수 없어요.",
+   "original_size": [
+    546,
+    482
+   ],
+   "crop": null,
+   "width": 546,
+   "height": 482,
+   "bytes": 70761,
+   "sha256": "537af2cbe49bcc22dc5a22022fb3d2330455c7912405aaac5d1e96121b94bab2",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 메타데이터는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "bean-dry-2",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음",
+   "file": "bean-dry-2.jpg",
+   "name": "베란다 화분 — 지지대에 집게로 묶은 강낭콩",
+   "visible_features": "창가(베란다) 화분에서 줄기를 지지대에 집게로 묶은 모습 — 본잎과 덩굴 끝, 마른 떡잎이 보여요. 원장님 확인에 따라 「물 사흘에 한 번」 화분의 날짜별 사진에 붙였어요(물 준 날은 사진으로 확인할 수 없어요).",
+   "original_size": [
+    203,
+    469
+   ],
+   "crop": null,
+   "width": 203,
+   "height": 469,
+   "bytes": 30335,
+   "sha256": "ffffcedc2e1f59889e77eccfeabf7f1c56db3c1ee04aed5825b6c2c681bf763e",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 메타데이터는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "bean-shade-3",
+  {
+   "source": "원장 직접 촬영",
+   "author": "원장(지필드)",
+   "received": "2026-10-28, 대화로 받음",
+   "file": "bean-shade-3.jpg",
+   "name": "회색 벽 앞 화분 — 줄기가 길어지고 덩굴손이 나옴",
+   "visible_features": "같은 회색 벽 앞 종이컵에서 줄기가 길게 늘어지고 끝이 덩굴처럼 감기려는 모습이 보여요. 원장님이 「그늘진 복도」 화분으로 고른 사진 묶음이에요(빛의 세기는 재지 않았어요).",
+   "original_size": [
+    652,
+    705
+   ],
+   "crop": null,
+   "width": 652,
+   "height": 705,
+   "bytes": 67821,
+   "sha256": "08b15ea9c47e0770d2b1b967218e4245824474b9869002f103f02e5708f55661",
+   "reviewed": "2026-10-28, 실제 이미지 눈으로 확인(Claude). 메타데이터는 다시 저장하며 지움",
+   "license": "원장 소유 — 이 교재에서 사용"
+  }
+ ],
+ [
+  "alisma-2",
+  {
+   "observation": "bac5bb80-f0d6-4173-a4f0-076fb530ecd4",
+   "taxon": "Alisma canaliculatum",
+   "observed_on": "2021-09-07",
+   "author": "leaf0605",
+   "photo": {
+    "id": 173587427,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/173587427/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/bac5bb80-f0d6-4173-a4f0-076fb530ecd4",
+   "quality_grade": "research",
+   "retrieved": "2026-11-07",
+   "file": "alisma-2.jpg",
+   "name": "택사(Alisma canaliculatum) — 꽃",
+   "visible_features": "타이완 습지에서 찍은 택사 꽃 — 흰 꽃잎 3장과 가운데 노란 암술·수술이 보여요. 잎은 이 사진에 없어요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 55231,
+   "sha256": "c03a837e230070e689f852cdff768e69fc4858f27564c493d901fb4e8d89e894",
+   "reviewed": "2026-11-07, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/173587427/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/173587427/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade; photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "typha-2",
+  {
+   "observation": "0d17c409-a2c4-43e2-a8a3-d2a776fe23bd",
+   "taxon": "Typha orientalis",
+   "observed_on": "2023-11-25",
+   "author": "silverbird",
+   "photo": {
+    "id": 337805127,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337805127/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/0d17c409-a2c4-43e2-a8a3-d2a776fe23bd",
+   "quality_grade": "research",
+   "retrieved": "2026-11-07",
+   "file": "typha-2.jpg",
+   "name": "부들(Typha orientalis) — 이삭",
+   "visible_features": "긴 칼 모양 잎 사이에 갈색 소시지 꼴 이삭(암꽃 이삭)이 보여요. 지시서의 종(Typha orientalis) 사진이에요(오스트레일리아에서 찍음). 이삭 길이는 재지 않았어요.",
+   "original_download_size": [
+    1024,
+    683
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 683,
+   "bytes": 125546,
+   "sha256": "5001e730b80ce4741243d1fc1892dab544d4fe497404d58ff1257162435fc540",
+   "reviewed": "2026-11-07, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337805127/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337805127/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade; photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "lk-cherry-2",
+  {
+   "observation": "b52f8b03-f782-4ebe-94a0-5035dd1b4a60",
+   "taxon": "Prunus × yedoensis",
+   "observed_on": "2026-03-28",
+   "author": "renshuchu",
+   "photo": {
+    "id": 630901517,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/630901517/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/b52f8b03-f782-4ebe-94a0-5035dd1b4a60",
+   "quality_grade": "research",
+   "retrieved": "2026-11-07",
+   "file": "lk-cherry-2.jpg",
+   "name": "왕벚나무(Prunus × yedoensis) — 꽃",
+   "visible_features": "일본에서 찍은 왕벚나무 꽃 — 잎이 나기 전에 흰 꽃이 피었어요. 잎 생김새(톱니)는 이 사진에 없어요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 167725,
+   "sha256": "e18e98a08458657306a6981cb6a26a5a6db54940c1d081ab6c057f2df7b5b843",
+   "reviewed": "2026-11-07, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/630901517/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/630901517/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade; photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "lk-wisteria-2",
+  {
+   "observation": "1be5f5dd-719c-4d21-a2f7-b7396b6ed391",
+   "taxon": "Wisteria floribunda",
+   "observed_on": "2025-05-31",
+   "author": "bombycilla",
+   "photo": {
+    "id": 514431377,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/514431377/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/1be5f5dd-719c-4d21-a2f7-b7396b6ed391",
+   "quality_grade": "research",
+   "retrieved": "2026-11-07",
+   "file": "lk-wisteria-2.jpg",
+   "name": "등나무(Wisteria floribunda) — 잎",
+   "visible_features": "지시서의 종(Wisteria floribunda) — 끝이 뾰족한 작은잎이 깃꼴로 늘어선 겹잎이 여러 장 보여요. 미국 공원에서 찍은 사진이에요.",
+   "original_download_size": [
+    768,
+    1024
+   ],
+   "crop": "가운데를 가로 4:3로 자름 [0, 224, 768, 800]",
+   "width": 768,
+   "height": 576,
+   "bytes": 113858,
+   "sha256": "0983c798d533eb9d0df328584bcaca714c17d2debb4be869ae4a3b884723287c",
+   "reviewed": "2026-11-07, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/514431377/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/514431377/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade; photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "centipede-2",
+  {
+   "observation": "62aadefa-dddb-4fdd-852e-0355fd253812",
+   "taxon": "Scolopendra mutilans",
+   "observed_on": "2025-06-26",
+   "author": "hanwen-zhang",
+   "photo": {
+    "id": 526901320,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/526901320/square.jpg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/62aadefa-dddb-4fdd-852e-0355fd253812",
+   "quality_grade": "research",
+   "retrieved": "2026-11-07",
+   "file": "centipede-2.jpg",
+   "name": "왕지네(Scolopendra mutilans)",
+   "visible_features": "일본 숲 바닥 낙엽 위의 왕지네 — 붉은 머리, 마디마다 노란 다리 1쌍이 보여요. 실제 길이는 재지 않았어요.",
+   "original_download_size": [
+    1024,
+    683
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 683,
+   "bytes": 265740,
+   "sha256": "7307ea0b88b4f8aa651f0eade541abec5b6bf9194d57fb8f4dc80096839fab55",
+   "reviewed": "2026-11-07, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/526901320/original.jpg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/526901320/large.jpg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade; photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "lk-zelkova-2",
+  {
+   "observation": "b2a73379-8d73-42b0-95a8-d529259d0b37",
+   "taxon": "Zelkova serrata",
+   "observed_on": "2021-04-18",
+   "author": "renshuchu",
+   "photo": {
+    "id": 412547311,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/412547311/square.jpeg",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/b2a73379-8d73-42b0-95a8-d529259d0b37",
+   "quality_grade": "research",
+   "retrieved": "2026-11-07",
+   "file": "lk-zelkova-2.jpg",
+   "name": "느티나무(Zelkova serrata) — 가지의 잎",
+   "visible_features": "일본에서 찍은 느티나무 가지 — 어긋나게 붙은 홑잎과 가장자리 톱니가 보여요.",
+   "original_download_size": [
+    1024,
+    768
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 768,
+   "bytes": 252504,
+   "sha256": "d0fb82aaf7706b8ad66e0086775ac8d7e9b074342406600f072d314ed1f9c63c",
+   "reviewed": "2026-11-07, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/412547311/original.jpeg",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/412547311/large.jpeg",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade; photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "woodlouse-2",
+  {
+   "observation": "299d2029-99ac-4c62-99b4-d6b1cc7f3059",
+   "taxon": "Porcellio scaber",
+   "observed_on": "2022-03-14",
+   "author": "konoda",
+   "photo": {
+    "id": 183377862,
+    "license_code": "cc0",
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/183377862/square.png",
+    "attribution": "no rights reserved"
+   },
+   "uri": "https://www.inaturalist.org/observations/299d2029-99ac-4c62-99b4-d6b1cc7f3059",
+   "quality_grade": "research",
+   "retrieved": "2026-11-07",
+   "file": "woodlouse-2.jpg",
+   "name": "쥐며느리(Porcellio scaber) — 자와 함께",
+   "visible_features": "일본에서 찍은 쥐며느리를 자(cm) 옆에서 본 모습 — 몸길이가 1 cm 남짓이에요(자 눈금으로 어림, 정밀하게 잰 값은 아님).",
+   "original_download_size": [
+    1024,
+    657
+   ],
+   "crop": null,
+   "width": 1024,
+   "height": 657,
+   "bytes": 97710,
+   "sha256": "8ba7fd9714bade6d77ddc56def4d84ad073c4981cdfad21741f9eaf3d772c4c8",
+   "reviewed": "2026-11-07, 실제 이미지 눈으로 확인(Claude)",
+   "original_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/183377862/original.png",
+   "download_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/183377862/large.png",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "iNaturalist Open Data(AWS) photos.csv 2026-10-27판의 사진별 license=CC0 — 이 세션에서는 iNaturalist API가 막혀 웹 페이지로 다시 확인하지 못함",
+   "taxon_identification_status": "iNaturalist research grade; photo visually reviewed; not an independent expert determination"
+  }
+ ],
+ [
+  "marsilea-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/380363715-1741-4ab9-bad6-28f3327b95a7",
+   "edan_id": "ld1-1643408532374-1643408593741-0",
+   "title": "Marsilea quadrifolia L.",
+   "scientific_names": [
+    "Marsilea quadrifolia L."
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan",
+    "Okinawa"
+   ],
+   "file": "marsilea-2.jpg",
+   "name": "네가래 식물 표본",
+   "visible_features": "종이에 눌러 말린 네가래 — 잎자루 끝의 네 잎과 땅속줄기가 한눈에 보여요.",
+   "original_size": [
+    6740,
+    8991
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-01444625.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 235349,
+   "sha256": "11154a790cd3b749491a23a53f8e8614a3cce6a801912818d6d637104adc3ec3",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "ceratophyllum-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/397443ea6-9cd7-4779-bbc4-d48ade4bfd7e",
+   "edan_id": "ld1-1643409877537-1643409900203-0",
+   "title": "Ceratophyllum demersum L.",
+   "scientific_names": [
+    "Ceratophyllum demersum L."
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan",
+    "Okinawa"
+   ],
+   "file": "ceratophyllum-2.jpg",
+   "name": "붕어마름 식물 표본",
+   "visible_features": "종이에 눌러 말린 붕어마름 — 마디마다 돌려난 가는 잎 다발이 보여요.",
+   "original_size": [
+    6812,
+    8873
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-00053858.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 279030,
+   "sha256": "738152eb9e4335b626c8c614d0fa3a9de1e2b7d5221d8a3d98ed92231964b16d",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "alisma-3",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/35a69fd62-5cb0-4610-8eaf-2868ab07d786",
+   "edan_id": "ld1-1643407637785-1643407682760-0",
+   "title": "Alisma canaliculatum A. Braun & C.D. Bouché",
+   "scientific_names": [
+    "Alisma canaliculatum A. Braun & C.D. Bouché"
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan",
+    "Okinawa"
+   ],
+   "file": "alisma-3.jpg",
+   "name": "택사(Alisma canaliculatum) 식물 표본",
+   "visible_features": "뿌리·잎·꽃대까지 한 포기 전체를 눌러 말린 택사 — 길쭉한 잎과 가지 친 꽃대가 보여요.",
+   "original_size": [
+    6823,
+    8921
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-03828999.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 285910,
+   "sha256": "3087fd3bf680a429f1bd9596cdbae4e3cb023a5d843b52409db907d601df0fab",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "typha-3",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/372e5a2a7-18ee-48ce-a620-d77e0dddc970",
+   "edan_id": "ld1-1643408359214-1643408374810-0",
+   "title": "Typha orientalis C. Presl",
+   "scientific_names": [
+    "Typha orientalis C. Presl"
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan"
+   ],
+   "file": "typha-3.jpg",
+   "name": "부들(Typha orientalis) 식물 표본",
+   "visible_features": "길게 잘라 눌러 말린 부들 잎과 이삭 — 잎이 길고 나란한 맥을 가졌어요.",
+   "original_size": [
+    6756,
+    8931
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-00620435.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 275260,
+   "sha256": "415affc78061c72bba98bcf915120899c1e03bd4f07093c66aff1ca7cf3dd01c",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "hydrilla-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/3a4e4775f-9157-49d0-98a2-f91fa7b847bb",
+   "edan_id": "ld1-1643407637785-1643407689043-0",
+   "title": "Hydrilla verticillata (L. f.) Royle",
+   "scientific_names": [
+    "Hydrilla verticillata (L. f.) Royle"
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan"
+   ],
+   "file": "hydrilla-2.jpg",
+   "name": "검정말 식물 표본",
+   "visible_features": "종이에 눌러 말린 검정말 — 줄기 마디마다 좁은 잎이 돌려 붙은 모습이 보여요.",
+   "original_size": [
+    6767,
+    9020
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-03832063.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 285086,
+   "sha256": "215dc349570d38fbbfcfa779e153c47d8690bc8b36ce338ca3f08cbcab4eda42",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "lily-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/3261615ca-07a0-45ef-9264-5080a2e423ef",
+   "edan_id": "ld1-1643407637785-1643407676685-0",
+   "title": "Nymphaea tetragona Georgi",
+   "scientific_names": [
+    "Nymphaea tetragona Georgi"
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan"
+   ],
+   "file": "lily-2.jpg",
+   "name": "수련(Nymphaea tetragona) 식물 표본",
+   "visible_features": "둥근 잎의 갈라진 틈, 긴 잎자루, 꽃이 함께 눌러 말린 수련 표본이에요.",
+   "original_size": [
+    6793,
+    8932
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-03725420.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 257820,
+   "sha256": "2438dac3473100b7ecc46365d0eafe215b1ad401b0a9d5b5590c4367fdfbb83a",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "hyacinth-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/32c59dd1a-030e-4f90-9885-aaefbc546232",
+   "edan_id": "ld1-1643407637785-1643407689959-1",
+   "title": "Eichhornia crassipes (Mart.) Solms",
+   "scientific_names": [
+    "Eichhornia crassipes (Mart.) Solms"
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan",
+    "Okinawa"
+   ],
+   "file": "hyacinth-2.jpg",
+   "name": "부레옥잠 식물 표본",
+   "visible_features": "둥근 잎과 부푼 잎자루, 수염뿌리가 보이는 부레옥잠 표본이에요.",
+   "original_size": [
+    6761,
+    8917
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-03839089.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 260889,
+   "sha256": "2ad74e623ef8eeaf7d5f6a7c80d88b3aaa6ab1694ff1610f5d76ca71dfad1d67",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "alt-entire-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/3764dc7e6-1a79-42bd-a985-027242e42b01",
+   "edan_id": "ld1-1643408614113-1643408631983-0",
+   "title": "Diospyros kaki Thunb.",
+   "scientific_names": [
+    "Diospyros kaki Thunb."
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan"
+   ],
+   "file": "alt-entire-2.jpg",
+   "name": "감나무 식물 표본",
+   "visible_features": "가지를 따라 잎이 하나씩 엇갈려 붙은(어긋나기) 감나무 가지 표본이에요. 잎 가장자리가 밋밋해요.",
+   "original_size": [
+    6765,
+    9006
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-03131905.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 252209,
+   "sha256": "f88f5472e49255ac27f144da91cefbc3986a0e591c8e690ec07d4c529677a9fe",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "opp-serrate-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/33a28299d-a291-49c3-a15e-5103d4afc619",
+   "edan_id": "ld1-1643410472959-1643410554092-0",
+   "title": "Perilla frutescens (L.) Britton",
+   "scientific_names": [
+    "Perilla frutescens (L.) Britton"
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan"
+   ],
+   "file": "opp-serrate-2.jpg",
+   "name": "들깨류(Perilla frutescens) 식물 표본",
+   "visible_features": "줄기의 같은 마디에 잎이 두 장씩 마주 붙은 들깨류 표본 — 톱니 가장자리가 보여요.",
+   "original_size": [
+    6731,
+    8964
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-02817225.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 282862,
+   "sha256": "ea936be3d44eba17543b4f420d5fddb380d695d6c0b8c21676454ee5742fb6ff",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "whorl-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/36e3a3a3b-1d63-426f-b58f-c90062dbe636",
+   "edan_id": "ld1-1643408696072-1643408762451-0",
+   "title": "Galium aparine L.",
+   "scientific_names": [
+    "Galium aparine L."
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan"
+   ],
+   "file": "whorl-2.jpg",
+   "name": "갈퀴덩굴 식물 표본",
+   "visible_features": "가는 줄기 마디마다 좁은 잎 모양이 여럿 둘러난 갈퀴덩굴 표본이에요.",
+   "original_size": [
+    6810,
+    9013
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-02698316.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 294837,
+   "sha256": "917cf191c907e13789101048e2f19fbdf58f30302e5218c6f0668b00fb372a08",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "rosette-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/330bcdf92-c0e4-431d-941d-d7d40d41e1aa",
+   "edan_id": "ld1-1643408783796-1643408809155-1",
+   "title": "Taraxacum officinale G.H. Weber ex F.H. Wigg.",
+   "scientific_names": [
+    "Taraxacum officinale G.H. Weber ex F.H. Wigg."
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan",
+    "Okinawa"
+   ],
+   "file": "rosette-2.jpg",
+   "name": "서양민들레 식물 표본",
+   "visible_features": "뿌리 위에서 잎이 둥글게 퍼져 나온(뭉쳐나기) 민들레 한 포기 표본 — 깊게 갈라진 잎과 꽃대가 보여요.",
+   "original_size": [
+    7140,
+    9099
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-02170622.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 263269,
+   "sha256": "db3c2d0ac1d930c3fcc47f38292d1b7af2611d0afbbd7114087e1ebce122da74",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "lk-robinia-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/355511435-9466-49d9-8f16-27ef1d6c7756",
+   "edan_id": "ld1-1643407485191-1643407495237-0",
+   "title": "Robinia pseudoacacia L.",
+   "scientific_names": [
+    "Robinia pseudoacacia L."
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan"
+   ],
+   "file": "lk-robinia-2.jpg",
+   "name": "아까시나무 식물 표본",
+   "visible_features": "깃꼴겹잎과 꽃송이가 함께 눌린 아까시나무 가지 — 둥근 작은잎을 셀 수 있어요.",
+   "original_size": [
+    6797,
+    8952
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-02325548-000002.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 297672,
+   "sha256": "31395ca9c42ec864c71cafba802162fa84b68fe5f47fd28264e7c9e3637b1c82",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "lk-wisteria-3",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/379e26a98-b35b-4d6a-8988-1333acbd9713",
+   "edan_id": "ld1-1643407485191-1643407495114-1",
+   "title": "Wisteria floribunda (Willd.) DC.",
+   "scientific_names": [
+    "Rehsonia nipponica Stritch",
+    "Wisteria floribunda (Willd.) DC."
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Saitama",
+    "Japan"
+   ],
+   "file": "lk-wisteria-3.jpg",
+   "name": "등나무(Wisteria floribunda) 식물 표본",
+   "visible_features": "끝이 뾰족한 작은잎이 깃꼴로 늘어선 등나무 겹잎 표본이에요.",
+   "original_size": [
+    6749,
+    8965
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-02324869-000004.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 266167,
+   "sha256": "fc073c39d3c3e521776c4a6ee0d7b74f35ad92971ffb7574fc7689baf1ed470d",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "lk-cherry-3",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/3308fc551-bb32-4c53-ac3e-80e9da1f5988",
+   "edan_id": "ld1-1643407637785-1643407654720-0",
+   "title": "Prunus yedoensis Matsum.",
+   "scientific_names": [
+    "Prunus yedoensis Matsum."
+   ],
+   "place": [
+    "Asia-Temperate",
+    "Japan"
+   ],
+   "file": "lk-cherry-3.jpg",
+   "name": "왕벚나무(Prunus × yedoensis) 식물 표본",
+   "visible_features": "가지에 어긋나게 붙은 왕벚나무 잎 표본 — 잎끝 쪽이 넓은 잎 모양을 볼 수 있어요.",
+   "original_size": [
+    6759,
+    9000
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-03718513.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 231594,
+   "sha256": "f092a834f77be3b469ed96b9fa12de98ede0267f53fea398843cc5d769ddb82f",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "lk-zelkova-3",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/3baaffdeb-4708-4b38-9006-2f10048b8bed",
+   "edan_id": "ld1-1643410167033-1643410213355-1",
+   "title": "Zelkova serrata (Thunb.) Makino",
+   "scientific_names": [
+    "Zelkova serrata (Thunb.) Makino"
+   ],
+   "place": [
+    "Asia-Temperate",
+    "South Korea"
+   ],
+   "file": "lk-zelkova-3.jpg",
+   "name": "느티나무 식물 표본(한국 채집)",
+   "visible_features": "한국에서 채집해 눌러 말린 느티나무 가지 — 굵은 톱니가 있는 홑잎이 어긋나게 붙어 있어요.",
+   "original_size": [
+    6806,
+    8974
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-03415700.jpg",
+   "crop": "가로 4:3로 자름 — 식물이 가장 빽빽한 부분, 오른쪽 색 눈금표·라벨 영역 제외(우리 실사 사진 규격: 가로형)",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 245565,
+   "sha256": "4d3cb73f5fcc91b0c85612133c8a82712c58eb54c44a82510d312058c8f894b4",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "scallop-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/338896c88-782c-4b1d-b687-287ec2cd1426",
+   "edan_id": "ld1-1643411155021-1643411158030-0",
+   "title": "Argopecten irradians taylorae",
+   "scientific_names": [
+    "Argopecten irradians taylorae Petuch, 1987"
+   ],
+   "place": [
+    "United States",
+    "Florida",
+    "North Atlantic Ocean"
+   ],
+   "file": "scallop-2.jpg",
+   "name": "해만가리비(Argopecten irradians taylorae) 박물관 표본",
+   "visible_features": "껍데기 두 장의 겉과 속을 함께 찍은 표본 — 부채살 골과 꼭지 옆 귀, 3 cm 눈금자가 보여요.",
+   "original_size": [
+    5496,
+    4968
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-ArgopectenirradianstayloraeUSNM859901.jpg",
+   "crop": "가운데를 가로 4:3로 자름 [0, 423, 5496, 4545]",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 204892,
+   "sha256": "8ebbc7725cdb38d81cf20e91a9ed43198a47ce7a8ce4c3030ba0fd6551fca941",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "woodlouse-3",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/36305e7a1-4679-41c3-8311-32606334ffa8",
+   "edan_id": "ld1-1643411685324-1643411728450-1",
+   "title": "Porcellio scaber",
+   "scientific_names": [
+    "Porcellio scaber Latreille, 1804"
+   ],
+   "place": [
+    "United States",
+    "Madison County",
+    "Virginia"
+   ],
+   "file": "woodlouse-3.jpg",
+   "name": "쥐며느리(Porcellio scaber) 박물관 표본",
+   "visible_features": "위에서 본 쥐며느리 표본과 1 cm 눈금 — 등판 마디와 더듬이가 보여요.",
+   "original_size": [
+    4016,
+    2616
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-usnm87263dorsal6x-000001.jpg",
+   "crop": null,
+   "width": 1400,
+   "height": 912,
+   "bytes": 70253,
+   "sha256": "69da0cea5accc2d9f750d1998c4fef1cf0c06c794c2619fa00786f74505be519",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ],
+ [
+  "worm-2",
+  {
+   "source": "Smithsonian NMNH Open Access",
+   "record": "http://n2t.net/ark:/65665/3b083d9d3-bafc-42e0-9c1f-16e1666f2f17",
+   "edan_id": "ld1-1643412280722-1643412346816-1",
+   "title": "Lumbricus terrestris",
+   "scientific_names": [
+    "Lumbricus terrestris Linnaeus, 1758"
+   ],
+   "place": [
+    "District of Columbia",
+    "United States"
+   ],
+   "file": "worm-2.jpg",
+   "name": "지렁이(Lumbricus terrestris) 박물관 표본",
+   "visible_features": "알코올에 보관한 지렁이 표본 — 몸의 고리 마디가 보여요. 원본 사진의 4 cm 눈금은 가로로 자르며 빠졌어요.",
+   "original_size": [
+    2464,
+    2616
+   ],
+   "download_url": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/nmnh/NMNH-usnm21124-000001.jpg",
+   "crop": "가운데를 가로 4:3로 자름 [0, 384, 2464, 2232]",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 93092,
+   "sha256": "ed2dfb1636344d1c825ee4530c70a9a3e42444fcd84feb6e983cd93086bdefd9",
+   "retrieved": "2026-11-15",
+   "reviewed": "2026-11-15, 실제 이미지 눈으로 확인(Claude)",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "license_source": "Smithsonian Open Access 메타데이터의 metadata_usage.access=CC0, media usage.access=CC0"
+  }
+ ]
+]

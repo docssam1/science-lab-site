@@ -1,0 +1,41 @@
+name: Deploy Science Lab to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage the Science Lab site
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -R science-lab _site/science-lab
+          cp -R world-explorer _site/world-explorer
+          rm -rf _site/science-lab/bank/tools
+          rm -f _site/science-lab/bank/audit.mjs _site/science-lab/bank/taxonomy/build.mjs
+          find _site/science-lab -type f -name '*.md' -delete
+          test -f _site/science-lab/index.html
+          test -f _site/science-lab/v2/index.html
+          test -f _site/world-explorer/vendor/three.module.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: science-lab-${{ github.run_id }}-${{ github.run_attempt }}
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: science-lab-${{ github.run_id }}-${{ github.run_attempt }}

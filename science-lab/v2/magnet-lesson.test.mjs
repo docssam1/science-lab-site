@@ -1,0 +1,21 @@
+// 2026-10-20: 기본 수업은 3D 실험 수업으로 되돌렸다(lab-lessons.test.mjs). 이 파일은 선택 기능으로 옮긴 탐구 기록장·기록 교재(records)가 예전대로 동작하는지 본다.
+import test from 'node:test';import assert from 'node:assert/strict';
+import {inquiry} from '../data/activities/s41-u01.inquiry.js';import {recordsLesson as lesson,ringTowerLesson} from '../data/units/s41-u01.lesson.js';import {chapter,art,plan} from '../data/book/s41-u01.inquiry.book.js';import {items} from '../data/units/s41-u01.js';import {source} from '../data/units/s41-u01.source.js';
+import {emptyInquiry,saveInquiry,validInquiry,inquiryError,inquirySections,inquiryKey} from './inquiry-records.js';import {buildSlides} from './deck.js';import {renderChapter} from './book.js';import {BANK} from './units-index.js';
+test('자석 일곱 활동은 현행 세 범위·실제 기록·원문80과 기존 고리 모형을 함께 연결한다',()=>{
+ assert.deepEqual(inquiry.activities.map(a=>a.id),['materials','gap','poles','tower','compass','design','review']);assert.equal(source.length,80);assert.equal(BANK[inquiry.unit].n,80);assert.equal(BANK[inquiry.unit].supplement,90);assert(BANK[inquiry.unit].lesson);
+ for(const a of inquiry.activities){assert(a.steps.length>=4);assert(a.fields.some(f=>f.key==='date'&&f.required));assert(a.fields.some(f=>f.key==='status'&&f.required));assert(lesson.report.sections.some(s=>s.from==='inquiry.'+a.id));}
+ assert.equal(lesson.explore.modelLab,ringTowerLesson.explore.lab);assert.equal(lesson.explore.modelLab.kind,'ring-tower');assert.notEqual(lesson.explore.lab.rowsKey,'labRows');assert.equal(inquiryKey(inquiry),'sciLab.inquiry.s41-u01');assert.match(inquiry.activities.find(a=>a.id==='design').intro,/설계만 해도/);assert.match(lesson.explore.home.safety.join(' '),/미제작·미시험/);
+ const refs=[...chapter.check,...chapter.formative.items];assert.equal(new Set(refs).size,16);for(const id of refs)assert(items.some(q=>q.id===id));assert.equal(refs.filter(id=>items.find(q=>q.id===id).answerContract.type==='written-explanation').length,4);
+});
+test('미시험 설계·서로 다른 활동의 자료를 보존하고 수행 성공이나 공식 성적으로 바꾸지 않는다',()=>{
+ const s=emptyInquiry(inquiry);for(const a of inquiry.activities){const d=s.drafts[a.id];for(const f of a.fields)d.values[f.key]=f.type==='date'?'2026-10-18':f.options?.[0]||f.label+' 기능 검사 예시';d.rows=Array.from({length:a.minRows},(_,i)=>a.columns.map(c=>c+' 기능 검사 '+i));}
+ const a=inquiry.activities.find(a=>a.id==='materials');s.drafts.materials.rows.pop();assert(inquiryError(a,s.drafts.materials));s.drafts.materials.rows.push(a.columns.map(c=>c+' 네 번째 시료'));
+ for(const a of inquiry.activities)saveInquiry(inquiry,s,a.id,'test-'+a.id);assert(validInquiry(inquiry,s));assert.equal(s.records.length,7);assert.match(inquirySections(inquiry,s)['inquiry.design'],/미제작/);assert.match(inquirySections(inquiry,s)['inquiry.review'],/미시험/);assert(!s.records.some(r=>Object.hasOwn(r,'score')||Object.hasOwn(r,'complete')));
+ const r=s.records.find(r=>r.kind==='design');s.drafts.design={...structuredClone(r.data),editingId:r.id};s.drafts.design.values.feedback='앞으로 친구에게 고정 방법을 물을 계획';const old=structuredClone(s.records.filter(r=>r.kind!=='design'));saveInquiry(inquiry,s,'design','unused');assert.equal(s.records.length,7);assert.deepEqual(s.records.filter(r=>r.kind!=='design'),old);
+ const cross=structuredClone(s);cross.unit='c22-s32-u03';assert(!validInquiry(inquiry,cross));
+});
+test('학생/교사 교재와 두 수업은 동일 문항·답 분리·일곱 기록·워터마크를 유지한다',()=>{
+ assert.equal(chapter.pages.length,41);for(const mode of['self','teach']){const slides=buildSlides(chapter,art,plan,items,mode);assert.equal(slides.length,mode==='teach'?66:65);assert.equal(slides.filter(s=>s.mount==='lab'&&!s.modelLab).length,7);assert.equal(slides.filter(s=>s.modelLab).length,1);assert.equal(slides.find(s=>s.ses===2).id,'compass-question');assert.equal(slides.filter(s=>s.item).length,16);assert.equal(slides.filter(s=>s.id.endsWith('-sources')).length,2);}
+ const student=renderChapter(chapter,art,items),teacher=renderChapter(chapter,art,items,{teacher:true});assert(!student.includes('class="bk-ans"'));assert(teacher.includes('class="bk-ans"'));assert(!student.includes('[object Object]'));assert.equal((student.match(/GFIELD · 지필드/g)||[]).length,41);assert.equal((student.match(/<img /g)||[]).length,2);assert.equal((teacher.match(/예시 답:/g)||[]).length,4);
+});

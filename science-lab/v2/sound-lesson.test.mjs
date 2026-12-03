@@ -1,0 +1,18 @@
+// 2026-10-20: 기본 수업은 사고력 수업(think-lessons.test.mjs)으로 바뀌었다. 이 파일은 선택 기능으로 옮긴 탐구 기록장·기록 교재(records)가 예전대로 동작하는지 본다.
+import test from 'node:test';import assert from 'node:assert/strict';
+import {inquiry} from '../data/activities/c22-s32-u03.inquiry.js';import {recordsLesson as lesson} from '../data/units/c22-s32-u03.records.js';import {chapter,art,plan} from '../data/book/c22-s32-u03.records-book.js';import {items} from '../data/units/c22-s32-u03.js';
+import {emptyInquiry,saveInquiry,validInquiry,inquiryError,inquirySections} from './inquiry-records.js';import {buildSlides} from './deck.js';import {renderChapter} from './book.js';import {BANK,BOOK_UNITS} from './units-index.js';
+test('소리 수업은 일곱 실제 활동·조건·안전·보고서를 연결하며 기존 원문70개를 유지한다',()=>{
+ assert.deepEqual(inquiry.activities.map(a=>a.id),['vibration','intensity','pitch','transmission','panpipe','effects','noise']);assert(BOOK_UNITS.has(inquiry.unit));assert(BANK[inquiry.unit].lesson);assert.equal(BANK[inquiry.unit].n,70);assert.equal(BANK[inquiry.unit].supplement,64);
+ for(const a of inquiry.activities){assert(a.steps.length>=4);assert(a.fields.some(f=>f.key==='date'&&f.required));assert(a.fields.some(f=>f.key==='status'&&f.required));assert(lesson.report.sections.some(s=>s.from==='inquiry.'+a.id));}
+ const safety=lesson.explore.home.safety.join(' ');assert.match(safety,/귀 안/);assert.match(safety,/개인용/);assert.match(safety,/관 절단/);assert.equal(chapter.pages.length,40);
+ const refs=[...chapter.check,...chapter.formative.items];assert.equal(new Set(refs).size,16);for(const id of refs)assert(items.some(q=>q.id===id));assert.equal(refs.filter(id=>items.find(q=>q.id===id).answerContract.type==='written-explanation').length,4);
+});
+test('관 세 조건과 실천 전후를 독립 기록으로 보관하고 수행·성적을 자동 확정하지 않는다',()=>{
+ const s=emptyInquiry(inquiry);for(const a of inquiry.activities){const d=s.drafts[a.id];for(const f of a.fields)d.values[f.key]=f.type==='date'?'2026-10-18':f.options?.at(-1)||f.label+' 검수 입력';d.rows=Array.from({length:a.minRows},(_,i)=>a.columns.map(c=>c+' '+i));}
+ const a=inquiry.activities.find(a=>a.id==='panpipe');s.drafts.panpipe.rows.pop();assert(inquiryError(a,s.drafts.panpipe));s.drafts.panpipe.rows.push(a.columns.map(c=>c+' 세 번째 관'));saveInquiry(inquiry,s,'panpipe','p1');saveInquiry(inquiry,s,'noise','n1');assert(validInquiry(inquiry,s));assert.equal(s.records.length,2);assert.match(inquirySections(inquiry,s)['inquiry.panpipe'],/세 번째 관/);assert.match(inquirySections(inquiry,s)['inquiry.noise'],/실제 상대 의견/);assert(!s.records.some(r=>Object.hasOwn(r,'score')||Object.hasOwn(r,'complete')));const cross=structuredClone(s);cross.unit='s32-u05';assert(!validInquiry(inquiry,cross));
+});
+test('교재 답 분리·워터마크를 유지하고 두 수업에서 계획 그림·7기록·16확인을 제공한다',()=>{
+ for(const mode of['self','teach']){const slides=buildSlides(chapter,art,plan,items,mode);assert.equal(slides.length,mode==='teach'?63:62);assert.equal(slides.filter(s=>s.mount==='lab').length,7);assert.equal(slides.filter(s=>s.id.endsWith('-sources')).length,2);assert.equal(slides.find(s=>s.ses===2).id,'transmission-question');assert.equal(slides.filter(s=>s.item).length,16);assert.match(slides.find(s=>s.id==='panpipe-sources').title,/계획 그림/);assert(slides.find(s=>s.id==='noise-concept'));}
+ const student=renderChapter(chapter,art,items),teacher=renderChapter(chapter,art,items,{teacher:true});assert(!student.includes('class="bk-ans"'));assert(teacher.includes('class="bk-ans"'));assert(!student.includes('[object Object]'));assert.match(student,/bk-band-no">03/);assert.equal((student.match(/GFIELD · 지필드/g)||[]).length,40);assert.equal((student.match(/<img /g)||[]).length,2);
+});

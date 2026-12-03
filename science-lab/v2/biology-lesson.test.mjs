@@ -1,0 +1,25 @@
+// 2026-10-20: 기본 수업은 사고력 수업(think-lessons.test.mjs)으로 바뀌었다. 이 파일은 선택 기능으로 옮긴 탐구 기록장·기록 교재(records)가 예전대로 동작하는지 본다.
+import test from 'node:test';import assert from 'node:assert/strict';
+import{inquiry}from'../data/activities/s41-u04.inquiry.js';import{recordsLesson as lesson}from'../data/units/s41-u04.records.js';import{chapter,art,plan}from'../data/book/s41-u04.inquiry.book.js';import{items}from'../data/units/s41-u04.js';import{source}from'../data/units/s41-u04.source.js';
+import{emptyInquiry,saveInquiry,validInquiry,inquiryError,inquirySections,inquiryKey,inquiryReportHtml}from'./inquiry-records.js';import{buildSlides}from'./deck.js';import{renderChapter}from'./book.js';import{BANK,BOOK_UNITS}from'./units-index.js';
+test('현행 생물 세 성취기준은 관찰·조사/발표·자료 제작/공유를 각각 기록한다',()=>{
+ assert.deepEqual(inquiry.activities.map(a=>a.id),['fungi','protists','bacteria','compare','research','present','create','share']);assert.equal(source.length,75);assert.equal(items.length,64);assert(BOOK_UNITS.has(inquiry.unit));assert(BANK[inquiry.unit].lesson);
+ assert.deepEqual([...new Set(inquiry.activities.map(a=>a.standard))],['4과12-01','4과12-02','4과12-03']);
+ for(const a of inquiry.activities){assert(a.steps.length>=5);assert(a.fields.some(f=>f.key==='date'&&f.required));assert(a.fields.some(f=>f.key==='status'&&f.required));assert(lesson.report.sections.some(s=>s.from==='inquiry.'+a.id));}
+ assert.equal(inquiryKey(inquiry),'sciLab.inquiry.s41-u04');assert.equal(lesson.explore.lab.rowsKey,'biologyInquiryRows');assert.equal(lesson.explore.modelLab.kind,'bread');assert.match(lesson.explore.modelLab.rowText({water:'가상',vol:240,shape:'모형'}),/240mL.*실측 아님/);assert(!lesson.explore.modelLab.rowText({water:'가상',vol:240,shape:'모형'}).includes('undefined'));
+ for(const id of lesson.evaluate.items)assert.notEqual(items.find(q=>q.id===id).answerContract.type,'written-explanation','자동 자료 점검 관문은 교사 확인 서술의 응답 대기를 강제하지 않는다');
+ const a=id=>inquiry.activities.find(a=>a.id===id);assert.match(a('fungi').intro,/새로 기르거나 개봉하지/);assert.match(a('protists').teacher,/형태를 유지/);assert.match(a('bacteria').intro,/사진·영상/);assert.match(a('share').intro,/내려받기·저장.*공유했다고 하지/);
+});
+test('미발표·미제작·미공유를 보존하며 실제 의견과 반복 수정판을 독립 기록한다',()=>{
+ const s=emptyInquiry(inquiry),fill=(id,tag)=>{const a=inquiry.activities.find(a=>a.id===id),d=s.drafts[id];for(const f of a.fields)d.values[f.key]=f.type==='date'?'2026-10-18':f.options?.at(-1)||f.label+' '+tag;d.rows=Array.from({length:a.minRows},(_,i)=>a.columns.map(c=>c+' '+tag+' '+i));return a;};
+ for(const a of inquiry.activities)fill(a.id,'미실행 검사 예시');s.drafts.create.rows.pop();assert(inquiryError(inquiry.activities.find(a=>a.id==='create'),s.drafts.create));fill('create','미제작');
+ for(const a of inquiry.activities)saveInquiry(inquiry,s,a.id,'test-'+a.id);assert(validInquiry(inquiry,s));assert.equal(s.records.length,8);const sections=inquirySections(inquiry,s);assert.match(sections['inquiry.present'],/미발표/);assert.match(sections['inquiry.create'],/미제작/);assert.match(sections['inquiry.share'],/미공유/);
+ const prev=structuredClone(s.records);fill('share','의견 미수신');s.drafts.share.values.status='실제 공유함 · 의견 미수신';saveInquiry(inquiry,s,'share','share-v2');assert.equal(s.records.length,9);assert.deepEqual(s.records.slice(0,8),prev);
+ const r=s.records.at(-1);s.drafts.share={...structuredClone(r.data),editingId:r.id};s.drafts.share.values.revision='검사 예시 · 실제 재공유 전 계획';saveInquiry(inquiry,s,'share','unused');assert.equal(s.records.length,9);assert.deepEqual(s.records.slice(0,8),prev);assert.match(inquiryReportHtml(inquiry,s),/실제 재공유 전 계획/);assert(!s.records.some(r=>Object.hasOwn(r,'score')||Object.hasOwn(r,'complete')));
+ const cross=structuredClone(s);cross.unit='s51-u05';assert(!validInquiry(inquiry,cross));const bad=structuredClone(s);bad.drafts.share.values.status='저장했으므로 공유 완료';assert(!validInquiry(inquiry,bad));
+});
+test('학생/교사44쪽과 두 수업은 같은16문항·8기록·효모 모형을 사용하고 답을 분리한다',()=>{
+ assert.equal(chapter.pages.length,44);const refs=[...chapter.formative.items,...chapter.check];assert.equal(new Set(refs).size,16);for(const id of refs)assert(items.some(q=>q.id===id));assert.equal(refs.filter(id=>items.find(q=>q.id===id).answerContract.type==='written-explanation').length,8);
+ for(const mode of['self','teach']){const ss=buildSlides(chapter,art,plan,items,mode);assert.equal(ss.length,mode==='teach'?73:72);assert.equal(ss.filter(s=>s.mount==='lab'&&!s.modelLab).length,8);assert.equal(ss.filter(s=>s.modelLab).length,1);assert.match(ss.find(s=>s.modelLab).title,/효모빵/);assert.equal(ss.filter(s=>s.item).length,16);assert.equal(ss.find(s=>s.ses===2).id,'fungi-concept');for(const s of ss)assert(!s.body.includes('[object Object]'));}
+ const student=renderChapter(chapter,art,items),teacher=renderChapter(chapter,art,items,{teacher:true});assert(!student.includes('class="bk-ans"'));assert(teacher.includes('class="bk-ans"'));assert.equal((student.match(/GFIELD · 지필드/g)||[]).length,44);assert.equal((teacher.match(/예시 답:/g)||[]).length,8);assert.equal((student.match(/<img /g)||[]).length,6);
+});

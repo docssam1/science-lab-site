@@ -1,0 +1,21 @@
+// 2026-10-20: 기본 수업은 3D 실험 수업으로 되돌렸다(lab-lessons.test.mjs). 이 파일은 선택 기능으로 옮긴 탐구 기록장·기록 교재(records)가 예전대로 동작하는지 본다.
+import test from 'node:test';import assert from 'node:assert/strict';
+import{inquiry}from'../data/activities/s41-u03.inquiry.js';import{recordsLesson as lesson,hillLesson}from'../data/units/s41-u03.lesson.js';import{chapter,art,plan}from'../data/book/s41-u03.inquiry.book.js';import{items}from'../data/units/s41-u03.js';import{source}from'../data/units/s41-u03.source.js';
+import{emptyInquiry,saveInquiry,validInquiry,inquiryError,inquirySections,inquiryKey}from'./inquiry-records.js';import{buildSlides}from'./deck.js';import{renderChapter}from'./book.js';
+test('땅 여덟 활동은 흐르는 물·화산 모형·두 암석·영향 조사·대처 실천을 독립 언덕 기록과 연결한다',()=>{
+ assert.deepEqual(inquiry.activities.map(a=>a.id),['hill','river','volcano','materials','rocks','classify','impact','practice']);assert.equal(source.length,80);assert.equal(items.length,82);
+ for(const a of inquiry.activities){assert(a.steps.length>=4);assert(a.fields.some(f=>f.key==='date'&&f.required));assert(a.fields.some(f=>f.key==='status'&&f.required));assert(lesson.report.sections.some(s=>s.from==='inquiry.'+a.id));}
+ assert.equal(lesson.explore.modelLab,hillLesson.explore.lab);assert.equal(lesson.explore.modelLab.kind,'hill');assert.notEqual(lesson.explore.lab.rowsKey,'labRows');assert.equal(inquiryKey(inquiry),'sciLab.inquiry.s41-u03');
+ assert.match(inquiry.activities.find(a=>a.id==='volcano').intro,/실온 물/);assert.match(inquiry.activities.find(a=>a.id==='rocks').teacher,/필수.*관찰.*분류/);assert.match(inquiry.activities.find(a=>a.id==='practice').intro,/실제.*안전 계획/);assert.match(inquiry.activities.find(a=>a.id==='practice').teacher,/실제 수행.*확정하지/);
+ const refs=[...chapter.formative.items,...chapter.check];assert.equal(new Set(refs).size,16);for(const id of refs)assert(items.some(q=>q.id===id));assert.equal(refs.filter(id=>items.find(q=>q.id===id).answerContract.type==='written-explanation').length,5);
+});
+test('미관찰·미제작·미실천과 실제 연습/의견 근거를 보존하며 저장 수로 수행을 확정하지 않는다',()=>{
+ const s=emptyInquiry(inquiry);for(const a of inquiry.activities){const d=s.drafts[a.id];for(const f of a.fields)d.values[f.key]=f.type==='date'?'2026-10-18':f.options?.at(-1)||f.label+' 기능 검사 예시';d.rows=Array.from({length:a.minRows},(_,i)=>a.columns.map(c=>c+' 미실행 계획 '+i));}
+ const a=inquiry.activities.find(a=>a.id==='hill');s.drafts.hill.rows.pop();assert(inquiryError(a,s.drafts.hill));s.drafts.hill.rows.push(a.columns.map(c=>c+' 아직 미관찰'));
+ for(const a of inquiry.activities)saveInquiry(inquiry,s,a.id,'test-'+a.id);assert(validInquiry(inquiry,s));assert.equal(s.records.length,8);assert.match(inquirySections(inquiry,s)['inquiry.volcano'],/미제작/);assert.match(inquirySections(inquiry,s)['inquiry.practice'],/미실천/);assert(!s.records.some(r=>Object.hasOwn(r,'score')||Object.hasOwn(r,'complete')));
+ const r=s.records.find(r=>r.kind==='practice');s.drafts.practice={...structuredClone(r.data),editingId:r.id};s.drafts.practice.values.evidence='교사와 연습할 계획 · 아직 미실천';const old=structuredClone(s.records.filter(r=>r.kind!=='practice'));saveInquiry(inquiry,s,'practice','unused');assert.equal(s.records.length,8);assert.deepEqual(s.records.filter(r=>r.kind!=='practice'),old);const cross=structuredClone(s);cross.unit='s41-u03b';assert(!validInquiry(inquiry,cross));
+});
+test('땅 학생/교사44쪽·두 수업은 같은16문항·답 분리·8기록과 언덕 모형을 쓴다',()=>{
+ assert.equal(chapter.pages.length,44);for(const mode of['self','teach']){const slides=buildSlides(chapter,art,plan,items,mode);assert.equal(slides.length,mode==='teach'?72:71);assert.equal(slides.filter(s=>s.mount==='lab'&&!s.modelLab).length,8);assert.equal(slides.filter(s=>s.modelLab).length,1);assert.match(slides.find(s=>s.modelLab).title,/흙 언덕/);assert(!slides.find(s=>s.modelLab).body.includes('고리'));assert.equal(slides.find(s=>s.ses===2).id,'rocks-sources');assert.equal(slides.filter(s=>s.item).length,16);assert.equal(slides.filter(s=>s.id.endsWith('-sources')).length,3);}
+ const student=renderChapter(chapter,art,items),teacher=renderChapter(chapter,art,items,{teacher:true});assert(!student.includes('class="bk-ans"'));assert(teacher.includes('class="bk-ans"'));assert(!student.includes('[object Object]'));assert.equal((student.match(/GFIELD · 지필드/g)||[]).length,44);assert.equal((student.match(/<img /g)||[]).length,3);assert.equal((teacher.match(/예시 답:/g)||[]).length,5);
+});
