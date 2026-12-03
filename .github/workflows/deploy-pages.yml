@@ -27,6 +27,8 @@ jobs:
           cp index.html .nojekyll _site/
           cp -R science-lab _site/science-lab
           cp -R world-explorer _site/world-explorer
+          mkdir -p _site/number_magic/app/char3d
+          cp number_magic/app/char3d/char3d.js _site/number_magic/app/char3d/char3d.js
           rm -rf _site/science-lab/bank/tools
           rm -f _site/science-lab/bank/audit.mjs _site/science-lab/bank/taxonomy/build.mjs
           find _site/science-lab -type f -name '*.md' -delete
