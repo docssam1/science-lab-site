@@ -38,9 +38,6 @@ jobs:
           test -f _site/world-explorer/vendor/three.module.js
       - uses: actions/upload-pages-artifact@v3
         with:
-          name: science-lab-${{ github.run_id }}-${{ github.run_attempt }}
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: science-lab-${{ github.run_id }}-${{ github.run_attempt }}
