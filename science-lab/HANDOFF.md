@@ -1,4 +1,11 @@
-# 과학 탐구 랩 — 세션 인수인계 (최신: 2026-12-03)
+# 과학 탐구 랩 — 세션 인수인계 (최신: 2026-12-04)
+
+## 2026-12-04 Codex 이어받기
+
+- 새 배포 기준 주소는 `https://science.gfieldacademy.net/science-lab/`이며, GitHub Pages의 옛 `/science-lab/#/` 주소는 이 주소로 301 이동한다. 예전 `lete-on.gfieldacademy.net/science-lab/`는 학생 기록 이동 안내 화면이다.
+- 원장 확인: 사이언스랩 첫 화면은 과학탐구·자연관찰·발명 자료를 폴더/파일철로 모은 화면이어야 한다. 배포본이 일반 15개 단원 카드 화면으로 바뀐 점을 확인하여 `science-lab/app.js`, `science-lab/data/curriculum.js`, `science-lab/index.html`을 파일철 홈이 포함된 `6561fe7` 기반으로 복구했다. 주요 경로는 `#/`, `#/contest/nature`, `#/contest/inquiry`, `#/contest/invent`, `#/observe/<세트>`, `#/field`다.
+- 4-2 Ⅳ 교재는 원본 장 데이터와 긴 활동 기록 기능을 보존하고 별도 편집 교재 모듈 `data/book/c22-s42-u04.editorial.js`을 추가했다. 학생 12쪽, 9개 문항, 교사용 해설 2쪽이며 자료 읽기→모형 실험→결과와 한계→생활 속 실천 순서다. `v2.js`의 교재 로더만 새 모듈을 가리킨다.
+- `book-editorial.js/.css`에는 사진 요소, 순서 배열 표시와 기후 단원에 한정한 간결한 스타일을 추가했다. 브라우저에서 파일철 홈·자연관찰 폴더와 교재 페이지를 미리 확인했다. 자동화 테스트는 실행하지 않았다. GitHub 반영/배포는 이 기록을 갱신한 시점 기준 아직 대기 중이다.
 
 ## 최신 변경 · 초등 교재 그림·용어 정리
 

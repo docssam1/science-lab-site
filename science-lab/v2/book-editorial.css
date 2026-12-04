@@ -29,6 +29,37 @@
 @page{size:A4;margin:0}
 @media(max-width:700px){.bk-editorial:not(.a4) .bk-page{height:auto;min-height:0;width:100%;overflow:visible}.bk-editorial:not(.a4) .ed-layout{display:flex;flex-direction:column;padding:24px 16px;gap:24px}.bk-editorial:not(.a4) .ed-main{font-size:17px;line-height:1.7;width:100%}.bk-editorial:not(.a4) .ed-main h2{font-size:27px}.bk-editorial:not(.a4) .ed-main h3{font-size:20px}.bk-editorial:not(.a4) .ed-kicker,.bk-editorial:not(.a4) .ed-qhead span,.bk-editorial:not(.a4) .ed-hint,.bk-editorial:not(.a4) figcaption{font-size:15px}.bk-editorial:not(.a4) .ed-rail{font-size:16px;width:100%;border-left:0;border-top:2px solid #b1c2de;padding:16px 0 0}.bk-editorial:not(.a4) .ed-note h3{font-size:18px}.bk-editorial:not(.a4) .ed-choices{grid-template-columns:1fr;gap:8px}.bk-editorial:not(.a4) .ed-table,.bk-editorial:not(.a4) .ed-given,.bk-editorial:not(.a4) .ed-solution p{font-size:16px}.bk-editorial:not(.a4) .bk-band{padding:0 16px;height:52px}.bk-editorial:not(.a4) .bk-band-t{font-size:17px}.bk-editorial:not(.a4) .bk-foot{padding:16px;font-size:14px}}
 @media print{.bk-editorial .bk-page{margin:0!important;box-shadow:none;break-after:page;page-break-after:always}.bk-editorial .bk-page:last-child{break-after:auto;page-break-after:auto}.bk-editorial .ed-layout{display:grid;grid-template-columns:minmax(0,1fr) 36mm;gap:7mm;padding:7mm 14mm 0}.bk-editorial .ed-main{font-size:10.5pt}.bk-editorial .ed-rail{font-size:9pt}.bk-editorial .ed-main h2{font-size:21pt}.bk-editorial .bk-life-watermark{display:block}}
+/* 기후 단원: 페이지 요소를 줄이고 사진·본문·오른쪽 핵심 메모만 남긴다. */
+.bk-editorial.ed-simple{--ed-blue:#347768;--ed-ink:#20312d;--ed-muted:#596b65;--ed-line:#c8d6d0}
+.bk-editorial.ed-simple .bk-band,.bk-editorial.ed-simple .even .bk-band{background:#347768}
+.bk-editorial.ed-simple .bk-life-watermark{opacity:.025}
+.bk-editorial.ed-simple .ed-layout{grid-template-columns:minmax(0,1fr) 35mm;gap:7mm}
+.bk-editorial.ed-simple .ed-main{font-size:11pt;line-height:1.72}
+.bk-editorial.ed-simple .ed-main h2{font-size:22pt;line-height:1.3;margin-bottom:5mm}
+.bk-editorial.ed-simple .ed-kicker{font-size:9pt;color:#347768;letter-spacing:.02em}
+.bk-editorial.ed-simple .ed-lead{background:#f1f7f4;border-left:1mm solid #347768;padding:2.5mm 3mm;border-radius:0 2mm 2mm 0}
+.bk-editorial.ed-simple .ed-rail{border:0;border-radius:2mm;background:#f3f7f5;padding:3mm 3.5mm;font-size:9.2pt;color:#334841}
+.bk-editorial.ed-simple .ed-note{margin:0 0 5mm}
+.bk-editorial.ed-simple .ed-note h3{border:0;padding:0;margin:0 0 1.5mm;color:#347768;font-size:10pt}
+.bk-editorial.ed-simple .ed-note p{white-space:pre-line}
+.bk-editorial.ed-simple .ed-main h3{color:#347768;margin-top:4mm}
+.bk-editorial.ed-simple .ed-main .ed-list{padding-left:5mm;margin:2mm 0 4mm}
+.bk-editorial.ed-simple .ed-main .ed-list li{margin:1mm 0}
+.bk-editorial.ed-simple .ed-table{margin:4mm 0;font-size:10.5pt}
+.bk-editorial.ed-simple .ed-table th{text-align:center;background:#eef5f1}
+.bk-editorial.ed-simple .ed-table td{text-align:center}
+.bk-editorial.ed-simple .ed-question{border-bottom:.25mm solid #dce6e1;margin-bottom:3.5mm;padding-bottom:2.5mm}
+.bk-editorial.ed-simple .ed-qhead b{color:#347768}
+.bk-editorial.ed-simple .ed-photo{margin:3mm 0 4mm;break-inside:avoid}
+.bk-editorial.ed-simple .ed-photo img{display:block;width:100%;max-height:54mm;object-fit:cover;border-radius:2.5mm;background:#f1f4f2}
+.bk-editorial.ed-simple .ed-photo img[src$=".svg"],.bk-editorial.ed-simple .ed-photo img[src$=".png"]{max-height:48mm;object-fit:contain;background:#f5f7f5;padding:2mm}
+.bk-editorial.ed-simple .ed-photo figcaption{font-size:9pt;color:#596b65;margin-top:1.5mm}
+.bk-editorial.ed-simple .ed-order-options{padding-left:6mm;line-height:1.55}
+.bk-editorial.ed-simple .ed-order-options li{padding-left:1mm;margin:1mm 0}
+.bk-editorial.ed-simple .ed-field{margin-top:4mm;padding:3mm;background:#f6f8f6;border-radius:2mm}
+.bk-editorial.ed-simple .ed-field h3{margin-top:0}
+.bk-editorial.ed-simple .bk-foot{color:#596b65}
+@media(max-width:700px){.bk-editorial.ed-simple:not(.a4) .ed-layout{gap:18px}.bk-editorial.ed-simple:not(.a4) .ed-main{font-size:17px;line-height:1.72}.bk-editorial.ed-simple:not(.a4) .ed-main h2{font-size:28px}.bk-editorial.ed-simple:not(.a4) .ed-rail{padding:16px}.bk-editorial.ed-simple:not(.a4) .ed-photo img{max-height:none}.bk-editorial.ed-simple:not(.a4) .ed-table{font-size:15px}}
 /* 짧은 문항을 한 쪽에 묶되 글자 크기·답안 줄 높이는 유지한다. */
 .bk-editorial .ed-question{margin-bottom:2mm;padding-bottom:2mm}
 .bk-editorial .ed-qhead b{font-size:13pt}
