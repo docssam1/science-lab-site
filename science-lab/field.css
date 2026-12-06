@@ -129,6 +129,9 @@ body.field-on { overflow: hidden; }
 /* 오른쪽 예시 보고서는 860px 종이 그대로 두고 칸 폭에 맞게 줄인다(field.js가 --fz를 정함) — 좁은 화면에서 오른쪽이 잘렸다 */
 .fd-right .rp-sheet { width: 860px; max-width: none; zoom: var(--fz, 1); }
 .fd-right .fd-note { max-width: none; }
+.fd-write-report { display: inline-flex; align-items: center; margin: 8px 0 0 10px; padding: 6px 11px; border-radius: 999px; background: #2f6b3a; color: #fff; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.fd-write-report:hover, .fd-write-report:focus-visible { background: #1e4626; text-decoration: underline; }
+@media (max-width: 680px) { .fd-write-report { display: flex; width: fit-content; margin: 8px 0 0; } }
 /* 태블릿 폭에서는 보고서 쪽을 조금 넓게(글씨가 너무 작아지지 않게) */
 @media (min-width: 761px) and (max-width: 1280px) { .fd-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); } }
 

@@ -6,7 +6,7 @@ import { renderObserve } from './observe.js';
 import { OBSERVE_SETS, STAGES } from './data/observe-sets.js';
 import { CONTEST_GUIDE } from './data/contests.js';
 import { renderContest } from './contest.js';
-import { renderField } from './field.js';
+import { renderField } from './field.js?v=11';
 
 const $app = document.getElementById('app');
 const STORE_KEY = 'sciLab.v1';
