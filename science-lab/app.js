@@ -7,6 +7,7 @@ import { OBSERVE_SETS, STAGES } from './data/observe-sets.js';
 import { CONTEST_GUIDE } from './data/contests.js';
 import { renderContest } from './contest.js';
 import { renderField } from './field.js?v=11';
+import { PARK } from './data/park-map.js';
 
 const $app = document.getElementById('app');
 const STORE_KEY = 'sciLab.v1';
@@ -113,6 +114,8 @@ function stampsHtml(s) {
 }
 // 첫 화면 카드 묶음의 항목: 실험(unit) · 자연관찰 연습 세트(observe) · 대회 안내(guide, 대회 폴더를 열었을 때 맨 앞 장)
 const ITEMS = [...ORDERED.map((u) => ({ kind: 'unit', id: u.id, u })), ...OBSERVE_SETS.map((s) => ({ kind: 'observe', id: s.id, s }))];
+const FIELD_SPOTS = PARK.spots.filter((spot) => spot.set && OBSERVE_SETS.some((set) => set.id === spot.set));
+const fieldSet = (spot) => OBSERVE_SETS.find((set) => set.id === spot.set);
 const itemContests = (it) => it.kind === 'unit' ? contestsOf(it.u) : it.kind === 'observe' ? CONTESTS.filter((c) => c.id === 'nature') : [it.c];
 const itemLevel = (it) => it.kind === 'unit' ? levelOf(it.u).id : it.kind === 'observe' ? it.s.level : '';
 const itemDomain = (it) => it.kind === 'unit' ? domainOf(it.u).id : it.kind === 'observe' ? 'life' : '';
@@ -144,6 +147,7 @@ function renderHome() {
     </section></div>
     <section class="wrap arch-index" id="science-list" aria-label="자연관찰과 실험 목록">
       <div class="arch-shelf nature-shelf" style="--tab:#8fd18a"><h3><span>NATURE OBSERVATION</span>자연관찰 연습 <small>세트 ${OBSERVE_SETS.length}개 · 3D 표본과 실사 사진으로 관찰하고 보고서 쓰기</small></h3><ol>${OBSERVE_SETS.map((x) => `<li><a href="#/observe/${x.id}"><span class="no">${x.level === 'mid' ? '중등' : '초등'}</span><b>${esc(x.title)}</b><span class="exp">${esc(x.steps.slice(0, 3).join(' → '))} …</span><span class="stamps"><span class="stamp">${STAGES[x.stage].icon} ${esc(STAGES[x.stage].short)}</span><span class="stamp">${x.mod.SPECIMENS.length}종</span></span></a></li>`).join('')}</ol></div>
+      <div class="arch-shelf field-shelf" style="--tab:#f0b21a"><h3><span>FIELD MAP</span>자연관찰대회 지도 지점 <small>지도에 있는 관찰 장소 ${FIELD_SPOTS.length}곳을 목록에서 바로 열어요</small></h3><ol>${FIELD_SPOTS.map((spot, i) => { const set = fieldSet(spot); return `<li><a href="#/field/${spot.id}"><span class="no">${spot.icon} ${String(i + 1).padStart(2, '0')}</span><b>${esc(spot.name)}</b><span class="exp">${esc(set.title)} · ${esc(set.steps.slice(0, 2).join(' → '))}</span><span class="stamps"><span class="stamp">지도 관찰</span><span class="stamp">예시 보고서</span></span></a></li>`; }).join('')}</ol></div>
       <h2>실험 목록 <small>실험 ${UNITS.length}건 · 출처 『2009 초등학교 과학탐구토론 지도자료』(서울특별시과학전시관)</small></h2>
       ${DOMAINS.map((d) => { const us = ORDERED.filter((u) => domainOf(u) === d); return `<div class="arch-shelf" style="--tab:${d.color}"><h3><span>${d.en}</span>${esc(d.title)} <small>실험 ${us.length}건</small></h3>${us.length ? `<ol>${us.map((u) => `<li><a href="#/u/${u.id}"><span class="no">${esc(levelOf(u).title)}</span><b>${esc(u.title)}</b><span class="exp">${esc(u.activity.title)}</span>${stampsHtml(store.unit(u.id))}</a></li>`).join('')}</ol>` : '<p class="arch-empty">준비 중 — 지구와 우주 영역의 탐구 실험을 채울 자리예요.</p>'}</div>`; }).join('')}
     </section>
