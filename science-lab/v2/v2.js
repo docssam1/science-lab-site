@@ -616,7 +616,7 @@ async function pageLabBook(u, mod, mode, pageNo = 1) {
   const bookMod = await BOOKS[u]().catch(() => null);
   if (!bookMod) { $app.innerHTML = '<main class="wrap"><p>이 단원의 실험 교재는 준비 중이에요.</p></main>'; return; }
   const teacherEd = mode === 'teacher';
-  const [{ chapter, art, media }, { renderChapter }, { mountBookView }] = await Promise.all([bookMod, import('./book.js'), import('./book-view.js?v=gift1')]);
+  const [{ chapter, art, media }, { renderChapter }, { mountBookView }] = await Promise.all([bookMod, import('./book.js'), import('./book-view.js?v=gift2')]);
   if (stale()) return;
   const L = mod.lesson;
   const I = Object.fromEntries([...(mod.similar || []), ...(mod.items || [])].map((i) => [i.id, i]));
@@ -720,7 +720,7 @@ async function pageExam(u, mod, L, set, mode, isCurrent = () => true) {
 }
 
 // 문제은행 전체 차례 — 학기·단원마다 원문 수와 세트, 소단원 바로 가기
-import {catalog as giftedCatalog, practice as giftedPractice} from './gifted-bank.js';
+import {catalog as giftedCatalog, practice as giftedPractice} from './gifted-bank.js?v=2';
 function pageBank(mode) {
   if (mode !== 'legacy') {
     $app.innerHTML = `<header class="top"><div class="wrap"><a class="back" href="#/">‹ 지도로</a><h1>문제은행</h1></div></header>${giftedCatalog}${curriculumBankHtml(BANK)}`;

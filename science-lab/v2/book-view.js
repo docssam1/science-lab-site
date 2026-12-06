@@ -28,7 +28,7 @@ function liveOf(page) {
   return out.map((x, i) => ({ ...x, id: x.k === 'video' ? `video:${x.src}` : x.k, n: i }));
 }
 
-import {attachGifted} from './gifted-bank.js';
+import {attachGifted} from './gifted-bank.js?v=2';
 export function mountBookView($app, { u, bookHtml, title, teacher = false, page = 1, scene, lab, misc, onAnswer, guide = null, sayFor = null, backHref, printHref = null }) {
   $app.innerHTML = `<div class="bv ${teacher ? 'bv-teacher' : 'bv-student'}">
     <header class="bv-top no-print">
