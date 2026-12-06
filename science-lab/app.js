@@ -1,5 +1,5 @@
 // 지필드 과학 탐구 랩 — 라우터·화면. 데이터는 data/curriculum.js, 3D는 engine.js + scenes/*.js
-import { UNITS, unitById, DOMAINS, ORDERED, domainOf, LEVELS, levelOf, CONTESTS, contestsOf } from './data/curriculum.js?v=18';
+import { UNITS, unitById, DOMAINS, ORDERED, domainOf, LEVELS, levelOf, CONTESTS, contestsOf } from './data/curriculum.js?v=19';
 import { Stage, Player } from './engine.js';
 import { renderReport } from './report.js';
 import { renderObserve } from './observe.js';
