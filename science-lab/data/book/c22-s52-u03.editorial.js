@@ -28,7 +28,7 @@ const pages=[
 ];
 
 const teacherPages=[
- {section:'교사용 정답·해설',title:'관측과 물방울',blocks:[{type:'solutions',ids:questions.slice(0,4).map(q=>q.id)}],rail:[Note('지도 포인트','관측값의 장소·시각·단위를 확인하게 해요.'),Note('인정 답안','같은 뜻의 쉬운 표현도 인정해요.')],kind:'answers'},
+ {section:'교사용 정답·해설',title:'관측과 물방울',blocks:[{type:'solutions',ids:questions.slice(0,4).map(q=>q.id)}],rail:[Note('지도 포인트','관측값의 장소·시각·단위를 확인하게 해요.'),Note('풀이 도움말','같은 뜻의 쉬운 표현도 인정해요.')],kind:'answers'},
  {section:'교사용 정답·해설',title:'모형과 생활 자료',blocks:[{type:'solutions',ids:questions.slice(4).map(q=>q.id)}],rail:[Note('지도 포인트','모형의 결과와 실제 날씨 관측을 구별해요.'),Note('안전','온도계·햇빛 활동은 교사 안내에 따라 진행해요.')],kind:'answers'}
 ];
 

@@ -1,0 +1,34 @@
+.giftNav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:16px}
+.giftNav a,.giftInner a,.gtools button{background:#e3f4f1;color:#005864;padding:.35em .7em;border-radius:12px;font-weight:700;text-decoration:none}
+.giftInner{box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:.55em;flex:1;padding:6%;font:500 20px/1.5 Pretendard,sans-serif;color:#173946;word-break:keep-all;background:#fff}
+.giftInner>*{margin:0;flex-shrink:0}
+.giftInner header,.giftInner footer{color:#006575;font-size:.83em;font-weight:750}
+.giftInner footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #aed4d5;padding-top:.6em}
+.giftInner h2{font-size:1.56em;line-height:1.25;letter-spacing:-.035em}
+.giftInner h3{font-size:1em}
+.giftInner img{width:100%;height:13em;object-fit:contain;background:#eff6f5;border-radius:20px}
+.giftInner aside{font:700 1.18em/1.4 Gaegu,Pretendard,sans-serif;background:#fff3c8;padding:.65em;border-radius:14px}
+.giftInner mark{background:#ffe484}
+.giftInner strong{white-space:pre-line;border-left:5px solid #e49c29;padding-left:.7em}
+.giftInner table{width:100%;border-collapse:collapse;font-size:.93em}
+.giftInner :is(td,th){text-align:center;padding:.52em .2em;border-bottom:1px solid #aac9cb}
+.giftInner th{background:#d9efef;color:#004f5b}
+.giftInner tr:nth-child(even){background:#f3f7f8}
+.giftLine{height:1.45em;border-bottom:1px solid #8da9ad}
+.glegend,.gtools{text-align:center;color:#006575;font-size:.89em}
+.glegend span{color:#ad4622}
+.gtools button{font:inherit;border:0;margin:0 .1em;cursor:pointer}
+.gtools button[aria-pressed=true]{background:#006575;color:white}
+.gtools output{display:block;margin-top:.35em}
+.giftInner summary{cursor:pointer;color:#006575}
+@media screen{.giftPractice .giftSheet{aspect-ratio:auto;overflow:visible}.giftPractice .giftInner{gap:1em}}
+@media screen and (max-width:700px){.giftInner{font-size:16px}.giftInner table{font-size:.85em}}
+@media print{.giftInner .no-print,.giftNav,.gtools{display:none!important}}
+.giftInner:has(svg){font-size:18px;gap:.35em;padding:4% 6%}
+.giftInner .giftHint{caption-side:bottom;color:#39646a;text-align:right;font-size:.85em;padding:.35em 0}
+.giftInner td:has(.giftClue){padding:0}
+.giftInner .giftClue{display:block;width:100%;padding:.52em .2em;font:inherit;color:inherit;word-break:inherit;background:none;border:0;cursor:pointer}
+@media screen{
+ .giftInner .giftClue[aria-pressed=true]{background:#ffed98;box-shadow:inset 0 -3px #aa6800}
+ .giftInner .giftClue:focus-visible{outline:3px solid #006575;outline-offset:-3px}
+}

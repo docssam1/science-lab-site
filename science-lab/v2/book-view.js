@@ -28,6 +28,7 @@ function liveOf(page) {
   return out.map((x, i) => ({ ...x, id: x.k === 'video' ? `video:${x.src}` : x.k, n: i }));
 }
 
+import {attachGifted} from './gifted-bank.js';
 export function mountBookView($app, { u, bookHtml, title, teacher = false, page = 1, scene, lab, misc, onAnswer, guide = null, sayFor = null, backHref, printHref = null }) {
   $app.innerHTML = `<div class="bv ${teacher ? 'bv-teacher' : 'bv-student'}">
     <header class="bv-top no-print">
@@ -52,6 +53,8 @@ export function mountBookView($app, { u, bookHtml, title, teacher = false, page 
   </div>`;
   const root = $app.querySelector('.bv'), bk = root.querySelector('.bk'), space = root.querySelector('.bv-space'), sizer = root.querySelector('.bv-sizer'), scaleEl = root.querySelector('.bv-scale');
   const liveEl = root.querySelector('.bv-live'), tabs = root.querySelector('.bv-tabs'), hosts = Object.fromEntries([...root.querySelectorAll('.bv-host')].map((h) => [h.dataset.k, h]));
+  if (location.hash.includes('/lab-book/')) attachGifted(bk,u,teacher);
+  if (page === -1) page = Number(bk.querySelector(".giftSheet")?.dataset.page) || 1;
   const pages = [...bk.querySelectorAll('.bk-page')], lives = pages.map(liveOf);
   bk.classList.add('viewer');
   pages.forEach((p, i) => { p.dataset.pn = i + 1; });
