@@ -4,7 +4,7 @@
 ## 2026-12-08 팝콘 실험실 저장소 이전
 
 - **새 운영 주소:** [팝콘 실험실](https://science.gfieldacademy.net/popcorn/). 샤를 1호 동행 화면, 파브르 9호, 조립 안내와 워크북이 `/popcorn/` 아래에 있다. 소개 영상과 자료는 [팝콘 소개 페이지](https://science.gfieldacademy.net/promo/popcorn-lab/)에서 재생·다운로드한다.
-- **새 저장소:** `/Volumes/외장/GFIELD/science-lab-site`, 팝콘 앱·홍보자료 커밋 `1cbb90f` (`Move Popcorn Lab promo assets`), 인수인계 반영 커밋 `735f371`. Pages run `47883383360`, `47884952664`, `47885731544` 성공. 기존 저장소 `/Volumes/외장/GFIELD/.popcorn-migration-src`의 기준은 `lete-on/main` `ea3c06d`였다.
+- **새 저장소:** `/Volumes/외장/GFIELD/science-lab-site`, 팝콘 앱·홍보자료 커밋 `1cbb90f` (`Move Popcorn Lab promo assets`), 인수인계 반영 커밋 `735f371`. Pages run `47883383360`, `47884952664`, `47885731544` 성공. 기존 저장소 `/Volumes/외장/GFIELD/.popcorn-migration-src`의 기준은 `lete-on/main` `ea3c06d`였다. 이전 검증용 sparse clone과 임시 스크립트는 작업 완료 뒤 삭제하고, 내부 `lete-on` 작업 폴더는 건드리지 않았다.
 - **기존 주소 연결:** `lete-on.gfieldacademy.net/popcorn/`의 여섯 HTML 진입점은 주소 변경 안내와 브라우저 기록 복사 버튼을 제공한다. 안내에서 직접 선택할 때만 세 가지 Popcorn localStorage 키를 새 origin에 복사한다. 새 저장소에 이미 같은 키가 있으면 덮어쓰지 않으며, 이전 기기의 원본 기록을 삭제하지 않는다. 기록 값은 서버로 전송되거나 URL에 들어가지 않는다. 브라우저에서 수동 전송 동작 자체는 실제 사용자 기록을 건드리지 않도록 실행하지 않았다.
 - **홍보 자료 연결:** 기존 `lete-on.gfieldacademy.net/promo/popcorn-lab/`는 새 소개 페이지로 이동하도록 바꿨다. 기존 경로에서 별도 `Dokssaem` 또는 `msg` 폴더는 찾지 못했다. 교사용 안내·메시지 문구와 프로그램 자료는 이전한 Popcorn 앱 안에 포함돼 있다.
 - **이전 상태 확인:** 새 앱 입구와 샤를/파브르 주요 경로 및 조립·워크북, 소개 페이지와 45초 영상이 HTTP 200으로 응답했다. 기존 팝콘 안내 페이지도 HTTP 200을 확인했다. 기존 소개 페이지의 마지막 주소 전환 Pages run `47885235792`도 성공했고, 기존 `/promo/popcorn-lab/`에서 새 페이지로 이동하는 안내를 확인했다.
@@ -13,7 +13,7 @@
 ### 다음 확인
 
 1. 기존 안내 화면의 실제 저장 기록 이전은 원장 기기의 데이터를 건드리지 않도록 테스트하지 않았다. 사용자가 기록을 옮길 때 기존 안내 화면에서 직접 버튼을 누른다. 새 쪽 키가 이미 있으면 그 값을 보존한다.
-2. 검증 후 임시 sparse clone `/Volumes/외장/GFIELD/.popcorn-migration-src`와 `/private/tmp`의 이전 스크립트만 삭제한다. 사용자 작업 폴더와 Git 기록은 삭제·재작성하지 않는다.
+
 
 
 ## 2026-12-07 최신 인수인계 — 자연관찰 지도와 파일철 연결
