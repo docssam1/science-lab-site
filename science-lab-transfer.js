@@ -3,8 +3,15 @@
   const params = new URLSearchParams(location.search);
   const home = new URL('science-lab/', location.href).href;
 
+  const POPCORN_KEYS = new Set([
+    'popcorn-lab-charles1-week-20261013-v1',
+    'popcorn.charles01.lab.v1',
+    'popcorn.fabre09.current.v1',
+  ]);
+  const allowedKey = (key) => typeof key === 'string' &&
+    (key.startsWith('sciLab.') || POPCORN_KEYS.has(key));
   const safePath = (value) => typeof value === 'string' &&
-    (value === '/science-lab' || value.startsWith('/science-lab/'))
+    (value === '/science-lab' || value.startsWith('/science-lab/') || value === '/popcorn' || value.startsWith('/popcorn/'))
     ? value
     : '/science-lab/';
   const projectPrefix = location.hostname.endsWith('.github.io') ? '/science-lab-site' : '';
@@ -18,10 +25,10 @@
         if (payload.format !== 'science-lab-transfer' || payload.version !== 1 || !Array.isArray(payload.items)) throw new Error();
         let copied = 0;
         for (const pair of payload.items) {
-          if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== 'string' || !pair[0].startsWith('sciLab.') || typeof pair[1] !== 'string') continue;
+          if (!Array.isArray(pair) || pair.length !== 2 || !allowedKey(pair[0]) || typeof pair[1] !== 'string') continue;
           if (localStorage.getItem(pair[0]) === null) { localStorage.setItem(pair[0], pair[1]); copied++; }
         }
-        status.textContent = `기록 ${copied}개를 가져왔어요. 새 사이언스랩을 열게요.`;
+        status.textContent = `기록 ${copied}개를 가져왔어요. 선택한 화면을 열게요.`;
         setTimeout(() => location.replace(`${projectPrefix}${safePath(payload.path)}`), 700);
       } catch (_) {
         status.textContent = '기록 파일을 읽지 못했어요. 사이언스랩에서 내려받은 JSON 파일인지 확인해 주세요.';
@@ -56,7 +63,7 @@
       for (const pair of data.items) {
         if (!Array.isArray(pair) || pair.length !== 2) continue;
         const [key, value] = pair;
-        if (typeof key !== 'string' || !key.startsWith('sciLab.') || typeof value !== 'string') continue;
+        if (!allowedKey(key) || typeof value !== 'string') continue;
         if (localStorage.getItem(key) === null) {
           localStorage.setItem(key, value);
           copied++;

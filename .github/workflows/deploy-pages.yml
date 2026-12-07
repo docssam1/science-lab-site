@@ -27,6 +27,7 @@ jobs:
           cp index.html .nojekyll _site/
           cp science-lab-transfer.js _site/science-lab-transfer.js
           cp -R science-lab _site/science-lab
+          cp -R popcorn _site/popcorn
           cp -R world-explorer _site/world-explorer
           mkdir -p _site/number_magic/app/char3d
           cp number_magic/app/char3d/char3d.js _site/number_magic/app/char3d/char3d.js
@@ -35,6 +36,9 @@ jobs:
           find _site/science-lab -type f -name '*.md' -delete
           test -f _site/science-lab/index.html
           test -f _site/science-lab/v2/index.html
+          test -f _site/popcorn/index.html
+          test -f _site/popcorn/charles-01/current/companion/index.html
+          test -f _site/popcorn/fabre-09/current/index.html
           test -f _site/world-explorer/vendor/three.module.js
       - uses: actions/upload-pages-artifact@v3
         with:

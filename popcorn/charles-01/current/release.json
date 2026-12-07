@@ -1,0 +1,503 @@
+{
+  "version": "20261015-charles01-modern-video-1",
+  "studentPages": 20,
+  "magazineSpreads": 5,
+  "assemblyPhases": 10,
+  "nativeReadings": 4,
+  "readingLanguages": [
+    "ko",
+    "en"
+  ],
+  "nativeVideos": 2,
+  "teacherPdfIncluded": false,
+  "originalSourcePagesIncluded": false,
+  "privateQaIncluded": false,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 53,
+      "sha256": "fae45820d1ee8123acfcca55397d6c5f152385dcddacc6c6f2c1af256388a903"
+    },
+    {
+      "path": "assets/assembly-01.png",
+      "bytes": 241047,
+      "sha256": "aff1ce2852d796c8f8796daaa2baf6013fe231af5537cb40d64d3d21f500a70e"
+    },
+    {
+      "path": "assets/assembly-02.png",
+      "bytes": 367570,
+      "sha256": "0901595a4d29e0109303b849f49389f85d6419fe98ccb3d8b82c3f5aebd60362"
+    },
+    {
+      "path": "assets/assembly-03-branded.svg",
+      "bytes": 287467,
+      "sha256": "4b69aa06b545c2d3c9a46bc29ae875008ac785111f47e48f1591a3d530852677"
+    },
+    {
+      "path": "assets/assembly-04-branded.svg",
+      "bytes": 173817,
+      "sha256": "d992f6ade1988539594f456987fec43ca50fe4edb30194bc5c047080b7bbaca9"
+    },
+    {
+      "path": "assets/assembly-05.png",
+      "bytes": 183796,
+      "sha256": "d4f8629aab076e03de961ec761fa6659b26008b9536da9750de2c838a742a6be"
+    },
+    {
+      "path": "assets/assembly-06.png",
+      "bytes": 399218,
+      "sha256": "b4b0f5db049fed073d649c2dc205e79be7c4f16fec0d014a52f3db7417731134"
+    },
+    {
+      "path": "assets/assembly-07.png",
+      "bytes": 175664,
+      "sha256": "8b1af4e20818133cc2b1d10614671766f170e257d66c37b5a1ca21b6a8d8d104"
+    },
+    {
+      "path": "assets/assembly-08.png",
+      "bytes": 175664,
+      "sha256": "8b1af4e20818133cc2b1d10614671766f170e257d66c37b5a1ca21b6a8d8d104"
+    },
+    {
+      "path": "assets/assembly-09-branded.svg",
+      "bytes": 550762,
+      "sha256": "867857b5cdc01ef68a4134168562ba6a5622a2155981e8f2ee885cace8c55e02"
+    },
+    {
+      "path": "assets/assembly-10-branded.svg",
+      "bytes": 422835,
+      "sha256": "4e54b66c00ea243d857c027863a62604e230dc638a36fa251859dce1e6e5fd8c"
+    },
+    {
+      "path": "assets/butterbee.png",
+      "bytes": 981247,
+      "sha256": "75dff5023ee7a64a345c485b67e94abf1b6a6543efce0c0d74afb4dbb5a39f4b"
+    },
+    {
+      "path": "assets/cover-kit-branded.svg",
+      "bytes": 422835,
+      "sha256": "4e54b66c00ea243d857c027863a62604e230dc638a36fa251859dce1e6e5fd8c"
+    },
+    {
+      "path": "assets/force-bar.png",
+      "bytes": 260367,
+      "sha256": "1df0909503f42da15908bfc53f873daec6bf37ac90ee7fda047bb5bf008f6e9b"
+    },
+    {
+      "path": "assets/force-disc.png",
+      "bytes": 210028,
+      "sha256": "3d55308f786fad68fa91d63bcb66523889ba6d17fe08179a33eaa6523cccde7e"
+    },
+    {
+      "path": "assets/force-n.png",
+      "bytes": 125968,
+      "sha256": "ec15972dc56d8b1addba1b2799e4c13278b193cff11fb2b35a0865eca52bacb7"
+    },
+    {
+      "path": "assets/force-s.png",
+      "bytes": 206828,
+      "sha256": "e6fe44f0e4041a8cfe2e65e7546162cd91af3796befd3530820c760177bce08e"
+    },
+    {
+      "path": "assets/gaegu-700.woff2",
+      "bytes": 474756,
+      "sha256": "80aed032f57380dea16a80b67ad86b67d2031dc9d7051a85c4cd7e989cd3c2e4"
+    },
+    {
+      "path": "assets/labconi-charles.png",
+      "bytes": 887780,
+      "sha256": "5d64959c309a50d52a3b793166bb9b6ab1ed0ee4d41ef8a24680df6845ff5c2e"
+    },
+    {
+      "path": "assets/living-bag.png",
+      "bytes": 742451,
+      "sha256": "a2ede5ee854d45c0395f2696180c5db238e6477af37aceb9c1dbdb768445557f"
+    },
+    {
+      "path": "assets/living-case.png",
+      "bytes": 208694,
+      "sha256": "84bd6a0d43412aa2fc8148afe79c744f8983ffcfbfcea14396b2b25eae77e15e"
+    },
+    {
+      "path": "assets/living-curtain.png",
+      "bytes": 279852,
+      "sha256": "254d8fe3cfad9e595d08e698a3fe5118e6601981e0e24f199865cef5ad146843"
+    },
+    {
+      "path": "assets/living-dart.png",
+      "bytes": 395402,
+      "sha256": "8be51d290d69b789cc90cf96efc1adaba7060efb05c37c8b8f09f34fadeec7d5"
+    },
+    {
+      "path": "assets/living-fridge.png",
+      "bytes": 343629,
+      "sha256": "4203e2ab9381b9e76dd3ae7e8f2fceb2243b6dd793fe771e6d836db1e44f56b3"
+    },
+    {
+      "path": "assets/living-hook.png",
+      "bytes": 264849,
+      "sha256": "5c63a428d50e71468994442a48b4221b189b5e1b1f4af4c0645cf1802db820a4"
+    },
+    {
+      "path": "assets/pretendard-var.woff2",
+      "bytes": 459584,
+      "sha256": "8714e39cba3b106fd116325e8e0ce9785c7d34ea2693fac7f2668b98fc9cc886"
+    },
+    {
+      "path": "assets/starry.png",
+      "bytes": 758996,
+      "sha256": "a901353fa8381a0d916d5870d2c5835db7a3061cf70351ce58f43653ebc4a01c"
+    },
+    {
+      "path": "assets/welcome-brand.wav",
+      "bytes": 449864,
+      "sha256": "80c4843c29ac8564814c9945758515478e6eb39ac676036c1af38104ea184fe2"
+    },
+    {
+      "path": "assets/welcome-popcorn-01.png",
+      "bytes": 221862,
+      "sha256": "2c99a136d22248c06b6e18f66846b5317aa2d5c4c087765ed9b24318e1154be2"
+    },
+    {
+      "path": "assets/welcome-popcorn-02.png",
+      "bytes": 230203,
+      "sha256": "61ab0eb28433de7b0140aba1a7881559c71e66d6e6d0697b0cc053e913f50c75"
+    },
+    {
+      "path": "assets/welcome-popcorn-03.png",
+      "bytes": 229478,
+      "sha256": "e3451d9a18238380a16d3c17a1c5a21a40b696b2f4d2680783843d89ba0d2860"
+    },
+    {
+      "path": "assets/welcome-popcorn-04.png",
+      "bytes": 195598,
+      "sha256": "7a940850b688eda9d65d664124068bbf81f6a8d4df9e62fdf554077e0baf6b18"
+    },
+    {
+      "path": "companion/app.js",
+      "bytes": 23721,
+      "sha256": "00bd458fb527aa47c82f56abd7fbe197aa2827089a3708c68034c6c2840f6c3a"
+    },
+    {
+      "path": "companion/guide.css",
+      "bytes": 12323,
+      "sha256": "7417b0ca73d83c4119951fe6fdfe45d4a6a78a665110fb5a765f2ee57097f479"
+    },
+    {
+      "path": "companion/guide.js",
+      "bytes": 10622,
+      "sha256": "c39e5399cac80e091e9f38bf05cb3d90c9c3114e88998cd180ccc1f37c994718"
+    },
+    {
+      "path": "companion/index.html",
+      "bytes": 25247,
+      "sha256": "b3514557a725fc225e73e4b239b5860551f6b0e4643287041f998e22d8d9b363"
+    },
+    {
+      "path": "companion/inline-video.js",
+      "bytes": 9925,
+      "sha256": "61a25a622c2cc028168097ee5b14cf2ed80dbf1f86a3206c0499139fcdeec738"
+    },
+    {
+      "path": "companion/lab-content.js",
+      "bytes": 29637,
+      "sha256": "4c46e62bb7c03e1a03866ad99ec0ffacfc9679e30589dd405db715fe6590aade"
+    },
+    {
+      "path": "companion/lab-model.js",
+      "bytes": 6405,
+      "sha256": "fe34846b4b84b7251b36327b509fb95fae6afaa08d535424d235ef100843aa3d"
+    },
+    {
+      "path": "companion/lab-paper-assets.js",
+      "bytes": 4756,
+      "sha256": "af5e13117b98991e0e62bdd88902d1ddafd142e48f27ca0ac2f0e93a8fec5055"
+    },
+    {
+      "path": "companion/lab-pouch.js",
+      "bytes": 14375,
+      "sha256": "347170f10ef5b6de75184cdc3bbb7d7abcbcceee60f71db10ea2c74e22b1ddf1"
+    },
+    {
+      "path": "companion/lab-scene.js",
+      "bytes": 46989,
+      "sha256": "60bfda2056cc077749d6719c9d4bd1a10721fdbac3e0379fc07d82ce1586f2bd"
+    },
+    {
+      "path": "companion/lab-teacher.js",
+      "bytes": 6000,
+      "sha256": "262ef5d243eb3e2dd630e82b4564ad96aa38d465ba610050f7dbac53738ff442"
+    },
+    {
+      "path": "companion/lab-ui.js",
+      "bytes": 38382,
+      "sha256": "69879ca7bbf37b9dba084283ab137d43c45e8ddd0e3aecdc2340616c05a3c542"
+    },
+    {
+      "path": "companion/lab.css",
+      "bytes": 20717,
+      "sha256": "b485abfe98eb26b13b876ee8f45e4aa71ac5fe65d7370a7bd136686265171849"
+    },
+    {
+      "path": "companion/magazine.css",
+      "bytes": 33235,
+      "sha256": "46a469c067633bbb58c6e5ea9bb81a0915649d44b7d75a79a5bd0af8cd270769"
+    },
+    {
+      "path": "companion/magazine.js",
+      "bytes": 19108,
+      "sha256": "bf4bf1a0a38c6016961b7eed79776dd885e5efc64a9b421b0eb1f414b8bcef64"
+    },
+    {
+      "path": "companion/page-flow.js",
+      "bytes": 4670,
+      "sha256": "0f3be0a9ae273f45df8079845d6f19be69d25c52a65811014dc0b7cc23cb49f5"
+    },
+    {
+      "path": "companion/page-shell.css",
+      "bytes": 10469,
+      "sha256": "7da1bd41b29b6c11c9a83efa52b6728e95d46836b10d2337b12f884ff71fa60e"
+    },
+    {
+      "path": "companion/reading-content.js",
+      "bytes": 8941,
+      "sha256": "b1b650d30b77e9c6c1710dd73c46ffd3b0626c2a5aeb7b7d30196df8ffd4251f"
+    },
+    {
+      "path": "companion/reading.css",
+      "bytes": 15838,
+      "sha256": "0ae9b7aeaa3a776b6f4a00f2371f1f81b46404945a03a91e846c62e1c84f7808"
+    },
+    {
+      "path": "companion/reading.js",
+      "bytes": 13126,
+      "sha256": "d5a3321c800ad3d98d389c87d4b0c069c08172e04171fec814307d5bf82dc2ed"
+    },
+    {
+      "path": "companion/study-deck.css",
+      "bytes": 9925,
+      "sha256": "393e6b3839585edc077957346a610cd3510d615ebb27f0e66d469c0878f28272"
+    },
+    {
+      "path": "companion/study-deck.js",
+      "bytes": 19310,
+      "sha256": "bd9d7f8de3b8859fb0af49720fa5af8e1a0a07811b2bdfb6fcfead6a686a826d"
+    },
+    {
+      "path": "companion/styles.css",
+      "bytes": 36063,
+      "sha256": "e8bced8c37c17bc52b66fcdd45fdb549b1473a2cc0503e1955a5f6e71cd70d4c"
+    },
+    {
+      "path": "companion/vendor/LICENSE-THREE.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "companion/vendor/OrbitControls.js",
+      "bytes": 40516,
+      "sha256": "3f40137b0620b375637d6bce55dc830d86d79cb80b4d93aaf1b8ca6c5cb4741a"
+    },
+    {
+      "path": "companion/vendor/three.core.js",
+      "bytes": 1487229,
+      "sha256": "539a9bbdae302ecd175d09925fb400d5df755cf982a1dec461c11d1725dd5531"
+    },
+    {
+      "path": "companion/vendor/three.module.js",
+      "bytes": 668513,
+      "sha256": "dcd9e9aefd41f795fe65205a5a650ab2b46abc1d37697f6244da5968b27ccddd"
+    },
+    {
+      "path": "companion/welcome.css",
+      "bytes": 7510,
+      "sha256": "75f727e307027d4822a83f61557babcaca10f3c7a0642e9454f281b957e759dd"
+    },
+    {
+      "path": "companion/welcome.js",
+      "bytes": 12494,
+      "sha256": "2a547c1b5cfb35d9f0306e68ce1d5f9260e31781dc7e007674b9f947ee6e3bdf"
+    },
+    {
+      "path": "index.html",
+      "bytes": 401,
+      "sha256": "a9345c319836047868abcf0790d79d4250843f495136bae3f6a7f332d1700f82"
+    },
+    {
+      "path": "output/pdf/student-sourceframe.pdf",
+      "bytes": 10582482,
+      "sha256": "3cbd85563b1f2ff1744d7e09ca8d6a195bae33778f9c4541ba9523240475b5d6"
+    },
+    {
+      "path": "review/render-sourceframe/page-01.png",
+      "bytes": 281585,
+      "sha256": "94f3f8d5b26a4ad3c578502a16adf4947e143c11805e772daa3dd995f3d62159"
+    },
+    {
+      "path": "review/render-sourceframe/page-02.png",
+      "bytes": 122711,
+      "sha256": "e16e02d6a1b2367836f7c39101f6339987fa06199211b970f784f26f5979fcb9"
+    },
+    {
+      "path": "review/render-sourceframe/page-03.png",
+      "bytes": 113356,
+      "sha256": "3843a0fda7b0a4a734bffab254f8505ecc80f245a36d3098246cfa5597680b30"
+    },
+    {
+      "path": "review/render-sourceframe/page-04.png",
+      "bytes": 288167,
+      "sha256": "7de1a79077576e5a8efe077ca3bd1f8de011b49a3b6bc5f23eb534ae7e3578f2"
+    },
+    {
+      "path": "review/render-sourceframe/page-05.png",
+      "bytes": 280264,
+      "sha256": "e194e433fb8eaf696b5196da96cd12c8b2cfbd4dd8ab1c76f87eb2de20af7960"
+    },
+    {
+      "path": "review/render-sourceframe/page-06.png",
+      "bytes": 139013,
+      "sha256": "cca3b631e78c8663f31e2ff7143b7bbe80d33398e95266a0c4e6e14c355327c4"
+    },
+    {
+      "path": "review/render-sourceframe/page-07.png",
+      "bytes": 180590,
+      "sha256": "647d53723ff94d66e07a7a0967924ded81a091ed9452f1f80c50a9a5af1cb3f2"
+    },
+    {
+      "path": "review/render-sourceframe/page-08.png",
+      "bytes": 203322,
+      "sha256": "4a04cb70fab3b964a0ebffda3c36b58dcf9ee4a5028e5e2e1dd5d057a337ad0b"
+    },
+    {
+      "path": "review/render-sourceframe/page-09.png",
+      "bytes": 254479,
+      "sha256": "dd27a3d55406701bc57946d2ca9985e5ae12f71b3a51aa82ce401178ae5c949b"
+    },
+    {
+      "path": "review/render-sourceframe/page-10.png",
+      "bytes": 285560,
+      "sha256": "5b806c01ad86aedecd63a233ad959151fdeb0cadb0a80cf21b6420d5d33be551"
+    },
+    {
+      "path": "review/render-sourceframe/page-11.png",
+      "bytes": 265847,
+      "sha256": "eb530d986631572b342f807eb91d9920617ca69f67ebf0cba06a32b262d429b5"
+    },
+    {
+      "path": "review/render-sourceframe/page-12.png",
+      "bytes": 230680,
+      "sha256": "cd540e647bbdd964d81115856659c5f63ef07406ecf81f34b3e4b9de2959fc6a"
+    },
+    {
+      "path": "review/render-sourceframe/page-13.png",
+      "bytes": 297539,
+      "sha256": "da3222378bc8b326c56b537279d2133be18ab94011684c37c0efc5af90eecb55"
+    },
+    {
+      "path": "review/render-sourceframe/page-14.png",
+      "bytes": 83142,
+      "sha256": "c566f2822f63570d58a76efcb70381ffa0957b265defa756b9fc569fe57d0c97"
+    },
+    {
+      "path": "review/render-sourceframe/page-15.png",
+      "bytes": 104876,
+      "sha256": "dbd4833bbd11f61413b5cf6b4b7c73317fd5b5874d55356985c51073290ad635"
+    },
+    {
+      "path": "review/render-sourceframe/page-16.png",
+      "bytes": 688251,
+      "sha256": "efc98c83a3337557764482fa85f80fcd476757f7ea0a440a52edc07bbc27381e"
+    },
+    {
+      "path": "review/render-sourceframe/page-17.png",
+      "bytes": 238515,
+      "sha256": "d8572b0f85f0db5e32861cea771773e810aa77f65b30a843a3f8d33f0b382f12"
+    },
+    {
+      "path": "review/render-sourceframe/page-18.png",
+      "bytes": 79160,
+      "sha256": "c37f7d7093ad3b98951835a9c1095c9a57d4b318cde776bf138e8877b8da4d08"
+    },
+    {
+      "path": "review/render-sourceframe/page-19.png",
+      "bytes": 76047,
+      "sha256": "aab2281ec4af7f1ea8a5f579a1223a74d882ba75aaea0ab813b8775c8ba92b3b"
+    },
+    {
+      "path": "review/render-sourceframe/page-20.png",
+      "bytes": 96251,
+      "sha256": "b8fcd97b50c35cf63621701a9d9fdb241c2c5a706731035cb8caff6199bfce15"
+    },
+    {
+      "path": "review/sources.json",
+      "bytes": 865,
+      "sha256": "9ff08fe22a9a83e34d4d30af8e76b64dabcf567fb074a899f973a028c796676e"
+    }
+  ],
+  "entryMenuLabels": [
+    "사전 이야기",
+    "요일별 공부하기",
+    "스토리로 공부하기",
+    "조립하기",
+    "3D 실험실"
+  ],
+  "guidedNextOnly": true,
+  "automaticExperimentRecording": false,
+  "pouchPresentation": {
+    "filmLayers": true,
+    "progressiveTear": true,
+    "scopedShake": true,
+    "reducedMotion": true,
+    "durationSeconds": 1.45
+  },
+  "openingPresentation": {
+    "approvedCharacterIds": [
+      "labconi",
+      "starry",
+      "butterbee"
+    ],
+    "welcomeMotion": true,
+    "nextImmediatelyAvailable": true,
+    "introSourceStories": 4,
+    "introSourceVideos": 2,
+    "storyPages": 3,
+    "firstMenu": "먼저 공부하기",
+    "studyTopics": 9,
+    "inlineVideoAutoplay": "muted",
+    "videoFocusOnActualPlayback": true,
+    "pauseAndEndRestoreLayout": true,
+    "measuredPageTurns": true,
+    "magazineSourceSpreads": 5,
+    "welcomeAudio": {
+      "source": "Existing Popcorn Lab advertisement ending",
+      "durationSeconds": 2.55,
+      "unchangedPcmExcerpt": true,
+      "playback": "Automatic on entry where permitted; first welcome-screen interaction retries if blocked, with no separate sound button",
+      "motionStartsWithActualPlayback": true,
+      "nextStopsAudio": true,
+      "separateSoundButton": false,
+      "navigationNeverWaitsForAudio": true
+    },
+    "inlineVideoRecovery": {
+      "posterUntilPlayerReady": true,
+      "playerReadyTimeoutSeconds": 10,
+      "retryInPlace": true,
+      "originalSourceFallbackOnError": true,
+      "staleCallbacksCancelled": true
+    },
+    "curatedVideos": [
+      {
+        "videoId": "HH_h2bvHu5c",
+        "publisher": "동아출판",
+        "topic": "자석에서 철 클립이 많이 붙는 부분",
+        "durationSeconds": 93
+      },
+      {
+        "videoId": "EvPKwXyevT4",
+        "publisher": "와니사이언스",
+        "topic": "자석에 붙는 물체 비교",
+        "durationSeconds": 107
+      }
+    ]
+  }
+}
