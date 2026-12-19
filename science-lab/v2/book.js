@@ -6,7 +6,7 @@ import { readingHtml } from './reading.js';
 import { renderLifeChapter } from './book-life.js';
 import { renderForceChapter } from './book-force.js';
 import {renderInquiryChapter} from './book-inquiry.js';
-import {renderEditorialChapter} from './book-editorial.js';
+import {renderEditorialChapter} from './book-editorial.js?v=16';
 import { renderAnimalChapter } from './book-animal.js';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NUM = ['①', '②', '③', '④', '⑤', '⑥'];

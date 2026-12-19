@@ -1,0 +1,119 @@
+/* 편집 교재의 공통 인쇄 조판을 이전 단원별 화면 스타일과 분리한다. */
+.bk-editorial.ed-simple .ed-layout{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 34mm!important;
+ gap:7mm!important;padding:8mm 14mm 0!important;align-items:start!important
+}
+.bk-editorial.ed-simple .ed-opening .ed-layout{grid-template-columns:1fr!important}
+.bk-editorial.ed-simple .ed-main{min-width:0}
+.bk-editorial.ed-simple .ed-flow{justify-content:flex-start!important;gap:5mm!important}
+.bk-editorial.ed-simple :is(.ed-block,.ed-questions,.ed-question,.ed-field,.ed-field .ed-lines){
+ flex:0 0 auto!important
+}
+.bk-editorial.ed-simple .ed-question::after{display:none!important;content:none!important}
+.bk-editorial.ed-simple .ed-field .ed-lines{
+ display:block!important;height:auto!important;background:none!important
+}
+.bk-editorial.ed-simple .ed-field .ed-lines i{
+ display:block!important;visibility:visible!important;height:8mm!important;min-height:0!important;
+ border-bottom:.25mm solid #bbc9bd
+}
+.bk-editorial.ed-simple .ed-photo img{
+ width:100%!important;height:auto!important;max-width:100%!important;
+ max-height:75mm!important;object-fit:contain!important;margin-inline:auto
+}
+.bk-editorial.ed-simple .ed-opening .ed-photo img{max-height:105mm!important}
+.bk-editorial.ed-simple .ed-photo-pair .ed-photo img{max-height:49mm!important}
+.bk-editorial.ed-simple .ed-rail{
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ align-self:start!important;gap:4mm!important;background:transparent!important;
+ border:0!important;padding:0!important;height:auto!important
+}
+.bk-editorial.ed-simple .ed-opening .ed-rail{
+ display:grid!important;grid-template-columns:1fr 1fr!important;
+ border-top:.3mm solid var(--ed-line)!important;padding-top:3mm!important
+}
+@media screen and (max-width:700px){
+ .bk-editorial.ed-simple .ed-layout{display:flex!important;flex-direction:column!important;gap:18px!important;padding:24px 18px!important}
+ .bk-editorial.ed-simple .ed-photo img{max-height:none!important}
+ .bk-editorial.ed-simple .ed-opening .ed-rail{display:grid!important}
+}
+@media print{
+ .bk-editorial.ed-simple .bk-page{width:210mm!important;height:297mm!important;max-width:none!important;margin:0!important;background:#fff!important}
+ .editorial-paper-tools{display:none!important}
+}
+
+/* 문제집형 연습 지면은 두 단으로 나누고 답을 쓸 자리를 문항 가까이에 둔다. */
+.bk-editorial.ed-problem-book .ed-problem .ed-layout{
+ grid-template-columns:minmax(0,1fr)!important;gap:0!important;align-items:stretch!important
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-rail{display:none!important}
+.bk-editorial.ed-problem-book .ed-problem .ed-main h2{
+ font-size:25pt;letter-spacing:-.05em;margin-bottom:5mm
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-kicker{
+ color:#26715c;font-size:10pt;letter-spacing:.08em
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-kicker::before{
+ background:#26715c;width:8mm;height:1mm
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-flow,
+.bk-editorial.ed-problem-book .ed-problem .ed-block,
+.bk-editorial.ed-problem-book .ed-problem .ed-questions{flex:1 1 auto!important;min-height:0}
+.bk-editorial.ed-problem-book .ed-problem .ed-questions{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-rows:repeat(3,minmax(0,1fr));gap:4mm 8mm;
+ border-top:.7mm solid #26715c;padding-top:4mm
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-question{
+ margin:0;padding:0 0 3mm;min-width:0;border-bottom:.25mm solid #c8d5cf;
+ font-size:11pt;line-height:1.58
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-qhead{
+ display:flex;align-items:center;gap:2mm;margin-bottom:2mm
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-qhead b{
+ width:auto;height:auto;min-width:8mm;padding:1mm 1.5mm;border-radius:1mm;
+ background:#26715c;color:white;font-size:11pt;font-variant-numeric:tabular-nums;
+ text-decoration:none;font-family:Pretendard,sans-serif
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-qhead span{
+ background:none;border-radius:0;padding:0;color:#53655e;font-size:8.5pt
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-qtitle>p{
+ font-weight:700;margin:0 0 2.5mm;line-height:1.55
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-choices{
+ display:grid;grid-template-columns:1fr;gap:.8mm;margin:2mm 0 0
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-choices li{
+ padding:0;background:none;border-radius:0;gap:2mm;line-height:1.5
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-choices li span{color:#26715c}
+.bk-editorial.ed-problem-book .ed-problem .ed-given{
+ background:#f1f6f2;border:.25mm solid #bed0c4;border-radius:1mm;
+ padding:2mm 2.5mm;white-space:pre-line;font-size:9.5pt
+}
+.bk-editorial.ed-problem-book .ed-problem .ed-response span,
+.bk-editorial.ed-problem-book .ed-problem .ed-blank{border-color:#26715c}
+.bk-editorial.ed-problem-book .ed-problem .ed-match-columns{
+ font-size:9.5pt;gap:2mm
+}
+.bk-editorial.ed-problem-book .ed-connect{
+ display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:2mm
+}
+.bk-editorial.ed-problem-book .ed-connect p{
+ display:flex;align-items:center;justify-content:space-between;gap:1.5mm;
+ margin:1mm 0;line-height:1.45;font-size:9.5pt
+}
+.bk-editorial.ed-problem-book .ed-connect>div+div p{justify-content:flex-start}
+.bk-editorial.ed-problem-book .ed-connect i{
+ flex:none;width:2.7mm;height:2.7mm;border:.3mm solid #26715c;border-radius:50%
+}
+@media screen and (max-width:700px){
+ .bk-editorial.ed-problem-book .ed-problem .ed-questions{
+  display:flex;flex-direction:column;gap:20px
+ }
+ .bk-editorial.ed-problem-book .ed-problem .ed-question{font-size:16px;padding-bottom:14px}
+ .bk-editorial.ed-problem-book .ed-problem .ed-given{font-size:14px}
+ .bk-editorial.ed-problem-book .ed-problem .ed-main h2{font-size:27px}
+}

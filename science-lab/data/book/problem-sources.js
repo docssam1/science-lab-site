@@ -1,0 +1,28 @@
+// 문제집 지면에 사용할 기존 창작 문항의 위치
+export const problemSources = {
+  "c22-s32-u01": "book/workbook",
+  "c22-s32-u02": "book/workbook",
+  "c22-s32-u03": "bank",
+  "c22-s32-u04": "book/workbook",
+  "s41-u01": "book/workbook",
+  "s41-u02": "bank",
+  "s41-u03": "bank",
+  "s41-u04": "bank",
+  "c22-s42-u01": "book/workbook",
+  "c22-s42-u02": "bank",
+  "c22-s42-u03": "bank",
+  "c22-s51-u02": "book/questions",
+  "c22-s51-u03": "book/questions",
+  "c22-s51-u04": "book/questions",
+  "c22-s52-u01": "book/questions",
+  "c22-s52-u02": "book/questions",
+  "c22-s52-u04": "book/questions",
+  "s31-u01": "similar",
+  "s31-u03": "similar",
+  "s31-u04": "bank",
+  "c22-s42-u04": "book/workbook",
+  "c22-s51-u01": "bank",
+  "c22-s52-u03": "book/questions",
+  "c22-s61-u01": "book/questions",
+  "s31-u02": "similar"
+};

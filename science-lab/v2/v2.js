@@ -14,6 +14,8 @@ import { record, classify, analyze, remedyItems, log as readLog, clearLog } from
 import { writtenPracticeHtml, wireWrittenPractice } from './written-practice.js';
 import { readingHtml } from './reading.js';
 import { practicePaperHtml } from './practice-paper.js';
+import {isReadingEdition} from './reading-edition.js?v=10';
+import {makeProblemBook} from './problem-book.js?v=9';
 import { wireReading } from './reading-live.js';
 import { loadLife, lifeRows } from './life-records.js';
 import { loadAnimal, animalReportSections } from './animal-records.js';
@@ -508,7 +510,7 @@ function pageBook(u, L, items, mode) {
 }
 
 // GFIELD 실험 과학 영재 — 실험 교재(웹·A4 인쇄)와 화면 수업 자료(가르치기·스스로 공부하기)
-const BOOKS = { 'c22-s61-u01':()=>import('../data/book/c22-s61-u01.editorial.js?v=2'), 'c22-s52-u04':()=>import('../data/book/c22-s52-u04.book.js'), 'c22-s52-u03':()=>import('../data/book/c22-s52-u03.editorial.js?v=3'), 'c22-s52-u02':()=>import('../data/book/c22-s52-u02.book.js'), 'c22-s52-u01':()=>import('../data/book/c22-s52-u01.book.js'), 'c22-s51-u04':()=>import('../data/book/c22-s51-u04.book.js'), 'c22-s51-u03':()=>import('../data/book/c22-s51-u03.book.js'), 'c22-s51-u02':()=>import('../data/book/c22-s51-u02.book.js'), 'c22-s51-u01':()=>import('../data/book/c22-s51-u01.editorial.js?v=2'), 'c22-s42-u04':()=>import('../data/book/c22-s42-u04.editorial.js?v=2'), 'c22-s42-u03':()=>import('../data/book/c22-s42-u03.book.js'), 'c22-s42-u02':()=>import('../data/book/c22-s42-u02.book.js'), 'c22-s42-u01':()=>import('../data/book/c22-s42-u01.book.js'), 's41-u04':()=>import('../data/book/s41-u04.inquiry.book.js'), 'c22-s32-u04':()=>import('../data/book/c22-s32-u04.book.js'), 'c22-s32-u03':()=>import('../data/book/c22-s32-u03.book.js'), 'c22-s32-u02':()=>import('../data/book/c22-s32-u02.book.js'), 'c22-s32-u01':()=>import('../data/book/c22-s32-u01.book.js'), 's31-u03': () => import('../data/book/s31-u03.book.js'), 's31-u02': () => import('../data/book/s31-u02.editorial.js?v=2'), 's31-u01': () => import('../data/book/s31-u01.book.js'), 's31-u04': () => import('../data/book/s31-u04.book.js'), 's52-u01': () => import('../data/book/s52-u01.book.js'), 's51-u05': () => import('../data/book/s51-u05.book.js'), 's51-u04': () => import('../data/book/s51-u04.book.js'), 's51-u03': () => import('../data/book/s51-u03.book.js'), 's51-u02': () => import('../data/book/s51-u02.book.js'), 's51-u01': () => import('../data/book/s51-u01.book.js'), 's42-u05': () => import('../data/book/s42-u05.book.js'), 's42-u04': () => import('../data/book/s42-u04.book.js'), 's42-u03': () => import('../data/book/s42-u03.book.js'), 's42-u02': () => import('../data/book/s42-u02.book.js'), 's41-u01': () => import('../data/book/s41-u01.inquiry.book.js'), 's41-u02': () => import('../data/book/s41-u02.inquiry.book.js'), 's41-u03': () => import('../data/book/s41-u03.inquiry.book.js'), 's41-u03b': () => import('../data/book/s41-u03b.book.js'), 's42-u01': () => import('../data/book/s42-u01.book.js') };
+const BOOKS = { 'c22-s61-u01':()=>import('../data/book/c22-s61-u01.editorial.js?v=6'), 'c22-s52-u04':()=>import('../data/book/c22-s52-u04.book.js'), 'c22-s52-u03':()=>import('../data/book/c22-s52-u03.editorial.js?v=10'), 'c22-s52-u02':()=>import('../data/book/c22-s52-u02.book.js'), 'c22-s52-u01':()=>import('../data/book/c22-s52-u01.book.js'), 'c22-s51-u04':()=>import('../data/book/c22-s51-u04.book.js'), 'c22-s51-u03':()=>import('../data/book/c22-s51-u03.book.js'), 'c22-s51-u02':()=>import('../data/book/c22-s51-u02.book.js'), 'c22-s51-u01':()=>import('../data/book/c22-s51-u01.editorial.js?v=11'), 'c22-s42-u04':()=>import('../data/book/c22-s42-u04.editorial.js?v=8'), 'c22-s42-u03':()=>import('../data/book/c22-s42-u03.book.js'), 'c22-s42-u02':()=>import('../data/book/c22-s42-u02.book.js'), 'c22-s42-u01':()=>import('../data/book/c22-s42-u01.book.js'), 's41-u04':()=>import('../data/book/s41-u04.inquiry.book.js'), 'c22-s32-u04':()=>import('../data/book/c22-s32-u04.book.js'), 'c22-s32-u03':()=>import('../data/book/c22-s32-u03.book.js'), 'c22-s32-u02':()=>import('../data/book/c22-s32-u02.book.js'), 'c22-s32-u01':()=>import('../data/book/c22-s32-u01.book.js'), 's31-u03': () => import('../data/book/s31-u03.book.js'), 's31-u02': () => import('../data/book/s31-u02.editorial.js?v=12'), 's31-u01': () => import('../data/book/s31-u01.book.js'), 's31-u04': () => import('../data/book/s31-u04.book.js'), 's52-u01': () => import('../data/book/s52-u01.book.js'), 's51-u05': () => import('../data/book/s51-u05.book.js'), 's51-u04': () => import('../data/book/s51-u04.book.js'), 's51-u03': () => import('../data/book/s51-u03.book.js'), 's51-u02': () => import('../data/book/s51-u02.book.js'), 's51-u01': () => import('../data/book/s51-u01.book.js'), 's42-u05': () => import('../data/book/s42-u05.book.js'), 's42-u04': () => import('../data/book/s42-u04.book.js'), 's42-u03': () => import('../data/book/s42-u03.book.js'), 's42-u02': () => import('../data/book/s42-u02.book.js'), 's41-u01': () => import('../data/book/s41-u01.inquiry.book.js'), 's41-u02': () => import('../data/book/s41-u02.inquiry.book.js'), 's41-u03': () => import('../data/book/s41-u03.inquiry.book.js'), 's41-u03b': () => import('../data/book/s41-u03b.book.js'), 's42-u01': () => import('../data/book/s42-u01.book.js') };
 // 교재·수업 화면 위쪽: 모드를 다시 고르는 메뉴는 두지 않는다(첫 화면에서 이미 골랐다). 처음으로 + 필요하면 인쇄만.
 function labBar(u, { print = false } = {}) {
   return `<div class="bk-bar no-print"><a class="btn" href="#/${u}/start">‹ 처음으로</a>${print ? '<button class="btn primary" onclick="print()">A4 인쇄</button>' : ''}</div>`;
@@ -531,7 +533,9 @@ async function pageCheck(only) {
     } });
 }
 async function pageStart(u, L) {
-  const bookMod = BOOKS[u] ? await BOOKS[u]().catch(() => null) : null, src = BOOKX.source || [];
+  let bookMod = BOOKS[u] ? await BOOKS[u]().catch(() => null) : null;
+  const src = BOOKX.source || [];
+  if (bookMod && isReadingEdition(u)) bookMod={...bookMod,chapter:{...bookMod.chapter,workbookRoute:'workbook'}};
   const sets = [...new Set(src.map((x) => x.sourceRef.set))];
   if (!bookMod && BANK[u]?.bankOnly && src.length) {
     const links=[['sub/E1','소단원별 문제'],['print/student','학생 문제지'],['print/teacher','교사 해설'],['print/answers','정답·해설만'],['print/quick','빠른 정답표'],...sets.map(n=>['exam/'+n,groupLabel(BANK[u],n)])];
@@ -543,6 +547,11 @@ async function pageStart(u, L) {
     const ch=bookMod.chapter;
     $app.innerHTML=`<header class="top"><div class="wrap"><a class="back" href="#/">‹ 지도로</a><h1>${esc(ch.book)}</h1></div></header><main class="wrap start"><h2>${esc(ch.title)}</h2><p>교재와 문제은행을 골라 학습해요.</p><div class="start-grid">${[['sub/E1','유형별 문제'],['lab-book/student','학생용 교재'],['lab-book/teacher','교사용 교재'],...(ch.workbookRoute?[[ch.workbookRoute+'/student','교재 A4 인쇄']]:[]),['print/student','전체 문항 문제지'],['print/teacher','교사 해설'],['print/answers','정답·해설만'],['print/quick','빠른 정답표'],...sets.map(n=>['exam/'+n,BANK[u]?.groups?groupLabel(BANK[u],n):'옛5-1 원문 세트'+n])].map(([path,label])=>`<a class="start-card" href="#/${u}/${path}"><b>${label}</b></a>`).join('')}</div><p>${esc(ch.startNote || '실제 출처와 문항 번호를 보존한 옛단원 연계 학습이에요. 전체 탐구 수업과 실제 활동 기록은 준비 중이에요.')}</p></main>`;
     scrollTo(0,0);return;
+  }
+  if (!UNITS[u] && !BANK[u] && bookMod) {
+    const ch=bookMod.chapter;
+    $app.innerHTML=`<header class="top"><div class="wrap"><a class="back" href="#/">‹ 지도로</a><h1>${esc(ch.book)}</h1></div></header><main class="wrap start"><h2>${esc(ch.title)}</h2><div class="start-grid"><a class="start-card" href="#/${u}/lab-book/student"><b>학생용 교재</b></a><a class="start-card" href="#/${u}/lab-book/teacher"><b>교사용 교재</b></a>${ch.workbookRoute?`<a class="start-card" href="#/${u}/workbook/student"><b>교재 A4 인쇄</b></a>`:''}</div></main>`;
+    return;
   }
   const ch = bookMod.chapter, need = (await import('./check.js')).countNeeds([u]);
   const card = (href, ico, t, d, primary) => `<a class="start-card${primary ? ' primary' : ''}" href="${href}"><span class="sc-ico" aria-hidden="true">${ico}</span><b>${t}</b><span>${d}</span></a>`;
@@ -615,9 +624,12 @@ async function pageLabBook(u, mod, mode, pageNo = 1) {
   if (!BOOKS[u]) { $app.innerHTML = '<main class="wrap"><p>이 단원의 실험 교재는 준비 중이에요.</p></main>'; return; }
   const bookMod = await BOOKS[u]().catch(() => null);
   if (!bookMod) { $app.innerHTML = '<main class="wrap"><p>이 단원의 실험 교재는 준비 중이에요.</p></main>'; return; }
-  const teacherEd = mode === 'teacher';
-  const [{ chapter, art, media }, { renderChapter }, { mountBookView }] = await Promise.all([bookMod, import('./book.js'), import('./book-view.js?v=gift2')]);
+  const teacherEd = mode === 'teacher' || mode === 'legacy-teacher';
+  const [{ chapter:originalChapter, art:originalArt, media }, { renderChapter }, { mountBookView }] = await Promise.all([bookMod, import('./book.js?v=11'), import('./book-view.js?v=gift2')]);
   if (stale()) return;
+  const edition=mode.startsWith('legacy-')?null:await makeProblemBook({chapter:originalChapter,art:originalArt});
+  if (stale()) return;
+  const chapter=edition?.chapter || originalChapter, art=edition?.art || originalArt;
   const L = mod.lesson;
   const I = Object.fromEntries([...(mod.similar || []), ...(mod.items || [])].map((i) => [i.id, i]));
   const onAnswer = (kind, p) => {
@@ -633,8 +645,8 @@ async function pageLabBook(u, mod, mode, pageNo = 1) {
     guide = d.mountGuide(V, { label: '독쌤' }); sayFor = (key, o) => bookLine(V, key, o);
   }
   releasePage = mountBookView($app, { u, bookHtml: renderChapter(chapter, art, chapter.fieldwork ? [...(mod.similar || []), ...(mod.items || [])] : mod.similar || [], { teacher: teacherEd, live: true, media }),
-    title: `${chapter.book} · ${chapter.title}`, teacher: teacherEd, page: pageNo, printHref:chapter.workbookRoute?`#/${u}/${chapter.workbookRoute}/${teacherEd?'teacher':'student'}`:null, backHref: UNITS[u] || BANK[u] ? `#/${u}/start` : '#/',
-    scene: L?.engage.scene ? (el) => mount3D(el, L.engage.scene, { autoplay: true }) : null, lab: L ? readingLab(u, L, { personal: !teacherEd }) : null,
+    title: `${chapter.book} · ${chapter.title}`, teacher: teacherEd, page: pageNo, printHref:chapter.workbookRoute?`#/${u}/${chapter.workbookRoute}/${teacherEd?'teacher':'student'}`:null, backHref: BOOKS[u] || UNITS[u] || BANK[u] ? `#/${u}/start` : '#/',
+    scene: L?.engage?.scene ? (el) => mount3D(el, L.engage.scene, { autoplay: true }) : null, lab: L ? readingLab(u, L, { personal: !teacherEd }) : null,
     misc: MISC, onAnswer: teacherEd ? null : onAnswer, guide, sayFor });
 }
 async function pageLabClass(u, mod, L, mode, idx) {
@@ -751,7 +763,7 @@ async function route() {
   if (u === 'check' || a === 'check') return pageCheck(u === 'check' ? null : u);   // 선생님 확인(v2/check.js)
   if (u === 'bank' && a === 'gifted' && giftedPractice($app,b,mode,hash.split('/')[5])) return;
   if (u === 'bank') return pageBank(a);
-  const load = UNITS[u] || (BANK[u] ? bankLoader(u) : a === 'lab-book' && BOOKS[u] ? async()=>({items:[]}) : null); if (!load) { $app.innerHTML = '<main class="wrap"><p>단원을 찾을 수 없어요.</p></main>'; return; }
+  const load = UNITS[u] || (BANK[u] ? bankLoader(u) : ['lab-book','workbook','start'].includes(a) && BOOKS[u] ? async()=>({items:[]}) : null); if (!load) { $app.innerHTML = '<main class="wrap"><p>단원을 찾을 수 없어요.</p></main>'; return; }
   const mod = await load(); if (!isCurrent()) return;
   const L = mod.lesson || { title: mod.taxonomy?.title || u }, items = mod.items || []; if (mod.media) L.media = mod.media; FIG = mod.figures || {}; BOOKX = { taxonomy: mod.taxonomy, similar: mod.similar, source: mod.source || [], items, guidance:mod.unit?.sources?.guidance }; MISC = mod.misc || null;
   if (a === 'sub') return pageSub(u, L, b);
@@ -763,7 +775,37 @@ async function route() {
   if (a === 'daily') return pageDaily(u, mod, L, b);
   if (a === 'exam') return pageExam(u, mod, L, +b || 1, mode, isCurrent);
   if (a === 'reading') return pageReading(u, L, b);
-  if(a==='workbook'&&mod.workbookPaper){$app.innerHTML=mod.workbookPaper({mode:b||'student'});releasePage=mod.wireWorkbookPaper?.($app)||(()=>{});return;}
+  if (a==='workbook') {
+    const paper=await import('./editorial-workbook-paper.js?v=15');
+    if (!isCurrent()) return;
+    if (paper.editorialWorkbooks.has(u) && BOOKS[u]) {
+      const mode=b||'student';
+      let legacy = mod.workbookPaper ? mod : u==='c22-s61-u01' ? await import('./acid-workbook-paper.js') : null;
+      if (!legacy && !isReadingEdition(u)) {
+        const revised=await import('./revised-textbook.js?v=1');
+        legacy=await revised.revisedTextbookPaper(u);
+      }
+      if (!isCurrent()) return;
+      const legacyHtml=legacy?.workbookPaper || legacy?.acidWorkbookPaperHtml;
+      const legacyWire=legacy?.wireWorkbookPaper || legacy?.wireAcidWorkbookPaper;
+      if (mode.startsWith('practice-') && legacyHtml) {
+        const legacyMode=mode.slice(9);
+        if (['student','teacher','answers','quick'].includes(legacyMode)) {
+          $app.innerHTML=legacyHtml({mode:legacyMode});
+          paper.legacyPaperLinks($app,u);
+          releasePage=legacyWire?.($app)||(()=>{});
+          return;
+        }
+      }
+      const book=await BOOKS[u](); if (!isCurrent()) return;
+      const edition=await makeProblemBook(book);
+      if (!isCurrent()) return;
+      $app.innerHTML=paper.editorialPaperHtml(edition.chapter,edition.art,mode,!!legacyHtml);
+      releasePage=paper.wireEditorialPaper($app);
+      return;
+    }
+    if (mod.workbookPaper) {$app.innerHTML=mod.workbookPaper({mode:b||'student'});releasePage=mod.wireWorkbookPaper?.($app)||(()=>{});return;}
+  }
   if(a==='print'&&mod.bankPaper){$app.innerHTML=mod.bankPaper({...mod,mode:b||'student'});releasePage=mod.wireBankPaper?.($app)||(()=>{});return;}
   if (a === 'print') return pageBook(u, L, L.includePairedItems ? [...items,...(mod.similar||[])] : L.reusePairedItems ? mod.similar || [] : items, b || 'student');
   if (a === 'lab-book') return pageLabBook(u, mod, b || 'student', +location.hash.split('/')[4] || 1);
