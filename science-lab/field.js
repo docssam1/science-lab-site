@@ -5,7 +5,8 @@
 import { PARK } from './data/park-map.js';
 import { OBSERVE_SETS } from './data/observe-sets.js';
 import { sampleFor } from './data/observe-samples.js';
-import { mountPark } from './park.js';
+import { mountPark } from './park.js?v=12';
+import { fieldQuestions, fieldPhoto, spotIcon } from './field-guide.js';
 import { Stage } from './engine.js';
 import { sampleArticle, makeDrawer, scratch, esc, printSampleA4, secsOnly } from './observe-sample.js';
 import { renderReport } from './report.js';
@@ -17,16 +18,14 @@ const setOf = (spot) => OBSERVE_SETS.find((s) => s.id === spot.set);
 const KEY = 'sciLab.field';
 const load_ = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
 const save_ = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { /* 저장 못 해도 진행 */ } };
-const done = () => load_().done || [];
 const stamps = () => load_().stamps || [];
 const markDone = (id) => { const o = load_(); o.done = [...new Set([...(o.done || []), id])]; save_(o); };
 // 도장 = 그 장소를 끝까지 마침(Every Joule의 「도전을 마치면 도장」, 원장 2026-10-27 「좋아」)
 const markStamp = (id) => { const o = load_(); o.stamps = [...new Set([...(o.stamps || []), id])]; save_(o); };
-const nextSpot = (from) => { const d = done(), i = SPOTS.findIndex((x) => x.id === from); for (let k = 1; k <= SPOTS.length; k++) { const x = SPOTS[(i + k + SPOTS.length) % SPOTS.length]; if (!d.includes(x.id)) return x; } return null; };
-const firstSentence = (t) => (t.match(/^[^.?!]*[.?!]/) || [t])[0];
+const nextSpot = (from) => { const d = stamps(), i = SPOTS.findIndex((x) => x.id === from); for (let k = 1; k <= SPOTS.length; k++) { const x = SPOTS[(i + k + SPOTS.length) % SPOTS.length]; if (!d.includes(x.id)) return x; } return null; };
 
-const bar = (prev) => `<div class="fd-bar"><span class="fd-who"><img src="./assets/docssam-A1-mouth-closed.webp" alt=""><b>독쌤</b></span><p class="fd-say" aria-live="polite"></p>
-  <span class="fd-n"></span>${prev ? '<button type="button" class="fd-prev" aria-label="이전">◀</button>' : ''}<button type="button" class="fd-next">다음 ▶</button></div>`;
+const bar = () => `<div class="fd-bar"><span class="fd-who"><img src="./assets/docssam-A1-mouth-closed.webp" alt=""><b>독쌤</b></span><p class="fd-say" aria-live="polite"></p>
+  <button type="button" class="fd-next">다음</button></div>`;
 
 export function renderField($app, rest) {
   document.body.classList.add('field-on');
@@ -38,41 +37,73 @@ export function renderField($app, rest) {
 
 // ── 지도 ──
 function mapScreen($app, at) {
+  const completed = new Set(stamps().filter((id) => SPOTS.some((x) => x.id === id)));
   $app.innerHTML = `<div class="fd fd-map"><div class="fd-mapbox"></div>
-    <a class="fd-home" href="#/contest/nature">← 대회 안내</a>
-    <span class="fd-hint">땅을 누르거나 ← ↑ → ↓ 키로 두 친구를 움직여요</span><span class="fd-stamps">🏅 도장 ${stamps().filter((x) => SPOTS.some((y) => y.id === x)).length} / ${SPOTS.length}</span>${bar(false)}</div>`;
-  const $say = $app.querySelector('.fd-say'), $next = $app.querySelector('.fd-next');
-  let mode = '', here = '';
-  const show = (t, label = '다음 ▶', on = true) => { $say.textContent = t; $next.textContent = label; $next.disabled = !on; };
-  // picked = 표를 눌러(또는 「다음」으로) 그 장소로 간 것 — 도착하면 아래 띠를 누르지 않아도 바로 관찰을 연다(원장 2026-10-27). 그냥 걷다가 가까이 온 것은 안내만.
-  let enterT = 0;
+    <a class="fd-home" href="#/contest/nature"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 6 6 6m-5-6h13"/></svg>대회 안내</a>
+    <details class="fd-index">
+      <summary class="fd-stamps"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M4 18h16v-3l-6-2V9a4 4 0 1 0-4 0v4l-6 2z" fill="#f3bf64"/><path d="M4 21h16"/></svg>관찰 도장 <b>${completed.size} / ${SPOTS.length}</b></summary>
+      <div class="fd-list"><h2>관찰 장소</h2>${SPOTS.map((x) => `<button type="button" data-go="${x.id}">${spotIcon(x.id)}${esc(x.name)}${completed.has(x.id) ? '<b aria-label="관찰 완료">✓</b>' : ''}</button>`).join('')}</div>
+    </details>
+    <span class="fd-hint">땅을 누르거나 방향키로 걸어요 · 지도를 끌어 둘러봐요</span>${bar()}</div>`;
+  const $say = $app.querySelector('.fd-say'), $next = $app.querySelector('.fd-next'), $index = $app.querySelector('.fd-index');
+  let mode = '', here = '', enterT = 0;
+  const show = (t, label = '다음', on = true) => { $say.textContent = t; $next.textContent = label; $next.disabled = !on; };
+  // 도착 직후 다른 표나 땅을 눌렀으면 이전 장소로 자동 입장하지 않는다.
+  const depart = (sid) => {
+    clearTimeout(enterT);
+    $index.open = false;
+    const x = PARK.spots.find((p) => p.id === sid);
+    if (!x) { mode = 'free'; show('가까이에서 관찰하고 싶은 곳으로 걸어가세요. 장소 이름을 누르면 두 친구가 길을 따라가요.'); return; }
+    mode = 'walking';
+    show(`${x.short}까지 걸어가요. ${fieldQuestions[sid] || '광장에서 대회 방법을 확인할 수 있어요.'}`, '이동 중', false);
+  };
   const arrive = (sid, picked = false) => {
     clearTimeout(enterT);
     const x = SPOTS.find((s) => s.id === sid);
-    // 광장(대회 본부): 대회 안내 — 「다음」을 누르면 대회 안내 쪽을 연다
-    if (sid === 'gate') { mode = 'gate'; here = 'gate'; show('📋 광장 · 대회 본부예요. 대회 날은 여기서 주제와 장소를 받고, 관찰 기록지와 연필을 챙겨요. 「다음」을 누르면 대회 안내(누가 나가는지·몇 분·무엇을 내는지·심사 기준)를 봐요.', '대회 안내 보기 ▶'); return; }
-    // 지점에서 걸어 나가면: 자유롭게 걷는 중 — 「다음」은 아직 안 간 다음 장소로
-    if (!x) { mode = 'free'; const n = nextSpot(here || 'gate'); show(`표를 누르거나 땅을 눌러 마음대로 걸어가요. 「다음」을 누르면 ${n ? `${n.icon} ${n.name}(으)로` : '처음 장소로'} 같이 가요.`); return; }
+    if (sid === 'gate') { mode = 'gate'; here = 'gate'; show('광장에 있는 대회 본부예요. 관찰 기록지와 연필을 챙기고 대회 방법을 알아봐요.', '대회 안내'); return; }
+    if (!x) { depart(''); return; }
     mode = 'arrived'; here = sid;
-    if (picked) { show(`${x.icon} ${x.name}에 왔어요! 관찰을 시작해요…`, '관찰 시작 ▶'); enterT = setTimeout(() => { location.hash = `#/field/${sid}`; }, 1200); return; }
-    show(`${x.icon} ${x.name}에 왔어요! ${firstSentence(setOf(x).lead)} 「다음」을 누르면 여기서 관찰을 시작해요.`, '관찰 시작 ▶');
+    show(`${x.short}에 도착했어요. ${fieldQuestions[sid]}`, '관찰 시작');
+    if (picked) enterT = setTimeout(() => { location.hash = `#/field/${sid}`; }, 1100);
   };
-  const park = mountPark($app.querySelector('.fd-mapbox'), { field: true, start: at, onArrive: arrive });
-  // 마친 장소의 표에 도장
-  for (const id of stamps()) $app.querySelector(`.pk-pin[data-spot="${id}"]`)?.classList.add('stamped');
-  const goNext = () => { const x = nextSpot(here || at || 'gate') || SPOTS[0]; mode = 'walking'; show(`${x.icon} ${x.name}(으)로 걸어가요…`, '걸어가는 중', false); park.go(x.id); };
-  const step = () => {
-    if (mode === 'intro0') { mode = 'intro1'; show(`관찰할 곳에는 표가 꽂혀 있어요(모두 ${SPOTS.length}곳). 표를 직접 눌러도 되고, 「다음」을 누르면 첫 장소로 같이 걸어가요.`); return; }
+  const park = mountPark($app.querySelector('.fd-mapbox'), { field: true, start: at, onArrive: arrive, onDepart: depart });
+  for (const id of completed) $app.querySelector(`.pk-pin[data-spot="${id}"]`)?.classList.add('stamped');
+  $index.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-go]');
+    if (button) { $index.querySelector('summary').focus(); park.go(button.dataset.go); }
+  });
+  const closeIndex = (e) => {
+    if (!$index.open) return;
+    if (e.key === 'Escape') { $index.open = false; $index.querySelector('summary').focus(); }
+    else if (!e.key && !$index.contains(e.target)) $index.open = false;
+  };
+  document.addEventListener('pointerdown', closeIndex);
+  document.addEventListener('keydown', closeIndex);
+  $next.onclick = () => {
+    if (mode === 'intro0') {
+      mode = 'intro1';
+      const first = nextSpot('gate') || SPOTS[0];
+      if (first.id === 'pond') show('먼저 연못으로 가 볼까요? 물 위에 뜬 잎과 물속에 잠긴 줄기를 찾아보세요.', '연못으로');
+      else show(`${first.short}에서 관찰을 이어 가요. ${fieldQuestions[first.id]}`, '다음 장소');
+      return;
+    }
     if (mode === 'arrived') { location.hash = `#/field/${here}`; return; }
     if (mode === 'gate') { location.hash = '#/contest/nature'; return; }
-    goNext();
+    park.go((nextSpot(here || at || 'gate') || SPOTS[0]).id);
   };
-  $next.onclick = step;
   if (at) {
-    const x = SPOTS.find((s) => s.id === at), n = nextSpot(at); here = at; mode = 'back';
-    show(n ? `${x ? `${x.name} 관찰을 마쳤어요! ` : ''}인쇄한 양식에 따라 그려 봤나요? 「다음」을 누르면 다음 장소(${n.icon} ${n.name})로 가요.` : `${SPOTS.length}곳을 모두 돌았어요! 마음에 드는 곳을 다시 눌러 관찰해도 좋아요.`, n ? '다음 장소 ▶' : '처음 장소로 ▶');
-  } else { mode = 'intro0'; show('자연관찰대회에 온 걸 환영해요! 유빈·유준과 공원을 돌며 관찰해요. 땅을 누르거나 방향키를 쓰면 두 친구가 그쪽으로 걸어가요.'); }
-  return () => { clearTimeout(enterT); park.destroy(); };
+    const n = nextSpot(at); here = at; mode = 'back';
+    if (completed.size === SPOTS.length) show('여덟 곳의 도장을 모두 모았어요! 더 살펴보고 싶은 장소를 다시 골라 보세요.', '처음 장소로');
+    else show(`다음에는 ${(n || SPOTS[0]).short}에서 관찰해 볼까요? 다른 장소를 골라도 좋아요.`, '다음 장소');
+  } else {
+    mode = 'intro0';
+    show('유빈, 유준과 함께 자연을 관찰해요. 지도에서 가 보고 싶은 장소를 골라 보세요.');
+  }
+  return () => {
+    clearTimeout(enterT); park.destroy();
+    document.removeEventListener('pointerdown', closeIndex);
+    document.removeEventListener('keydown', closeIndex);
+  };
 }
 
 // ── 관찰: 왼쪽 3D · 오른쪽 예시 보고서 · 아래 「다음」 ──
@@ -82,11 +113,18 @@ function mapScreen($app, at) {
 function observeScreen($app, spot) {
   const S = setOf(spot), M = S.mod, X = sampleFor(S.id), R = REPORTS[S.id] || {}, P = S.unit.reportPatch || {};
   $app.innerHTML = `<div class="fd fd-obs">
-    <header class="fd-top"><a class="fd-back" href="#/field?at=${spot.id}">← 지도</a><b>${spot.icon} ${esc(spot.name)}</b><small>${esc(S.title)}</small><span class="sp"></span>
-      <button type="button" class="fd-print main" data-print="form">🖨 보고서 양식 인쇄</button><button type="button" class="fd-print" data-print="ex">🖨 예시 보고서 인쇄</button></header>
+    <header class="fd-top"><a class="fd-back" href="#/field?at=${spot.id}">← 지도</a><i>${spotIcon(spot.id)}</i><b>${esc(spot.name)}</b>${spot.name.includes(' · ') ? '' : `<small>${esc(S.title)}</small>`}<span class="sp"></span>
+      <button type="button" class="fd-print main" data-print="form">보고서 양식 인쇄</button><button type="button" class="fd-print" data-print="ex">예시 인쇄</button></header>
     <div class="fd-split">
-      <section class="fd-left"><canvas aria-label="표본 3D 모형 — 끌어서 돌려 보기"></canvas><div class="fd-sheet" hidden></div><p class="fd-cap"></p></section>
-      <section class="fd-right"><p class="fd-note">📄 <b>예시 보고서</b>예요. 그림과 글이 채워져 있지만 <b>생각이 다르면 다르게 써도 돼요.</b> 「보고서 양식 인쇄」로 뽑아서 보며 따라 그려요.<a class="fd-write-report" href="#/observe/${S.id}">이 세트에 내 관찰 보고서 쓰기 →</a></p>
+      <section class="fd-left">
+        <canvas aria-label="표본 3D 모형 — 끌어서 돌려 보기"></canvas>
+        <button type="button" class="fd-photo" aria-pressed="false" aria-label="참고 사진 두 배 확대" title="보고 싶은 부분을 눌러 확대하고 다시 누르면 줄어들어요" hidden><img alt="" draggable="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path d="M10 7v6"/></svg></button>
+        <div class="fd-modes" role="group" aria-label="표본 보기">
+          <button type="button" data-photo>참고 사진</button><button type="button" data-model>3D 모형</button>
+        </div>
+        <div class="fd-sheet" hidden></div><p class="fd-cap"></p></section>
+      <section class="fd-right"><p class="fd-note"><span><b>예시 보고서</b> 직접 본 모습과 다르면 관찰한 대로 써요.</span><a class="fd-write-report" href="#/observe/${S.id}">내 보고서 쓰기 →</a></p>
         ${X ? sampleArticle(S) : '<p class="fd-none">이 장소의 예시 보고서는 준비 중이에요.</p>'}</section>
     </div>
     <div class="fd-bar"><span class="fd-who"><img src="./assets/docssam-A1-mouth-closed.webp" alt=""><b>독쌤</b></span><p class="fd-say" aria-live="polite"></p>
@@ -94,7 +132,13 @@ function observeScreen($app, spot) {
   const $c = $app.querySelector('.fd-left canvas'), $cap = $app.querySelector('.fd-cap'), $right = $app.querySelector('.fd-right'), $say = $app.querySelector('.fd-say'), $n = $app.querySelector('.fd-n');
   const $next = $app.querySelector('.fd-next'), $drew = $app.querySelector('.fd-drew'), $prev = $app.querySelector('.fd-prev'), $choices = $app.querySelector('.fd-choices');
   if (spot.secs) secsOnly($right, spot.secs, spot.obs);
-  const stage = Stage.canWebGL() ? new Stage($c) : null; if (!stage) $c.hidden = true;
+  let stage = null;
+  if (Stage.canWebGL()) {
+    try { stage = new Stage($c); } catch {
+      // WebGL 1만 지원하는 경우 생성 도중 등록된 무대를 남기지 않고 사진으로 진행한다.
+      for (const item of Stage.live) if (item.canvas === $c) Stage.live.delete(item);
+    }
+  }
   if (typeof window !== 'undefined') window.__fdStage = stage;   // 검사 스크립트용
   const snd = scratch(), D = makeDrawer($right, snd); D.reset();
   // ── 같이 그리기는 왼쪽에서(원장 2026-10-27 「스케치하는 그림은 보이지도 않고 따로 놀아」): 표본이 종이로 눕는 그 자리에 종이 한 장이 올라오고,
@@ -107,25 +151,36 @@ function observeScreen($app, spot) {
     $sheet.innerHTML = `<h4>✏ ${esc(title)}</h4><div class="pz-wrap" data-draw="ov">${f()}</div>`; $sheet.hidden = false;
     ovD = makeDrawer($sheet); ovD.reset(); return ovD.draw('ov');
   };
-  // 예시 보고서(860px 종이)를 오른쪽 칸 폭에 맞게 줄인다
-  const fitSheet = () => { $right.style.setProperty('--fz', String(Math.min(1, ($right.clientWidth - 34) / 860))); };
-  const ro = 'ResizeObserver' in window ? new ResizeObserver(fitSheet) : null; ro?.observe($right); fitSheet();
   let cur = null, curSpec = -1, timers = [];
-  const load = (i) => { if (!stage || i === curSpec) return; cur?.dispose?.(); cur = M.mountSpecimen(stage, M.SPECIMENS[i]); curSpec = i; hidLabels = []; settle(); };
+  const load = (i) => {
+    if (i === curSpec) return;
+    curSpec = i;
+    if (!stage) return;
+    cur?.dispose?.(); cur = M.mountSpecimen(stage, M.SPECIMENS[i]);
+    hidLabels = []; settle();
+  };
   // ── 카메라가 함께 움직인다(원장 「화면도 같이 움직여야지」): 단계마다 그 각도(aim)로 1초쯤 걸려 미끄러져 가고, 가만히 있을 때는 좌우로 천천히 흔들려 입체가 보인다.
   // 각도를 바꿀 때마다 엔진의 home도 같이 옮겨 자동 맞춤(거리·가운데)이 계속 맞게 한다. 손으로 돌리면(「처음 시점」 단추가 뜸) 그동안은 손대지 않는다.
   let aim = null, swayT0 = 0, hold = 0, camRaf = 0, last = performance.now();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const settle = () => { if (!stage) return; const o = stage.orbit; aim = { th: o.theta, ph: o.phi }; swayT0 = performance.now(); };
-  const glide = (id) => { if (!cur || !stage) return; const o = stage.orbit, th = o.theta, ph = o.phi; cur.setView(id); aim = { th: o.theta, ph: o.phi }; o.theta = th; o.phi = ph; if (o.home) { o.home.theta = th; o.home.phi = ph; } swayT0 = performance.now(); };
+  const glide = (id) => {
+    if (!cur || !stage) return;
+    const o = stage.orbit, th = o.theta, ph = o.phi, distance = o.dist, target = o.target.clone();
+    cur.setView(id); settle();
+    if (reduced) return;
+    // setView의 초기 거리로 튀지 않고 현재 각도와 구도에서 이어 간다.
+    o.theta = th; o.phi = ph; o.dist = distance; o.target.copy(target);
+    if (o.home) Object.assign(o.home, { theta: th, phi: ph, dist: distance, target });
+  };
   const director = (now) => {
     camRaf = requestAnimationFrame(director); const dt = Math.min(0.5, (now - last) / 1000); last = now;
-    if (!stage || !cur || !aim || stage._vbShown || stage._goHome || now < hold) return;
-    const o = stage.orbit, h = o.home, k = reduced ? 1 : 1 - Math.exp(-dt * 2.6), sw = reduced ? 0 : 0.28 * Math.sin(((now - swayT0) / 1000) * 0.5);
+    if (!stage || $c.hidden || !cur || !aim || stage._vbShown || stage._goHome || now < hold) return;
+    const o = stage.orbit, h = o.home, k = reduced ? 1 : 1 - Math.exp(-dt * 2.6), sw = reduced ? 0 : 0.12 * Math.sin(((now - swayT0) / 1000) * 0.42);
     let d = (aim.th + sw - o.theta) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2;
     o.theta += d * k; o.phi += (aim.ph - o.phi) * k; if (h) { h.theta = o.theta; h.phi = o.phi; }
   };
-  camRaf = requestAnimationFrame(director);
+  if (stage && !reduced) camRaf = requestAnimationFrame(director);
   // ── 종이 그림이 3D로 일어선다(Every Joule 「Watch the drawing lift off the page」): 표본이 처음 나올 때 그 표본의 연필 스케치가 그려진 종이 위에서
   // 납작했던 장면이 솟아오르고, 「같이 그려 볼까요?」에서는 다시 종이 위로 눕는다(그리는 것은 위에서 본 모습이므로). 종이는 장면 밖(scene)에 두어 표본을 바꿔도 남는다.
   const paperMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
@@ -145,38 +200,42 @@ function observeScreen($app, spot) {
   // 떠 있는 이름표(라벨)는 납작해지면 검은 줄처럼 보인다 — 납작한 동안 숨겼다가 펴지면 되돌린다
   const labels = (hide) => { if (!stage) return; if (hide) { stage.root.traverse((o) => { if (o.userData?.isLabel && o.visible) { o.visible = false; hidLabels.push(o); } }); } else { hidLabels.forEach((o) => { o.visible = true; }); hidLabels = []; } };
   const animate = (dur, fn, end) => { cancelAnimationFrame(tween); const t0 = performance.now(); const f = (now) => { const t = reduced ? 1 : Math.min(1, (now - t0) / dur); fn(t); if (t < 1) tween = requestAnimationFrame(f); else end?.(); }; tween = requestAnimationFrame(f); };
-  const backOut = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
+  const ease = (t) => t * t * (3 - 2 * t);
   // 펴진 상태로(종이 숨김, 자동 맞춤 다시 켬)
   let showLabels = false;
   const upright = () => { cancelAnimationFrame(tween); if (!stage) return; stage.root.scale.y = 1; paper.visible = false; paperMat.opacity = 0; labels(!showLabels); if (!stage.autoFit) { stage.autoFit = true; stage._needFit = true; } };
   const popUp = (i) => {
     if (!stage) return; paperMat.map = sketchTex(i); paperMat.needsUpdate = true; paper.visible = true; stage.autoFit = false; labels(true);
     stage.root.scale.y = 0.02; paperMat.opacity = 1;
-    animate(1400, (t) => { stage.root.scale.y = Math.max(0.02, backOut(t)); paperMat.opacity = Math.max(0, 1 - t * 1.6); }, () => upright());
+    animate(950, (t) => { stage.root.scale.y = 0.02 + 0.98 * ease(t); paperMat.opacity = 1 - ease(t); }, () => upright());
   };
   const layDown = (i) => {
     if (!stage) return; paperMat.map = sketchTex(i); paperMat.needsUpdate = true; paper.visible = true; stage.autoFit = false; labels(true);
     animate(1100, (t) => { const e = t * t * (3 - 2 * t); stage.root.scale.y = 1 - 0.97 * e; paperMat.opacity = Math.max(0, (t - 0.45) / 0.55); });
   };
   $c.addEventListener('pointerdown', () => { hold = performance.now() + 5000; });
-  load(0);
+  // 잎차례·곤충 등은 같은 세트의 동작을 공유한다. 수생식물은 표본별 설명에서 읽는다.
+  // 단계 목록을 만들려고 모든 3D 표본을 한 번씩 만들었다가 버리지 않는다.
+  const firstSpec = spot.obs?.[0] ?? 0;
+  load(firstSpec);
   const acts = () => (cur ? cur.actions() : []);
   const hand = () => acts().filter((a) => !a.env && a.id !== 'find').map((a) => a.id);
   const env = () => acts().filter((a) => a.env && a.id !== 'find').map((a) => a.id);
-  const specs = M.SPECIMENS.map((f) => f());
+  const specs = M.DESCRIPTIONS || M.SPECIMENS.map((f) => f());
   const ask = (key, fb) => R.asks?.[key]?.[0] || P[key]?.ask || fb;
 
   // 단계: { kind: look|think|draw|end, sec(오른쪽 칸), obs(관찰 줄), spec, act, view, both(장소 A→B), draw(그림 키), q(생각할 거리), say }
-  const steps = [{ kind: 'look', sec: 'target', reveal: 'target', spec: spot.obs ? spot.obs[0] : 0, view: 'angle', say: `${spot.secs ? spot.name : S.title}. 보고서 맨 위에는 관찰 장소와 대상을 적어요 — 어디서, 언제, 날씨, 무엇을. 이름을 모르면 번호로 불러요.` }];
+  const steps = [{ kind: 'look', sec: 'target', reveal: 'target', spec: firstSpec, view: 'angle',
+    say: `${fieldQuestions[spot.id]} 장소와 시각, 날씨도 함께 기록해요.` }];
+  const sharedHand = hand();
   specs.forEach((sp, i) => {
-    const hs = (() => { load(i); return hand(); })(), no = sp.no || i + 1;
+    const hs = stage ? (sp.hand || sharedHand) : [], no = sp.no || i + 1;
     // 보기(동작 없이 돌려 보기) → 생각하기(묻고, 「다음」에 3D가 직접 해 보이며 글이 드러남) → 두 번째 동작(있으면) → 같이 그리기
-    steps.push({ kind: 'look', sec: 'obs', obs: i, spec: i, view: 'angle', say: `이번엔 ${no} — ${sp.hint || ''}. 끌어서 돌려 보며 생김새를 살펴요.` });
+    steps.push({ kind: 'look', sec: 'obs', obs: i, spec: i, view: 'angle', say: `${no} ${sp.hint || ''}. ${stage ? '모형을 돌려 보며 사진에서 잘 보이지 않던 부분을 찾아보세요.' : '사진에서 눈에 띄는 부분을 찾아보세요.'}` });
     steps.push({ kind: 'think', sec: 'obs', obs: i, spec: i, act: hs[0], view: 'angle', reveal: `obs${i}`, q: sp.think?.[0] || `${no}은 어떻게 생겼나요?` });
     if (hs[1]) steps.push({ kind: 'look', sec: 'obs', obs: i, spec: i, act: hs[1], view: 'side', say: '' });
     steps.push({ kind: 'draw', sec: 'obs', obs: i, spec: i, view: 'top', draw: String(i), say: `같이 그려 볼까요? 인쇄한 양식의 ${no} 칸에 함께 그려요 — 전체 모습을 크게, 이름표와 자도 붙여요.` });
   });
-  load(0);
   const envIds = env(), hasFind = acts().some((a) => a.id === 'find'), two = !!cur?.places;
   // 잴 것마다 「어디가 더 ~할까요?」 — 정답은 표본 모듈의 장소 값(모형 값)으로 정한다. 값이 없으면 묻지 않는다
   const PRED = { soil: ['어느 곳이 더 축축할까요?', 'wet'], temp: ['어느 곳이 더 따뜻할까요?', 'temp'], stick: ['같은 힘으로 누르면 어디에 꼬챙이가 더 깊이 들어갈까요?', 'poke'], grain: ['어느 곳 모래알이 더 굵을까요?', 'grain'], profile: ['어느 곳 낙엽층이 더 두꺼울까요?', 'litter'], sun: ['어느 곳이 더 밝을까요?', 'bright'], find: ['어느 곳에서 더 많이 찾을까요?', 'count'] };
@@ -202,22 +261,63 @@ function observeScreen($app, spot) {
     if (st.kind !== 'think' || open) if (st.reveal) shown.add(st.reveal);
     keys.forEach((key) => maskEl(key)?.classList.toggle('fd-hide', !shown.has(key)));
     let say = st.say || '';
-    if (st.kind === 'think') say = open ? `${st.note ? `${st.note} ` : ''}보고서에는 이렇게 썼어요. 내 생각이 다르면 다르게 써도 돼요.` : `생각해 볼까요? ${st.q}`;
-    $say.textContent = say.trim();
-    $next.textContent = st.kind === 'end' ? '🖨 보고서 양식 인쇄' : st.kind === 'think' && !open ? '다음 ▶ (내용 보기)' : '다음 ▶';
+    if (st.kind === 'think') say = open ? `${st.note ? `${st.note} ` : ''}예시와 비교해 보세요. 직접 확인한 것과 짐작한 것을 나누어 써요.` : `${st.q}`;
+    $say.textContent = say.trim(); $say.scrollTop = 0;
+    $next.textContent = st.kind === 'end' ? '🖨 보고서 양식 인쇄' : st.kind === 'think' && !open ? '예시 보기' : '다음';
     $next.classList.toggle('print', st.kind === 'end'); $drew.hidden = st.kind !== 'draw'; $prev.disabled = k === 0;
     const asking = !!st.predict && !st.chosen; $choices.hidden = !asking;
-    if (asking) { $say.textContent = `예상해 볼까요? ${st.predict.q}`; $choices.innerHTML = [['A', cur?.places?.[0]?.name || '장소 A'], ['B', cur?.places?.[1]?.name || '장소 B'], ['same', '비슷해요']].map(([v, l]) => `<button type="button" data-pick="${v}">${esc(l)}</button>`).join(''); $next.textContent = '건너뛰기 ▶'; }
+    if (asking) { $say.textContent = `예상해 볼까요? ${st.predict.q}`; $choices.innerHTML = [['A', cur?.places?.[0]?.name || '장소 A'], ['B', cur?.places?.[1]?.name || '장소 B'], ['same', '비슷해요']].map(([v, l]) => `<button type="button" data-pick="${v}">${esc(l)}</button>`).join(''); $next.textContent = '건너뛰기'; }
+  };
+  // 사진의 크기는 실제 길이가 아니다. 수조·채집 틀 등 측정 장면은 모형에서 진행한다.
+  const $photo = $app.querySelector('.fd-photo'), $image = $photo.querySelector('img');
+  const $modes = $app.querySelector('.fd-modes'), $ref = $modes.querySelector('[data-photo]'), $model = $modes.querySelector('[data-model]');
+  const sand = spot.id === 'sand';
+  let modelCaption = '', photoCaption = '';
+  const showPhoto = (on) => {
+    $photo.setAttribute('aria-pressed', 'false');
+    $photo.hidden = !on; $c.hidden = on || !stage;
+    $ref.setAttribute('aria-pressed', String(on));
+    $model.setAttribute('aria-pressed', String(!on));
+    $cap.textContent = on ? photoCaption : modelCaption;
+  };
+  $photo.onclick = (e) => {
+    const r = $image.getBoundingClientRect();
+    const ratio = (x, length) => e.detail && length ? Math.min(100, Math.max(0, x * 100 / length)) : 50;
+    if ($photo.getAttribute('aria-pressed') === 'true') {
+      $photo.setAttribute('aria-pressed', 'false');
+    } else {
+      $photo.style.setProperty('--x', ratio(e.clientX - r.left, r.width) + '%');
+      $photo.style.setProperty('--y', ratio(e.clientY - r.top, r.height) + '%');
+      $photo.setAttribute('aria-pressed', 'true');
+    }
+  };
+  $ref.onclick = () => showPhoto(true);
+  $model.onclick = () => showPhoto(false);
+  $image.onerror = () => {
+    $modes.hidden = true; $ref.disabled = true;
+    if (stage) showPhoto(false);
+    else { $image.alt = '참고 사진을 불러오지 못했어요.'; $cap.textContent = photoCaption; }
+  };
+  const setMedia = (st, sp) => {
+    const src = fieldPhoto(spot.id, sp);
+    photoCaption = sand ? '모래 알갱이의 모양과 색을 비교해 보세요.' : `${sp.no} ${sp.hint}`;
+    $image.alt = `관찰 참고 사진 · ${photoCaption}`;
+    if ($image.getAttribute('src') !== src) {
+      $ref.disabled = false;
+      $image.src = src;
+    }
+    $modes.hidden = !stage || $ref.disabled || !!st.draw || (st.sec !== 'target' && st.sec !== 'obs' && !(sand && st.sec === 'x1'));
+    showPhoto(!stage || (!$ref.disabled && (st.sec === 'target' || (sand && st.sec === 'x1' && !st.draw))));
   };
   const go = (to) => {
     clear(); D.stop(); k = Math.max(0, Math.min(steps.length - 1, to)); open = false; const st = steps[k];
     // 왼쪽: 표본 바꾸기 · 카메라 미끄러지기 · 한 동작
     if (st.spec != null) load(st.spec);
-    if (cur?.places && (st.sec === 'env' || st.sec === 'table')) cur.setPlace(cur.places[0].id);
+    if (cur?.places && cur.place?.() !== cur.places[0].id && (st.sec === 'env' || st.sec === 'table')) cur.setPlace(cur.places[0].id);
     if (st.view && st.act !== 'find') glide(st.view);
     // 종이에서 일어서기(표본이 처음 나올 때) · 종이로 눕기(같이 그리기) · 그 밖에는 펴진 채. 떠 있는 이름표는 두 장소 비교·표 단계에서만
     showLabels = st.sec === 'env' || st.sec === 'table';
-    if (st.kind === 'look' && st.sec === 'obs' && !st.act && st.obs != null) popUp(st.obs); else if (st.kind === 'draw' && st.obs != null) layDown(st.obs); else upright();
+    if (!reduced && st.kind === 'look' && st.sec === 'obs' && !st.act && st.obs != null) popUp(st.obs); else if (!reduced && st.kind === 'draw' && st.obs != null) layDown(st.obs); else upright();
     // 생각하기 단계의 동작은 「다음(내용 보기)」을 누를 때, 예상 단계는 고른 뒤에 한다 — 먼저 해 버리면 답을 보여 주는 셈
     st.chosen = null;
     const note = cur && st.act && st.kind !== 'think' && !st.predict ? cur.run(st.act) : '';
@@ -226,16 +326,24 @@ function observeScreen($app, spot) {
     if (cur && st.act && st.both && !st.predict) timers.push(setTimeout(() => { cur.setPlace(cur.places[1].id); cur.run(st.act); }, 6500));
     st.note = '';
     if (st.sec === 'env' && st.kind === 'look') st.say = `${note || ''}${st.both ? ' 장소 A를 잰 뒤 장소 B도 같은 방법으로 재요.' : ''}`;
-    else if (st.kind === 'look' && st.sec === 'obs' && st.act) st.say = note || '';
+    else if (st.kind === 'look' && st.sec === 'obs' && st.act) st.say = note || '앞에서 관찰한 모습과 무엇이 달라졌나요?';
     const sp = specs[curSpec];
     const pl = cur?.places?.find((p) => p.id === cur.place?.());
-    $cap.textContent = st.sec === 'env' || st.sec === 'table' ? (cur?.places ? cur.places.map((p) => `${p.name} · ${p.where || ''}`).join('  →  ') : '') : sp ? `${pl ? `${pl.name}${pl.where ? ` · ${pl.where}` : ''} — ` : ''}${sp.no || ''} ${sp.hint || ''}` : '';
+    modelCaption = st.sec === 'env' || st.sec === 'table' || sand ? (cur?.places ? cur.places.map((p) => `${p.name} · ${p.where || ''}`).join('  →  ') : '') : sp ? `${pl ? `${pl.name}${pl.where ? ` · ${pl.where}` : ''} — ` : ''}${sp.no || ''} ${sp.hint || ''}` : '';
+    setMedia(st, sp);
     $n.textContent = `${k + 1} / ${steps.length}`;
     // 오른쪽: 그 칸만 밝게, 지난 그림은 다 그린 채, 이번 그림은 손이 그린다
     $right.querySelectorAll('.fd-now').forEach((e) => e.classList.remove('fd-now'));
     const $sec = st.obs != null ? $right.querySelector(`.rp-obs-row[data-obs="${st.obs}"]`) : st.sec ? $right.querySelector(`[data-sec="${st.sec}"]`) : null;
     $right.classList.toggle('focus', !!$sec);
-    if ($sec) { $sec.classList.add('fd-now'); $sec.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if ($sec) {
+      $sec.classList.add('fd-now');
+      if (k === 0) $right.scrollTop = 0;
+      else {
+        const focus = st.kind === 'think' && st.obs != null ? $sec.querySelector('.rp-obs-text') : $sec;
+        focus.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: focus.offsetHeight > $right.clientHeight ? 'start' : 'center' });
+      }
+    }
     const drawn = new Set(steps.slice(0, k).map((x) => x.draw).filter(Boolean));
     D.plans.forEach((p) => { if (drawn.has(p.key)) D.show(p.key); else D.hide(p.key); });
     // 연필 소리는 내지 않는다(원장 2026-10-27 「그리는 소리 거슬려」)
@@ -244,7 +352,7 @@ function observeScreen($app, spot) {
     else if (st.draw) {
       // 표본이 눕는 동안(0.7초) 기다렸다가 종이를 올리고 그린다 → 다 그리면 오른쪽 칸에도 채운다
       const key = st.draw, my = k, sp2 = st.obs != null ? specs[st.obs] : null;
-      timers.push(setTimeout(() => { if (k !== my) return; sheetOn(key, sp2 ? `${sp2.no || ''} 같이 그려요 — 위에서 본 모습` : '같이 그려요').then((ok) => { if (ok && k === my) D.show(key); }); }, st.obs != null ? 700 : 0));
+      timers.push(setTimeout(() => { if (k !== my) return; sheetOn(key, sp2 ? `${sp2.no || ''} 관찰한 모습 그리기` : '같이 그려요').then((ok) => { if (ok && k === my) D.show(key); }); }, !reduced && st.obs != null ? 700 : 0));
     }
     render();
   };
@@ -259,7 +367,7 @@ function observeScreen($app, spot) {
     document.body.classList.add('fd-printing');
     setTimeout(() => { print(); setTimeout(() => { document.body.classList.remove('fd-printing'); rep?.destroy?.(); $p.remove(); render(); }, 400); }, 120);
   };
-  const forward = () => { const st = steps[k]; if (st.kind === 'end') return printIt('form'); if (st.kind === 'think' && !open) { open = true; if (cur && st.act) st.note = cur.run(st.act) || ''; render(); return; } go(k + 1); };
+  const forward = () => { const st = steps[k]; if (st.kind === 'end') return printIt('form'); if (st.kind === 'think' && !open) { open = true; if (cur && st.act) { showPhoto(false); st.note = cur.run(st.act) || ''; } render(); return; } go(k + 1); };
   $next.onclick = forward;
   const LABEL = { A: '장소 A', B: '장소 B', same: '비슷해요' };
   $choices.addEventListener('click', (e) => {
@@ -275,10 +383,10 @@ function observeScreen($app, spot) {
   $drew.onclick = () => { ovD?.finishAll(); D.finishAll(); $say.textContent = '잘했어요! 예시와 견주어 보고, 빠뜨린 이름표나 자가 있으면 더해요.'; $drew.hidden = true; timers.push(setTimeout(() => go(k + 1), 1600)); };
   $prev.onclick = () => go(k - 1);
   $app.querySelectorAll('[data-print]').forEach((b) => { b.onclick = () => printIt(b.dataset.print); });
-  const onKey = (e) => { if (e.target.closest?.('input, textarea')) return; if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); forward(); } if (e.key === 'ArrowLeft') go(k - 1); };
+  const onKey = (e) => { if (e.target.closest?.('input, textarea') || (e.key === ' ' && e.target.closest?.('button, a'))) return; if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); forward(); } if (e.key === 'ArrowLeft') go(k - 1); };
   addEventListener('keydown', onKey);
   markDone(spot.id);
   if (typeof window !== 'undefined') window.__field = { steps: steps.length, go: (i) => go(i), next: forward, k: () => k, kinds: steps.map((x) => x.kind) };
   go(0);
-  return () => { ro?.disconnect(); clear(); sheetOff(); D.stop(); snd.off(); cancelAnimationFrame(camRaf); cancelAnimationFrame(tween); paper.geometry.dispose(); paperMat.dispose(); texCache.forEach((t) => t.dispose()); removeEventListener('keydown', onKey); cur?.dispose?.(); stage?.dispose(); };
+  return () => { $image.onerror = null; window.__field = null; window.__fdStage = null; clear(); sheetOff(); D.stop(); snd.off(); cancelAnimationFrame(camRaf); cancelAnimationFrame(tween); paper.geometry.dispose(); paperMat.dispose(); texCache.forEach((t) => t.dispose()); removeEventListener('keydown', onKey); cur?.dispose?.(); stage?.dispose(); };
 }

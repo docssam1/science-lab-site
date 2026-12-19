@@ -3,7 +3,7 @@
 // 환경 확인(햇빛·바람·흙의 물기)은 대회에서 아이들이 실제로 하는 방법(종이 밝기·풀 흔들림·흙을 쥐었다 편 손)을 그대로 흉내 낸다. 숫자는 주지 않는다 — 보고 쓰는 것이 관찰.
 // 모형은 코드로 만든 것이다(실사 사진은 따로 붙인다). 이름은 「이름 확인」 전엔 번호로만.
 import { THREE, mat, glossMat, label, clamp01, ease, lerp } from './_kit.js';
-import { chitinTex, facetTex, femurTex, ringTex, wingTex as organicWingTex, soilTex, grassTex, rng, hex } from './_organic.js';
+import { canopyShadow, contactShadow, fallenLeaves, chitinTex, facetTex, femurTex, ringTex, wingTex as organicWingTex, soilTex, grassTex, rng, hex } from './_organic.js';
 import { insectSound } from './_sound.js';
 
 const DISH_R = 2.1, DISH_H = 0.12, TOP = DISH_H;
@@ -22,19 +22,27 @@ function orient(m, a, b) { _d.subVectors(b, a); const len = _d.length() || 0.001
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 // 다리 하나: 밑마디 C(몸에 붙은 자리) → 무릎 K → 발 F. rest(접은 자세)와 ext(편 자세)를 두고 그 사이를 보간한다.
 function makeLeg(parent, color, thick, hind, C, K, F, K1, F1, femTex) {
-  const fm = hind ? new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), femTex ? new THREE.MeshPhysicalMaterial({ map: femTex, roughness: 0.4, clearcoat: 0.5 }) : glossMat(color)) : segMesh(color, thick * 0.9, thick * 0.6);
+  const fm = hind ? new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), femTex ? new THREE.MeshPhysicalMaterial({ map: femTex, roughness: 0.4, clearcoat: 0.5 }) : glossMat(color)) : segMesh(color, thick * 0.82, thick * 0.53);
   if (hind) { fm.castShadow = true; fm.userData.r = [thick * 2.6, thick * 1.5]; }
   const tb = segMesh(color, thick * (hind ? 0.8 : 0.55), thick * 0.35), ft = new THREE.Mesh(new THREE.SphereGeometry(thick * 0.6, 8, 6), mat(0x3a3a3a));
-  const claw = new THREE.Mesh(new THREE.ConeGeometry(thick * 0.3, thick * 1.1, 6), mat(0x2b2b2b));
+  const claw = new THREE.Mesh(new THREE.ConeGeometry(thick * 0.36, thick * 2.6, 6), mat(0x3a2a19));
   parent.add(fm, tb, ft, claw);
   const spines = hind ? Array.from({ length: 6 }, () => { const sp = new THREE.Mesh(new THREE.ConeGeometry(thick * 0.22, thick * 1.3, 6), mat(0x2b2b2b)); parent.add(sp); return sp; }) : [];
+  const knee = new THREE.Mesh(new THREE.SphereGeometry(thick * (hind ? 0.83 : 0.57), 10, 7), mat(color));
+  parent.add(knee);
   const rec = { fm, tb, ft, C, K0: K, F0: F, K1: K1 || K, F1: F1 || F, K: K.clone(), F: F.clone() };
   const side = Math.sign(C.z) || 1, out = new THREE.Vector3(), tmp = new THREE.Vector3();
+  // 넓적다리와 종아리의 길이는 그대로 두고 관절 각도만 바꾼다.
+  const thigh = C.distanceTo(K), shin = K.distanceTo(F);
+  const extDir = rec.F1.clone().sub(rec.K1).normalize();
   const pose = (o = 0) => {
-    rec.K.lerpVectors(rec.K0, rec.K1, o); rec.F.lerpVectors(rec.F0, rec.F1, o);
+    rec.K.lerpVectors(rec.K0, rec.K1, o).sub(C).setLength(thigh).add(C);
+    rec.F.subVectors(rec.F0, rec.K0).normalize().lerp(extDir, o).setLength(shin).add(rec.K);
     orient(fm, C, rec.K); if (hind) { const len = fm.scale.y; fm.scale.set(fm.userData.r[0], len, fm.userData.r[1]); }
-    orient(tb, rec.K, rec.F); ft.position.copy(rec.F);
-    tmp.subVectors(rec.F, rec.K).normalize(); claw.position.copy(rec.F).addScaledVector(tmp, thick * 0.9); claw.quaternion.setFromUnitVectors(UP, tmp);
+    knee.position.copy(rec.K); orient(tb, rec.K, rec.F); ft.position.copy(rec.F);
+    tmp.subVectors(rec.F, rec.K); tmp.y = 0; tmp.normalize();
+    claw.position.copy(rec.F).addScaledVector(tmp, thick * 1.3); claw.position.y += thick * 0.18; claw.quaternion.setFromUnitVectors(UP, tmp);
+    tmp.subVectors(rec.F, rec.K).normalize();
     out.set(0, 0, side).cross(tmp).cross(tmp).negate().normalize();   // 종아리에 수직, 몸 바깥쪽
     spines.forEach((sp, i) => { const u = 0.25 + i * 0.12; sp.position.lerpVectors(rec.K, rec.F, u).addScaledVector(out, thick * 0.5); sp.quaternion.setFromUnitVectors(UP, tmp.clone().multiplyScalar(0.55).addScaledVector(out, 1).normalize()); });
   };
@@ -47,13 +55,14 @@ function buildInsect(P) {
   // 배: 앞에서 뒤로 가늘어지는 회전체 + 마디 홈
   const prof = []; for (let i = 0; i <= 14; i++) { const t = i / 14, r = rb * (1.02 - 0.75 * t * t) * (1 - 0.06 * (i % 2)); prof.push(new THREE.Vector2(Math.max(0.01, r), -L * (0.1 + 0.47 * t))); }
   prof.push(new THREE.Vector2(0.001, -L * 0.575));
+  prof.reverse(); prof.push(new THREE.Vector2(0.001, -L * 0.048));
   const skin = chitinTex('chitin:' + P.id, { base: hex(P.color), spot: hex(P.spot ?? 0x2b1d10), light: hex(P.belly ?? P.color), density: P.mottle ?? 0.15, rings: 7, seed: 5 });
   const ab = new THREE.Mesh(new THREE.LatheGeometry(prof, 24), new THREE.MeshPhysicalMaterial({ map: skin, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.3 })); ab.rotation.z = -Math.PI / 2; ab.scale.set(fl, 1, 1); ab.position.set(0, yb, 0); ab.castShadow = true; body.add(ab);
   const bl = new THREE.Mesh(new THREE.LatheGeometry(prof.map((v) => new THREE.Vector2(v.x * 0.92, v.y)), 20), new THREE.MeshStandardMaterial({ map: chitinTex('belly:' + P.id, { base: hex(P.belly ?? P.color), density: 0, rings: 7 }), roughness: 0.65 })); bl.rotation.z = -Math.PI / 2; bl.scale.set(fl * 0.9, 1, 1); bl.position.set(0, yb - rb * 0.12, 0); body.add(bl);
   // 가슴·앞가슴 등판
-  const th = ellipsoid(L * 0.15, rb * 1.08 * fl, rb * 1.08, P.color, { roughness: 0.4 }); th.material.map = chitinTex('thorax:' + P.id, { base: hex(P.color), spot: hex(P.spot ?? 0x2b1d10), density: P.mottle ?? 0.1, rings: 0 }); th.position.set(L * 0.04, yb, 0); body.add(th);
+  const th = ellipsoid(L * 0.18, rb * 1.08 * fl, rb * 1.08, 0xffffff, { roughness: 0.52, clearcoat: 0.22 }); th.material.map = chitinTex('thorax:' + P.id, { base: hex(P.color), spot: hex(P.spot ?? 0x2b1d10), density: P.mottle ?? 0.1, rings: 0 }); th.position.set(L * 0.015, yb, 0); body.add(th);
   // 앞가슴 등판: 가슴을 덮는 안장 모양 조각(세로 홈 두 줄)
-  const sd = new THREE.Mesh(new THREE.CylinderGeometry(rb * 1.18, rb * 1.18, L * 0.15, 24, 1, true, -Math.PI * 0.72, Math.PI * 1.44), new THREE.MeshPhysicalMaterial({ map: chitinTex('pron:' + P.id, { base: hex(P.color), spot: hex(P.spot ?? 0x2b1d10), density: (P.mottle ?? 0.1) * 0.6, rings: 3 }), roughness: 0.4, clearcoat: 0.6, side: THREE.DoubleSide })); sd.rotation.z = Math.PI / 2; sd.rotation.y = Math.PI / 2; sd.scale.set(1, 1, fl); sd.position.set(L * 0.1, yb, 0); sd.castShadow = true; body.add(sd);
+  const sd = new THREE.Mesh(new THREE.CylinderGeometry(rb * 1.18, rb * 1.18, L * 0.15, 24, 1, true, -Math.PI * 0.72, Math.PI * 1.44), new THREE.MeshPhysicalMaterial({ map: chitinTex('pron:' + P.id, { base: hex(P.color), spot: hex(P.spot ?? 0x2b1d10), density: (P.mottle ?? 0.1) * 0.6, rings: 3 }), roughness: 0.4, clearcoat: 0.6, side: THREE.DoubleSide })); sd.rotation.set(0, Math.PI / 2, Math.PI / 2, 'ZYX'); sd.scale.set(1, 1, fl); sd.position.set(L * 0.1, yb, 0); sd.castShadow = true; body.add(sd);
   const topY = yb + rb * 1.08 * fl;
   if (P.stripe) { const st = new THREE.Mesh(new THREE.BoxGeometry(L * 0.6, 0.012, rb * 0.32), mat(P.stripe)); st.position.set(-L * 0.17, topY + 0.004, 0); body.add(st); }
   // 머리
@@ -61,12 +70,12 @@ function buildInsect(P) {
   if (P.head === 'cone') { const hd = new THREE.Mesh(new THREE.ConeGeometry(rh * 1.15, L * 0.22, 14), glossMat(P.color)); hd.rotation.z = -Math.PI / 2; hd.position.x = L * 0.08; hd.castShadow = true; head.add(hd); }
   else { const hd = ellipsoid(rh * 1.15, rh * 1.35, rh * 1.25, P.color, { roughness: 0.35 }); head.add(hd); }
   const ft = facetTex('facet'); ft.repeat.set(3, 2);
-  for (const s of [-1, 1]) { const eye = ellipsoid(rh * 0.48, rh * 0.62, rh * 0.38, 0x1d1a16, { roughness: 0.12 }); eye.material.map = ft; eye.material.clearcoat = 1; eye.position.set(P.head === 'cone' ? L * 0.07 : rh * 0.6, rh * 0.4, s * rh * 1.05); head.add(eye); }
+  for (const s of [-1, 1]) { const eye = ellipsoid(rh * 0.48, rh * 0.62, rh * 0.38, 0xffffff, { roughness: 0.12 }); eye.material.map = ft; eye.material.clearcoat = 1; eye.position.set(P.head === 'cone' ? L * 0.07 : rh * 0.6, rh * 0.4, s * rh * (P.head === 'cone' ? 0.59 : 1.05)); head.add(eye); }
   // 입: 윗입술판 + 큰턱 한 쌍 + 작은 수염(팔프) 한 쌍
   const mx = P.head === 'cone' ? L * 0.02 : rh * 0.5;
   const lab = new THREE.Mesh(new THREE.BoxGeometry(rh * 0.55, rh * 0.45, rh * 0.8), mat(0x3b2a1a)); lab.position.set(mx, -rh * 1.0, 0); head.add(lab);
   for (const s of [-1, 1]) { const md = new THREE.Mesh(new THREE.ConeGeometry(rh * 0.22, rh * 0.6, 6), mat(0x241a10)); md.position.set(mx + rh * 0.1, -rh * 1.4, s * rh * 0.3); md.rotation.set(0, 0, s * 0.4); head.add(md); const pp = tube([[mx, -rh * 1.1, s * rh * 0.45], [mx + rh * 0.4, -rh * 1.3, s * rh * 0.75], [mx + rh * 0.5, -rh * 1.0, s * rh * 1.0]], rh * 0.07, 0x3a2a1a, 6); head.add(pp); }
-  for (const s of [-1, 1]) { const aL = L * P.antenna, long = P.antenna > 0.6, pts = long ? [[0, 0, 0], [aL * 0.35, aL * 0.3, s * aL * 0.2], [aL * 0.75, aL * 0.22, s * aL * 0.45], [aL, aL * 0.02, s * aL * 0.6]] : [[0, 0, 0], [aL * 0.5, aL * 0.45, s * aL * 0.25], [aL, aL * 0.6, s * aL * 0.4]]; const an = tube(pts, rh * (long ? 0.07 : 0.14), 0x3a2a1a, 14); an.material = new THREE.MeshStandardMaterial({ map: ringTex('ring'), roughness: 0.6 }); an.material.map.repeat.set(long ? 26 : 12, 1); an.position.set(P.head === 'cone' ? L * 0.14 : rh * 0.6, rh * 0.9, 0); head.add(an); }
+  for (const s of [-1, 1]) { const aL = L * P.antenna, long = P.antenna > 0.6, pts = long ? [[0, 0, 0], [aL * 0.35, aL * 0.3, s * aL * 0.2], [aL * 0.75, aL * 0.22, s * aL * 0.45], [aL, aL * 0.02, s * aL * 0.6]] : [[0, 0, 0], [aL * 0.5, aL * 0.45, s * aL * 0.25], [aL, aL * 0.6, s * aL * 0.4]]; const an = tube(pts, rh * (long ? 0.07 : 0.14), 0x3a2a1a, 14); an.material = new THREE.MeshStandardMaterial({ map: ringTex('ring'), roughness: 0.6 }); an.material.map.repeat.set(long ? 26 : 12, 1); an.position.set(P.head === 'cone' ? L * 0.1 : rh * 0.6, rh * (P.head === 'cone' ? 0.36 : 0.9), s * rh * 0.32); head.add(an); }
   // 다리 3쌍(몸 옆에서 바깥·위로 넓적다리, 무릎에서 바닥으로 종아리). 뒷다리는 무릎이 등 위로 솟는다.
   const legs = { front: [], mid: [], hind: [] }, thick = L * 0.028, H = P.hind, fTex = P.femurPattern ? femurTex('femur:' + P.id, hex(P.color), hex(P.spot ?? 0x3f6b25)) : null;
   for (const s of [-1, 1]) {
@@ -81,14 +90,14 @@ function buildInsect(P) {
   for (const s of [-1, 1]) {
     const w = new THREE.Mesh(new THREE.ShapeGeometry(wingShape(wl, ww, P.wing > 0.6 ? 0.25 : 0.5), 16), new THREE.MeshPhysicalMaterial({ map: foreTex, side: THREE.DoubleSide, roughness: 0.5, clearcoat: 0.3 })); w.castShadow = true;
     { const uv = w.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / wl, 0.5 + uv.getY(i) / (ww * 2)); }   // 날개맥 그림을 날개 길이에 맞춤
-    const piv = new THREE.Group(); piv.position.set(L * 0.0, topY + 0.012 + 0.006 * (s + 1), s * rb * 0.18); piv.rotation.set(Math.PI / 2 - s * 0.18, 0, Math.PI); piv.add(w); body.add(piv); wings.fore.push(piv);
+    const piv = new THREE.Group(); piv.position.set(L * 0.0, topY + 0.012 + 0.006 * (s + 1), s * rb * 0.18); piv.rotation.set(Math.PI / 2 - s * 0.18, 0, Math.PI, 'YZX'); w.scale.y = s; piv.add(w); body.add(piv); wings.fore.push(piv);
     const hs = new THREE.Shape(); hs.moveTo(0, 0); hs.absarc(0, 0, wl * 0.92, -0.15, 1.35, false); hs.lineTo(0, 0);
     const hw = new THREE.Mesh(new THREE.ShapeGeometry(hs, 24), new THREE.MeshStandardMaterial({ map: hindTex, transparent: true, opacity: 0.8, side: THREE.DoubleSide, roughness: 0.5 }));
-    { const uv = hw.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / (wl * 0.92), uv.getY(i) / (wl * 0.92)); }
-    const hp = new THREE.Group(); hp.position.set(-L * 0.02, topY + 0.004, s * rb * 0.1); hp.rotation.set(Math.PI / 2, 0, Math.PI); hw.scale.set(1, s, 1); hw.visible = false; hp.add(hw); body.add(hp); wings.hind.push({ piv: hp, mesh: hw });
+    { const uv = hw.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / (wl * 0.92), 1 - uv.getY(i) / (wl * 0.92)); }
+    const hp = new THREE.Group(); hp.position.set(-L * 0.02, topY + 0.004, s * rb * 0.1); hp.rotation.set(Math.PI / 2, 0, Math.PI, 'YXZ'); hw.scale.set(1, s, 1); hw.visible = false; hp.add(hw); body.add(hp); wings.hind.push({ piv: hp, mesh: hw });
   }
   if (P.cerci) for (const s of [-1, 1]) body.add(tube([[-L * 0.55, yb, s * rb * 0.22], [-L * 0.74, yb + rb * 0.1, s * rb * 0.85]], thick * 0.5, 0x3a2a1a, 4));
-  g.userData = { body, legs, wings, L, topY };
+  g.userData = { body, legs, wings, L, topY, foreTex };
   return g;
 }
 // ── 표본 3종 ──
@@ -135,32 +144,48 @@ function brightPaper() { const g = new THREE.Group(); const mt = new THREE.Mesh(
 function habitat(place) {
   const P = PLACES[place], g = new THREE.Group();
   const st = soilTex('soil:' + place, hex(P.soil), place === 'A' ? 2 : 3); st.repeat.set(5, 5);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(5.2, 48), new THREE.MeshStandardMaterial({ map: st, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; g.add(ground);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(5.2, 48), new THREE.MeshStandardMaterial({ map: st, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = 0.002; ground.receiveShadow = true; g.add(ground);
   // 풀잎: 인스턴스. 접시 자리는 비운다
-  const blade = new THREE.PlaneGeometry(0.06, 1, 1, 3); blade.translate(0, 0.5, 0);
-  const pos = blade.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); pos.setX(i, pos.getX(i) * (1 - y * 0.8)); } pos.needsUpdate = true;
+  // 세 가닥씩 포기로 묶고 각기 다른 방향으로 휘게 한다. 바람이 불어도 뿌리 위치는 고정한다.
+  const blade = new THREE.BufferGeometry(), positions = [], uv = [], indices = [];
+  for (let j = 0; j < 3; j++) {
+    const a = j * Math.PI * 2 / 3, stem = positions.length / 3;
+    for (let k = 0; k <= 4; k++) {
+      const t = k / 4, bend = (0.07 + j * 0.04) * t * t;
+      for (const side of [-1, 1]) {
+        const x = side * 0.024 * (1 - 0.96 * t ** 1.6);
+        positions.push(Math.cos(a) * bend - Math.sin(a) * x, t * (1 - j * 0.16), Math.sin(a) * bend + Math.cos(a) * x);
+        uv.push(side > 0 ? 1 : 0, t);
+      }
+      const i = stem + 2 * k;
+      if (k) indices.push(i - 2, i - 1, i, i - 1, i + 1, i);
+    }
+  }
+  blade.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  blade.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  blade.setIndex(indices); blade.computeVertexNormals();
   const gt = grassTex('grass:' + place, hex(P.grass), place === 'A' ? '#c9b07a' : '#d8e89a');
-  const grass = new THREE.InstancedMesh(blade, new THREE.MeshStandardMaterial({ map: gt, side: THREE.DoubleSide, roughness: 0.9 }), P.grassN); grass.castShadow = true;
+  const grass = new THREE.InstancedMesh(blade, new THREE.MeshStandardMaterial({ map: gt, side: THREE.DoubleSide, roughness: 0.9 }), P.grassN); grass.castShadow = grass.receiveShadow = true;
   const col = new THREE.Color();
   const d = new THREE.Object3D(); let s = 11; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
   const sway = [];
   for (let i = 0; i < P.grassN; i++) {
     let x, z; do { const a = rnd() * Math.PI * 2, r = 2.3 + Math.sqrt(rnd()) * 2.8; x = Math.cos(a) * r; z = Math.sin(a) * r; } while (Math.hypot(x, z) < DISH_R + 0.2);
-    const h = P.grassH * (0.7 + rnd() * 0.6), lean = (rnd() - 0.5) * 0.5, ry = rnd() * Math.PI;
+    const h = P.grassH * (0.7 + rnd() * 0.6), lean = (rnd() - 0.5) * 1.15, ry = rnd() * Math.PI * 2;
     d.position.set(x, 0, z); d.rotation.set(lean, ry, 0); d.scale.set(1, h, 1); d.updateMatrix(); grass.setMatrixAt(i, d.matrix);
-    grass.setColorAt(i, col.setHSL(place === 'A' ? 0.1 : 0.25, 0.5, 0.42 + rnd() * 0.3));
+    grass.setColorAt(i, col.setHSL(place === 'A' ? 0.1 : 0.25, 0.2, 0.56 + rnd() * 0.38));
     sway.push({ x, z, h, lean, ry, ph: rnd() * Math.PI * 2 });
   }
   grass.instanceMatrix.needsUpdate = true; g.add(grass);
   // 떨어진 잎(그늘 쪽에 많이)·작은 돌
-  const leafN = place === 'A' ? 36 : 8, fl = new THREE.InstancedMesh(new THREE.CircleGeometry(0.22, 10), mat(place === 'A' ? 0x7a5a36 : 0xa88a58, { side: THREE.DoubleSide, roughness: 0.95 }), leafN);
-  for (let i = 0; i < leafN; i++) { let x, z; do { const a = rnd() * Math.PI * 2, r = 2.4 + Math.sqrt(rnd()) * 2.6; x = Math.cos(a) * r; z = Math.sin(a) * r; } while (Math.hypot(x, z) < DISH_R + 0.3); d.position.set(x, 0.01, z); d.rotation.set(-Math.PI / 2 + (rnd() - 0.5) * 0.3, 0, rnd() * Math.PI); d.scale.set(1 + rnd() * 0.6, 0.6 + rnd() * 0.4, 1); d.updateMatrix(); fl.setMatrixAt(i, d.matrix); fl.setColorAt(i, col.setHSL(0.08, 0.35, 0.3 + rnd() * 0.25)); }
-  fl.receiveShadow = true; g.add(fl);
+  const leafN = place === 'A' ? 36 : 8, fl = fallenLeaves(leafN);
+  for (let i = 0; i < leafN; i++) { let x, z; do { const a = rnd() * Math.PI * 2, r = 2.4 + Math.sqrt(rnd()) * 2.6; x = Math.cos(a) * r; z = Math.sin(a) * r; } while (Math.hypot(x, z) < DISH_R + 0.3); d.position.set(x, 0.01, z); d.rotation.set(-Math.PI / 2 + (rnd() - 0.5) * 0.3, 0, rnd() * Math.PI); d.scale.set(1 + rnd() * 0.6, 0.6 + rnd() * 0.4, 1); d.updateMatrix(); fl.setMatrixAt(i, d.matrix); fl.setColorAt(i, col.setHSL(0.079, 0.42, 0.37 + rnd() * 0.35)); }
+  g.add(fl);
   const pb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 10, 8), mat(0x8e8578, { roughness: 0.9 }), 18);
   for (let i = 0; i < 18; i++) { let x, z; do { const a = rnd() * Math.PI * 2, r = 2.3 + Math.sqrt(rnd()) * 2.7; x = Math.cos(a) * r; z = Math.sin(a) * r; } while (Math.hypot(x, z) < DISH_R + 0.2); d.position.set(x, 0.03, z); d.rotation.set(0, rnd() * 3, 0); d.scale.set(0.6 + rnd() * 1.2, 0.4 + rnd() * 0.4, 0.6 + rnd() * 1.0); d.updateMatrix(); pb.setMatrixAt(i, d.matrix); pb.setColorAt(i, col.setHSL(0.09, 0.08, 0.4 + rnd() * 0.3)); }
   pb.castShadow = true; g.add(pb);
   // 나무 그늘판: 그림자만 드리우고 보이지는 않는다(colorWrite 끔) — 위에서 볼 때 화면을 가리지 않도록
-  if (P.shade) { const canopy = new THREE.Mesh(new THREE.CircleGeometry(4.6, 32), mat(0x2f4a2a, { side: THREE.DoubleSide })); canopy.material.colorWrite = false; canopy.material.depthWrite = false; canopy.rotation.x = -Math.PI / 2; canopy.position.set(0.8, 5.5, -0.6); canopy.castShadow = true; g.add(canopy); const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.32, 5.5, 10), mat(0x5a4330)); trunk.position.set(3.9, 2.75, -3.2); trunk.castShadow = true; g.add(trunk); }
+  if (P.shade) { g.add(canopyShadow()); const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.32, 5.5, 10), mat(0x5a4330)); trunk.position.set(3.9, 2.75, -3.2); trunk.castShadow = true; g.add(trunk); }
   else { const sun = label('☀', { size: 0.9, bg: 'rgba(255,230,140,0.95)', color: '#b8860b' }); sun.position.set(3.2, 5, -2); g.add(sun); }
   const tag = label(`${P.name} · ${P.shade ? '큰 나무 아래' : '트인 풀밭'}`, { size: 0.3 }); tag.position.set(-DISH_R - 0.3, TOP + 0.9, 0.2); g.add(tag);
   const dish = new THREE.Mesh(new THREE.CylinderGeometry(DISH_R, DISH_R * 0.92, DISH_H, 48), glossMat(0xfafafa, { roughness: 0.25 })); dish.position.y = DISH_H / 2; dish.receiveShadow = true; dish.castShadow = true; g.add(dish);
@@ -172,8 +197,8 @@ function habitat(place) {
   return g;
 }
 // 날개 확대 카드
-function detailCard(spec) {
-  const g = new THREE.Group(), tex = wingTex(spec.id === 'cricket' ? 'brown' : 'fore');
+function detailCard(tex) {
+  const g = new THREE.Group();
   const card = new THREE.Mesh(new THREE.CircleGeometry(0.7, 40), new THREE.MeshBasicMaterial({ map: tex })); g.add(card);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.035, 10, 64), glossMat(0x2b2b2b)); g.add(ring);
   const t = label('앞날개 확대', { size: 0.26 }); t.position.set(0, 1.05, 0); g.add(t);
@@ -185,23 +210,41 @@ export const SPECIMENS = SPECS.map((s) => () => s);
 export function mountSpecimen(stage, make) {
   stage.clear();
   const spec = make(), ins = spec.build(), base = new THREE.Group(); stage.root.add(base);
-  let hab = null, placeId = spec.place;
-  const setPlace = (id) => { if (hab) { base.remove(hab); hab.traverse((o) => { o.geometry?.dispose?.(); }); } placeId = id; hab = habitat(id); base.add(hab); stage._needFit = true; };
-  setPlace(placeId);
+  let placeId = spec.place, hab = habitat(placeId);
+  base.add(hab);
+  const setPlace = (id) => {
+    if (id === placeId) return;
+    finish(); base.remove(hab); stage._disposeObjects?.([hab]);
+    placeId = id; hab = habitat(id); base.add(hab); stage._needFit = true;
+  };
   ins.position.y = TOP; base.add(ins);
   const cmPerUnit = spec.cm / ins.userData.L;
   const rl = ruler(cmPerUnit, Math.ceil(spec.cm * 1.5)); rl.position.set(0, TOP + 0.02, ins.userData.L * 0.22 + 0.25); rl.visible = false; base.add(rl);
-  const det = detailCard(spec); det.visible = false; base.add(det);
+  const det = detailCard(ins.userData.foreTex); det.visible = false; base.add(det);
   const U = ins.userData;
+  const shadow = contactShadow(U.L * 1.14, U.L * 0.42, -U.L * 0.15); ins.add(shadow);
   const actions = {
-    wing: { name: '🪽 날개 펼쳐 보기', dur: 3.6, note: spec.notes.wing, step: (t) => { const o = t < 0.3 ? ease.io(t / 0.3) : t > 0.72 ? 1 - ease.io((t - 0.72) / 0.28) : 1; U.wings.fore.forEach((p, i) => { p.rotation.y = (i ? -1 : 1) * 0.95 * o; }); U.wings.hind.forEach(({ piv, mesh }, i) => { mesh.visible = o > 0.02; piv.rotation.y = (i ? -1 : 1) * 0.75 * o; mesh.scale.set(o, (i ? -1 : 1) * o, 1); }); if (spec.id === 'cricket') U.wings.fore[0].position.x = -U.L * 0.02 + Math.sin(t * 60) * 0.02 * (1 - o); } },
-    jump: { name: '🦵 뒷다리 펴 보기', dur: 3.2, note: spec.notes.jump, step: (t) => { const o = t < 0.3 ? ease.out(t / 0.3) : t > 0.7 ? 1 - ease.io((t - 0.7) / 0.3) : 1; U.legs.hind.forEach((l) => l.pose(o)); U.body.rotation.z = 0.22 * o; U.body.position.x = -U.L * 0.05 * o; } },
-    flip: { name: '🔄 뒤집어 보기', dur: 4, note: spec.notes.flip, step: (t) => { const o = t < 0.25 ? ease.io(t / 0.25) : t > 0.75 ? 1 - ease.io((t - 0.75) / 0.25) : 1; U.body.rotation.x = Math.PI * o; U.body.position.y = (U.topY + U.L * 0.06) * Math.sin(Math.PI * o) + U.topY * o * 0.5; } },
+    wing: { name: '🪽 날개 펼쳐 보기', dur: 3.6, note: spec.notes.wing, step: (t) => {
+      const o = t < 0.3 ? ease.io(t / 0.3) : t > 0.72 ? 1 - ease.io((t - 0.72) / 0.28) : 1;
+      U.wings.fore.forEach((p, i) => {
+        p.rotation.y = (i ? 1 : -1) * 0.97 * o;
+        p.rotation.z = Math.PI - 0.46 * o;
+      });
+      U.wings.hind.forEach(({ piv, mesh }, i) => {
+        const side = i ? 1 : -1;
+        mesh.visible = o > 0.02;
+        piv.rotation.set(Math.PI / 2 + side * 0.39 * o, side * 0.12 * o, Math.PI - 0.38 * o, 'YZX');
+        mesh.scale.set(1, side * o, 1);
+      });
+      if (spec.id === 'cricket') U.wings.fore[0].position.x = Math.sin(t * 60) * 0.02 * (1 - o) * Math.sin(Math.PI * t);
+    } },
+    jump: { name: '🦵 뒷다리 펴 보기', dur: 3.2, note: spec.notes.jump, step: (t) => { const o = t < 0.3 ? ease.out(t / 0.3) : t > 0.7 ? 1 - ease.io((t - 0.7) / 0.3) : 1; U.legs.hind.forEach((l) => l.pose(o)); U.body.rotation.z = 0.025 * o; U.body.position.x = U.L * 0.05 * o; U.body.position.y = U.L * 0.022 * o; shadow.position.x = U.L * (-0.15 + 0.05 * o); } },
+    flip: { name: '🔄 뒤집어 보기', dur: 4, note: spec.notes.flip, step: (t) => { const o = t < 0.25 ? ease.io(t / 0.25) : t > 0.75 ? 1 - ease.io((t - 0.75) / 0.25) : 1; U.body.rotation.x = Math.PI * o; U.body.position.y = U.L * (spec.id === 'cricket' ? 0.61 : 0.24) * Math.sin(Math.PI * o) + U.L * (spec.id === 'cricket' ? 0.39 : 0.32) * o; } },
     sound: { name: '🔊 소리 듣기', dur: 3.6, note: spec.notes.sound, start: () => insectSound.play(spec.id, 3.5), end: () => insectSound.stop(), step: (t) => {
       const on = t < 0.97, w = Math.sin(t * Math.PI * 60) * (on ? 1 : 0);   // 소리와 함께 비비는 움직임
-      if (spec.id === 'cricket') { U.wings.fore.forEach((p, i) => { p.rotation.y = (i ? -1 : 1) * (0.18 + 0.1 * w); p.position.x = -U.L * 0.02 + 0.03 * w * (i ? -1 : 1); }); }
-      else if (spec.id === 'stripe') { U.legs.hind.forEach((l) => l.pose(0.12 + 0.1 * w)); }
-      else { U.wings.fore.forEach((p, i) => { p.rotation.y = (i ? -1 : 1) * 0.5 * Math.abs(w) * (t > 0.08 && t < 0.9 ? 1 : 0); }); U.wings.hind.forEach(({ piv, mesh }, i) => { const o = Math.abs(w) * (t > 0.08 && t < 0.9 ? 1 : 0); mesh.visible = o > 0.05; piv.rotation.y = (i ? -1 : 1) * 0.6 * o; mesh.scale.set(o, (i ? -1 : 1) * o, 1); }); }
+      if (spec.id === 'cricket') { U.wings.fore.forEach((p, i) => { p.rotation.y = (i ? 1 : -1) * (0.18 + 0.1 * w) * Math.sin(Math.PI * t); p.position.x = 0.03 * w * (i ? -1 : 1); }); }
+      else if (spec.id === 'stripe') { U.legs.hind.forEach((l) => l.pose((0.12 + 0.1 * w) * Math.sin(Math.PI * t))); }
+      else { U.wings.fore.forEach((p, i) => { p.rotation.y = (i ? 1 : -1) * 0.5 * Math.abs(w) * (t > 0.08 && t < 0.9 ? 1 : 0); }); U.wings.hind.forEach(({ piv, mesh }, i) => { const o = Math.abs(w) * (t > 0.08 && t < 0.9 ? 1 : 0); mesh.visible = o > 0.05; piv.rotation.y = (i ? 1 : -1) * 0.6 * o; mesh.scale.set(o, (i ? -1 : 1) * o, 1); }); }
     } },
     wind: { name: '🍃 바람 보기', dur: 4, env: true, note: '풀잎이 얼마나 흔들리는지 보세요. 두 장소에서 같은 방법으로 봐야 비교가 돼요.', step: (t) => { const h = hab.userData, amp = (h.P.shade ? 0.05 : 0.09) * Math.sin(Math.PI * t); h.sway.forEach((b, i) => { h.d.position.set(b.x, 0, b.z); h.d.rotation.set(b.lean + amp * Math.sin(t * 18 + b.ph), b.ry, 0); h.d.scale.set(1, b.h, 1); h.d.updateMatrix(); h.grass.setMatrixAt(i, h.d.matrix); }); h.grass.instanceMatrix.needsUpdate = true; } },
     soil: { name: '✋ 흙 쥐어 보기', dur: 5, env: true, note: '흙을 3초 쥐었다 폈을 때 손에 남은 흙을 보세요. 많이 남으면 물기가 많은 거예요.', step: (t) => { const h = hab.userData; h.hand.visible = t > 0.15 && t < 0.98; h.hand.scale.setScalar(0.6 + 0.4 * ease.out(clamp01((t - 0.15) / 0.2))); } },

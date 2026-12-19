@@ -4,7 +4,7 @@
 // 무리(actor)마다 작은 2D 캔버스 하나에 그리는데, WebGL 렌더러는 하나만 두고 무리마다 돌려 가며 그린 뒤 옮겨 붙인다(WebGL 문맥을 여러 개 만들면 브라우저가 옛것을 끊는다).
 // 캔버스 원점(발 사이) = 아래에서 11.25% 높이 — report.css의 .pk-kid3d·.pk-npc canvas(bottom −13.5px)와 짝.
 import * as THREE from '../world-explorer/vendor/three.module.js';
-import { createExplorerCharacter, animateExplorer } from '../world-explorer/character.js';
+import { createExplorerCharacter } from '../world-explorer/character.js';
 import { makeCharacter } from '../number_magic/app/char3d/char3d.js';
 
 // ex = 월드 익스플로러 탐험가(키 약 2.6), nm = 수의 나라(키를 맞춰 준다)
@@ -45,65 +45,204 @@ export const NPC_LINES = {
 };
 
 const W = 132, H = 120;
+const TAU = 2 * Math.PI;
+const groups = [['yubin', 'yujun'], ...Object.values(NPC_CAST)];
 
-function member(id) {
+// 첫 8칸은 서기, 다음 8칸은 인사, 나머지는 방향별 걸음 한 주기. tools/park/cast.mjs와 공유.
+let offset = 0;
+export const poses = groups.map((ids, i) => {
+  const row = { ids, directions: i ? 8 : 16, steps: i ? 6 : 8, offset };
+  offset += 16 + row.directions * row.steps;
+  return row;
+});
+export const columns = 24, tileW = 99, tileH = 90;
+
+function member(id, index) {
   const d = CAST[id];
   if (d.ex) {
-    const c = createExplorerCharacter(THREE, d.ex); c.scale.setScalar(0.92); let want = 0;
-    return { obj: c, setFace(a) { want = a; }, wave() {},
-      tick(dt, walking, reduced) { let x = want - c.rotation.y; while (x > Math.PI) x -= 2 * Math.PI; while (x < -Math.PI) x += 2 * Math.PI; c.rotation.y += x * Math.min(1, dt * 9); animateExplorer(c, reduced ? 0 : dt, walking ? 2.4 : 0); } };
+    const obj = createExplorerCharacter(THREE, d.ex);
+    obj.position.y = -0.08;  // 신발 밑창을 지면에 맞춘다.
+    const p = obj.userData.parts;
+    let phase = index * 2.3, amount = 0, waveT = 2;
+    return { obj, wave() { waveT = 0; }, turn(a) { obj.rotation.y = a; },
+      tick(dt, walking, rate) {
+        amount += ((walking ? 1 : 0) - amount) * (1 - Math.exp(-12 * dt));
+        phase += dt * TAU * rate;
+        waveT += dt;
+        const swing = Math.sin(phase) * amount;
+        const lift = Math.cos(phase);
+        const greeting = Math.max(0, Math.min(1, waveT * 4, (1.6 - waveT) * 3));
+        p.leftLeg.rotation.x = -0.52 * swing;
+        p.rightLeg.rotation.x = 0.52 * swing;
+        p.leftLeg.position.y = -0.16 + Math.max(0, lift) * 0.1 * amount;
+        p.rightLeg.position.y = -0.16 + Math.max(0, -lift) * 0.1 * amount;
+        p.leftArm.rotation.x = 0.44 * swing;
+        p.rightArm.rotation.x = -0.44 * swing;
+        const arm = index ? p.leftArm : p.rightArm;
+        arm.rotation.x *= 1 - greeting;
+        arm.rotation.z = (index ? -1 : 1) * greeting * (2.2 + 0.32 * Math.sin(waveT * 12));
+        p.model.position.y = (lift * lift * 0.09 - 0.055) * amount;
+        p.torso.rotation.y = -0.12 * swing;
+        p.torso.rotation.x = 0.05 * amount;
+        p.torso.position.y = 1.72 + Math.sin(phase) * 0.018 * (1 - amount);
+        p.head.rotation.y = Math.sin(phase) * (0.09 - 0.06 * amount);
+        p.head.rotation.x = -0.09 + 0.025 * lift;
+        p.backpack.rotation.x = lift * 0.04 * amount;
+        p.scarfTail.rotation.x = 0.15 + 0.12 * swing;
+      } };
   }
-  const c = makeCharacter(THREE, { ...d.nm, blob: false, shadows: false }); let t = Math.random() * 10, was = null;
-  return { obj: c.object, setFace(a) { c.face(a); }, wave() { c.wave(); },
-    tick(dt, walking, reduced) { if (was !== walking) { c.setWalking(walking, 1); was = walking; } t += dt; c.update(reduced ? 0 : dt, t); } };
+  const c = makeCharacter(THREE, { ...d.nm, blob: false, shadows: false });
+  let t = 0;
+  return { obj: c.object, turn: c.faceNow, wave: c.wave,
+    tick(dt, walking, rate) {
+      c.setWalking(walking, TAU * rate / (d.nm.kind === 'buddy' ? 8.5 : 6.4));
+      t += dt;
+      c.update(dt, t);
+    } };
+}
+
+// 바닥에 닿은 자리에서 가장 짙고 햇빛 반대편으로 퍼지는 그림자.
+function contactShadow() {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  const c = cv.getContext('2d');
+  const g = c.createRadialGradient(28, 32, 1, 32, 32, 32);
+  g.addColorStop(0, 'rgba(20,30,19,.55)');
+  g.addColorStop(0.44, 'rgba(29,38,24,.29)');
+  g.addColorStop(1, 'rgba(37,42,27,0)');
+  c.fillStyle = g; c.fillRect(0, 0, 64, 64);
+  return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false });
+}
+
+export function createStage(canvas, gl) {
+  const renderer = new THREE.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true });
+  const cam = new THREE.OrthographicCamera(-2.2, 2.2, 3.55, -0.45, 0.1, 50);
+  const el = THREE.MathUtils.degToRad(38);
+  cam.position.set(0, Math.sin(el) * 20, Math.cos(el) * 20); cam.lookAt(0, 0, 0);
+  const shadow = contactShadow();
+  const plane = new THREE.PlaneGeometry(1, 1);
+  function add(ids, rest = ids.length > 1 ? [0.45, -0.45] : [0]) {
+    const scene = new THREE.Scene();
+    scene.add(new THREE.HemisphereLight(0xfffbef, 0x859469, 1.65));
+    const sun = new THREE.DirectionalLight(0xfff4de, 2.3); sun.position.set(-4, 7, 3); scene.add(sun);
+    const members = ids.map((id, i) => {
+      const m = member(id, i), x = ids.length > 1 ? (i ? 0.95 : -0.95) : 0;
+      m.obj.position.x = x;
+      const blob = new THREE.Mesh(plane, shadow);
+      blob.rotation.x = -Math.PI / 2; blob.position.set(x + 0.1, 0.01, -0.06);
+      const r = CAST[id].nm?.kind === 'buddy' ? 0.72 : 1;
+      blob.scale.set(1.85 * r, 1.55 * r, 1);
+      scene.add(blob, m.obj); return m;
+    });
+    let restAmount = 1;
+    return {
+      update(dt, angle, walking, rate) {
+        restAmount += ((walking ? 0 : 1) - restAmount) * (1 - Math.exp(-11 * dt));
+        members.forEach((m, i) => {
+          m.turn((angle ?? 0) + restAmount * (rest[i] ?? 0));
+          m.tick(dt, walking, rate);
+        });
+      },
+      wave() { members.forEach(m => m.wave()); },
+      render() { renderer.render(scene, cam); },
+    };
+  }
+  return { add, dispose() { shadow.map.dispose(); shadow.dispose(); plane.dispose(); renderer.dispose(); } };
+}
+
+// 가속이 없는 기기에서는 같은 모형의 렌더링을 미리 묶은 한 장을 쓴다.
+function poseAt(a) {
+  const { offset, directions, steps } = a.poses;
+  if (a.greeting < 1.6) return offset + 8 + Math.floor(a.greeting * 5);
+  if (!a.walking && Math.abs(a.angle) < 0.2) return offset + Math.floor(a.phase * 8);
+  const dir = (Math.round(a.angle / TAU * directions) + directions) % directions;
+  return offset + 16 + dir * steps + (a.walking ? Math.floor(a.phase * steps) : 0);
 }
 
 export function createCast({ reduced = false } = {}) {
-  const dpr = Math.min(2.5, devicePixelRatio || 1);
-  const R = new THREE.WebGLRenderer({ canvas: document.createElement('canvas'), alpha: true, antialias: true });
-  R.setPixelRatio(dpr); R.setSize(W, H, false); R.outputColorSpace = THREE.SRGBColorSpace;
-  // 지도 카메라처럼 약 40° 내려다본다. 가로 ±2.2, 세로 4.0(아래 0.45 · 위 3.55)
-  const cam = new THREE.OrthographicCamera(-2.2, 2.2, 3.55, -0.45, 0.1, 50);
-  const el = THREE.MathUtils.degToRad(38); cam.position.set(0, Math.sin(el) * 20, Math.cos(el) * 20); cam.lookAt(0, 0, 0);
-  const actors = new Set(); let raf = 0, last = performance.now(), paused = false, n = 0;
-  // 화면 밖 사람은 그리지 않고(setHidden), 서 있는 사람은 두 프레임에 한 번만 그린다 — 사람 13명을 매 프레임 따로 그리느라 지도가 버벅였다.
-  // 건너뛴 시간은 모아 두었다가 다음에 그릴 때 한꺼번에 넘겨, 서 있는 몸짓 빠르기는 그대로다.
-  const frame = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; n++;
-    if (!paused) for (const a of actors) {
+  const cv = document.createElement('canvas');
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const gl = navigator.hardwareConcurrency <= 4 ? null :
+    cv.getContext('webgl2', { alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
+  const info = gl?.getExtension('WEBGL_debug_renderer_info');
+  const software = info && /SwiftShader|llvmpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+  const stage = gl && !software ? createStage(cv, gl) : null;
+  const actors = new Set();
+  const atlas = new Image();
+  if (!stage) {
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    // 연결이 끊겨 동작 파일을 받지 못해도 현재 위치와 말을 걸 수 있는 자리는 남긴다.
+    atlas.onerror = () => {
+      for (const { ctx, poses: { ids } } of actors) ids.forEach((id, i) => {
+        const x = tileW / 2 + (ids.length > 1 ? (i ? 21 : -21) : 0);
+        ctx.fillStyle = new THREE.Color(CAST[id].ex?.jacket ?? 0x275536).getStyle();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(x, tileH - 24, 11, 0, TAU); ctx.fill(); ctx.stroke();
+      });
+    };
+    atlas.src = new URL('./assets/park/cast.webp', import.meta.url).href;
+  }
+  let raf = 0, last = performance.now(), paused = false;
+  function draw(a, dt) {
+    const { ctx, rig } = a;
+    const target = a.walking ? a.target : 0;
+    const diff = target - a.angle;
+    const yaw = a.angle + Math.atan2(Math.sin(diff), Math.cos(diff)) * (1 - Math.exp(-11 * dt));
+    a.angle = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+    a.greeting += dt;
+    const rate = a.walking ? (a.primary ? 1.6 : 0.95) : 0.45;
+    a.phase = (a.phase + dt * rate) % 1;
+    if (rig) {
+      rig.update(dt, a.angle, a.walking, rate);
+      rig.render();
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(cv, 0, 0);
+    } else {
+      const i = poseAt(a);
+      if (a.pose === i) return;
+      ctx.clearRect(0, 0, tileW, tileH);
+      ctx.drawImage(atlas, i % columns * tileW, Math.floor(i / columns) * tileH, tileW, tileH, 0, 0, tileW, tileH);
+      a.pose = i;
+    }
+    a.drawn = true;
+  }
+  // 서 있는 사람은 드물게, 걷거나 인사하는 사람은 자주 갱신한다. 위치 이동은 지도에서 따로 처리.
+  function frame(now) {
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
+    if (!paused && (stage || atlas.naturalWidth)) for (const a of actors) {
+      if (a.hidden || (reduced && a.drawn)) continue;
       a.acc += dt;
-      if (a.hidden || (!a.walking && (n + a.slot) % 2)) continue;
-      const step = Math.min(0.1, a.acc); a.acc = 0;
-      a.members.forEach((m) => m.tick(step, a.walking, reduced));
-      R.render(a.scene, cam); a.ctx.clearRect(0, 0, a.ctx.canvas.width, a.ctx.canvas.height); a.ctx.drawImage(R.domElement, 0, 0, a.ctx.canvas.width, a.ctx.canvas.height);
+      const moving = a.walking || a.greeting < 1.6 || Math.abs(a.angle) > 0.015;
+      const fps = moving ? (a.primary ? 60 : 24) : 10;
+      if (a.drawn && a.acc < 1 / fps - 0.001) continue;
+      // 가만히 있는 무리의 갱신 시각이 한 프레임에 몰리지 않게 분산한다.
+      const spread = a.drawn ? 0 : a.phase / fps;
+      draw(a, reduced ? 0 : a.acc);
+      a.acc = spread;
     }
     raf = requestAnimationFrame(frame);
-  };
+  }
   raf = requestAnimationFrame(frame);
   return {
-    // ids: 한 캔버스에 나란히 세울 사람들(둘이면 ±0.95). rest: 서 있을 때 몸 방향(라디안, 0 = 앞)
-    add(canvas, ids, rest = ids.length > 1 ? [0.45, -0.45] : [0]) {
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      const scene = new THREE.Scene();
-      scene.add(new THREE.HemisphereLight(0xfffbef, 0x6d7f55, 1.6));
-      const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-3, 8, 5); scene.add(sun);
-      const members = ids.map((id, i) => {
-        const m = member(id), x = ids.length > 1 ? (i ? 0.95 : -0.95) : 0; m.obj.position.x = x;
-        const blob = new THREE.Mesh(new THREE.CircleGeometry(CAST[id].nm?.kind === 'buddy' ? 0.42 : 0.62, 24), new THREE.MeshBasicMaterial({ color: 0x14200f, transparent: true, opacity: 0.28, depthWrite: false }));
-        blob.rotation.x = -Math.PI / 2; blob.position.set(x, 0.01, 0); scene.add(blob, m.obj); m.setFace(rest[i] ?? 0); return m;
-      });
-      const a = { scene, members, ctx: canvas.getContext('2d'), walking: false, hidden: false, acc: 0, slot: actors.size };
+    add(canvas, ids, rest) {
+      canvas.width = stage ? cv.width : tileW; canvas.height = stage ? cv.height : tileH;
+      const sheet = poses.find(p => p.ids[0] === ids[0]);
+      const a = { ctx: canvas.getContext('2d'), rig: stage?.add(ids, rest), poses: sheet,
+        primary: sheet === poses[0], walking: false, hidden: false, angle: 0, target: 0,
+        greeting: 2, phase: actors.size * 0.38 % 1, pose: -1, acc: 0, drawn: false };
       actors.add(a);
       return {
         setWalking(on) { a.walking = !!on; },
         setHidden(on) { a.hidden = !!on; },
-        // dx·dy = 그림 위 이동 방향(화면 아래 = 앞). 0, 0이면 서 있는 방향
-        face(dx = 0, dy = 0) { if (!dx && !dy) members.forEach((m, i) => m.setFace(rest[i] ?? 0)); else { const ang = Math.atan2(dx, dy); members.forEach((m) => m.setFace(ang)); } },
-        wave() { members.forEach((m) => m.wave()); },
-        dispose() { actors.delete(a); scene.traverse((o) => o.geometry?.dispose?.()); },
+        face(dx = 0, dy = 0) { a.target = Math.atan2(dx, dy); },
+        wave() { a.greeting = 0; a.rig?.wave(); },
+        dispose() { actors.delete(a); },
       };
     },
     pause(on) { paused = !!on; },
-    dispose() { cancelAnimationFrame(raf); actors.clear(); R.dispose(); },
+    dispose() {
+      cancelAnimationFrame(raf); actors.clear(); stage?.dispose();
+      if (stage) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    },
   };
 }

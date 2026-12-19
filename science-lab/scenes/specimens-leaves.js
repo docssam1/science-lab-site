@@ -31,7 +31,7 @@ function attach(stem, lf, y, a, p = 0.25, droop = 0.9, r = 0.05, bud = true) {
   const end = [r + p * Math.cos(0.3), p * Math.sin(0.3) + p * 0.08, 0];
   if (p > 0.02) piv.add(tube([[r * 0.6, 0, 0], [r + p * 0.5 * Math.cos(0.3), p * 0.5 * Math.sin(0.3) + p * 0.12, 0], end], 0.016, 0x5f7334, 8));
   if (bud) { const b = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.09, 8), mat(0x7f9a3c)); b.position.set(r * 0.9, 0.06, 0); b.rotation.z = -0.35; piv.add(b); }   // 겨드랑눈
-  const hold = new THREE.Group(); hold.position.set(...end); hold.rotation.set(0, 0, -Math.PI / 2 + droop); hold.add(lf); piv.add(hold);
+  const hold = new THREE.Group(); hold.position.set(...end); hold.rotation.set(0, -Math.PI / 2, -Math.PI / 2 + droop, 'ZYX'); hold.add(lf); piv.add(hold);
   lf.userData.hold = hold; lf.userData.rest = hold.rotation.clone(); return lf;
 }
 const pot = () => { const g = new THREE.Group(); const p = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.32, 0.5, 24), glossMat(0xfafafa, { roughness: 0.3 })); p.position.y = 0.25; p.castShadow = true; p.receiveShadow = true; g.add(p); const w = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.04, 24), new THREE.MeshPhysicalMaterial({ color: 0x9fc5d8, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.8 })); w.position.y = 0.49; g.add(w); g.traverse((o) => { o.userData.noFrame = true; }); return g; };
@@ -47,22 +47,22 @@ const nodeRing = (stem, y, n) => { const ring = new THREE.Mesh(new THREE.TorusGe
 // ── 표본 6종 ──
 const SPECS = [
   { id: 'alt-entire', no: '①', name: '감나무형 — 어긋나기 · 타원형 · 밋밋한 가장자리', hint: '잎이 한 마디에 한 장씩, 번갈아', cm: 24,
-    build() { const ys = Array.from({ length: 6 }, (_, i) => 0.35 + i * 0.48), s = makeStem(3, 0.05, STEM, ys), leaves = []; ys.forEach((y, i) => { leaves.push(attach(s, blade('entire', 0.72, 1.0, { gloss: 0.9, curl: 0.2, droop: 0.25 }), y, i * (Math.PI * 137.5 / 180), 0.22, 0.95)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
+    build() { const ys = Array.from({ length: 6 }, (_, i) => 0.35 + i * 0.48), s = makeStem(3, 0.05, STEM, ys), leaves = []; ys.forEach((y, i) => { leaves.push(attach(s, blade('entire', 0.72, 1.0, { gloss: 0.9, curl: 0.2, droop: 0.25 }), y, i * (Math.PI * 137.5 / 180), 0.22, 0.48 + i * 0.046)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
     think: ['한 마디에 잎이 몇 장 붙어 있나요? 위아래 잎은 같은 방향인가요?', '위에서 보면 잎이 서로 가리나요?', '잎 가장자리가 밋밋한 것과 톱니가 있는 것은 무엇이 다를까요?'] },
   { id: 'opp-serrate', no: '②', name: '쥐똥나무형 — 마주나기 · 톱니 가장자리', hint: '한 마디에 두 장이 마주, 위 마디는 십자로', cm: 20,
-    build() { const ys = Array.from({ length: 5 }, (_, i) => 0.4 + i * 0.52), s = makeStem(2.8, 0.045, STEM, ys), leaves = []; ys.forEach((y, i) => { const a = (i % 2) * Math.PI / 2; for (const k of [0, Math.PI]) leaves.push(attach(s, blade('serrate', 0.56, 0.8, { curl: 0.14, droop: 0.2 }), y, a + k, 0.12, 1.0, 0.04)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
+    build() { const ys = Array.from({ length: 5 }, (_, i) => 0.4 + i * 0.52), s = makeStem(2.8, 0.045, STEM, ys), leaves = []; ys.forEach((y, i) => { const a = (i % 2) * Math.PI / 2; for (const k of [0, Math.PI]) leaves.push(attach(s, blade('serrate', 0.56, 0.8, { curl: 0.14, droop: 0.2 }), y, a + k, 0.12, 0.46 + i * 0.05, 0.04)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
     think: ['한 마디에 잎이 몇 장인가요? 그 위 마디의 잎은 어느 방향인가요?', '가장자리 톱니는 끝으로 갈수록 어떻게 변하나요?', '아래 마디와 위 마디의 잎이 십자로 어긋나면 무엇이 좋을까요?'] },
   { id: 'whorl', no: '③', name: '갈퀴덩굴형 — 돌려나기 · 좁은 잎', hint: '한 마디에 여러 장이 빙 둘러', cm: 18,
-    build() { const ys = Array.from({ length: 5 }, (_, i) => 0.35 + i * 0.5), s = makeStem(2.6, 0.03, 0x5f7a33, ys), leaves = []; ys.forEach((y, i) => { const n = 6; for (let k = 0; k < n; k++) leaves.push(attach(s, blade('lance', 0.16, 0.62, { curl: 0.3, droop: 0.12, segs: [6, 12] }), y, (k / n) * Math.PI * 2 + i * 0.3, 0.03, 1.15, 0.03, false)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
+    build() { const ys = Array.from({ length: 5 }, (_, i) => 0.35 + i * 0.5), s = makeStem(2.6, 0.03, 0x5f7a33, ys), leaves = []; ys.forEach((y, i) => { const n = 6; for (let k = 0; k < n; k++) leaves.push(attach(s, blade('lance', 0.16, 0.62, { curl: 0.3, droop: 0.12, segs: [6, 12] }), y, (k / n) * Math.PI * 2 + i * 0.3, 0.03, 0.48 + i * 0.065, 0.03, false)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
     think: ['한 마디에 잎이 몇 장인가요? 모두 세어 보세요.', '잎이 좁고 길면 어떤 점이 좋을까요?', '줄기가 가는데 쓰러지지 않을까요? 줄기 단면은 어떤 모양일까요?'] },
   { id: 'rosette', no: '④', name: '민들레형 — 뭉쳐나기(땅 위 방사) · 깊게 갈라진 잎', hint: '줄기가 거의 없고 잎이 땅에서 사방으로', cm: 14,
-    build() { const s = makeStem(0.25, 0.08, 0x7a6a4a), leaves = []; const n = 11; for (let k = 0; k < n; k++) { const lf = blade('lobed', 0.56, 1.2 + (k % 3) * 0.15, { curl: 0.22, droop: 0.3, gloss: 0.25 }); leaves.push(attach(s, lf, 0.2, (k / n) * Math.PI * 2 + (k % 2) * 0.15, 0.02, 1.3 - (k % 2) * 0.15, 0.06, false)); } nodeRing(s, 0.2, 1); return { group: s, leaves }; },
+    build() { const s = makeStem(0.25, 0.08, 0x7a6a4a), leaves = []; const n = 11; for (let k = 0; k < n; k++) { const lf = blade('lobed', 0.56, 1.2 + (k % 3) * 0.15, { curl: 0.22, droop: 0.3, gloss: 0.25 }); leaves.push(attach(s, lf, 0.2, (k / n) * Math.PI * 2 + (k % 2) * 0.15, 0.02, 0.24 + (k % 3) * 0.12, 0.06, false)); } nodeRing(s, 0.2, 1); return { group: s, leaves }; },
     think: ['잎이 땅에 붙어 사방으로 펼쳐지면 어떤 점이 좋을까요(바람·밟힘·햇빛)?', '잎 가장자리가 깊게 갈라진 것을 보고 무엇이 궁금한가요?', '마디가 몇 개로 보이나요? 줄기는 어디 있나요?'] },
   { id: 'alt-palmate', no: '⑤', name: '플라타너스형 — 어긋나기 · 손바닥 모양 갈라진 잎', hint: '잎이 손바닥처럼 갈라짐, 번갈아 남', cm: 30,
-    build() { const ys = Array.from({ length: 4 }, (_, i) => 0.5 + i * 0.68), s = makeStem(3, 0.06, 0x7d6f45, ys), leaves = []; ys.forEach((y, i) => { leaves.push(attach(s, blade('palmate', 1.25, 1.25, { curl: 0.1, droop: 0.2, gloss: 0.4, segs: [14, 14] }), y, i * 2.4, 0.42, 0.8, 0.06)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
+    build() { const ys = Array.from({ length: 4 }, (_, i) => 0.5 + i * 0.68), s = makeStem(3, 0.06, 0x7d6f45, ys), leaves = []; ys.forEach((y, i) => { leaves.push(attach(s, blade('palmate', 1.25, 1.25, { curl: 0.1, droop: 0.2, gloss: 0.4, segs: [14, 14] }), y, i * 2.4, 0.42, 0.4 + 0.13 * i, 0.06)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
     think: ['갈라진 끝은 몇 개인가요? 잎맥은 어디서 갈라져 나오나요?', '큰 잎 한 장이 작은 잎 여러 장보다 좋은 점과 나쁜 점은?', '잎자루가 길면 바람이 불 때 어떻게 될까요?'] },
   { id: 'alt-compound', no: '⑥', name: '아까시형 — 어긋나기 · 겹잎(작은 잎이 깃 모양)', hint: '작은 잎 여러 장이 한 잎줄기에', cm: 28,
-    build() { const ys = Array.from({ length: 4 }, (_, i) => 0.5 + i * 0.62), s = makeStem(2.9, 0.045, 0x6a6040, ys), leaves = []; ys.forEach((y, i) => { leaves.push(attach(s, compoundLeaf(1.4, 5), y, i * 2.2, 0.15, 0.85, 0.045)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
+    build() { const ys = Array.from({ length: 4 }, (_, i) => 0.5 + i * 0.62), s = makeStem(2.9, 0.045, 0x6a6040, ys), leaves = []; ys.forEach((y, i) => { leaves.push(attach(s, compoundLeaf(1.4, 5), y, i * 2.2, 0.15, 0.44 + i * 0.098, 0.045)); nodeRing(s, y, i + 1); }); return { group: s, leaves }; },
     think: ['작은 잎이 한 장씩 떨어지나요, 잎줄기째 떨어지나요? 그걸 보면 잎 한 장이 어디까지인지 알 수 있어요.', '작은 잎 사이의 틈은 무엇에 좋을까요(바람·햇빛)?', '한 마디에 잎줄기가 몇 개 붙어 있나요?'] },
 ];
 export const VIEWS = { angle: { theta: 0.5, phi: 1.1, name: '비스듬히' }, top: { theta: 0.3, phi: 0.25, name: '위에서 본 모습' }, side: { theta: Math.PI / 2, phi: 1.5, name: '옆에서 본 모습' } };

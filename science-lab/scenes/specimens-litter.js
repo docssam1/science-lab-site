@@ -5,7 +5,7 @@
 // 환경 확인: 흙 단면(낙엽층 두께) · 흙의 물기(쥐었다 편 손) · 흙 온도(온도계) · 흙의 단단함(같은 힘으로 꼬챙이 꽂기). 값은 그림으로만 보이고 아이가 읽어 적는다 — 모형 값이다.
 // 모형은 코드로 만든 것이다. 이름은 「이름 확인」 전엔 번호로만.
 import { THREE, mat, glossMat, label, clamp01, ease } from './_kit.js';
-import { chitinTex, soilTex, rng, hex } from './_organic.js';
+import { canopyShadow, contactShadow, fallenLeaves, chitinTex, soilTex, rng, hex } from './_organic.js';
 import { ruler, handCard } from './specimens-insects.js';
 
 const DISH_R = 2.1, DISH_H = 0.12, TOP = DISH_H;
@@ -22,7 +22,7 @@ function orient(m, a, b) { _d.subVectors(b, a); const len = _d.length() || 0.001
 // 다리 하나: 붙은 자리 at에 축(pivot)을 두고, 그 안에서 무릎 k → 발 f. 걸을 때 축을 앞뒤로 흔든다.
 function legPivot(parent, color, r, at, k, f) { const p = new THREE.Group(); p.position.copy(at); parent.add(p); const u = rod(color, r, r * 0.8), l = rod(color, r * 0.8, r * 0.45); orient(u, V3(0, 0, 0), k); orient(l, k, f); p.add(u, l); return p; }
 const ell = (rx, ry, rz, material) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 14), material); m.scale.set(rx, ry, rz); m.castShadow = true; return m; };
-const skin = (key, base, spot, density, rings = 2) => new THREE.MeshPhysicalMaterial({ map: chitinTex(key, { base: hex(base), spot: hex(spot), light: hex(base), density, rings }), roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.35 });
+const skin = (key, base, spot, density, rings = 2) => new THREE.MeshPhysicalMaterial({ map: chitinTex(key, { base: hex(base), spot: hex(spot), light: hex(base), density, rings }), roughness: 0.61, clearcoat: 0.18, clearcoatRoughness: 0.45 });
 const antenna = (parent, color, r, pts) => { for (let i = 1; i < pts.length; i++) { const m = rod(color, r * (1 - i * 0.12), r * (1 - (i + 1) * 0.12)); orient(m, pts[i - 1], pts[i]); parent.add(m); } };
 // 몸마디가 줄지은 동물(노래기·지네·지렁이): 마디 그룹을 길(path) 위에 늘어놓고, 머리 쪽(s가 작은 쪽)을 +x로 돌린다
 function chain(body, N, sp, make, path) {
@@ -40,16 +40,16 @@ function buildWoodlouse() {
   const head = ell(0.16, 0.12, 0.33, skin('wl-head', 0x5d5a55, 0x2c2a27, 0.2)); head.position.set(0.98, y, 0); body.add(head);
   for (const s of [-1, 1]) { const e = ell(0.045, 0.045, 0.045, mat(0x141414)); e.position.set(1.02, y + 0.07, 0.25 * s); body.add(e); antenna(body, 0x77726a, 0.032, [V3(1.08, y, 0.14 * s), V3(1.45, y + 0.1, 0.42 * s), V3(1.78, y + 0.06, 0.66 * s), V3(2.0, y - 0.02, 0.84 * s)]); }
   for (let i = 0; i < 7; i++) {
-    const x = 0.74 - i * 0.24, hw = 0.6 * (0.84 + 0.16 * Math.sin(Math.PI * (i + 1) / 8)), m = keep(skin('wl-' + i, 0x6e6b66, 0x34322e, 0.35));
+    const x = 0.74 - i * 0.24, hw = 0.58 * (0.57 + 0.43 * Math.sin(Math.PI * (i + 1) / 8)), m = keep(skin('wl-' + i, 0x6e6b66, 0x34322e, 0.35));
     const rim = ell(0.17, 0.07, hw + 0.04, mat(0xb5aea2, { roughness: 0.8 })); rim.position.set(x, y - 0.04, 0); body.add(rim);
     const p = ell(0.17, 0.1, hw, m); p.position.set(x, y, 0); body.add(p); segMats.push(m);
-    for (const s of [-1, 1]) legs.push(legPivot(body, 0x9a948c, 0.028, V3(x, 0.07, hw * 0.55 * s), V3(0.03, 0.06, 0.18 * s), V3(i < 3 ? 0.1 : -0.06, -0.07, 0.34 * s)));
+    for (const s of [-1, 1]) legs.push(legPivot(body, 0x9a948c, 0.028, V3(x, 0.07, hw * 0.55 * s), V3((3 - i) * 0.05, 0.055, 0.32 * s), V3((3 - i) * 0.09, -0.07, 0.47 * s)));
   }
   for (let i = 0; i < 5; i++) { const x = -0.84 - i * 0.09, hw = 0.46 - i * 0.06, m = keep(skin('wlp-' + i, 0x67645f, 0x34322e, 0.25)); const p = ell(0.08, 0.09, hw, m); p.position.set(x, y - 0.01, 0); body.add(p); segMats.push(m); }
   const tel = ell(0.09, 0.05, 0.12, mat(0x5a5752)); tel.position.set(-1.3, y - 0.03, 0); body.add(tel);
   for (const s of [-1, 1]) { const u = rod(0x8a847b, 0.035, 0.02); orient(u, V3(-1.26, y - 0.04, 0.1 * s), V3(-1.5, y - 0.06, 0.17 * s)); body.add(u); }
   g.userData = { L: 2.2, body, segMats, legs, topY: y + 0.15,
-    poke: (t) => { const o = ease.out(clamp01(t / 0.7)); body.position.x = 0.55 * o; legs.forEach((p, i) => { p.rotation.y = 0.45 * Math.sin(t * 40 + i * 1.3) * (t < 0.75 ? 1 : 0); }); if (t >= 1) { body.position.x = 0; legs.forEach((p) => { p.rotation.y = 0; }); } } };
+    poke: (t) => { const o = t < 0.7 ? ease.out(t / 0.7) : ease.io((1 - t) / 0.3); body.position.x = 0.55 * o; legs.forEach((p, i) => { p.rotation.y = 0.45 * Math.sin(t * 40 + i * 1.3) * (t < 0.75 ? 1 : 0); }); if (t >= 1) { body.position.x = 0; legs.forEach((p) => { p.rotation.y = 0; }); } } };
   return g;
 }
 // ② 노래기 — 둥근 마디 34개(마디마다 다리 2쌍), 건드리면 몸을 돌돌 만다(머리가 안쪽)
@@ -88,7 +88,7 @@ function buildCentipede() {
     return sg;
   }, path);
   g.userData = { L: N * sp, body, segMats, legs, topY: y + 0.1,
-    poke: (t) => { const e = t < 0.85 ? 1 : 0, o = ease.out(clamp01(t / 0.8)); layout(0, t, e); body.position.x = 0.7 * o; legs.forEach((p, i) => { p.rotation.y = 0.5 * Math.sin(t * 50 - i * 0.6) * e; }); if (t >= 1) { body.position.x = 0; layout(); legs.forEach((p) => { p.rotation.y = 0; }); } } };
+    poke: (t) => { const e = Math.sin(Math.PI * t), o = t < 0.7 ? ease.out(t / 0.7) : ease.io((1 - t) / 0.3); layout(0, t, e); body.position.x = 0.7 * o; legs.forEach((p, i) => { p.rotation.y = 0.5 * Math.sin(t * 50 - i * 0.6) * e; }); if (t >= 1) { body.position.x = 0; layout(); legs.forEach((p) => { p.rotation.y = 0; }); } } };
   return g;
 }
 // ④ 지렁이 — 마디 구슬 70개를 겹쳐 고리 무늬, 머리 쪽 1/4쯤에 두꺼운 띠(환대). 건드리면 몸을 늘였다 줄였다 꿈틀
@@ -182,17 +182,16 @@ function quadrat(P) {
 function habitat(place) {
   const P = PLACES[place], g = new THREE.Group(), R = rng(place === 'A' ? 3 : 4), d = new THREE.Object3D(), col = new THREE.Color();
   const st = soilTex('litter-soil:' + place, hex(P.soil), place === 'A' ? 2 : 6); st.repeat.set(5, 5);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(5.2, 48), new THREE.MeshStandardMaterial({ map: st, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; g.add(ground);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(5.2, 48), new THREE.MeshStandardMaterial({ map: st, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = 0.002; ground.receiveShadow = true; g.add(ground);
   const away = (rMin = 2.35) => { let x, z; do { const a = R() * Math.PI * 2, r = rMin + Math.sqrt(R()) * (5 - rMin); x = Math.cos(a) * r; z = Math.sin(a) * r; } while (Math.hypot(x, z) < DISH_R + 0.25); return [x, z]; };
   if (P.litter) {
     // 낙엽층: 참나무 잎 모양(물결 테두리) 판을 여러 겹 — 위로 갈수록 덜 썩은 밝은 잎
-    const sh = new THREE.Shape(); for (let i = 0; i <= 24; i++) { const t = i / 24, a = t * Math.PI * 2, r = 0.22 + 0.04 * Math.sin(a * 5); const x = Math.cos(a) * r * 0.55, y = Math.sin(a) * r; i ? sh.lineTo(x, y) : sh.moveTo(x, y); }
-    const N = 620, lv = new THREE.InstancedMesh(new THREE.ShapeGeometry(sh), mat(0xffffff, { side: THREE.DoubleSide, roughness: 0.95 }), N);
-    for (let i = 0; i < N; i++) { const [x, z] = away(2.3), h = 0.01 + (i / N) * 0.12; d.position.set(x, h, z); d.rotation.set(-Math.PI / 2 + (R() - 0.5) * 0.5, (R() - 0.5) * 0.4, R() * Math.PI * 2); d.scale.setScalar(0.8 + R() * 0.7); d.updateMatrix(); lv.setMatrixAt(i, d.matrix); lv.setColorAt(i, col.setHSL(0.06 + R() * 0.06, 0.45 + R() * 0.25, 0.18 + (i / N) * 0.22 + R() * 0.08)); }
-    lv.receiveShadow = true; lv.castShadow = true; g.add(lv);
+    const N = 620, lv = fallenLeaves(N);
+    for (let i = 0; i < N; i++) { const [x, z] = away(2.3), h = 0.01 + (i / N) * 0.12; d.position.set(x, h, z); d.rotation.set(-Math.PI / 2 + (R() - 0.5) * 0.5, (R() - 0.5) * 0.4, R() * Math.PI * 2); d.scale.setScalar(0.8 + R() * 0.7); d.updateMatrix(); lv.setMatrixAt(i, d.matrix); lv.setColorAt(i, col.setHSL(0.06 + R() * 0.06, 0.45 + R() * 0.25, 0.19 + (i / N) * 0.29 + R() * 0.12)); }
+    g.add(lv);
     const acorn = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 10, 8), glossMat(0x8a5a2a), 14); for (let i = 0; i < 14; i++) { const [x, z] = away(); d.position.set(x, 0.14, z); d.rotation.set(0, 0, 0); d.scale.set(1, 1.3, 1); d.updateMatrix(); acorn.setMatrixAt(i, d.matrix); } g.add(acorn);
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 6, 12), mat(0x4a3628)); trunk.position.set(3.9, 3, -3.2); trunk.castShadow = true; g.add(trunk);
-    const canopy = new THREE.Mesh(new THREE.CircleGeometry(4.8, 32), mat(0x2f4a2a, { side: THREE.DoubleSide })); canopy.material.colorWrite = false; canopy.material.depthWrite = false; canopy.rotation.x = -Math.PI / 2; canopy.position.set(0.8, 5.8, -0.6); canopy.castShadow = true; g.add(canopy);
+    g.add(canopyShadow());
   } else {
     // 맨땅: 다져진 흙, 발자국, 작은 돌, 가장자리에만 풀 몇 포기
     const fp = new THREE.InstancedMesh(new THREE.CircleGeometry(0.2, 16), mat(0x7a5e40, { roughness: 1 }), 16); for (let i = 0; i < 16; i++) { const a = i * 0.4 - 3, x = -4 + i * 0.5, z = 3.4 + Math.sin(a) * 0.4 + (i % 2 ? 0.3 : -0.3); d.position.set(x, 0.006, z); d.rotation.set(-Math.PI / 2, 0, 0.3); d.scale.set(0.7, 1.4, 1); d.updateMatrix(); fp.setMatrixAt(i, d.matrix); } g.add(fp);
@@ -214,14 +213,21 @@ function habitat(place) {
 export function mountSpecimen(stage, make) {
   stage.clear();
   const spec = make(), ani = spec.build(), base = new THREE.Group(); stage.root.add(base);
-  let hab = null, placeId = spec.place;
-  const setPlace = (id) => { if (hab) { base.remove(hab); hab.traverse((o) => { o.geometry?.dispose?.(); }); } placeId = id; hab = habitat(id); base.add(hab); stage._needFit = true; };
-  setPlace(placeId);
+  let placeId = spec.place, hab = habitat(placeId);
+  base.add(hab);
+  const setPlace = (id) => {
+    finish();
+    if (id === placeId) return;
+    base.remove(hab); stage._disposeObjects?.([hab]);
+    placeId = id; hab = habitat(id); base.add(hab); stage._needFit = true;
+  };
   ani.position.y = TOP; base.add(ani);
+  const shadow = spec.id === 'woodlouse' ? contactShadow(3.1, 1.7, -0.1) : null;
+  if (shadow) ani.add(shadow);
   const U = ani.userData, rl = ruler(spec.cm / U.L, Math.ceil(spec.cm * 1.3)); rl.position.set(0, TOP + 0.02, 0.95); rl.visible = false; base.add(rl);
   const show = (key) => (t) => { const h = hab.userData; for (const k of ['hand', 'profile', 'thermo', 'stick']) { h[k].visible = k === key && t > 0.08 && t < 0.98; if (h[k].visible) h[k].quaternion.copy(stage.camera.quaternion); } };
   const actions = {
-    poke: { name: '👆 살짝 건드려 보기', dur: 3.6, note: spec.notes.poke, step: (t) => U.poke(t) },
+    poke: { name: '👆 살짝 건드려 보기', dur: 3.6, note: spec.notes.poke, step: (t) => { U.poke(t); if (shadow) shadow.position.x = U.body.position.x - 0.1; } },
     flip: { name: '🔄 뒤집어 보기', dur: 4, note: spec.notes.flip, step: (t) => { const o = t < 0.25 ? ease.io(t / 0.25) : t > 0.75 ? 1 - ease.io((t - 0.75) / 0.25) : 1; U.body.rotation.x = Math.PI * o; U.body.position.y = U.topY * 1.4 * Math.sin(Math.PI * o) + U.topY * o; } },
     find: { name: '🔎 낙엽 걷고 찾기(30 cm 틀)', dur: 7, env: true, note: '같은 넓이(30 cm × 30 cm) 틀 안의 낙엽을 걷고 찾은 동물을 종류별로 세어 표에 적어요. 두 장소에서 같은 방법으로 세야 비교가 돼요.', step: (t) => { const on = t > 0.05 && t < 0.99, h = hab.userData; if (on === h.quad.visible) return; h.quad.visible = on; ani.visible = !on; h.tag.visible = !on; h.dish.forEach((m) => { m.visible = !on; });
       // 세는 동안은 틀 전체가 보이게 위에서 내려다본다(틀은 맞춤 계산에서 빠지는 물체라 frame으로 넓이를 준다)
