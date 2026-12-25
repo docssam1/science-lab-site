@@ -11,7 +11,7 @@ export function createRig() {
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.04;
   const env = studio(renderer);
 
-  return function shoot({ build, elev = 0.42, turn = 0, px = 220, view = [9, 7], look = [0, 1, 0], ground = 0.26 }) {
+  return function shoot({ build, elev = 0.42, turn = 0, px = 220, view = [9, 7], look = [0, 1, 0], ground = 0.26, bleed = false }) {
     const scene = new THREE.Scene(); scene.environment = env; scene.environmentIntensity = 0.62;
     scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b6, 0.62));
     const key = new THREE.DirectionalLight(0xfff6ea, 1.75); key.position.set(-3.2, 10, 5.2); key.castShadow = true;
@@ -37,7 +37,7 @@ export function createRig() {
     const g2 = c2.getContext('2d', { willReadFrequently: true }); g2.drawImage(canvas, 0, 0);
     const d = g2.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = 0, y1 = 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 5) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    const cut = x0 <= 0 || y0 <= 0 || x1 >= W - 1 || y1 >= H - 1;
+    const cut = !bleed && (x0 <= 0 || y0 <= 0 || x1 >= W - 1 || y1 >= H - 1);
     const cw = x1 - x0 + 1, ch = y1 - y0 + 1, out = document.createElement('canvas'); out.width = cw; out.height = ch;
     out.getContext('2d').drawImage(c2, x0, y0, cw, ch, 0, 0, cw, ch);
     const pts = {};

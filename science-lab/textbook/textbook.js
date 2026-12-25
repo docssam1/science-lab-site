@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const mode = ['student', 'teacher', 'answers'].includes(params.get('mode')) ? params.get('mode') : 'student';
-const V = '2';
+const V = '5';
 const teacher = mode === 'teacher';
 const $root = document.getElementById('tb');
 
@@ -30,6 +30,7 @@ function fmt(s) {
     })
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(옳지 않은|알맞지 않은)(?= 것)/g, '<u>$1</u>')
+    .replace(/\( ([㉠-㉤]) \)([가-힣]*)/g, '<span class="nb">( $1 )$2</span>')
     .replace(/([㉠-㉤])([가-힣,]+)/g, '<span class="nb">$1$2</span>')
     .replace(/==(.+?)==/g, '<mark>$1</mark>')
     .replace(/\n/g, '<br>');
@@ -264,6 +265,8 @@ function fitPages() {
     if (cols) {
       const cells = [...cols.children];
       for (let z = 1.12; z >= 0.86; z -= 0.02) { cols.style.setProperty('--z', z.toFixed(2)); if (cells.every(c => c.scrollHeight <= c.clientHeight + 1)) break; }
+      // 칸에 자리가 남으면 그림을 칸 폭까지 키운다.
+      cells.forEach(c => { for (const f of c.querySelectorAll('.tb-fig')) { const w = f.style.getPropertyValue('--w'); if (!w) continue; for (const t of ['100%', '94%', '88%']) { if (parseFloat(t) <= parseFloat(w)) break; f.style.setProperty('--w', t); if (c.scrollHeight <= c.clientHeight + 1) break; f.style.setProperty('--w', w); } } });
       cells.forEach(c => { if (c.scrollHeight > c.clientHeight + 1) c.dataset.over = '1'; });
       return;
     }

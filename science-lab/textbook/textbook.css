@@ -272,9 +272,10 @@ body[data-mode="teacher"] .tb-blank b { color: var(--red); font-family: var(--ha
 .tb-ablock:not(:first-child) .tb-al { margin-top: 3mm; }
 .tb-al b { color: var(--key); font-size: 15pt; }
 .tb-ah { margin: 1mm 0 1.6mm; font-size: 9.4pt; font-weight: 700; color: #fff; background: var(--sec); display: inline-block; padding: .2mm 3mm; border-radius: 3mm; }
-.tb-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1mm 2mm; border: .3mm solid var(--soft); border-radius: 2mm; padding: 2mm 2.6mm; margin-bottom: 2.4mm; font-weight: 700; }
+.tb-quick { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1mm 2mm; border: .3mm solid var(--soft); border-radius: 2mm; padding: 2mm 2.6mm; margin-bottom: 2.4mm; font-weight: 700; }
 .tb-quick span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tb-quick span:has(i) { }
+.tb-quick span { font-family: var(--serif); } .tb-quick i { font-family: var(--sans); }
+.tb-oneline .tb-model { font-family: var(--hand); }
 .tb-quick i, .tb-a > i { font-style: normal; font-weight: 700; color: var(--key-d); margin-right: 1.4mm; }
 .tb-a { display: grid; grid-template-columns: 6mm minmax(0, 1fr); margin-bottom: 1.8mm; }
 .tb-a em { font-style: normal; font-size: 7.4pt; font-weight: 700; color: #fff; background: #2f6b4a; border-radius: 1mm; padding: 0 1.4mm; margin-right: 1.4mm; }
