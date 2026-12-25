@@ -74,6 +74,15 @@ export function precipitate(p, x, y, z, r, { h = 0.34, haze = 1.1, n = 1 } = {})
   for (let i = 0; i < 520 * n; i++) { const q = r * 0.93 * sqrt(rnd(i)), t = rnd(i + 3) * 2 * PI, f = rnd(i + 7) ** 1.7; const s = 0.012 + 0.02 * rnd(i + 9) * (1 - f * 0.6); hush(ball(g, q * cos(t), h * 0.7 * (1 - q / r) + 0.06 + f * haze, q * sin(t), s, s, s, m)); }
   for (let i = 0; i < 90 * n; i++) { const q = r * 0.7 * sqrt(rnd(i + 70)), t = rnd(i + 71) * 2 * PI, f = rnd(i + 72); cloud(g, q * cos(t), 0.12 + f * haze * 0.85, q * sin(t), 0.55 + 0.4 * rnd(i + 73), 0.5 * (1 - f * 0.7), 0xffffff); }
 }
+export function sludge(p, x, y, z, r, { h = 0.5, haze = 1.0, n = 1 } = {}) {
+  const g = grp(p, x, y, z);
+  const body = matte(0xffffff, { roughness: 1, emissive: 0x8d8a80, emissiveIntensity: 0.5 }), lump = matte(0xffffff, { roughness: 1, emissive: 0xc8c6bf, emissiveIntensity: 0.5 }), edge = matte(0xb9b7ae, { roughness: 1 });
+  od(cyl(g, r, r, h * 0.72, body, 0, h * 0.36, 0), 1);
+  od(mesh(g, new THREE.TorusGeometry(r, 0.022, 8, 72), edge, 0, 0.02, 0), 2).rotation.x = H;
+  for (let i = 0; i < 260; i++) { const q = (r - 0.09) * sqrt((i + 0.5) / 260), t = i * 2.39996, s = 0.07 + 0.075 * rnd(i + 5); od(ball(g, q * cos(t), h * 0.66 + 0.16 * h * rnd(i + 11) + (1 - q / r) * h * 0.18, q * sin(t), s, s * 0.8, s, i % 3 ? body : lump), 2); }
+  for (let i = 0; i < 17 * n; i++) { const q = r * 0.74 * sqrt(rnd(i + 70)), t = i * 2.39996, f = (i + 0.5) / (17 * n); const cx = q * cos(t), cz = q * sin(t), cy = h + 0.12 + f * haze; for (let j = 0; j < 14; j++) { const s = (0.045 + 0.05 * rnd(i * 17 + j)) * (1 - f * 0.25); hush(ball(g, cx + 0.2 * (rnd(i * 31 + j) - 0.5), cy + 0.13 * (rnd(i * 37 + j) - 0.5), cz + 0.18 * (rnd(i * 41 + j) - 0.5), s, s, s, j % 3 ? lump : body)); } }
+  for (let i = 0; i < 260 * n; i++) { const q = r * 0.9 * sqrt(rnd(i + 200)), t = rnd(i + 203) * 2 * PI, f = rnd(i + 207); const s = 0.014 + 0.018 * rnd(i + 209); hush(ball(g, q * cos(t), h + 0.05 + f * f * haze * 1.1, q * sin(t), s, s, s, body)); }
+}
 export function bubbles(p, x, y0, y1, z, r, n, s = 0.05) {
   N(n, i => { const a = i * 2.39996, k = r * sqrt(rnd(i + 1)), q = s * (0.45 + rnd(i + 9)), yy = y0 + (y1 - y0) * rnd(i + 17); od(ball(p, x + k * cos(a), yy, z + k * sin(a), q, q, q, tr(0xdff3fc, 0.42)), 4); if (q > 0.035) od(hush(torus(p, q * 0.93, q * 0.1, tr(0x6ea9c4, 0.75), x + k * cos(a), yy, z + k * sin(a) + q * 0.2)), 5); od(ball(p, x + k * cos(a) - q * 0.3, yy + q * 0.4, z + k * sin(a) + q * 0.85, q * 0.26, q * 0.26, q * 0.12, flat(0xffffff)), 5); });
 }

@@ -31,8 +31,8 @@ const precSep = (g, y) => {
 };
 const precMix = (g, y) => {
   const b = M.pbottle(g, 0, 0, 0);
-  M.precipitate(b.g, 0, 0.14, 0, 0.9, { h: 0.44, haze: 1.0 });
-  inBottle(b.g, 1.3, 0xa9d4ec, 0.44);
+  M.sludge(b.g, 0, 0.14, 0, 0.89, { h: 0.42, haze: 0.5 });
+  inBottle(b.g, 1.3, 0x86c2e8, 0.56);
   M.vial(b.g, 0.62, 0.55, 0.1, { tilt: 0.62, liq: 0, r: 0.25 });
   return { cap: [0, y + 3.5, 0], precipitate: [-0.45, y + 0.4, 0.8], inner: [-0.25, y + 1.9, 0.3], bottle: [-1.0, y + 2.0, 0] };
 };
@@ -40,7 +40,7 @@ const precMix = (g, y) => {
 const jarBottle = g => { const q = grp(g); G.vessel(q, [[0.001, 0.03], [0.95, 0.03], [1.04, 0.12], [1.04, 2.35], [0.94, 2.62], [0.58, 2.92], [0.55, 3.3], [0.64, 3.4]], { o: 0.14, lip: 0.04 }); od(tube(q, [[-0.76, 0.35, 0.73], [-0.76, 2.2, 0.73]], 0.035, tr(0xffffff, 0.8)), 10); M.rubberCork(q, 0, 3.37, 0, 0.56); return q; };
 const inJar = (g, level, color, o) => { od(lathe(g, [[0, 0.08], [0.96, 0.08], [1.0, 0.16], [1.0, level], [0, level]], tr(color, o, { side: THREE.DoubleSide })), 2); od(cyl(g, 1.0, 1.0, 0.012, tr(0xf2fafd, 0.85), 0, level, 0), 3); };
 const jarSep = (g, y) => { const b = jarBottle(g); inJar(b, 0.95, 0x93cdea, 0.56); M.vial(b, 0.34, 0.08, 0.12, { tilt: -0.09, liq: 0.62, color: 0x86c6e8, o: 0.72, r: 0.29 }); return { cap: [0, y + 3.7, 0], inner: [0.45, y + 1.7, 0.4], outer: [-0.55, y + 0.55, 0.9], bottle: [-1.04, y + 1.8, 0] }; };
-const jarMix = (g, y) => { const b = jarBottle(g); M.precipitate(b, 0, 0.08, 0, 0.98, { h: 0.46, haze: 1.0 }); inJar(b, 1.35, 0xa9d4ec, 0.44); M.vial(b, 0.66, 0.5, 0.1, { tilt: 0.62, liq: 0, r: 0.27 }); return { cap: [0, y + 3.7, 0], precipitate: [-0.45, y + 0.4, 0.9], inner: [-0.2, y + 1.9, 0.3], bottle: [-1.04, y + 2.0, 0] }; };
+const jarMix = (g, y) => { const b = jarBottle(g); M.sludge(b, 0, 0.09, 0, 0.97, { h: 0.44, haze: 0.54 }); inJar(b, 1.35, 0x86c2e8, 0.56); M.vial(b, 0.66, 0.5, 0.1, { tilt: 0.62, liq: 0, r: 0.27 }); return { cap: [0, y + 3.7, 0], precipitate: [-0.45, y + 0.4, 0.9], inner: [-0.2, y + 1.9, 0.3], bottle: [-1.04, y + 2.0, 0] }; };
 const shells = (g, y0, r, n, s, k = 1) => N(n, i => { const a = i * 2.39996, q = r * sqrt((i + 0.5) / n); M.shell(g, q * cos(a), y0 + 0.1 + 0.1 * rnd(i + k), q * sin(a), s * (0.8 + 0.4 * rnd(i)), i + k); });
 const gasBottle = mode => (g, y) => {
   const b = M.pbottle(g, mode === 'open' ? -0.3 : 0, 0, 0, { cap: mode !== 'open' });
@@ -63,7 +63,7 @@ const flaskEgg = open => (g, y) => {
 const beakerL = (g, x, level, color, o) => { const b = beaker(g, x, 0, 0, { r: 0.82, h: 2.1 }); if (level) pool(b, 0.76, 0.06, level, { color, top: 0xf2fafd, opacity: o }); return b; };
 const silver = after => (g, y) => {
   if (!after) { beakerL(g, -1.02, 1.05, 0x8fcbea, 0.5); beakerL(g, 1.02, 1.05, 0x8fcbea, 0.5); }
-  else { const b = beaker(g, -1.02, 0, 0, { r: 0.82, h: 2.1 }); M.precipitate(b, 0, 0.06, 0, 0.74, { h: 0.46, haze: 1.3 }); pool(b, 0.76, 0.06, 1.85, { color: 0x9fcfea, top: 0xf2fafd, opacity: 0.42 }); beakerL(g, 1.02, 0, 0, 0); }
+  else { const b = beaker(g, -1.02, 0, 0, { r: 0.82, h: 2.1 }); M.sludge(b, 0, 0.07, 0, 0.75, { h: 0.48, haze: 0.95 }); pool(b, 0.76, 0.06, 1.85, { color: 0x86c2e8, top: 0xf2fafd, opacity: 0.52 }); beakerL(g, 1.02, 0, 0, 0); }
   return { a: [-1.02, y + 2.25, 0], b: [1.02, y + 2.25, 0], aIn: [-1.02, y + 0.6, 0.8], bIn: [1.02, y + 0.6, 0.8] };
 };
 const candleJar = lit => (g, y) => {
@@ -87,6 +87,12 @@ const burning = (g, y) => {
   N(5, i => M.glow(g, -0.6 + i * 0.3, 0.7 + 0.35 * rnd(i), 0.75, 0.5, 0xffb03a, 0.85, 12));
   N(70, i => { const a = rnd(i) * 2 * PI, q = 0.3 + 1.3 * rnd(i + 5), up = 0.3 + 1.5 * rnd(i + 9); const from = [0.5 * cos(a), 0.85, 0.45 * sin(a)], to = [from[0] * (1 + q), from[1] + up, from[2] * (1 + q * 0.5)]; const d = to.map((v, j) => v - from[j]), s = from.map((v, j) => v + d[j] * 0.7); hush(line(g, s, to, flat(i % 3 ? 0xff9d1f : 0xffc53a), 0.007)); if (i % 3 === 0) hush(ball(g, ...to, 0.015, 0.015, 0.015, flat(0xffb02a))); const m = V3(from, to, 0.45); hush(line(g, m, V3(from, to, 0.6), flat(0xffd257), 0.008)); });
   return { wool: [0, y + 0.7, 0.9], spark: [0.9, y + 2.0, 0], dish: [-1.3, y + 0.4, 0.3] };
+};
+
+const woolDish = burnt => (g, y) => {
+  M.evapDish(g, 0, 0, 0, 1.3);
+  M.steelWool(g, 0, 0.12, 0, { a: 0.95, b: 0.55, c: 0.82, k: 14, burnt: burnt ? 1 : 0 });
+  return { wool: [0, y + 0.7, 0.9], dish: [-1.3, y + 0.4, 0.3] };
 };
 
 // ── 마그네슘
@@ -375,6 +381,8 @@ export const SCENES = {
   'silverAfter': onScale(silver(true), { w: 4.6 }),
   'candleJar': onScale(candleJar(true)),
   'steelBurn': onScale(burning),
+  'steelNew': onScale(woolDish(false)),
+  'steelDone': onScale(woolDish(true)),
   'steelEven': steelBal(0),
   'steelTilt': steelBal(-1),
   'mgBurn': one(mgBurn, { elev: 0.2, turn: 0, view: [9.4, 5.42], look: [0, 2.3, 0], ground: 0, bleed: true, px: 190 }),
