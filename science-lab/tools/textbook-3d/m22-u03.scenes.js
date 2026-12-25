@@ -126,6 +126,7 @@ export const SCENES = {
   'loop-on': one(p => M.loopBoard(p), { elev: 0.5, turn: -0.14, view: [10, 7.6], look: [0, 1.6, 0.7], px: 165 }),
   'coil-off': coilShot({ on: false }),
   'coil-on': coilShot({ on: true }),
+  'coil-closed': coilShot({ on: true, compasses: false }),
   'oersted-off': one(p => M.oersted(p, { on: false }), { elev: 0.9, turn: -0.12, view: [12.4, 8.6], look: [1.1, 0.2, 0], px: 165 }),
   'oersted-on': one(p => M.oersted(p), { elev: 0.9, turn: -0.12, view: [12.4, 8.6], look: [1.1, 0.2, 0], px: 165 }),
 };

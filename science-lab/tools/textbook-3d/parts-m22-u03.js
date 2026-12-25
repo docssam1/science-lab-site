@@ -422,12 +422,12 @@ export function solenoid(p, x, y, z, { len = 3.0, r = 0.62, turns = 15, core = f
   if (core) { const m = metal(0x6d7681, { roughness: 0.35 }); cyl(g, r * 0.55, r * 0.55, len + 1.0, m, 0, 0, 0).rotation.z = H; }
   return { a: [x - len / 2, y - r - 0.065, z], b: [x + len / 2, y - r - 0.065, z] };
 }
-export function coilBoard(p, { on = true, core = false } = {}) {
+export function coilBoard(p, { on = true, core = false, compasses = true } = {}) {
   wood(p, 9.6, 5.4, 0.0, 0, 0.9, 0xc99a62);
   const y = 1.45, s = solenoid(p, 0, y, 0, { core });
   for (const k of [-1, 1]) box(p, 0.5, y - 0.7, 1.5, matte(0xa8723f), k * 1.0, (y - 0.7) / 2, 0, 0.05);
   const out = {};
-  for (const k of [-1, 1]) { box(p, 1.6, y - 0.3, 1.6, matte(0xf2ead6), k * 3.25, (y - 0.3) / 2, 0, 0.06); compass(p, 0, 0, { r: 0.74, deg: on ? 90 : 0, letters: false }).position.set(k * 3.25, y - 0.3, 0); out[k < 0 ? 'compassL' : 'compassR'] = [k * 3.25, y - 0.05, 0]; }
+  for (const k of compasses ? [-1, 1] : []) { box(p, 1.6, y - 0.3, 1.6, matte(0xf2ead6), k * 3.25, (y - 0.3) / 2, 0, 0.06); compass(p, 0, 0, { r: 0.74, deg: on ? 90 : 0, letters: false }).position.set(k * 3.25, y - 0.3, 0); out[k < 0 ? 'compassL' : 'compassR'] = [k * 3.25, y - 0.05, 0]; }
   const bat = holder(p, -1.3, 2.7, { n: 2, marks: 'none', flip: true }), sw = knife(p, 2.0, 2.7, { closed: on });
   bare(p, [s.a, [s.a[0] - 0.15, 0.4, 0.5], [-2.3, 0.15, 1.3], [-3.6, 0.2, 2.2], bat.left], RED);
   bare(p, [s.b, [s.b[0] + 0.15, 0.4, 0.5], [2.4, 0.15, 1.3], [3.6, 0.2, 2.2], sw.right], BLACK);

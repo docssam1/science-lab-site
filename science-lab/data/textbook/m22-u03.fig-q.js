@@ -40,7 +40,7 @@ F.n1Spheres = () => fit(300, 150, 'spheres-charger', s => { const a = s.at('A'),
 F.n1ScopeSimple = () => fit(240, 120, 'scope-rod', s => { const t = s.at('rodTip'); return TE(46, 30, '대전체', { size: 13 }) + line(48, 27, t[0] - 4, t[1] - 4, { w: 0.9 }); });
 F.n1ScopeMore = () => { let o = '';
   [['scope-1', 6, '① 처음', false], ['scope-rod-wide', 112, '② X를 가까이 함', true]].forEach(([n, x, label, X]) => { const p = pic(n, x, 9, X ? 122 : 96, 93); o += p.g; const pl = p.at('plate'), u = p.at('plateR')[0] - p.at('plateL')[0];
-    o += charges([-0.3, 0, 0.3].map(k => [pl[0] + u * k, pl[1] - 6, 1]), 4.8); for (const [a, d] of [['tipL', -1], ['tipR', 1], ['leafL', -1], ['leafR', 1]]) { const q = p.at(a); o += charge(q[0] + 8 * d, q[1], 1, 4.2); }
+    if (!X) o += charges([-0.3, 0, 0.3].map(k => [pl[0] + u * k, pl[1] - 6, 1]), 4.8); for (const [a, d] of [['tipL', -1], ['tipR', 1], ['leafL', -1], ['leafR', 1]]) { const q = p.at(a); o += charge(q[0] + 8 * d, q[1], 1, 4.2); }
     if (X) { const t = p.at('rodTip'); o += tagBox(t[0] + 2, t[1] - 14, 'X', { size: 12.5 }); }
     o += T(X ? 178 : 54, 116, label, { size: 12.5 }); });
   return svg(240, 120, o); };
@@ -49,10 +49,10 @@ F.n1Ball = () => fit(240, 120, 'ball-rod-still', s => { const t = s.at('rodTip')
 // 검전기 위 상태를 가린다(결과를 묻는 칸)
 const mask = p => { const a = p.at('jar'), h = p.at('hinge'), t = p.at('tipL'); const w = (h[0] - a[0]) * 1.5, y = h[1] - 6; return box(h[0] - w / 2, y, w, t[1] - y + 14, { fill: '#fffdf6', c: '#8a7f6a', rx: 6 }) + T(h[0], (y + t[1] + 14) / 2 + 6, '?', { size: 17, w: 800 }); };
 F.d1Touch = () => { let o = '';
-  [['scope-rod', '① 가까이 함', 1], ['scope-finger-rod', '② 손가락 댐', 1], ['scope-0', '③ 떼고 치움', 0]].forEach(([n, label, q], i) => { const x = [0, 86, 214][i], w = [84, 126, 86][i];
-    o += panel(x + 1, 2, w, 186); const p = pic(n, x + 3, 26, w - 4, 120); o += p.g + mask(p); if (q) { const t = p.at('rodTip'); o += charge(t[0] + 9, t[1] - 11, q, 6); }
-    o += T(x + 1 + w / 2, 176, label, { size: 11.5 }); });
-  return svg(300, 190, o); };
+  [['scope-rod', '① 가까이 함', 1, 1, 1, 122], ['scope-finger-rod', '② 손가락 댐', 1, 125, 1, 174], ['scope-0', '③ 떼고 치움', 0, 77, 157, 146]].forEach(([n, label, q, x, y, w]) => {
+    o += panel(x, y, w, 153); const p = pic(n, x + 2, y + 5, w - 4, 126); o += p.g + mask(p); if (q) { const t = p.at('rodTip'); o += charge(t[0] + 10, t[1] - 12, q, 7); }
+    o += T(x + w / 2, y + 146, label, { size: 12.5 }); });
+  return svg(300, 311, o); };
 
 F.d1Repel = () => fit(240, 138, 'ball-pushed', s => { const a = s.at('a'), b = s.at('b'); return charge(a[0], a[1], 1, 6) + T(a[0], a[1] + 30, 'P') + T(b[0] + 2, b[1] + 30, 'Q'); });
 F.d1Foil = () => fit(240, 138, 'ruler-foil', s => { const f = s.at('foil'), r = s.at('ruler'); return TS(4, f[1] + 30, '알루미늄 조각', { size: 12.5 }) + T(r[0] + 10, r[1] + 34, '대전된 자', { size: 13 }); });
@@ -85,7 +85,7 @@ F.n2Circuits = () => { let o = '';
     if (v === 's') { o += meter(X(88), Y(49), 'V', 9.5) + sign(X(98), Y(66)) + sign(X(98), Y(38), false); }
     else { o += wire([[X(38), Y(70)], [X(38), Y(91)], [X(74), Y(91)], [X(74), Y(70)]]) + dot(X(38), Y(70), 2.6) + dot(X(74), Y(70), 2.6) + meter(X(56), Y(91), 'V', 9.5) + sign(X(30), Y(90)) + sign(X(83), Y(90), false); }
   });
-  return svg(300, 210, o); };
+  return svg(308, 210, o); };
 
 F.n2Wire = () => { let o = rect(20, 62, 260, 46, '#f6dcc0', 'rx="6" stroke="#a5683a" stroke-width="1.4"'); for (let i = 0; i < 6; i++) { const x = 44 + i * 40; o += electron(x, 85 + (i % 2 ? 9 : -9), 8) + arrow(x + 10, 85 + (i % 2 ? 9 : -9), x + 30, 85 + (i % 2 ? 9 : -9), { c: ELE, w: 1.8, hl: 7 }); }
   o += arrow(110, 38, 190, 38, { w: 2.6 }) + T(202, 44, '㉠', { size: 17 }) + arrow(190, 134, 110, 134, { w: 2.6 }) + T(98, 140, '㉡', { size: 17 }) + T(150, 160, '⊖ : 전자', { size: 16 });
@@ -100,7 +100,7 @@ F.n2Fold = () => { const coil = (x1, x2, y) => { const n = Math.round((x2 - x1) 
   let o = TS(8, 22, '접기 전', { size: 15.5 }) + coil(30, 270, 48) + dot(30, 48, 4) + dot(270, 48, 4) + arrow(30, 68, 270, 68, { both: true, w: 1.2 }) + rect(130, 60, 40, 16, '#fff') + T(150, 73, 'L', { size: 16 });
   o += TS(8, 102, '반으로 접어 두 겹', { size: 15.5 }) + coil(30, 150, 122) + coil(30, 150, 136) + line(150, 122, 150, 136, { c: '#8a8f98', w: 2 }) + dot(30, 122, 4) + dot(30, 136, 4) + dot(150, 129, 4) + arrow(30, 154, 150, 154, { both: true, w: 1.2 }) + rect(70, 146, 40, 16, '#fff') + T(90, 160, 'L/2', { size: 16 });
   return svg(300, 165, o); };
-F.d2Meters = () => { let o = meterDial('ammeter', 0, 0, 149, 108, { frac: 0.5, labels: ['0', '100', '200', '300', '400', '500'], unit: 'mA', size: 11.5 }) + meterDial('voltmeter', 151, 0, 149, 108, { frac: 1 / 3, labels: ['0', '3', '6', '9', '12', '15'], minor: 30, unit: 'V', size: 11.5 });
+F.d2Meters = () => { let o = meterDial('ammeter', 0, 0, 149, 108, { frac: 0.5, labels: ['0', '10', '20', '30', '40', '50'], unit: 'mA', size: 11.5 }) + meterDial('voltmeter', 151, 0, 149, 108, { frac: 1 / 3, labels: ['0', '3', '6', '9', '12', '15'], minor: 30, unit: 'V', size: 11.5 });
   o += T(74, 120, '(−)단자 500 mA', { size: 12 }) + T(226, 120, '(−)단자 15 V', { size: 12 });
   o += wire([[60, 134], [240, 134], [240, 152], [60, 152], [60, 134]]) + cell(100, 134, -1) + meter(196, 134, 'A', 9) + res(150, 152) + wire([[112, 152], [112, 166], [188, 166], [188, 152]]) + meter(150, 166, 'V', 8) + dot(112, 152, 2.4) + dot(188, 152, 2.4) + TE(106, 169, '니크롬선', { size: 11.5 });
   return svg(300, 176, o); };
@@ -173,7 +173,7 @@ F.t4Rev = () => svg(300, 82, nsRow('N', 'S') + wireSec(150, 41, false, 12));
 F.n4Force1 = () => svg(300, 150, pole(30, 30, 56, 90, 'N') + pole(214, 30, 56, 90, 'S') + wireSec(150, 75, false, 14));
 F.t4Vert = () => svg(300, 82, pole(110, 2, 80, 22, 'S') + pole(110, 58, 80, 22, 'N') + wireSec(150, 41, true, 11));
 F.e16Force = () => svg(220, 134, pole(60, 6, 100, 32, 'N') + pole(60, 96, 100, 32, 'S') + wireSec(110, 67, true, 13));
-F.e15Wire = () => svg(220, 134, wireSec(110, 67, true, 14) + TS(132, 72, '도선', { size: 13 }));
+F.e15Wire = () => svg(230, 178, circle(115, 89, 40, { fill: 'none', c: '#9a8f7a', dash: '4 4', sw: 1.2 }) + circle(115, 89, 80, { fill: 'none', c: '#9a8f7a', dash: '4 4', sw: 1.2 }) + wireSec(115, 89, true, 14) + T(115, 119, '도선', { size: 13 }) + dot(155, 89, 4.5) + TS(162, 94, 'P', { size: 16 }) + dot(35, 89, 4.5) + TE(27, 94, 'Q', { size: 16 }));
 F.t4Coil = () => { let o = rect(96, 20, 108, 42, '#f4ecd8', 'stroke="#a89a7a"'); for (let i = 0; i < 5; i++) { const x = 108 + i * 21; o += line(x + 4, 16, x - 4, 66, { c: '#b9682f', w: 4.5 }) + chev(x - 0.3, 39, 0.16, -0.99, CUR, 11); } return svg(300, 82, o + T(76, 46, 'A', { size: 17 }) + T(224, 46, 'B', { size: 17 })); };
 F.t4Under = () => svg(300, 82, line(150, 6, 150, 78, { c: '#b9682f', w: 5 }) + compass(150, 46, 17, 0).replace('', '') + line(150, 28, 150, 64, { c: '#b9682f', w: 3, dash: '5 4' }) + arrow(132, 40, 132, 8, { c: CUR, w: 2.6 }) + TE(124, 26, '전류', { fill: CUR }) + TS(178, 50, '나침반은 도선 아래', { size: 13.5 }) + T(36, 20, '↑ 북', { size: 14 }));
 F.n4Bar = () => svg(300, 150, pole(74, 86, 76, 34, 'S') + pole(150, 86, 76, 34, 'N') + circle(150, 44, 15, { fill: '#fffdf6' }) + T(150, 50, 'P', { size: 16 }));
@@ -210,21 +210,23 @@ F.x4Motor = () => { let o = ''; [[0, '(가)', ['㉠', '㉡'], false, true], [152
   return svg(300, 160, o + line(150, 14, 150, 140, { c: '#c9bda0' })); };
 
 // ── 평가·도전
-F.e2Balls = () => fit(240, 148, 'balls-three', s => { const a = s.at('a'), b = s.at('b'), c = s.at('c'); return charge(a[0], a[1], -1, 6) + T(a[0], a[1] + 28, 'A') + T(b[0] - 3, b[1] + 28, 'B') + T(c[0] + 3, c[1] + 28, 'C'); });
+F.e2Balls = () => { const p = pic('pith-repel', 2, 24, 144, 93), q = pic('pith-attract', 154, 24, 144, 93);
+  const a = p.at('a'), b = p.at('b'), c = q.at('a'), d = q.at('b');
+  return svg(300, 140, panel(1, 1, 147, 137) + panel(152, 1, 147, 137) + p.g + q.g + charge(a[0], a[1], -1, 6) + T(a[0], 129, 'A') + T(b[0], 129, 'B') + T(c[0], 129, 'B') + T(d[0], 129, 'C') + T(74, 18, '① A와 B', { size: 12.5 }) + T(225, 18, '② B와 C', { size: 12.5 })); };
 F.e4Scope = () => fit(240, 164, 'scope-finger-open', s => { const pl = s.at('plate'), u = s.at('plateR')[0] - s.at('plateL')[0]; let o = charges([-0.1, 0.15, 0.4].map(k => [pl[0] + u * k, pl[1] - 7, -1]), 5.4);
   for (const [a, d] of [['tipL', -1], ['tipR', 1], ['leafL', -1], ['leafR', 1]]) { const q = s.at(a); o += charge(q[0] + 10 * d, q[1], -1, 5); } return o; });
 F.e9Tools = () => fit(240, 146, 'tools', s => { const g = s.at('gloves'), p = s.at('pliers'), w = s.at('wire'); return T(g[0], 134, '고무장갑', { size: 13 }) + T(p[0], 134, '절연 펜치', { size: 13 }) + T(w[0], 134, '전선', { size: 13 }); });
 F.e13Plug = () => fit(240, 146, 'unplug');
-F.e14Coil = () => fit(240, 146, 'coil-off', s => { const a = s.at('frontTop'), b = s.at('frontBottom'); let o = ''; for (const dx of [-24, 0, 24]) o += arrow(a[0] + dx, a[1] + 3, a[0] + dx, b[1] - 3, { c: CUR, w: 2.6 });
+F.e14Coil = () => fit(240, 146, 'coil-closed', s => { const a = s.at('frontTop'), b = s.at('frontBottom'); let o = ''; for (const dx of [-24, 0, 24]) o += arrow(a[0] + dx, a[1] + 3, a[0] + dx, b[1] - 3, { c: CUR, w: 2.6 });
   return o + TS(2, 138, '← 서', { size: 13 }) + TE(238, 138, '동 →', { size: 13 }) + T(120, 144, '빨간 화살표: 앞면의 전류', { size: 11.5, fill: CUR }); }, { h: 130 });
 F.e19Comb = () => fit(240, 146, 'comb-hair', s => { const c = s.at('comb'), h = s.at('hair'); return TS(c[0] + 52, c[1] + 6, '플라스틱 빗', { size: 13 }) + TE(h[0] - 36, h[1], '머리카락', { size: 13 }); });
-F.e20Setup = () => fit(240, 164, 'swing-off', s => { const w = s.at('wireFront'), b = s.at('battery'); return lead(186, 26, w[0] + 3, w[1], '도선 그네', { anchor: 'start', size: 13 }) + TE(236, 158, '전원·전류계', { size: 13 }) + path(Array.from({ length: 19 }, (_, i) => P(42, 44, 30, 180 + i * 10)), { w: 1.3 }) + line(12, 44, 72, 44, { w: 1.3 }) + Array.from({ length: 19 }, (_, i) => line(...P(42, 44, 26, 180 + i * 10), ...P(42, 44, 30, 180 + i * 10), { w: 0.8 })).join('') + T(42, 92, '각도기', { size: 13 }); });
+F.e20Setup = () => fit(240, 164, 'swing-off', s => { const w = s.at('wireFront'); return lead(186, 26, w[0] + 3, w[1], '도선 그네', { anchor: 'start', size: 13 }) + TE(236, 158, '전원·전류계', { size: 13 }); });
 F.x1Scope = () => fit(300, 160, 'scope-rod-open', s => { const pl = s.at('plate'), u = s.at('plateR')[0] - s.at('plateL')[0], t = s.at('rodTip'); let o = charges([-0.3, 0, 0.3].map(k => [pl[0] + u * k, pl[1] - 6, -1]), 5.4);
   for (const [a, d] of [['tipL', -1], ['tipR', 1], ['leafL', -1], ['leafR', 1]]) { const q = s.at(a); o += charge(q[0] + 9 * d, q[1], -1, 4.6); }
   const lx = s.at('plateL')[0] - 18; return o + TE(lx, pl[1] + 6, 'A, B, C를', { size: 14 }) + TE(lx, pl[1] + 24, '차례로 가까이', { size: 14 }); });
-F.x5Pingpong = () => fit(300, 160, 'plates-ball', s => { const b = s.at('ball'), h = s.at('hook'), l = s.at('leftTop'), r = s.at('rightTop'), lm = s.at('left'), rm = s.at('right');
+F.x5Pingpong = () => fit(300, 190, 'plates-ball', s => { const b = s.at('ball'), h = s.at('hook'), l = s.at('leftTop'), r = s.at('rightTop'), lm = s.at('left'), rm = s.at('right');
   let o = tagBox(l[0] - 22, l[1] + 6, '(+)', { size: 14, c: RED, fill: RED }) + tagBox(r[0] + 22, r[1] + 6, '(−)', { size: 14, c: BLUE, fill: BLUE }); const dx = (rm[0] - lm[0]) * 0.3;
   for (const d of [-1, 1]) o += circle(b[0] + d * dx, b[1] - 6, 9, { fill: 'none', c: '#6b6150', dash: '3 3' }) + line(h[0], h[1], b[0] + d * dx, b[1] - 15, { c: '#8a7f6a', w: 1, dash: '4 3' });
   return o; });
 F.x6Oersted = () => { let o = line(150, 14, 150, 146, { c: '#b9682f', w: 6 }) + compass(150, 80, 30, 62) + arrow(128, 58, 128, 16, { c: CUR, w: 2.8 }) + TE(120, 36, '전류', { fill: CUR }) + TS(194, 84, '나침반', { size: 13.5 }) + TS(194, 102, '(도선 위)', { size: 13.5 }) + T(46, 30, '↑ 북', { size: 15 }) + T(46, 52, '동 →', { size: 14 }); return svg(300, 160, o); };
-F.x8Speaker = () => fit(300, 150, 'speaker-cut', s => { const m = s.at('magnet'), c = s.at('coil'), k = s.at('cone'); return lead(70, 34, m[0], m[1], '자석', { anchor: 'end', size: 16 }) + lead(70, 118, c[0] - 2, c[1] + 4, '코일', { anchor: 'end', size: 16 }) + lead(232, 34, k[0], k[1], '진동판', { anchor: 'start', size: 16 }); });
+F.x8Speaker = () => fit(300, 222, 'speaker-cut', s => { const m = s.at('magnet'), c = s.at('coil'), k = s.at('cone'); return lead(70, 34, m[0], m[1], '자석', { anchor: 'end', size: 16 }) + lead(70, 118, c[0] - 2, c[1] + 4, '코일', { anchor: 'end', size: 16 }) + lead(232, 34, k[0], k[1], '진동판', { anchor: 'start', size: 16 }); });
