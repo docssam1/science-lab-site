@@ -1070,3 +1070,29 @@ export function greenhouse(p, { tomato, tree, grass }) {
   grass(p, [-8.5, 8.5, 0.9, 3.2], { n: 90, h: () => 0, size: 0.3 });
   return { tomato: [-4.4, 1.7, 0.8], leaf: [3.6, 2.8, 0.5], stem: [5.1, 1.0, 0.1], stake: [4.88, 5.6, -0.2], sun: [-6.0, 3.55, -12.4] };
 }
+// 여는 그림(거의 정사각형): 온실 사이 길을 따라 선 토마토 줄, 길 위의 아이 한 명, 아침 햇빛
+export function greenhouseAisle(p, { tomato, tree, child }) {
+  p.parent.background = gradient([[0, '#b9ddf4'], [0.3, '#e6f2ee'], [0.48, '#fbe9bd'], [1, '#c9ad80']]);
+  const zb = -10, eave = 3.9, ridge = 6.0;
+  const hill = (x, y, z, a, b, c) => ball(p, x, y, z, a, b, c, matte(0x9cbf78, { roughness: 1 }));
+  hill(-6, -0.6, -16, 7, 2.6, 2); hill(5, -0.8, -17, 8, 2.9, 2);
+  for (let i = 0; i < 12; i++) tree(p, -8 + i * 1.45 + 0.5 * seed(i), 0.2, -14 + 0.8 * seed(i + 2), 0.9 + 0.6 * seed(i * 7), i % 3 === 0 ? 1 : 0);
+  box(p, 30, 0.3, 26, matte(0x96704a), 0, -0.16, -3, 0.05);
+  box(p, 3.1, 0.06, 16, matte(0xd9c39a, { roughness: 1 }), 0, 0.0, -2, 0.02);
+  many(p, new THREE.DodecahedronGeometry(1), matte(0xffffff), N(900, i => ({ p: [-1.5 + 3 * seed(i), 0.05, -10 + 13 * seed(i * 3 + 1)], r: [i, i * 2, 0], s: [0.04 + 0.05 * seed(i * 7), 0.02, 0.05], c: [0xc4a97c, 0xe6d5b0, 0xb59a70][i % 3] })));
+  many(p, new THREE.DodecahedronGeometry(1), matte(0xffffff), N(1800, i => ({ p: [(i % 2 ? 1 : -1) * (1.7 + 4.5 * seed(i)), 0.04, -10 + 13 * seed(i * 3 + 1)], r: [i, i * 2, 0], s: [0.06 + 0.09 * seed(i * 7), 0.04, 0.08], c: [0x8a6440, 0x5e3f26, 0xa88258, 0x6e4a2c][i % 4] })));
+  for (const s of [-1, 1]) box(p, 0.14, 0.2, 15, matte(0xb98b52), s * 1.62, 0.08, -2.4, 0.04);
+  const fr = paint(0xf2f4f1, { roughness: 0.35 });
+  for (let k = -4; k <= 4; k++) box(p, 0.12, eave, 0.12, fr, k * 1.7, eave / 2, zb, 0.03);
+  for (const y of [1.3, 2.6, eave]) box(p, 16, 0.1, 0.12, fr, 0, y, zb, 0.03);
+  line(p, [-7, eave, zb], [0, ridge, zb], fr, 0.09); line(p, [7, eave, zb], [0, ridge, zb], fr, 0.09);
+  for (const x of [-3.4, -1.7, 0, 1.7, 3.4]) line(p, [x, eave, zb], [x, ridge - (ridge - eave) * Math.abs(x) / 7, zb], fr, 0.055);
+  const g1 = mesh(p, new THREE.PlaneGeometry(16, eave), clear(0xcfeaf6, 0.14), 0, eave / 2, zb - 0.05); g1.userData.plain = true; quiet(g1);
+  for (const x of [-4.4, 4.4]) { line(p, [x, 5.3, zb], [x, 6.1, 1], fr, 0.07); }
+  sun(p, -0.95, 4.4, zb - 0.6, 0.46);
+  for (let i = 0; i < 4; i++) { const m = mesh(p, new THREE.PlaneGeometry(0.5 + 0.3 * (i % 2), 11), new THREE.MeshBasicMaterial({ color: 0xfff0b8, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }), -1.6 + i * 1.15, 3.1, -1.4 + i * 0.1); m.rotation.z = -0.62; quiet(m); m.userData.plain = true; m.renderOrder = 30; }
+  for (const [s, x, z, h, sd] of [[-1, -3.0, -7.6, 3.9, 11], [1, 3.0, -7.6, 3.9, 14], [-1, -3.1, -4.4, 4.5, 5], [1, 3.1, -4.4, 4.5, 21], [-1, -3.25, -0.6, 5.3, 2], [1, 3.25, -0.6, 5.3, 8]]) tomatoPlant(p, x, z, { h, sd, drops: z > -2 ? 0.28 : 0.1, tomato });
+  for (const s of [-1, 1]) for (const [z, h] of [[-8.8, 3.2], [-5.8, 3.6], [-2.4, 4.0]]) tomatoPlant(p, s * 4.6, z, { h, sd: Math.round(-z * 3) + s + 3, tomato, fruit: false });
+  const kid = child(p, -0.05, 0.3, { turn: -0.55, shirt: 0xe2a22c, hands: [[-0.78, 1.95, 0.45], [0.42, 1.0, 0.15]], head: [-0.03, 2.22, 0.07] });
+  kid.scale.setScalar(1.12);
+}
