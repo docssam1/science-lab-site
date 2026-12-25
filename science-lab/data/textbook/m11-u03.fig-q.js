@@ -41,41 +41,27 @@ const t2Graph2 = () => {
   const G = graph({ w: 280, h: 192, l: 34, xm: 10, ym: 85, xs: 2, ys: 5, yl: 10, xname: '시간(분)', yname: '온도(℃)' });
   return svg(280, 192, G.g + two(G, pairs([80, 60, 48, 42, 40, 40], 2), pairs([15, 27.5, 35, 38.75, 40, 40], 2)) + W(G.X(1), G.Y(75), 'A', { fill: RED, size: 13 }) + W(G.X(1), G.Y(14), 'B', { fill: BLUE, size: 13 }));
 };
-const steamUp = (x, y) => `<path d="M${x} ${y}q-6 -8 0 -16t0 -16" fill="none" stroke="${SOFT}" stroke-width="1.4"/>`;
 const t3Scene = () => {
-  const bowl = `<path d="M38 80Q42 128 90 130Q138 128 142 80z" fill="#a8704a" stroke="${INK}" stroke-width="1.4"/><ellipse cx="90" cy="80" rx="52" ry="11" fill="#e6a85a" stroke="${INK}" stroke-width="1.4"/>`
-    + `<path d="M84 82L132 22" stroke="#7f8b9c" stroke-width="8" stroke-linecap="round"/><path d="M84 82L132 22" stroke="#e8ecf1" stroke-width="2.4" stroke-linecap="round"/>` + steamUp(60, 64) + steamUp(78, 62);
-  const pot = beaker(206, 40, 68, 66, '#d3eaf8', 0.76) + rect(198, 110, 84, 5, '#6f7b8c') + flame(240, 134, 0.95) + [220, 240, 260].map((x, i) => `<circle cx="${x}" cy="${94 - i * 5}" r="3.2" fill="#fff" stroke="${BLUE}"/>`).join('') + steamUp(228, 36) + steamUp(252, 36);
-  const fire = rect(346, 124, 66, 7, '#8a5a34', `rx="3" transform="rotate(9 379 127)" stroke="${INK}"`) + rect(346, 124, 66, 7, '#a06c3f', `rx="3" transform="rotate(-9 379 127)" stroke="${INK}"`) + flame(379, 106, 2.2)
-    + `<path d="M476 30L446 40Q436 44 430 52L418 66Q414 71 418 73Q422 74 426 69L434 62L426 80Q424 86 429 86Q433 86 436 80L442 68L438 84Q437 90 442 90Q446 89 448 83L452 68L452 80Q452 85 456 84Q460 83 461 76L464 60L476 54z" fill="${C.skin}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`;
-  return svg(480, 164, bowl + pot + fire + line(160, 8, 160, 150, { c: C.line, dash: '3 3' }) + line(322, 8, 322, 150, { c: C.line, dash: '3 3' })
-    + lead(128, 27, 108, 20) + LE(104, 22, '손잡이') + L(90, 159, '(가) 국에 담근 숟가락') + L(240, 159, '(나) 가열하는 물') + L(400, 159, '(다) 불에서 떨어진 손'));
-};
-const t6 = (h, keys, hs, x0, step) => {
+  const list = [['soup-spoon', '(가)', '국에 담근 숟가락'], ['boil-water', '(나)', '가열하는 물'], ['fire-hand', '(다)', '불에서 떨어진 손']];
   let o = '';
-  keys.forEach((k, i) => {
-    const x = x0 + i * step, top = h - 120;
-    o += `<path d="M${x - 6} ${h - 66}V${h - 54}L${x - 27} ${h - 24}Q${x - 30} ${h - 18} ${x - 23} ${h - 18}H${x + 23}Q${x + 30} ${h - 18} ${x + 27} ${h - 24}L${x + 6} ${h - 54}V${h - 66}z" fill="#bfe0f3" stroke="${INK}" stroke-width="1.4"/>`
-      + rect(x - 3.5, top - 14, 7, h - 66 - top + 14, '#fff', `stroke="${INK}" stroke-width="1"`) + rect(x - 3, h - 66 - hs[i], 6, hs[i] + 2, '#2866ad') + rect(x - 8, h - 68, 16, 7, '#9b6b3f', `stroke="${INK}"`)
-      + L(x, h - 3, k, { size: 13 });
-  });
-  const y = h - 66 - 18;
-  return o + line(x0 - 30, y, x0 + step * (keys.length - 1) + 30, y, { dash: '5 3', w: 1.3 }) + LS(x0 + step * (keys.length - 1) + 34, y + 4, '처음 높이', { size: 11.5 });
+  const A = list.map(([n], i) => put.fit(n, i * 101 + 1, 14, 97, 100));
+  A.forEach((a, i) => { o += a.g + L(i * 101 + 50, 128, list[i][1], { size: 12.5 }) + L(i * 101 + 50, 143, list[i][2], { size: 11 }); });
+  const h = A[0].at('handle');
+  return svg(304, 148, o + lead(h[0] - 1, h[1] + 3, h[0] - 30, 14) + LE(h[0] - 28, 11, '손잡이', { size: 11.5 }) + line(101, 8, 101, 144, { c: C.line, dash: '3 3' }) + line(202, 8, 202, 144, { c: C.line, dash: '3 3' }));
 };
-const t6Flask = () => svg(360, 160, t6(160, ['A', 'B', 'C'], [44, 62, 30], 60, 100));
-const t6Bimetal = () => svg(300, 122, clampL(58, 78) + strip(60, 78, 180, 0, { ghost: true }) + strip(60, 78, 180, -48, { top: '#b9bfc8', bottom: '#5f6874', t: 8 })
-  + lead(140, 66, 128, 24) + L(128, 18, 'A(위)') + lead(176, 67, 196, 100) + L(204, 114, 'B(아래)') + LS(232, 16, '가열한 뒤', { size: 11.5 }) + LS(242, 84, '처음', { size: 11.5 }) + flame(108, 108, 0.8));
-
+const t6 = shot => {
+  const a = put.fit(shot, 2, 2, 264, 188), p = a.at('A0'), r = a.at('C0');
+  return svg(316, 208, a.g + ['A', 'B', 'C'].map(k => L(a.at(k)[0], 204, k, { size: 14 })).join('') + line(p[0] - 30, p[1], r[0] + 28, r[1], { dash: '5 3', w: 1.4 }) + LS(r[0] + 16, r[1] - 18, '처음', { size: 11.5 }) + LS(r[0] + 16, r[1] - 5, '높이', { size: 11.5 }));
+};
+const t6Flask = () => t6('tubes-type');
+const t6Bimetal = () => {
+  const a = put.fit('bm-ab', 16, 4, 250, 190), p = a.at('end0'), s = a.at('straight'), u = a.at('up'), d = a.at('down');
+  return svg(300, 196, a.g + line(p[0] + 4, p[1], s[0], s[1], { c: SOFT, w: 1.4, dash: '5 3' }) + lead(u[0], u[1] - 2, u[0] - 14, u[1] - 46) + L(u[0] - 14, u[1] - 52, 'A(위)', { size: 13 })
+    + lead(d[0], d[1] + 4, d[0] + 36, d[1] + 26) + LS(d[0] + 40, d[1] + 32, 'B(아래)', { size: 13 }) + LS(240, 18, '가열한 뒤', { size: 13 }) + LS(p[0] + 12, s[1] + 20, '처음', { size: 13 }));
+};
 // ── 01 다지기·실력
 const n1Particle = () => svg(300, 120, ab(20, '(가)', 3.5, 13) + ab(162, '(나)', 12, 21));
-const n1Ink = () => {
-  const ink = (x, k) => {
-    if (k === 0) return `<path d="M${x} 36c6 0 9 5 7 9s-3 4 -4 9c-1 3 -5 3 -6 0c-1 -5 -6 -7 -5 -11s3 -7 8 -7z" fill="#26347d"/>`;
-    if (k === 1) return rect(x - 44, 34.5, 88, 68, '#26347d', 'opacity=".62"');
-    return `<path d="M${x - 10} 35c14 -4 26 6 20 16s12 14 4 24s-4 18 -18 16s-4 -16 -16 -20s-10 -18 0 -22s2 -12 10 -14z" fill="#26347d" opacity=".55"/><circle cx="${x - 2}" cy="48" r="8" fill="#26347d" opacity=".55"/>`;
-  };
-  return svg(480, 130, ['(가)', '(나)', '(다)'].map((k, i) => { const x = 100 + i * 140; return beaker(x - 45, 18, 90, 86, '#e2f1fa', 0.82) + ink(x, i) + L(x, 124, k, { size: 13 }); }).join(''));
-};
+const n1Ink = () => svg(304, 134, ['(가)', '(나)', '(다)'].map((k, i) => put.fit('ink-' + (i + 1), i * 102 + 2, 2, 96, 112).g + L(i * 102 + 50, 129, k, { size: 13 })).join(''));
 const solidBox = (x, k, tail) => rect(x, 20, 112, 90, '#e3e6ea', `rx="4" stroke="${INK}" stroke-width="1.4"`) + particles(x + 23, 32, { cols: 4, rows: 4, r: 6, gap: 22, tail, fill: '#fff' }) + L(x + 56, 14, k, { size: 13 });
 const n1Contact = () => svg(300, 118, solidBox(38, '(가)', 3.5) + solidBox(150, '(나)', 10));
 const n1Arrows = () => {
@@ -89,7 +75,7 @@ const nGraph = (A, B, xm, ym, ys, yl, at) => {
 };
 const n1Graph = () => nGraph([50, 40, 34, 30, 30, 30], [20, 25, 28, 30, 30, 30], 10, 60, 10, 10, [[1.2, 51], [1.2, 14]]);
 const n1Graph2 = () => nGraph([48, 34, 27, 24, 24], [12, 19, 22.5, 24, 24], 8, 54, 6, 12, [[1.1, 48], [1.1, 8]]);
-const d1Three = () => svg(480, 108, [['P', '20 ℃', '#dbe9f5'], ['Q', '50 ℃', '#eee3d3'], ['R', '80 ℃', '#f6d5c6']].map(([k, t, f], i) => rect(105 + i * 90, 16, 90, 62, f, `stroke="${INK}" stroke-width="1.6"`) + L(150 + i * 90, 44, k, { size: 16 }) + L(150 + i * 90, 66, t)).join('') + L(240, 100, '맞댄 순간의 온도', { size: 11.5 }));
+const d1Three = () => svg(300, 108, [['P', '20 ℃', '#dbe9f5'], ['Q', '50 ℃', '#eee3d3'], ['R', '80 ℃', '#f6d5c6']].map(([k, t, f], i) => rect(15 + i * 90, 16, 90, 62, f, `stroke="${INK}" stroke-width="1.6"`) + L(60 + i * 90, 44, k, { size: 16 }) + L(60 + i * 90, 66, t)).join('') + L(150, 100, '맞댄 순간의 온도', { size: 11.5 }));
 const d1Graph = () => {
   const G = graph({ w: 290, h: 230, l: 34, xm: 12, ym: 90, y0: 10, xs: 2, ys: 5, yl: 10, xname: '시간(분)', yname: '온도(℃)' });
   const A = [80, 56, 44, 38, 35, 32, 32], B = [20, 26, 29, 30.5, 31.25, 32, 32];
@@ -99,27 +85,23 @@ const d1Graph = () => {
 };
 const d1Two = () => {
   const one = (x, k, w, m) => {
-    const G = graph({ x, y: 18, w: 188, h: 160, l: 28, r: 8, xm: 8, ym: 80, xs: 2, ys: 10, yl: 20, xname: '시간(분)', yname: '온도(℃)' });
-    return L(x + 100, 13, k, { size: 12.5 }) + G.g + two(G, pairs(w, 2), pairs(m, 2)) + W(G.X(0.4), G.Y(78), '물', { anchor: 'start', fill: RED }) + W(G.X(1.4), G.Y(14), '금속', { anchor: 'start', fill: BLUE });
+    const G = graph({ x, y: 18, w: 160, h: 170, l: 26, r: 8, xm: 8, ym: 80, xs: 2, xl: 4, ys: 10, yl: 20, xname: '시간(분)', yname: '온도(℃)' });
+    return L(x + 90, 13, k, { size: 12.5 }) + G.g + two(G, pairs(w, 2), pairs(m, 2)) + W(G.X(0.5), G.Y(78), '물', { anchor: 'start', fill: RED }) + W(G.X(2), G.Y(14), '금속', { anchor: 'start', fill: BLUE });
   };
-  return svg(380, 178, one(0, '실험 A', [70, 64, 62, 62, 62], [20, 50, 62, 62, 62]) + one(192, '실험 B', [70, 52, 46, 46, 46], [20, 38, 46, 46, 46]));
+  return svg(324, 188, one(0, '실험 A', [70, 64, 62, 62, 62], [20, 50, 62, 62, 62]) + one(164, '실험 B', [70, 52, 46, 46, 46], [20, 38, 46, 46, 46]));
 };
 const d1Gap = () => nGraph([70, 52, 44, 40, 40], [10, 28, 36, 40, 40], 8, 80, 10, 20, [[1, 68], [1, 11]]);
 
 // ── 02 다지기·실력
 const n2Matches = () => {
-  let o = rect(60, 36, 228, 14, '#cfd5de', `rx="3" stroke="${INK}" stroke-width="1.4"`) + flame(68, 86, 1.1) + LE(52, 90, '가열');
-  ['㉠', '㉡', '㉢', '㉣'].forEach((k, i) => { const x = 112 + i * 50; o += line(x, 54, x, 88, { c: '#b9854a', w: 4 }) + `<circle cx="${x}" cy="52" r="5" fill="#f4e6b4" stroke="${INK}" stroke-width="1"/>` + dot(x, 89, 4, '#b4372c') + L(x, 108, k, { size: 13 }); });
-  return svg(300, 116, o + LS(62, 28, '금속 막대', { size: 11.5 }) + LS(150, 28, '촛농으로 붙인 성냥개비', { size: 11.5 }));
+  const a = put.fit('matches', 4, 26, 292, 136), f = a.at('flame'), r = a.at('rod');
+  return svg(300, 186, a.g + ['㉠', '㉡', '㉢', '㉣'].map((k, i) => { const p = a.at('m' + (i + 1)); return L(p[0], p[1] + 30, k, { size: 14 }); }).join('')
+    + LE(f[0] - 4, f[1] + 46, '가열', { size: 11.5 }) + lead(r[0], r[1], r[0] - 12, 20) + L(r[0] - 12, 15, '금속 막대', { size: 11.5 })
+    + lead(a.at('m3')[0] + 2, a.at('m3')[1] - 26, 200, 20) + L(204, 15, '촛농으로 붙인 성냥개비', { size: 11.5 }));
 };
 const n2Spoons = () => {
-  let o = '';
-  [['A', 0.55, 70], ['B', 1, 150], ['C', 0.25, 230]].forEach(([k, len, x], i) => {
-    o += grad('sp' + i, len === 1 ? [[0, 1], [1, 0.86]] : [[0, 1], [len * 0.55, 0.86], [len * 0.85, 0.6], [len * 1.05, 0.12], [1, 0.08]], true)
-      + rect(x - 7, 18, 14, 100, `url(#sp${i})`, `rx="7" stroke="${INK}" stroke-width=".9"`) + L(x, 13, k, { size: 13 });
-  });
-  o += `<path d="M36 112Q44 152 150 152Q256 152 264 112z" fill="#e9e2d4" stroke="${INK}" stroke-width="1.4"/>` + rect(36, 108, 228, 9, heat(1), `rx="4" stroke="${INK}" stroke-width="1"`) + L(150, 140, '뜨거운 국');
-  return svg(300, 190, o + legend('spl', 105, 160, 90));
+  const a = put.fit('spoons-heat', 30, 20, 200, 156);
+  return svg(260, 224, a.g + ['A', 'B', 'C'].map(k => { const p = a.at(k); return L(p[0], p[1] - 2, k, { size: 14 }); }).join('') + W(130, 191, '뜨거운 국') + legend('spl', 85, 198, 90));
 };
 const circ = (x, kind) => {
   const a = (x1, y1, cx, cy, x2, y2) => bend(x + x1, y1, x + cx, cy, x + x2, y2, { c: INK, w: 2 });
@@ -130,39 +112,31 @@ const circ = (x, kind) => {
   if (kind === 3) return s(18, 30, 18, 80) + s(40, 30, 40, 80) + s(62, 30, 62, 80);
   return s(36, 42, 8, 42) + s(44, 42, 72, 42) + s(36, 72, 8, 72) + s(44, 72, 72, 72);
 };
-const n2Beaker = () => svg(480, 130, ['(가)', '(나)', '(다)', '(라)', '(마)'].map((k, i) => { const x = 9 + i * 96; return beaker(x, 10, 80, 84, '#e2f1fa', 0.9) + circ(x, i) + flame(x + 16, 108, 0.6) + L(x + 40, 127, k, { size: 13 }); }).join(''));
+const n2Beaker = () => svg(304, 252, ['(가)', '(나)', '(다)', '(라)', '(마)'].map((k, i) => { const x = i < 3 ? 12 + i * 100 : 62 + (i - 3) * 100, y = i < 3 ? 0 : 126; return beaker(x, y + 10, 80, 84, '#e2f1fa', 0.9) + `<g transform="translate(0 ${y})">` + circ(x, i) + '</g>' + flame(x + 16, y + 108, 0.6) + L(x + 46, y + 119, k, { size: 13 }); }).join(''));
 const chip = (x, y, t) => rect(x - 17, y - 12, 34, 24, '#fff', `rx="6" stroke="${INK}" stroke-width="1.4"`) + L(x, y + 4.5, t, { size: 13 });
 const n2Room = () => { const r = put.fit('room-none', 4, 4, 292, 172), p = r.at('high'), q = r.at('low'); return svg(300, 180, r.g + chip(p[0], p[1], '(가)') + chip(q[0], q[1], '(나)')); };
-const heater = (x, y) => rect(x, y, 26, 58, '#4a5260', `rx="4" stroke="${INK}"`) + [0, 1, 2, 3].map(i => rect(x + 4, y + 7 + i * 12, 18, 6, '#ff9b42', 'rx="3"')).join('') + rect(x - 4, y + 58, 34, 6, '#2f3540', 'rx="2"');
 const hand = (x, y) => `<path d="M${x + 36} ${y + 54}V${y + 18}Q${x + 36} ${y + 10} ${x + 29} ${y + 6}L${x + 10} ${y - 6}Q${x + 4} ${y - 9} ${x + 3} ${y - 4}Q${x + 3} ${y - 1} ${x + 8} ${y + 2}L${x + 18} ${y + 9}L${x - 1} ${y + 4}Q${x - 7} ${y + 4} ${x - 6} ${y + 9}Q${x - 5} ${y + 12} ${x} ${y + 13}L${x + 16} ${y + 17}L${x - 1} ${y + 17}Q${x - 6} ${y + 18} ${x - 5} ${y + 22}Q${x - 4} ${y + 25} ${x + 1} ${y + 25}L${x + 16} ${y + 26}L${x + 4} ${y + 29}Q${x} ${y + 31} ${x + 2} ${y + 35}Q${x + 4} ${y + 37} ${x + 8} ${y + 36}L${x + 22} ${y + 34}V${y + 54}z" fill="${C.skin}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`;
-const n2Fire = () => svg(480, 126, [['(가)', null], ['(나)', 'foil'], ['(다)', 'glass']].map(([k, kind], i) => {
-  const x = i * 160;
-  const plate = kind === 'foil' ? rect(x + 74, 14, 9, 86, '#c6ccd6', `stroke="${INK}" stroke-width="1.2"`) + [20, 34, 48, 62, 76, 90].map(y => line(x + 75.5, y + 6, x + 81.5, y - 2, { c: '#fff', w: 1.6 })).join('') + L(x + 78, 116, '은박지 판', { size: 11.5 })
-    : kind === 'glass' ? rect(x + 74, 14, 9, 86, '#d9f0fb', `stroke="${BLUE}" stroke-width="1.4" opacity=".75"`) + line(x + 77, 24, x + 77, 70, { c: '#fff', w: 2 }) + L(x + 78, 116, '유리판', { size: 11.5 }) : L(x + 78, 116, '판 없음', { size: 11.5 });
-  return LS(x + 8, 16, k, { size: 13 }) + heater(x + 18, 34) + hand(x + 108, 40) + plate + L(x + 31, 116, '난로', { size: 11.5 }) + L(x + 128, 116, '손', { size: 11.5 }) + (i ? line(x, 8, x, 118, { c: C.line, dash: '3 3' }) : '');
+const n2Fire = () => svg(300, 396, [['(가)', 'rad-none', '판 없음'], ['(나)', 'rad-foil', '은박지 판'], ['(다)', 'rad-glass', '유리판']].map(([k, n, t], i) => {
+  const y = i * 132, a = put.fit(n, 26, y + 2, 252, 112), s = a.at('stove'), h = a.at('hand'), p = a.at('plate');
+  return a.g + LS(4, y + 20, k, { size: 14 }) + L(s[0], y + 124, '난로', { size: 13 }) + L(h[0] + 12, y + 124, '손', { size: 13 }) + L(p[0], y + 124, t, { size: 13 }) + (i ? line(4, y - 2, 296, y - 2, { c: C.line, dash: '3 3' }) : '');
 }).join(''));
 const n2Flask = () => {
-  const out = `M82 52V70L56 94V206Q56 218 68 218H162Q174 218 174 206V94L148 70V52`, inn = `M94 52V74L72 98V196Q72 202 78 202H152Q158 202 158 196V98L136 74V52`;
-  return svg(220, 232, `<path d="${out}" fill="#eef1f4" stroke="${INK}" stroke-width="2.4"/><path d="${inn}" fill="#fff" stroke="#9aa6b6" stroke-width="5"/><path d="M75 116H155V196Q155 199 151 199H79Q75 199 75 196z" fill="#d89a55"/><path d="${inn}" fill="none" stroke="${INK}" stroke-width=".9"/>`
-    + rect(92, 30, 46, 34, '#8d6b4d', `rx="4" stroke="${INK}" stroke-width="1.4"`)
-    + lead(115, 38, 178, 28) + mark(188, 28, '㉠') + lead(165, 150, 196, 150) + mark(205, 150, '㉡') + lead(72, 174, 28, 174) + mark(20, 174, '㉢'));
+  const a = put.fit('l2Flask', 36, 2, 140, 182), p = a.at('cap'), g = a.at('gap'), m = a.at('mirror');
+  return svg(216, 188, a.g + lead(p[0], p[1], 170, 20) + mark(180, 20, '㉠') + lead(g[0], g[1], 182, g[1]) + mark(192, g[1], '㉡') + lead(m[0], m[1], 30, m[1] + 14) + mark(21, m[1] + 16, '㉢'));
 };
 const d2Cross = () => {
-  const cx = 130, cy = 108, arm = 70;
-  let o = rect(cx - arm, cy - 13, arm * 2, 26, '#cfd5de', `stroke="${INK}" stroke-width="1.4"`) + rect(cx - 13, cy - arm, 26, arm * 2, '#cfd5de', `stroke="${INK}" stroke-width="1.4"`) + rect(cx - 12.3, cy - 12.3, 24.6, 24.6, '#cfd5de');
-  [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([dx, dy]) => { const x = cx + dx * (arm + 7), y = cy + dy * (arm + 7); o += `<circle cx="${x}" cy="${y}" r="8" fill="#8b95a5" stroke="${INK}" stroke-width="1.3"/><circle cx="${x - 2.5}" cy="${y - 2.5}" r="2.2" fill="#fff"/><circle cx="${cx + dx * arm}" cy="${cy + dy * arm}" r="3.4" fill="#f4e6b4" stroke="${INK}" stroke-width=".8"/>`; });
-  o += flame(cx, cy + 3, 0.9) + L(cx, 16, '구리') + L(cx, 208, '철') + L(cx + arm - 14, cy - 20, '알루미늄') + L(cx - arm + 14, cy - 20, '황동');
-  return svg(260, 220, o + lead(cx + 9, cy + 9, 188, 170) + LS(158, 186, '가운데를 가열', { size: 11.5 }));
+  const a = put.fit('cross-plate', 26, 16, 250, 220), [cu, al, fe, br, c] = ['cu', 'al', 'fe', 'br', 'center'].map(a.at);
+  return svg(300, 262, a.g + L(cu[0], cu[1] - 14, '구리', { size: 13 }) + W(al[0], al[1] - 16, '알루미늄', { size: 13 }) + L(fe[0] - 34, fe[1] + 6, '철', { size: 13 }) + W(br[0] + 4, br[1] - 16, '황동', { size: 13 })
+    + lead(c[0] + 8, c[1] + 8, 214, 238) + LS(186, 254, '가운데를 가열', { size: 11.5 }));
 };
 const d2Fridge = () => {
-  const one = (x, top, k) => rect(x, 22, 130, 150, '#e9edf1', `rx="8" stroke="${INK}" stroke-width="2"`) + rect(x + 9, 31, 112, 132, '#f8fbfd', `stroke="${INK}" stroke-width="1"`)
-    + [76, 119].map(y => line(x + 9, y, x + 121, y, { c: '#8d98a8', w: 3 })).join('')
-    + rect(x + 24, top ? 35 : 144, 82, 16, '#bcdcf0', `rx="4" stroke="${BLUE}" stroke-width="1.4"`) + L(x + 65, (top ? 35 : 144) + 12, '냉각 장치', { size: 11.5 })
-    + rect(x + 22, 58, 24, 17, '#e7b36b', `rx="3" stroke="${INK}"`) + rect(x + 74, 97, 26, 21, '#9fc48a', `rx="10" stroke="${INK}"`) + rect(x + 34, 124, 18, 17, '#d98a8a', `rx="3" stroke="${INK}"`)
-    + L(x + 65, 14, k, { size: 13 });
-  return svg(460, 180, one(60, true, '(가)') + one(270, false, '(나)'));
+  let o = '';
+  [['fridge-top', '(가)'], ['fridge-bottom', '(나)']].forEach(([n, k], i) => {
+    const a = put.fit(n, i * 152 + 6, 22, 134, 156), u = a.at('unitC');
+    o += a.g + L(i * 152 + 72, 14, k, { size: 14 }) + lead(u[0] + 14, u[1], u[0] + 30, 196) + L(u[0] + 26, 210, '냉각 장치', { size: 11.5 });
+  });
+  return svg(304, 214, o);
 };
-
 // ── 03
 const n3Heat = () => {
   const G = graph({ w: 300, h: 196, l: 34, xm: 6, ym: 60, xs: 1, ys: 5, yl: 10, xname: '가열 시간(분)', yname: '온도(℃)' });
@@ -172,14 +146,14 @@ const n3Coast = () => {
   const G = graph({ w: 310, h: 196, l: 34, xm: 24, ym: 32, y0: 8, xs: 6, ys: 2, yl: 4, xname: '시각(시)', yname: '기온(℃)' });
   return svg(310, 196, G.g + curve(G, pairs([19, 18, 22, 21, 19], 6), { c: BLUE }) + curve(G, pairs([15, 12, 28, 23, 16], 6), { c: RED, dash: '8 3', square: true }) + W(G.X(3.6), G.Y(21), 'A', { fill: BLUE, size: 13 }) + W(G.X(13), G.Y(30), 'B', { fill: RED, size: 13 }));
 };
-const n3Flask = () => svg(420, 170, t6(170, ['A', 'B', 'C'], [30, 46, 62], 70, 115));
+const n3Flask = () => t6('tubes-drill');
 const n3Bimetal = () => {
   let o = '';
-  ['(가)', '(나)', '(다)', '(라)', '(마)'].forEach((k, i) => {
-    const x = 16 + i * 94, len = i === 2 ? 76 : 64;
-    o += clampL(x, 56) + strip(x + 2, 56, 64, 0, { ghost: true }) + strip(x + 2, 56, len, [-28, 28, 0, 0, 0][i], { s: i === 3 ? 12 : 0 }) + line(x + 67, 42, x + 67, 70, { c: SOFT, dash: '2 2' }) + L(x + 34, 112, k, { size: 13 });
+  [['bm-up', '(가)'], ['bm-down', '(나)'], ['bm-long', '(다)'], ['bm-wave', '(라)'], ['bm-flat', '(마)']].forEach(([n, k], i) => {
+    const x = i < 3 ? i * 102 : 51 + (i - 3) * 102, y = i < 3 ? 0 : 98, a = put.fit(n, x + 1, y + 2, 98, 76), p = a.at('end0'), s = a.at('straight');
+    o += a.g + line(p[0] + 3, p[1], s[0], s[1], { c: SOFT, dash: '3 2' }) + line(s[0], s[1] - 16, s[0], s[1] + 16, { c: SOFT, dash: '2 2' }) + L(x + 50, y + 90, k, { size: 13 });
   });
-  return svg(480, 118, o + rect(150, 2, 14, 7, '#c9743a') + LS(169, 10, '위: 구리', { size: 11.5 }) + rect(250, 2, 14, 7, '#7d8794') + LS(269, 10, '아래: 철', { size: 11.5 }) + LS(350, 10, '점선: 처음', { size: 11.5 }));
+  return svg(308, 214, o + rect(22, 200, 13, 8, '#c9743a') + LS(39, 209, '위: 구리', { size: 11.5 }) + rect(120, 200, 13, 8, '#7d8794') + LS(137, 209, '아래: 철', { size: 11.5 }) + LS(218, 209, '점선: 처음', { size: 11.5 }));
 };
 const l3Lid = () => names(220, 190, 'l3Lid', [0, 8, 220, 172], [['water', 36, 40, '뜨거운 물'], ['lid', 24, 96, '금속 뚜껑'], ['jar', 40, 168, '유리병']]);
 const d3Night = () => {
@@ -188,34 +162,27 @@ const d3Night = () => {
     + curve(G, pairs([20, 30, 38, 30, 25], 2), { c: RED }) + curve(G, pairs([20, 24, 28, 25, 23], 2), { c: BLUE, square: true }) + W(G.X(2.6), G.Y(37), 'A', { fill: RED, size: 13 }) + W(G.X(2.6), G.Y(23), 'B', { fill: BLUE, size: 13 }));
 };
 const d3Bimetal = () => {
-  const PAL = { A: '#d3d8e0', B: '#98a2b0', C: '#5a6370' };
-  const one = (x, k, a, b) => LS(x, 16, k, { size: 13 })
-    + clampL(x + 22, 40) + strip(x + 24, 40, 120, 0, { top: PAL[a], bottom: PAL[b], t: 8 }) + LS(x + 150, 37, a, { size: 13 }) + LS(x + 150, 52, b, { size: 13 }) + LS(x + 168, 45, '처음', { size: 11.5 })
-    + clampL(x + 22, 92) + strip(x + 24, 92, 120, 0, { ghost: true }) + strip(x + 24, 92, 120, 46, { top: PAL[a], bottom: PAL[b], t: 8 }) + LS(x + 156, 112, '가열 후', { size: 11.5 }) + W(x + 76, 90, a, { size: 13 }) + W(x + 64, 121, b, { size: 13 }) + flame(x + 40, 140, 0.8);
-  return svg(420, 160, one(4, '(가)', 'A', 'B') + line(211, 8, 211, 152, { c: C.line, dash: '3 3' }) + one(218, '(나)', 'B', 'C'));
+  const one = (x, k, n0, n1, top, bot) => {
+    const a = put.fit(n0, x + 4, 18, 126, 100), b = put.fit(n1, x + 4, 108, 126, 100), p = a.at('end0'), s = a.at('straight'), u = a.at('up'), d = a.at('down'), e = b.at('end0'), f = b.at('straight');
+    return LS(x + 6, 16, k, { size: 14 }) + a.g + lead(u[0] + 10, u[1], u[0] + 20, u[1] - 20) + L(u[0] + 26, u[1] - 22, top, { size: 13 }) + lead(d[0] - 6, d[1], d[0] - 14, d[1] + 20) + L(d[0] - 20, d[1] + 32, bot, { size: 13 }) + LS(p[0] + 8, p[1] - 30, '처음', { size: 11.5 })
+      + b.g + line(e[0] + 4, e[1], f[0], f[1], { c: SOFT, dash: '4 3' }) + LS(x + 56, 218, '가열 후', { size: 11.5 });
+  };
+  return svg(304, 224, one(0, '(가)', 'bm-ab0', 'bm-abh', 'A', 'B') + line(152, 8, 152, 216, { c: C.line, dash: '3 3' }) + one(152, '(나)', 'bm-bc0', 'bm-bch', 'B', 'C'));
 };
-
 // ── 평가·도전
 const exGraph = () => {
   const G = graph({ w: 320, h: 196, l: 34, xm: 12, ym: 90, y0: 10, xs: 3, ys: 5, yl: 10, xname: '시간(분)', yname: '온도(℃)' });
   return svg(320, 196, G.g + two(G, pairs([80, 50, 38, 35, 35], 3), pairs([20, 30, 34, 35, 35], 3)) + W(G.X(2), G.Y(66), 'A', { fill: RED, size: 13 }) + W(G.X(2), G.Y(20), 'B', { fill: BLUE, size: 13 }));
 };
 const exRods = () => {
-  const u = 9, top = 96; let o = '';
-  [['A', 3, 92], ['B', 8, 172], ['C', 5, 252]].forEach(([k, len, x]) => {
-    o += rect(x - 6, 16, 12, 114, '#b9c0ca', `stroke="${INK}" stroke-width="1"`) + rect(x - 6, top - len * u, 12, len * u, '#e0672f', `stroke="${INK}" stroke-width="1"`)
-      + Array.from({ length: Math.floor(len * u / 7) }, (_, i) => line(x - 6, top - i * 7, x + 6, top - i * 7 - 6, { c: '#fff', w: 1.2 })).join('') + L(x, 12, k, { size: 13 }) + LS(x + 14, top - len * u + 4, len + ' cm', { size: 11.5 }) + line(x + 6, top - len * u, x + 11, top - len * u, { w: 1 });
-  });
-  o += rect(50, top, 260, 36, '#cfe7f6', 'opacity=".82"') + line(50, top, 310, top, { c: BLUE, w: 1.6 }) + `<path d="M50 ${top - 8}V132Q50 138 56 138H304Q310 138 310 132V${top - 8}" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
-  return svg(360, 144, o + LS(314, 120, '뜨거운', { size: 11.5 }) + LS(314, 134, '물', { size: 11.5 }));
+  const a = put.fit('rods-hot', 22, 14, 232, 170), w = a.at('water');
+  return svg(304, 188, a.g + ['A', 'B', 'C'].map((k, i) => { const p = a.at(k), e = a.at(k + 'end'), z = a.at(k + '0'); return L(p[0], p[1] - 4, k, { size: 13 }) + line(e[0] + 1, e[1], e[0] + 8, e[1], { w: 1 }) + W(e[0] + 8, e[1] + 4, [3, 8, 5][i] + ' cm', { size: 11.5, anchor: 'start' }) + line(z[0] + 1, z[1], z[0] + 8, z[1], { w: 1 }); }).join('')
+    + lead(w[0] - 8, w[1], 264, w[1]) + LS(268, w[1] - 2, '뜨거운', { size: 11.5 }) + LS(268, w[1] + 12, '물', { size: 11.5 }));
 };
 const exRoom = () => { const r = put.fit('room-none', 4, 4, 352, 182), p = r.at('high'), q = r.at('low'); return svg(360, 190, r.g + mark(p[0], p[1], '㉠') + mark(q[0], q[1], '㉡')); };
 const exThermal = () => {
-  let o = '';
-  [['(가)', 0.55, 80], ['(나)', 0.3, 180], ['(다)', 0.96, 280]].forEach(([k, t, x]) => {
-    o += `<path d="M${x + 20} 38q22 2 16 20t-20 18" fill="none" stroke="${heat(t)}" stroke-width="7"/><path d="M${x - 27} 22L${x - 22} 92H${x + 22}L${x + 27} 22z" fill="${heat(t)}" stroke="${INK}" stroke-width="1.4"/>` + L(x, 16, k, { size: 13 });
-  });
-  return svg(360, 140, rect(20, 2, 330, 100, '#f1eee8', 'rx="6"') + o + legend('exl', 135, 108, 90));
+  const a = put.fit('thermal-cups', 2, 18, 300, 132);
+  return svg(304, 180, a.g + [['a', '(가)'], ['b', '(나)'], ['c', '(다)']].map(([k, t]) => L(a.at(k)[0], 13, t, { size: 13 })).join('') + legend('exl', 107, 155, 90));
 };
 const exPointer = () => {
   let o = '';
@@ -226,19 +193,21 @@ const exPointer = () => {
   });
   return svg(360, 144, o + LS(292, 24, '바늘', { size: 11.5 }) + LS(292, 40, '처음: 점선', { size: 11.5 }));
 };
-const exIron = () => svg(360, 154, clampL(60, 96) + strip(62, 96, 200, 0, { ghost: true }) + strip(62, 96, 200, -46, { top: '#c3c8d0', bottom: '#5f6874', t: 8 })
-  + rect(248, 104, 14, 30, '#6f7b8c', `stroke="${INK}"`) + dot(255, 102, 5, '#c98a12') + rect(234, 134, 42, 7, '#3a4250')
-  + lead(140, 82, 120, 34) + L(116, 28, '위 금속') + lead(176, 86, 176, 126) + L(176, 142, '아래 금속') + lead(258, 101, 298, 104) + LS(302, 108, '접점') + LS(272, 50, '가열했을 때', { size: 11.5 }));
+const exIron = () => {
+  const a = put.fit('bm-iron', 8, 4, 270, 205), p = a.at('end0'), s = a.at('straight'), u = a.at('up'), d = a.at('down'), c = a.at('contact');
+  return svg(308, 200, a.g + line(p[0] + 4, p[1], s[0], s[1], { c: SOFT, w: 1.3, dash: '5 3' }) + lead(u[0] - 10, u[1], u[0] - 30, u[1] - 44) + L(u[0] - 30, u[1] - 50, '위 금속') + lead(d[0], d[1] + 3, d[0] - 6, d[1] + 40) + L(d[0] - 6, d[1] + 54, '아래 금속')
+    + lead(c[0] + 4, c[1], c[0] + 22, c[1] + 6) + LS(c[0] + 26, c[1] + 10, '접점') + LS(236, 18, '가열했을 때', { size: 11.5 }));
+};
 const x0Steps = () => {
-  const b = (x, y, k) => rect(x, y, 44, 36, '#e3e6ea', `rx="3" stroke="${INK}" stroke-width="1.4"`) + L(x + 22, y + 23, k, { size: 14 });
-  return svg(480, 124, [['①', 'P', 'Q', '30 ℃'], ['②', 'Q', 'R', '50 ℃'], ['③', 'P', 'R', '?']].map(([n, a, c, t], i) => {
-    const x = 8 + i * 164;
-    return rect(x, 4, 136, 114, C.tint, 'rx="7"') + L(x + 16, 22, n, { size: 14 }) + b(x + 24, 30, a) + b(x + 68, 30, c) + L(x + 68, 95, '열평형 온도', { size: 11.5 }) + L(x + 68, 113, t, { size: 15, fill: RED }) + (i < 2 ? arr(x + 139, 50, x + 162, 50, { w: 2.4 }) : '');
-  }).join('') + L(54, 79, '처음 20 ℃', { size: 11.5 }));
+  const b = (x, y, k) => rect(x, y, 32, 32, '#e3e6ea', `rx="3" stroke="${INK}" stroke-width="1.4"`) + L(x + 16, y + 21, k, { size: 14 });
+  return svg(304, 126, [['①', 'P', 'Q', '30 ℃'], ['②', 'Q', 'R', '50 ℃'], ['③', 'P', 'R', '?']].map(([n, a, c, t], i) => {
+    const x = 2 + i * 106;
+    return rect(x, 4, 88, 116, C.tint, 'rx="7"') + L(x + 13, 22, n, { size: 14 }) + b(x + 12, 30, a) + b(x + 44, 30, c) + L(x + 44, 96, '열평형 온도', { size: 13.5 }) + L(x + 44, 113, t, { size: 15, fill: RED }) + (i < 2 ? arr(x + 89, 46, x + 105, 46, { w: 2.2 }) : '');
+  }).join('') + L(34, 78, '처음 20 ℃', { size: 13 }));
 };
 const x1Heat = () => {
-  const G = graph({ w: 300, h: 210, l: 34, xm: 4, ym: 70, xs: 1, ys: 10, yl: 10, xname: '가열 시간(분)', yname: '온도(℃)' });
-  return svg(300, 210, G.g + curve(G, [[0, 20], [4, 30]], { c: RED, dots: false }) + curve(G, [[0, 20], [4, 60]], { c: BLUE, dots: false, dash: '8 3' }) + dot(G.X(0), G.Y(20), 3) + dot(G.X(4), G.Y(30), 3, RED) + dot(G.X(4), G.Y(60), 3, BLUE)
+  const G = graph({ w: 270, h: 160, l: 34, xm: 4, ym: 70, xs: 1, ys: 10, yl: 10, xname: '가열 시간(분)', yname: '온도(℃)' });
+  return svg(270, 160, G.g + curve(G, [[0, 20], [4, 30]], { c: RED, dots: false }) + curve(G, [[0, 20], [4, 60]], { c: BLUE, dots: false, dash: '8 3' }) + dot(G.X(0), G.Y(20), 3) + dot(G.X(4), G.Y(30), 3, RED) + dot(G.X(4), G.Y(60), 3, BLUE)
     + W(G.X(2.2), G.Y(17), 'A(2 kg)', { fill: RED }) + W(G.X(1.9), G.Y(49), 'B(1 kg)', { fill: BLUE }));
 };
 const x3Alarm = () => {
@@ -248,14 +217,26 @@ const x3Alarm = () => {
     + rect(245, 44, 10, 12, '#6f7b8c', `stroke="${INK}"`) + dot(250, 59, 4.5, '#c98a12')
     + line(100, 138, 100, 166, { w: 2.2 }) + line(108, 145, 108, 159, { w: 4.5 }) + line(116, 138, 116, 166, { w: 2.2 })
     + `<circle cx="246" cy="152" r="14" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + line(236, 142, 256, 162) + line(256, 142, 236, 162)
-    + lead(150, 72, 140, 34) + L(132, 28, 'A(위)') + lead(184, 80, 190, 112) + L(196, 126, 'B(아래)') + lead(253, 58, 284, 68) + LS(287, 72, '접점') + LS(124, 172, '전지') + L(286, 176, '전구(꺼짐)') + LS(30, 56, '고정', { size: 11.5 }));
+    + lead(150, 72, 140, 34) + L(132, 28, 'A(위)', { size: 14.5 }) + lead(184, 80, 190, 112) + L(196, 126, 'B(아래)', { size: 14.5 }) + lead(253, 58, 284, 68) + LS(287, 72, '접점', { size: 14.5 }) + LS(124, 172, '전지', { size: 14.5 }) + L(286, 176, '전구(꺼짐)', { size: 14.5 }) + LS(30, 56, '고정', { size: 14.5 }));
 };
 const steamTower = () => {
   const a = put.fit('steamTower', 0, 0, 420, 320), t = a.at('top'), b = a.at('base'), x = 82, m = (t[1] + b[1]) / 2;
-  return svg(420, 320, a.g + line(x - 8, t[1], t[0] - 6, t[1], { dash: '4 3' }) + line(x - 8, b[1], b[0] - 90, b[1], { dash: '4 3' }) + arr(x, m - 18, x, t[1], { w: 1.6 }) + arr(x, m + 12, x, b[1], { w: 1.6 }) + W(x, m + 2, '약 300 m', { size: 13 }));
+  return svg(360, 320, '<g transform="translate(-42 0)">' + a.g + line(x - 8, t[1], t[0] - 6, t[1], { dash: '4 3' }) + line(x - 8, b[1], b[0] - 90, b[1], { dash: '4 3' }) + arr(x, m - 18, x, t[1], { w: 1.6 }) + arr(x, m + 12, x, b[1], { w: 1.6 }) + W(x, m + 2, '약 300 m', { size: 13 }) + '</g>');
+};
+
+const raw = (shot, W0, H0) => () => svg(W0, H0, put.fit(shot, 0, 0, W0, H0).g);
+const exBoil = raw('boil-water', 200, 208), exThermo = raw('thermo-hot', 200, 188);
+const exFlask = () => {
+  const a = put.fit('l2Flask', 0, 0, 196, 222), g = a.at('gap');
+  return svg(222, 222, a.g + lead(g[0], g[1], 196, g[1]) + mark(208, g[1], '㉠'));
+};
+const n3Sand = () => {
+  const a = put.fit('sand-lamp-before', 4, 4, 296, 194), w = a.at('water'), t = a.at('sand');
+  return svg(304, 218, a.g + L(w[0] + 12, 213, '물') + L(t[0] + 12, 213, '모래'));
 };
 
 export const FIGQ = {
+  exBoil, exThermo, exFlask, n3Sand,
   i1Tank, i2Rods, i2Thermal, i3Heat, t1Two, t1Three, t2Graph, t2Graph2, t3Scene, t6Flask, t6Bimetal,
   n1Particle, n1Ink, n1Contact, n1Arrows, n1Graph, n1Graph2, d1Three, d1Graph, d1Two, d1Gap,
   n2Matches, n2Spoons, n2Beaker, n2Room, n2Fire, n2Flask, d2Cross, d2Fridge,

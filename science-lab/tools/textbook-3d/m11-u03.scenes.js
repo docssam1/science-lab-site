@@ -383,22 +383,38 @@ const roomFront = p => {
   return { ac: [-3.05, 4.5, -0.1], heater: [3.3, 1.05, 0.0], acOut: [-2.5, 4.0, 0], heatOut: [2.6, 1.3, 0], ceil: [0, 4.6, 0], floor: [0, 0.5, 0], left: [-3.4, 2.4, 0], right: [3.3, 2.8, 0], center: [0, 1.8, 0] };
 };
 const flaskCut = p => {
-  const casing = paint(0x2f6b4a, { side: DS }), D = 0.5;
-  mesh(p, new THREE.LatheGeometry([[0, 0], [1.45, 0], [1.56, 0.14], [1.56, 3.8], [1.2, 4.35], [0.78, 4.5]].map(q => new THREE.Vector2(...q)), 72, H, PI), casing);
-  const U = (o, i, y0, y1, top, neckO, neckI, sh) => [[-o, sh], [-o, y0], [o, y0], [o, sh], [neckO, top], [neckI, top], [i, sh - 0.04], [i, y1], [-i, y1], [-i, sh - 0.04], [-neckI, top], [-neckO, top]];
-  prism(p, U(1.56, 1.36, 0, 0.2, 4.5, 0.82, 0.66, 3.8), D, paint(0x24533a), 0, 0, 0);
-  prism(p, [[-1.34, 0.21], [1.34, 0.21], [1.34, 3.78], [0.66, 4.45], [-0.66, 4.45], [-1.34, 3.78]], 0.06, matte(0xf6f1e4), 0, 0, -0.2);
-  const glassM = matte(0x8fc4d6, { roughness: 0.2 });
-  prism(p, U(1.16, 1.05, 0.42, 0.53, 4.45, 0.66, 0.56, 3.62), D, glassM, 0, 0, 0.01);
-  prism(p, U(0.82, 0.71, 0.76, 0.87, 4.45, 0.57, 0.47, 3.4), D, glassM, 0, 0, 0.02);
-  prism(p, [[-1.05, 0.53], [1.05, 0.53], [1.05, 3.6], [0.57, 4.36], [-0.57, 4.36], [-1.05, 3.6]], 0.04, matte(0xffffff), 0, 0, -0.08);
-  const silver = metal(0xaeb9c4, { roughness: 0.2 });
-  prism(p, U(1.05, 0.99, 0.53, 0.59, 4.36, 0.57, 0.565, 3.6), D, silver, 0, 0, 0.03);
-  prism(p, U(0.88, 0.82, 0.7, 0.76, 4.36, 0.572, 0.57, 3.44), D, silver, 0, 0, 0.035);
-  prism(p, [[-0.71, 0.87], [0.71, 0.87], [0.71, 3.4], [0.5, 4.15], [-0.5, 4.15], [-0.71, 3.4]], 0.08, matte(0xffffff), 0, 0, -0.02);
-  prism(p, [[-0.705, 0.875], [0.705, 0.875], [0.705, 3.25], [-0.705, 3.25]], 0.3, matte(0xb5723c, { roughness: 0.3 }), 0, 0, 0);
-  box(p, 0.92, 0.8, 0.62, matte(0xd9b27c, { roughness: 0.9 }), 0, 4.5, 0.02, 0.1); box(p, 1.15, 0.24, 0.72, paint(0x2c333c), 0, 4.95, 0.02, 0.09);
-  return { cap: [0.4, 4.75, 0.4], gap: [0.935, 2.2, 0.3], mirror: [-1.02, 1.6, 0.3], wall: [-0.77, 2.6, 0.3], shell: [-1.46, 1.0, 0.3], drink: [0, 2.0, 0.2] };
+  // 보온병을 세로로 반 자른 모습. 뒤쪽 반은 돌려 만든 면, 자른 면은 z=0의 두께 있는 띠.
+  const V = q => new THREE.Vector2(q[0], q[1]);
+  const half = (pts, mat) => mesh(p, new THREE.LatheGeometry(pts.map(V), 72, H, PI), mat);
+  // [바닥 높이, 반지름, 어깨 높이, 목 반지름, 목 끝 높이]로 매끈한 병 옆선
+  const side = (y0, r, sh, neck, top, c = 0.22) => {
+    const out = [[0, y0], [r - c, y0]];
+    for (let i = 1; i <= 8; i++) { const a = i / 8 * PI / 2; out.push([r - c + c * sin(a), y0 + c - c * cos(a)]); }
+    const rise = top - 0.16 - sh;
+    for (let i = 0; i <= 18; i++) { const u = i / 18; out.push([neck + (r - neck) * cos(u * PI / 2), sh + rise * sin(u * PI / 2)]); }
+    out.push([neck, top]); return out;
+  };
+  const wall = (o, i, mOut, mIn, face, z) => {
+    half(o, mOut); half(i, mIn);
+    for (const k of [1, -1]) prism(p, [...o, ...[...i].reverse()].map(q => [k * q[0], q[1]]), 0.04, face, 0, 0, z);
+  };
+  const casingO = side(0, 1.42, 3.45, 0.8, 4.5, 0.26), casingI = side(0.16, 1.3, 3.42, 0.72, 4.5, 0.2);
+  wall(casingO, casingI, paint(0x2f6b4a, { side: DS, roughness: 0.25 }), matte(0xece6d6, { side: DS }), paint(0x1f4a35), -0.02);
+  const silver = metal(0xc9d2da, { roughness: 0.22, side: DS }), steel = matte(0x66727f);
+  const oO = side(0.34, 1.13, 3.3, 0.7, 4.46), oI = side(0.42, 1.04, 3.28, 0.62, 4.46);
+  const iO = side(0.66, 0.84, 3.12, 0.6, 4.46), iI = side(0.74, 0.75, 3.1, 0.52, 4.46);
+  wall(oO, oI, silver, silver, steel, -0.01);
+  wall(iO, iI, silver, silver, steel, 0.02);
+  // 차: 안쪽 병에 채운 액체와 자른 면
+  const tea = side(0.76, 0.73, 2.9, 0.73, 3.06, 0.18).filter(q => q[1] <= 3.0); tea.push([0.73, 3.05], [0, 3.05]);
+  half(tea, matte(0x9a5a2c, { side: DS }));
+  prism(p, [...tea, ...[...tea].reverse().map(q => [-q[0], q[1]])].slice(1, -1), 0.03, matte(0xb9763c, { roughness: 0.35 }), 0, 0, 0.0);
+  // 마개: 병목을 막는 마개와 그 위의 컵 뚜껑
+  const cork = [[0, 4.05], [0.46, 4.05], [0.52, 4.12], [0.53, 4.55], [0.66, 4.6], [0.66, 4.78], [0, 4.78]];
+  wall(cork, [[0, 4.06], [0, 4.77]], matte(0xd9b27c, { side: DS }), matte(0xd9b27c, { side: DS }), matte(0xc99f68), 0.05);
+  const cup = [[0.92, 4.4], [0.9, 5.15], [0.82, 5.24], [0, 5.26]], cupI = [[0.82, 4.4], [0.8, 5.08], [0.74, 5.14], [0, 5.15]];
+  wall(cup, cupI, paint(0x2c333c, { side: DS }), matte(0x59616b, { side: DS }), paint(0x1d232b), 0.06);
+  return { cap: [0.3, 4.95, 0.1], gap: [0.94, 2.3, 0.05], mirror: [-0.79, 1.5, 0.08], wall: [-0.8, 2.6, 0.08], shell: [-1.38, 1.0, 0.05], drink: [0, 2.1, 0.05] };
 };
 const wallClose = p => {
   const L1 = 3.6, brick = 0xb4623f;
@@ -436,13 +452,35 @@ const lidPour = p => {
   return { lid: [-0.7, 2.6, 0.65], jar: [-0.98, 1.2, 0.4], water: [sp[0] - 0.35, 3.6, 0], kettle: [2.35, 4.35, 1.1] };
 };
 const tower = p => {
-  sky(p, 0xa9d8f2);
-  box(p, 30, 0.3, 16, matte(0xd9cfb8), 0, -0.26, 0, 0.02);
-  for (const s of [-1, 1]) { box(p, 3.2, 0.06, 7, matte(0x86ad58), s * 4.2, -0.08, 0.5, 0.02); N(5, i => L.tree(p, s * (3.3 + (i % 2) * 0.6), 0, -3.0 + i * 1.25, 1.0, 0)); }
+  dusk(p, [[0, 0xdcefff], [0.45, 0xbfe2fa], [0.75, 0x93c8f0], [1, 0x5d9fdc]]);
+  const lawn = (x, z) => Math.abs(x) > 1.25 && !(Math.abs(z - 0.9) < 0.3) && !(Math.abs(Math.abs(x) - 3.6) < 0.22);
+  box(p, 40, 0.3, 24, matte(0xd6c8a8), 0, -0.2, -3, 0.02);
+  for (let i = -28; i <= 28; i++) box(p, 0.02, 0.006, 22, matte(0xbcae8e), i * 0.42, -0.046, -2, 0.001);
+  for (let i = -26; i <= 20; i++) box(p, 40, 0.006, 0.02, matte(0xbcae8e), 0, -0.046, i * 0.42, 0.001);
+  for (const s of [-1, 1]) for (const [x0, x1, z0, z1] of [[1.3, 3.35, -5, 0.55], [1.3, 3.35, 1.25, 4.6], [3.85, 9, -5, 0.55], [3.85, 9, 1.25, 4.6]]) {
+    box(p, x1 - x0, 0.09, z1 - z0, matte(0x79a54c, { roughness: 1 }), s * (x0 + x1) / 2, -0.035, (z0 + z1) / 2, 0.02);
+    L.grass(p, [Math.min(s * x0, s * x1) + 0.04, Math.max(s * x0, s * x1) - 0.04, z0 + 0.04, z1 - 0.04], { n: 900, h: () => 0.012, size: 0.085 });
+  }
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 9; i++) { L.tree(p, s * (4.25 + 0.25 * seed(i + 3)), 0, -4.4 + i * 0.95, 0.62 + 0.12 * seed(i), i % 4 === 3 ? 1 : 0); L.tree(p, s * (5.3 + 0.4 * seed(i + 9)), 0, -4.8 + i * 1.0, 0.72 + 0.15 * seed(i + 5), 0); L.tree(p, s * (6.6 + 0.5 * seed(i + 13)), 0, -5.0 + i * 1.1, 0.8, i % 3 === 0 ? 1 : 0); }
+    for (let i = 0; i < 12; i++) { ball(p, s * 1.42, 0.05, -3.6 + i * 0.34, 0.11, 0.09, 0.13, matte(0x4c7f3a)); }
+    for (let i = 0; i < 46; i++) ball(p, s * (2.35 + 0.55 * (seed(i) - 0.5)), 0.045, 2.75 + 0.55 * (seed(i + 40) - 0.5), 0.038, 0.032, 0.038, matte([0xd2483a, 0xf2c32e, 0xf6f1e6, 0xb05fa8][i % 4]));
+    for (const z of [0.9, 3.0]) { line(p, [s * 1.12, 0, z], [s * 1.12, 0.6, z], metal(0x3a3f47), 0.022); ball(p, s * 1.12, 0.64, z, 0.055, 0.055, 0.055, flat(0xfff0b0)); }
+    const bench = grp(p, s * 1.9, 0, 0.9); box(bench, 0.55, 0.035, 0.18, matte(WOODD), 0, 0.13, 0, 0.008); box(bench, 0.55, 0.12, 0.03, matte(WOODD), 0, 0.23, -0.09, 0.008); for (const k of [-0.22, 0.22]) box(bench, 0.04, 0.13, 0.16, metal(0x3a3f47), k, 0.065, 0, 0.005);
+  }
+  const fn = grp(p, 0, 0, 3.5); lathe(fn, [[0, 0.02], [0.72, 0.02], [0.78, 0.16], [0.68, 0.17], [0.66, 0.08], [0, 0.08]], matte(0xbfb7a6, { side: DS })); cyl(fn, 0.66, 0.66, 0.02, paint(0x6ab8de, { roughness: 0.1 }), 0, 0.11, 0); cyl(fn, 0.05, 0.08, 0.3, matte(0xbfb7a6), 0, 0.25, 0); for (let i = 0; i < 10; i++) { const a = i * PI / 5; tube(fn, [[0, 0.4, 0], [0.16 * cos(a), 0.62, 0.16 * sin(a)], [0.36 * cos(a), 0.14, 0.36 * sin(a)]], 0.012, tr(0xeaf7ff, 0.9), { n: 30 }); }
+  // 먼 쪽: 긴 잔디밭, 가로수, 지붕과 창이 있는 시내 건물
+  for (const s2 of [-1, 1]) { box(p, 3.4, 0.08, 4.6, matte(0x79a54c, { roughness: 1 }), s2 * 3.0, -0.035, -8.0, 0.02); L.grass(p, [s2 * 3.0 - 1.65, s2 * 3.0 + 1.65, -10.2, -5.8], { n: 700, h: () => 0.01, size: 0.085 }); for (let i = 0; i < 9; i++) { L.tree(p, s2 * 1.25, 0, -10.2 + i * 0.58, 0.5, 0); L.tree(p, s2 * (4.95 + 0.2 * seed(i)), 0, -10.2 + i * 0.58, 0.55, 0); } }
+  for (let i = 0; i < 27; i++) {
+    const x = -10.6 + i * 0.82, hh = 0.75 + 0.55 * seed(i + 31), z = -12.0 - 0.5 * seed(i + 7), g = grp(p, x, 0, z);
+    box(g, 0.76, hh, 0.7, matte([0xefe3c8, 0xe5d3ae, 0xf3ecdc, 0xd9c6a4][i % 4]), 0, hh / 2, 0, 0.01); M.prism(g, [[-0.41, 0], [-0.3, 0.26], [0.3, 0.26], [0.41, 0]], 0.74, matte([0x6c7785, 0x8a5f4e, 0x55626f][i % 3]), 0, hh, 0);
+    for (let r = 0; r < Math.floor((hh - 0.15) / 0.22); r++) for (const k of [-0.22, 0, 0.22]) box(g, 0.09, 0.13, 0.012, matte(0x50667c), k, 0.2 + r * 0.22, 0.356, 0.001);
+    box(g, 0.1, 0.16, 0.1, matte(0x9a5a44), 0.2, hh + 0.3, 0, 0.005);
+  }
   eiffel(p);
-  for (const [x, z, c] of [[-1.2, 3.4, 0xd2483a], [-0.9, 3.5, 0x3f6f9f], [1.5, 3.1, 0x2f7a56], [0.4, 3.9, 0xd9a441]]) { cyl(p, 0.05, 0.07, 0.22, matte(c), x, 0.14, z, 10); ball(p, x, 0.31, z, 0.065, 0.065, 0.065, matte(0xf3cda6)); }
-  for (const [x, y, s] of [[-2.6, 6.6, 1.9], [-1.9, 6.8, 1.3], [2.4, 4.9, 1.7], [3.0, 4.8, 1.1]]) cloud(p, x, y, -5, s, 0.95, 0xffffff);
-  cloud(p, 2.3, 7.6, -4, 1.7, 0.9, 0xffe89a); hush(ball(p, 2.3, 7.6, -3.8, 0.34, 0.34, 0.1, flat(0xffd23c)));
+  for (let i = 0; i < 14; i++) { const x = (seed(i + 2) - 0.5) * 2.1, z = 1.5 + 1.4 * seed(i + 21); if (Math.abs(x) < 0.9 && z > 2.75) continue; cyl(p, 0.035, 0.05, 0.17, matte([0xd2483a, 0x3f6f9f, 0x2f7a56, 0xd9a441, 0x8a5fb0][i % 5]), x, 0.085, z, 10); ball(p, x, 0.215, z, 0.042, 0.042, 0.042, matte(0xf3cda6)); ball(p, x, 0.238, z - 0.004, 0.044, 0.03, 0.044, matte(0x3a2b22)); }
+  for (const [x, y, sc] of [[-2.9, 6.5, 2.0], [2.7, 4.7, 1.7], [-3.6, 3.3, 1.2], [3.7, 7.0, 1.1]]) cloud(p, x, y, -6, sc, 0.95, 0xffffff);
+  hush(ball(p, 2.3, 7.3, -3.8, 0.36, 0.36, 0.1, flat(0xffd23c))); cloud(p, 2.3, 7.3, -4.2, 1.5, 0.75, 0xffe89a);
   return { top: [0, 8.05, 0], mid: [0.95, 2.4, 0.95], base: [2.3, 0.1, 2.3], sun: [2.3, 7.6, -3.8] };
 };
 // 아래 주황에서 위 남색으로 고르게 번지는 저녁 하늘. stops는 [아래에서부터의 높이 0~1, 색].
@@ -451,9 +489,35 @@ const dusk = (p, stops) => {
   for (let i = 0; i < n; i++) { const t = i / (n - 1); let k = 1; while (k < stops.length - 1 && t > stops[k][0]) k++; const [a, ca] = stops[k - 1], [b, cb] = stops[k], u = Math.min(1, Math.max(0, (t - a) / (b - a))); const mix = sh => Math.round(((ca >> sh) & 255) * (1 - u) + ((cb >> sh) & 255) * u); data.set([mix(16), mix(8), mix(0), 255], i * 4); }
   const tx = new THREE.DataTexture(data, 1, n); tx.colorSpace = THREE.SRGBColorSpace; tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true; p.parent.background = tx;
 };
-const ridge = (p, z, c, top) => {
-  const s = new THREE.Shape(); s.moveTo(-16, -0.6); for (let i = 0; i <= 240; i++) { const x = -16 + i * 32 / 240; s.lineTo(x, top(x)); } s.lineTo(16, -0.6);
-  const m = hush(mesh(p, new THREE.ShapeGeometry(s), flat(c), 0, 0, z)); m.userData.noShadow = true; return m;
+// 눈 덮인 봉우리와 골짜기가 있는 산줄기. peaks는 [x, 높이, 반폭].
+const mountain = (p, z, depth, peaks, low, high, snow, sd) => {
+  const geo = new THREE.PlaneGeometry(34, depth, 440, 80); geo.rotateX(-H);
+  const q = geo.attributes.position, col = [], c = new THREE.Color();
+  const top = Math.max(...peaks.map(k => k[1]));
+  const ridge = v => 1 - 2 * Math.abs(L.noise(v, sd * 1.7) - 0.5);
+  const hgt = (x, t) => {
+    let h = 0;
+    for (const [px, ph, w] of peaks) {
+      // 봉우리에서 비스듬히 갈라져 내려오는 능선
+      const dx = x - px, u = Math.abs(dx) - (t - 0.5) * 2.6 * Math.sign(dx || 1) * Math.sign(dx || 1);
+      const spur = Math.pow(L.cl(ridge(u * 2.3 + px)), 2), d = Math.abs(dx + 0.25 * (L.noise(t * 6, px) - 0.5)) / w;
+      if (d < 1) h = Math.max(h, ph * Math.pow(1 - d, 1.05) * (0.8 + 0.32 * spur));
+    }
+    const jag = 0.16 * (L.noise(x * 6 + sd, t * 8) - 0.5);
+    const prof = Math.pow(Math.max(0, sin(PI * t)), 0.7);
+    return -0.5 + (h + 0.3 + jag) * prof;
+  };
+  for (let i = 0; i < q.count; i++) {
+    const x = q.getX(i), t = q.getZ(i) / depth + 0.5, h = hgt(x, t);
+    q.setY(i, h);
+    const slope = (hgt(x + 0.05, t) - hgt(x - 0.05, t)) / 0.1, lit = L.cl(0.5 + 0.42 * slope);
+    c.set(low).lerp(new THREE.Color(high), L.cl((h + 0.2) / top));
+    if (snow != null) c.lerp(new THREE.Color(snow), L.ss(-0.015, 0.02, (h + 0.5) / (top * 1.05) - 0.5 - 0.42 * (L.noise(x * 7 + sd, t * 2.5) - 0.5) - 0.16 * (L.noise(x * 19, t * 9) - 0.5)));
+    c.multiplyScalar(0.56 + 0.72 * lit);
+    col.push(c.r, c.g, c.b);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
+  const m = mesh(p, geo, flat(0xffffff, { vertexColors: true, side: THREE.DoubleSide }), 0, 0, z); m.userData.noShadow = true; return m;
 };
 const campChair = (p, x, z, ry, c) => { const g = grp(p, x, 0, z); g.rotation.y = ry; const m = metal(0x6d757f); for (const s of [-1, 1]) { line(g, [s * 0.45, 0, 0.45], [s * 0.45, 0.66, -0.35], m, 0.045); line(g, [s * 0.45, 0, -0.45], [s * 0.45, 0.66, 0.35], m, 0.045); line(g, [s * 0.45, 0.6, -0.35], [s * 0.45, 1.55, -0.55], m, 0.045); } box(g, 1.0, 0.09, 0.82, matte(c), 0, 0.66, 0, 0.04); const b = box(g, 1.0, 0.7, 0.09, matte(c), 0, 1.22, -0.48, 0.05); b.rotation.x = -0.2; return g; };
 const opener = p => {
@@ -462,8 +526,9 @@ const opener = p => {
   L.land(p, { w: 26, d: 14, n: 260, h, base: -1.4, color: (x, z) => new THREE.Color(0xe4cc9c).lerp(new THREE.Color(z < -1.5 ? 0xbd9f6e : 0xd4b680), L.cl(0.5 + 2 * L.fbm(x * 1.5, z * 1.5))) });
   sea(p, 0, -0.18, -8.8, 50, 13.6, 0x4a7ea8, 0.05);
   for (const [z, a] of [[-2.15, 0.03], [-3.3, 0.02]]) tube(p, N(40, i => [-11 + i * 0.57, -0.1, z + 0.14 * sin(i * 0.8 + a * 90) + 0.07 * sin(i * 2.1)]), a, matte(0xf4fbff));
-  ridge(p, -18, 0x8d93b8, x => 0.62 + 0.42 * sin(x * 0.42 + 0.6) + 0.22 * sin(x * 0.93 + 2.1) + 0.07 * sin(x * 2.3));
-  ridge(p, -16, 0x55668a, x => 0.32 + 0.24 * sin(x * 0.55 + 3.4) + 0.14 * sin(x * 1.31) + 0.04 * sin(x * 3.1));
+  mountain(p, -19, 4.5, [[-12.5, 1.2, 2.6], [-9.6, 1.9, 2.4], [-7.0, 1.35, 2.0], [-4.7, 1.8, 2.3], [-2.4, 1.3, 1.8], [-0.4, 2.15, 2.5], [1.9, 1.35, 1.9], [3.8, 1.75, 2.2], [6.3, 1.4, 2.1], [8.6, 2.0, 2.6], [11.6, 1.5, 2.8]], 0x55619a, 0x7d83ad, 0xfdeee6, 3);
+  mountain(p, -15.2, 3.4, [[-11, 0.65, 3.0], [-6.5, 0.45, 2.6], [-2.4, 0.7, 2.8], [1.8, 0.4, 2.4], [5.2, 0.75, 3.0], [9.8, 0.55, 3.0]], 0x2b4450, 0x4d6478, null, 11);
+  for (let i = 0; i < 150; i++) { const x = -13 + i * 0.175 + 0.1 * seed(i), h2 = 0.14 + 0.2 * seed(i + 4); hush(mesh(p, new THREE.ConeGeometry(h2 * 0.32, h2, 7), matte([0x24403a, 0x2f4d40, 0x1f3636][i % 3]), x, -0.14 + h2 / 2, -13.6 + 0.5 * seed(i + 8))); }
   bridge(p, 0.6, -0.3, -10, 0.68, { spans: 8, L: 2.6 });
   campfire(p, -0.8, 0.02, 1.0, 1.0); tripodPot(p, -0.8, 0.02, 1.0, 0.92);
   L.child(p, -3.0, 1.2, { turn: 1.45, shirt: 0xd2483a, hip: [0, 0.72, 0], chest: [0, 1.36, 0.08], head: [0, 1.93, 0.14], hands: [[-0.22, 1.18, 0.85], [0.24, 1.18, 0.85]], feet: [[-0.25, 0.09, 0.6], [0.25, 0.09, 0.6]], knees: [[-0.25, 0.68, 0.62], [0.25, 0.68, 0.62]] });
@@ -476,10 +541,20 @@ const opener = p => {
   lathe(t, [[0, 0.02], [0.25, 0.02], [0.4, 0.28], [0.36, 0.28], [0.23, 0.07], [0, 0.07]], paint(0xd9a441, { side: DS }), 0.65, 1.01, 0);
   const sv = grp(t, 1.25, 1.01, 0); box(sv, 0.85, 0.22, 0.75, paint(0x3a3f47), 0, 0.11, 0, 0.07); cyl(sv, 0.06, 0.06, 0.1, paint(0xd2483a), -0.25, 0.11, 0.39).rotation.x = H; for (let i = 0; i < 8; i++) hush(mesh(sv, new THREE.ConeGeometry(0.05, 0.15, 8), flat(0x3f8fe8), 0.24 * cos(i * PI / 4), 0.3, 0.24 * sin(i * PI / 4))); lathe(sv, [[0, 0.36], [0.4, 0.36], [0.46, 0.44], [0.48, 0.82], [0.52, 0.84], [0.44, 0.86], [0, 0.8]], metal(0xc4ccd4, { roughness: 0.25 })); cyl(sv, 0.42, 0.42, 0.03, matte(0xd9772e), 0, 0.85, 0); ladle(sv, [0.08, 0.76, 0.05], [0.72, 1.45, 0.1]); steam(sv, -0.15, 1.0, 0, 8, 0.6, 0xe4e4e4);
   const o = grp(p, 5.9, 0, 0.3); cyl(o, 0.62, 0.68, 0.34, paint(0x2c333c), 0, 0.17, 0); cyl(o, 0.5, 0.5, 0.95, flat(0xff8a3c, { transparent: true, opacity: 0.85 }), 0, 0.85, 0); cloud(o, 0, 0.9, 0.6, 2.0, 0.45, 0xffb060); N(14, i => line(o, [0.56 * cos(i * PI / 7), 0.34, 0.56 * sin(i * PI / 7)], [0.56 * cos(i * PI / 7), 1.36, 0.56 * sin(i * PI / 7)], metal(0xc4ccd4), 0.018)); for (const y of [0.6, 1.0, 1.36]) torus(o, 0.56, 0.026, metal(0xc4ccd4), 0, y, 0).rotation.x = H; cyl(o, 0.62, 0.62, 0.16, paint(0x2f6b4a), 0, 1.45, 0); tube(o, [[-0.55, 1.5, 0], [-0.4, 1.95, 0], [0.4, 1.95, 0], [0.55, 1.5, 0]], 0.03, metal());
-  N(9, i => { const l = cyl(p, 0.13, 0.13, 1.1, matte(0x7b5535), 0.95 + (i % 3) * 0.02, 0.14 + Math.floor(i / 4) * 0.24, 2.1 + (i % 4) * 0.27 - Math.floor(i / 4) * 0.1, 12); l.rotation.z = H; l.visible = i < 7; cyl(p, 0.12, 0.12, 0.02, matte(0xd9b27c), 0.4, l.position.y, l.position.z, 12).rotation.z = H; });
+  N(9, i => { const l = cyl(p, 0.13, 0.13, 1.1, matte(WOODD), 0.95 + (i % 3) * 0.02, 0.14 + Math.floor(i / 4) * 0.24, 2.1 + (i % 4) * 0.27 - Math.floor(i / 4) * 0.1, 12); l.rotation.z = H; l.visible = i < 7; cyl(p, 0.12, 0.12, 0.02, matte(0xd9b27c), 0.4, l.position.y, l.position.z, 12).rotation.z = H; });
   N(60, i => L.pebble(p, -8 + seed(i) * 16, 0.04, -1.4 + seed(i + 33) * 4.8, 0.035 + 0.05 * seed(i + 2), [0xb5aa98, 0x99907f, 0xd8cdb8][i % 3]));
   [[-7.6, 1.6, 0.9], [6.9, -0.6, 0.8], [6.2, 2.2, 0.55], [-7.0, -1.2, 0.6]].forEach(([x, z, s]) => ball(p, x, 0.02, z, s, s * 0.22, s * 0.7, matte(0xfbfdff)));
   [[-8.0, -0.9, 2.0], [7.6, -0.9, 2.2], [8.6, 0.6, 1.6]].forEach(([x, z, s]) => L.tree(p, x, 0, z, s, 1));
+  // 모래 물결과 발자국, 마른 풀, 물 위의 노을빛
+  for (let k = 0; k < 13; k++) { const z = -1.25 + k * 0.38; for (let j = 0; j < 7; j++) { const x0 = -9 + j * 2.7 + 1.6 * seed(k * 7 + j), w = 0.6 + 1.0 * seed(k + j * 3); hush(tube(p, N(9, i => [x0 + w * i / 8, 0.022, z + 0.07 * sin(i * 0.8 + k) + 0.1 * seed(j + k)]), 0.011, matte(0xc4a26c), { n: 30 })); } }
+  for (let i = 0; i < 12; i++) { const x = -5.0 + i * 0.3, z = 3.1 - i * 0.07 + (i % 2) * 0.2; hush(ball(p, x, 0.025, z, 0.1, 0.008, 0.06, matte(0xb4935e))).rotation.y = 0.25; }
+  L.grass(p, [-9, -6.2, -1.4, 3.2], { n: 700, size: 0.22, cols: [0xa9a25c, 0xc2b36a, 0x8d9452] }); L.grass(p, [6.6, 9, -1.4, 3.2], { n: 600, size: 0.22, cols: [0xa9a25c, 0xc2b36a, 0x8d9452] });
+  for (let i = 0; i < 90; i++) { const z = -3.2 - 8 * seed(i), x = -11 + 22 * seed(i + 50), w = 0.18 + 0.5 * seed(i + 9); hush(box(p, w, 0.008, 0.035, flat(i % 3 ? 0x8fc0dc : 0xf2b184), x, -0.11, z, 0.004)); }
+  const lantern = (x, z, sc) => { const g = grp(p, x, 0, z); g.scale.setScalar(sc); const k = metal(0x2f6b4a, { roughness: 0.45 }); cyl(g, 0.3, 0.34, 0.14, k, 0, 0.07, 0); od(cyl(g, 0.2, 0.2, 0.46, tr(0xffe6a8, 0.45), 0, 0.38, 0), 5); hush(ball(g, 0, 0.36, 0, 0.09, 0.14, 0.09, flat(0xffd35a))); cloud(g, 0, 0.38, 0.28, 1.3, 0.4, 0xffc868); for (const a of [0.7, 2.4, 3.9, 5.5]) line(g, [0.24 * cos(a), 0.14, 0.24 * sin(a)], [0.24 * cos(a), 0.62, 0.24 * sin(a)], k, 0.018); lathe(g, [[0.32, 0.6], [0.2, 0.76], [0.08, 0.82], [0, 0.82]], k); tube(g, [[-0.24, 0.66, 0], [-0.18, 1.02, 0], [0.18, 1.02, 0], [0.24, 0.66, 0]], 0.022, k, { n: 40 }); };
+  lantern(1.9, 2.3, 1.05); lantern(-4.5, 2.4, 0.85);
+  const cooler = grp(p, 4.2, 0, 2.3); cooler.rotation.y = -0.3; box(cooler, 1.25, 0.66, 0.8, paint(0x3f7fc4), 0, 0.33, 0, 0.1); box(cooler, 1.31, 0.18, 0.86, paint(0xf1ede4), 0, 0.75, 0, 0.07); box(cooler, 0.3, 0.08, 0.04, paint(0x2c333c), 0, 0.62, 0.43, 0.02); tube(cooler, [[-0.45, 0.82, 0], [-0.3, 1.05, 0], [0.3, 1.05, 0], [0.45, 0.82, 0]], 0.035, paint(0x2c333c), { n: 30 });
+  line(p, [-2.45, 1.2, 1.55], [-1.35, 1.25, 1.35], matte(WOODD), 0.022); ball(p, -1.33, 1.25, 1.35, 0.11, 0.09, 0.09, matte(0xf6e2c0));
+  for (const [x, z, a, l] of [[-6.2, 2.9, 0.4, 1.6], [3.1, 3.3, -0.25, 1.2]]) { const g = grp(p, x, 0.1, z); g.rotation.y = a; cyl(g, 0.08, 0.11, l, matte(WOODD, { roughness: 1 }), 0, 0, 0, 14).rotation.z = H; tube(g, [[0.1, 0, 0], [0.35, 0.16, 0.05], [0.55, 0.2, 0.05]], 0.035, matte(WOODD)); }
   return { fire: [-0.8, 0.6, 1.9], pot: [-0.8, 1.9, 1.6], heater: [5.9, 0.9, 0.9], stove: [4.45, 1.7, 1.2], ladle: [4.9, 2.5, 1.0], blanket: [1.1, 0.9, 0.5], tent: [-5.3, 1.2, 0.8], thermos: [2.35, 1.7, 1.1], sea: [-3.0, -0.1, -4.5], sand: [3.6, 0.1, 2.6], bridge: [0.6, 0.6, -10], hand: [-2.2, 1.15, 1.2], smoke: [-0.3, 2.6, 1.0] };
 };
 
@@ -622,10 +697,10 @@ const fridgeCut = top => shot(p => {
   return { unit: [1.45, uy, 0.1], unitC: [0, uy, 0.3], top: [0, 5.3, 0.8], bottom: [0, 0.5, 0.8], mid: [0, 3.0, 0.8] };
 }, [6.6, 7.4], [0.2, 2.85, 0], { elev: 0.12, turn: -0.12, px: 150 });
 // 22쪽: 같은 전등 아래 물과 모래
-const sandLamp = shot(p => {
+const sandLampOf = vals => shot(p => {
   box(p, 8.6, 0.24, 3.0, matte(WOOD), 0, -0.12, 0, 0.06);
   const out = {};
-  for (const [x, sand, v] of [[-2.1, false, 26], [2.1, true, 46]]) {
+  for (const [x, sand, v] of [[-2.1, false, vals[0]], [2.1, true, vals[1]]]) {
     const b = beaker(p, x, 0, 0.1, { r: 1.15, h: 2.0 });
     if (sand) { od(cyl(b, 1.11, 1.11, 1.05, matte(0xd9b877, { roughness: 1 }), 0, 0.57, 0), 2); N(420, i => { const a = -1.5 + 3 * seed(i * 3 + 1), y = 0.1 + seed(i + 7) * 0.98; ball(b, 1.115 * sin(a), y, 1.115 * cos(a), 0.022, 0.018, 0.01, matte([0xb8955a, 0xead09a, 0x8f7444][i % 3])); }); N(220, i => { const a = i * 2.4, k = Math.sqrt(seed(i + 3)) * 1.05; ball(b, k * cos(a), 1.1, k * sin(a), 0.03, 0.022, 0.03, matte([0xb8955a, 0xead09a, 0xc9a768][i % 3])); }); }
     else pool(b, 1.1, 0.07, 1.1, { color: COLD, top: 0xdff2fa, opacity: 0.42 });
@@ -639,6 +714,7 @@ const sandLamp = shot(p => {
   }
   return out;
 }, [9.2, 6.2], [0, 2.4, 0], { elev: 0.16, px: 170 });
+const sandLamp = sandLampOf([26, 46]);
 // 바이메탈 한 장. 위·아래 색, 휜 정도 k(+ 위로), wave, 길이
 const CU = 0xc9743a, FE = 0x77818c, MA = 0xe4e8ec, MB = 0x98a2b0, MC = 0x4b535f;
 const bm = ({ k = 0, top = CU, bottom = FE, wave = 0, len = 3.6, heat = false, ice: cold = false, contact = 0 }) => shot(p => {
@@ -723,6 +799,13 @@ export const SCENES = {
   'fridge-top': fridgeCut(true),
   'fridge-bottom': fridgeCut(false),
   'sand-lamp': sandLamp,
+  'sand-lamp-before': sandLampOf([20, 20]),
+  'thermo-hot': one(p => {
+    const b = beaker(p, 0, 0, 0, { r: 1.25, h: 2.2 }); pool(b, 1.2, 0.07, 1.6, { color: 0x8fcbe8, top: 0xdff2fa, opacity: 0.42 });
+    const t = thermo(p, 0.15, 0.3, 0.2, { val: 62, min: 0, max: 80, L: 3.9, board: false, r: 0.13 }); ticks(t, 80, 0.18); vivid(t.g);
+    steam(p, -0.5, 2.3, -0.4, 7, 0.7, 0xc4d3da);
+    return { bulb: [0.15, 0.55, 0.3], column: [0.15, t.Y(50) + 0.3, 0.3], scale: [0.4, t.Y(68) + 0.3, 0.2], water: [-0.7, 0.9, 1.1] };
+  }, { elev: 0.1, view: [6.4, 6.0], look: [0, 2.55, 0], frame: true, ground: 0, px: 200 }),
   'bm-flat': bm({}),
   'bm-hot': bm({ k: -0.24, heat: true }),
   'bm-cold': bm({ k: 0.22, ice: true }),
@@ -750,15 +833,15 @@ export const SCENES = {
   'i3Heat': one(i3, { elev: 0.28, view: [9.672, 7.068], look: [1.450, 2.009, -0.578], frame: true, px: 180 }),
   'l2Pan': one(l2pan, { elev: 0.42, turn: -0.1, view: [7.285, 4.128], look: [1.110, 1.095, -0.380], frame: true }),
   'l2Fire': one(fireplace, { elev: 0.14, view: [10.400, 6.356], look: [0.000, 2.153, -0.303], frame: true, px: 170, ground: 0 }),
-  'l2Flask': one(flaskCut, { elev: 0.06, view: [4.663, 5.299], look: [0.000, 2.525, -0.152], frame: true, ground: 0 }),
+  'l2Flask': one(flaskCut, { elev: 0.06, view: [5.2, 5.9], look: [0, 2.63, -0.15], frame: true, ground: 0 }),
   'l2Wall': one(wallClose, { elev: 0.24, turn: 0.55, view: [8.728, 5.819], look: [0.453, 1.970, -0.843], frame: true }),
   'coast-day': coast(false),
   'l3Pots': one(pots, { elev: 0.44, view: [8.539, 5.912], look: [0.506, 1.364, -0.642], frame: true, px: 180 }),
   'l3Pack': one(pack, { elev: 0.34, turn: -0.08, view: [6.521, 4.515], look: [0.363, 1.728, -0.584], frame: true }),
-  'l3Rail': one(p => { const o = railScene(p, 0.45); return { gap: o.gap, gapL: o.gapL, gapR: o.gapR, sleeper: o.sleeper }; }, { elev: 0.55, turn: -0.35, view: [6, 4.154], look: [0, 0.5, 0], px: 220, bleed: true, frame: true }),
-  'l3Bridge': one(p => jointScene(p, 0.4), { elev: 0.7, turn: -0.25, view: [6.1, 4.223], look: [0, 0.6, 0], px: 220, bleed: true }),
+  'l3Rail': one(p => { const o = railScene(p, 0.45); return { gap: o.gap, gapL: o.gapL, gapR: o.gapR, sleeper: o.sleeper }; }, { elev: 0.55, turn: -0.35, view: [9.4, 6.5], look: [0, 0.3, 0], px: 200, frame: true }),
+  'l3Bridge': one(p => jointScene(p, 0.4), { elev: 0.7, turn: -0.25, view: [10.2, 7.05], look: [0, 0.4, 0], px: 200 }),
   'l3Lid': one(lidPour, { elev: 0.16, view: [7.547, 6.518], look: [1.376, 2.774, -0.448], frame: true, px: 210 }),
-  'steamTower': { bleed: true, elev: 0.08, turn: -0.3, px: 150, view: [12.34, 9.4], look: [0, 4.1, 0], ground: 0, build: tower },
+  'steamTower': { bleed: true, elev: 0.2, turn: -0.3, px: 150, view: [12.34, 9.6], look: [0, 3.75, 0], ground: 0, build: tower },
   'open': { bleed: true, elev: 0.2, turn: -0.06, px: 150, view: [14, 7.6], look: [-0.4, 1.9, 0], ground: 0, build: opener },
   'cups': one(p => { const out = {}; for (const [s, c, k, v] of [[-1, COLD, 'cold', 10], [1, WARM, 'hot', 70]]) { const b = beaker(p, s * 1.6, 0, 0, { r: 0.9, h: 1.9, marks: false, spout: false }); pool(b, 0.85, 0.08, 1.35, { color: c, top: s < 0 ? 0xdff2fa : 0xf6d9b6, opacity: 0.55 }); if (s < 0) { ice(b, -0.35, 1.32, 0.15, 0.52, { rot: [0.1, 0.5, 0] }); ice(b, -0.1, 1.3, -0.35, 0.48, { rot: [0, 1.1, 0.1] }); dew(b, 0.91, 0.2, 1.3, 26, 0.045); } else steam(b, -0.25, 1.95, 0, 11, 0.9, 0xcdbfb0); const t = probe(p, s * 1.6 + 0.35, 0.14, 0.2, v); out[k] = [s * 1.6, 0.6, 0.95]; out[k + 'Top'] = t.top; out[k + 'T'] = [s * 1.6 + 0.35, 3.6, 0.2]; } return out; }, { elev: 0.18, view: [6.8, 5.6], look: [0, 2.0, 0] }),
   'equil-1': equil(60, 10),
