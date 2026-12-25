@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { indexOf, SKILLS, SCOPES } from './ix.mjs';
 const dir = new URL('../data/textbook/', import.meta.url);
-const units = fs.readdirSync(dir).filter(f => /^m\d\d-u\d\d\.js$/.test(f)).map(f => f.slice(0, -3)).filter(id => !process.env.UNIT || process.env.UNIT.split(',').includes(id));
+const units = fs.readdirSync(dir).filter(f => /^(m\d|h)\d-u\d\d\.js$/.test(f)).map(f => f.slice(0, -3)).filter(id => !process.env.UNIT || process.env.UNIT.split(',').includes(id));
 for (const id of units) {
   if (!fs.existsSync(new URL(id + '.figures.js', dir))) { test(`${id} 그림 파일이 있다`, () => assert.fail(id + '.figures.js 없음')); continue; }
   const { book } = await import(new URL(id + '.js', dir));

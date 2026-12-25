@@ -102,7 +102,7 @@ export function build() {
   const B = T.book;
   // 단원 열기 2쪽
   T.page('open', `<div class="tb-open md-open">
-    <div class="tb-open-top"><span class="tb-open-no">${B.no}</span><div><small>중학 과학 ${T.esc(B.sem)} · ${T.esc(B.domain)}</small><h1>${T.esc(B.title)}</h1></div></div>
+    <div class="tb-open-top"><span class="tb-open-no">${B.no}</span><div><small>${B.high ? '고등' : '중학 과학'} ${T.esc(B.sem)} · ${T.esc(B.domain)}</small><h1>${T.esc(B.title)}</h1></div></div>
     <p class="tb-open-q">${T.fmt(B.question)}</p>
     <figure class="tb-photo"><img src="${T.esc(B.photo.src)}" alt="${T.esc(B.photo.alt)}"><figcaption>${T.esc(B.photo.cap)}</figcaption></figure>
     <table class="tb-table md-toc"><thead><tr><th>차례</th><th>배울 내용</th><th>쪽</th></tr></thead><tbody>${B.plan.map(r => `<tr><th>${T.esc(r[0])}</th><td><b>${T.fmt(r[1])}</b><span>${T.fmt(r[2])}</span></td><td>${T.esc(r[3])}</td></tr>`).join('')}</tbody></table>
@@ -128,7 +128,7 @@ export function build() {
   // 고등으로 한 걸음(학교 시험 범위가 아닌 선택 쪽)
   if (B.step) {
     T.mark('step'); const S = B.step;
-    T.page('step', `<div class="tb-main md-step"><p class="md-note">고등학교 ${T.esc(S.course)}에서 배우는 내용이다. 중학교 시험 범위에는 들어가지 않는다.</p><div class="tb-steam-head"><h2>${T.fmt(S.title)}</h2></div>${S.blocks.map(T.block).join('')}
+    T.page('step', `<div class="tb-main md-step"><p class="md-note">${B.high ? `선택 과목 「${T.esc(S.course)}」에서 이어 배우는 내용이다. 통합과학 시험 범위에는 들어가지 않는다.` : `고등학교 ${T.esc(S.course)}에서 배우는 내용이다. 중학교 시험 범위에는 들어가지 않는다.`}</p><div class="tb-steam-head"><h2>${T.fmt(S.title)}</h2></div>${S.blocks.map(T.block).join('')}
       <section class="md-inq-q"><h4>한 걸음 더</h4>${S.items.map((it, i) => any(it, i + 1)).join('')}</section></div>`, { strip: false });
     T.ends.step = T.pages.length;
   }
@@ -179,7 +179,7 @@ export function answers() {
     group('내신 다지기', L.drill, 'drill', L.no); group('실력 높이기', L.deep, 'deep', L.no);
   });
   if (['step', 'steam', 'summary', 'exam', 'top'].some(k => want(k))) out.push(`<h2 class="tb-al"><b>+</b>단원 마무리</h2>`);
-  if (B.step) group('고등으로 한 걸음', B.step.items, 'step');
+  if (B.step) group(B.high ? '선택 과목으로 한 걸음' : '고등으로 한 걸음', B.step.items, 'step');
   group('융합 읽기', B.steam.items, 'steam');
   if (want('summary')) out.push(head('단원 정리') + `<div class="tb-a"><i>✎</i><div><p class="tb-a-model"><em>개념 지도</em>${T.fmt(B.summary.mapAnswers)}</p>${B.summary.fix.map((f, i) => `<p>${i + 1}. ${T.fmt(f.a)}</p>`).join('')}</div></div>`);
   group('대단원 평가', B.exam, 'exam'); group('도전 문제', B.top, 'top');

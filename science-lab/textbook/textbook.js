@@ -62,7 +62,7 @@ const pages = [];
 const at = {}, ends = {};
 const mark = name => { at[name] ??= pages.length + 1; };
 function page(kind, body, { lesson, cls = '', strip = true } = {}) {
-  const [name, color] = SECTIONS[kind];
+  let [name, color] = SECTIONS[kind]; if (kind === 'step' && book.high) name = '선택 과목으로 한 걸음';
   const no = pages.length + 1;
   const crumb = lesson ? `<b>${lesson.no}</b><span>${esc(lesson.title)}</span>` : `<span>${esc(book.title)}</span>`;
   const ans = strip && blanks.length && !teacher
@@ -70,7 +70,7 @@ function page(kind, body, { lesson, cls = '', strip = true } = {}) {
   pages.push(`<section class="tb-page k-${kind} c-${color} ${no % 2 ? 'odd' : 'even'} ${cls}" data-no="${no}">
     <header class="tb-head"><div class="tb-tab">${name}</div><div class="tb-crumb">${crumb}</div><div class="tb-unit">${esc(book.sem)} · ${book.no}단원 ${esc(book.title)}</div></header>
     <div class="tb-body">${body}</div>${ans}
-    <footer class="tb-foot"><span class="tb-no">${no}</span><span class="tb-brand">지필드 과학 ${esc(book.sem)}</span>${teacher ? '<span class="tb-ed">교사용</span>' : ''}</footer>
+    <footer class="tb-foot"><span class="tb-no">${no}</span><span class="tb-brand">지필드 ${book.high ? '' : '과학 '}${esc(book.sem)}</span>${teacher ? '<span class="tb-ed">교사용</span>' : ''}</footer>
   </section>`);
   blanks = [];
 }
