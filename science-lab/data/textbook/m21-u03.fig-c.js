@@ -116,7 +116,7 @@ const steamDots = () => {
     for (let j = 0; j < 8; j++) for (let i = 0; i < 10; i++) o += dot(77 + i * 14 + (rnd(i + j * 11) - 0.5) * 2, y + 7 + j * 14 + (rnd(i * 7 + j) - 0.5) * 2, 6.2, (i + j) % 2 ? c1 : c2);
     return o + arrow(225, y + 56, 300, y + 56, { w: 2 }) + T(262, y + 46, '멀리서', { size: 13 }) + rect(315, y + 21, 70, 70, far) + TE(58, y + 61, name, { size: 14 });
   };
-  return svg(480, 300, row(4, '#fdf9ee', '#e8362a', '#f7d11e', '#ef822a', '(가)') + row(128, '#101216', '#ff2a1c', '#14e23a', '#c9c400', '(나)') + T(140, 262, '가까이에서 본 점', { size: 13 }) + T(350, 262, '멀리서 본 색', { size: 13 })).replace('viewBox="0 0 480 300"', 'viewBox="0 0 480 268"');
+  return svg(480, 300, row(4, '#fdf9ee', '#e8362a', '#f7d11e', '#ef822a', '(가)') + row(136, '#101216', '#ff2a1c', '#14e23a', '#c9c400', '(나)') + T(140, 270, '가까이에서 본 점', { size: 13 }) + T(350, 270, '멀리서 본 색', { size: 13 })).replace('viewBox="0 0 480 300"', 'viewBox="0 0 480 276"');
 };
 const map = ({ blank, answer } = {}) => {
   const box = (x, y, w, h, lines, { fill = '#fff', size = 12.5, wt = 700 } = {}) => rect(x, y, w, h, fill, `rx="6" stroke="${C.ink}" stroke-width="1.2"`) + lines.map((s, i) => T(x + w / 2, y + h / 2 + 4.5 + (i - (lines.length - 1) / 2) * 16, s, { size, w: wt })).join('');

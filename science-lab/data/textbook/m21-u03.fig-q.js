@@ -32,11 +32,11 @@ const t1Ray38 = () => { const O = [150, 128], a = P(...O, 122, 142), b = P(...O,
 const exMirror = () => { const O = [140, 128], a = P(...O, 132, 25); return svg(300, 146, mirrorBase() + ray([a, O]) + arc(...O, 56, 0, 25) + TS(O[0] + 62, O[1] - 7, '25°', { size: 13 }) + TS(a[0] - 24, a[1] - 9, '입사 광선', { size: 13 }) + TS(32, 120, '거울면', { size: 13 })); };
 // 경계면 그림: 후보 광선 셋. 각은 법선에서 잰 값(실제 굴절각에 맞춤)
 const water = () => {
-  const O = [150, 92];
+  const O = [150, 102];
   const inc = P(...O, 80, -120); // 물속 입사각 30°
-  let o = rect(20, 92, 260, 74, WATER) + line(20, 92, 280, 92, { w: 1.6 }) + normal(O[0], 6, 168) + ray([inc, O]) + TS(24, 84, '공기', { size: 13 }) + TS(24, 110, '물', { size: 13 });
+  let o = rect(20, 102, 260, 74, WATER) + line(20, 102, 280, 102, { w: 1.6 }) + normal(O[0], 16, 178) + ray([inc, O]) + TS(24, 94, '공기', { size: 13 }) + TS(24, 120, '물', { size: 13 });
   for (const [k, a] of [['(가)', 14], ['(나)', 30], ['(다)', 42]]) { const e = P(...O, 76, 90 - a); o += ray([O, e], { c: C.ink, w: 1.6 }) + T(...P(...O, 90, 90 - a).map((v, i) => i ? v + 3 : v), k, { size: 12 }); }
-  return svg(300, 170, o);
+  return svg(300, 180, o);
 };
 const glass = () => {
   const O = [130, 68], inc = P(...O, 72, 135);
