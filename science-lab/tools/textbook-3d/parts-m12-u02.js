@@ -58,12 +58,12 @@ export function finger(p, a, b, r = 0.3, { nail = [0, 1, 0] } = {}) {
   return c;
 }
 // 병이나 관을 감싸 쥔 손. 감싸는 원의 중심 (0,y,0), 반지름 R. side: +1 오른손(오른쪽에서), -1 왼손
-export function wrapHand(p, y, R, side = 1, { t = 0.17, n = 4, sleeve = 0x2f6b4a, gap = 0.34, sweep = 2.3 } = {}) {
+export function wrapHand(p, y, R, side = 1, { t = 0.17, n = 4, sleeve = 0x2f6b4a, gap = 0.34, sweep = 2.3, back = true } = {}) {
   const m = matte(SKIN, { roughness: 0.68 }), at = (a, rr, yy) => [side * rr * sin(a), yy, rr * cos(a)];
   for (let i = 0; i < n; i++) { const yy = y - gap * i + gap * (n - 1) / 2, k = i === 0 || i === n - 1 ? 0.92 : 1, a0 = 1.75, a1 = a0 - sweep * k; const pts = N(12, j => at(a0 + (a1 - a0) * j / 11, R + t * 0.85, yy - 0.05 * j / 11)); tube(p, pts, t * k, m, { n: 40 }); ball(p, ...pts[11], t * k, t * k, t * k, m); ball(p, ...at(a0 - sweep * k * 0.45, R + t * 1.15, yy), t * 1.04, t, t * 1.04, m); }
-  const back = N(9, j => at(1.6 + 1.7 * j / 8, R + t * 0.9, y - 0.05)); tube(p, back, t * 0.9, m);
+  const behind = N(9, j => at(1.6 + 1.7 * j / 8, R + t * 0.9, y - 0.05)); if (back) tube(p, behind, t * 0.9, m);
   const palm = ball(p, ...at(1.95, R + t * 1.3, y - 0.05), t * 1.7, gap * n * 0.55, t * 2.2, m); palm.rotation.y = side * 0.35;
-  const th = N(8, j => at(2.5 + 0.9 * j / 7, R + t * 0.9, y + gap * n * 0.55 - 0.25 * (1 - j / 7))); tube(p, th, t * 1.05, m); ball(p, ...th[7], t * 1.05, t * 1.05, t * 1.05, m);
+  const th = N(8, j => at(2.5 + 0.9 * j / 7, R + t * 0.9, y + gap * n * 0.55 - 0.25 * (1 - j / 7))); if (back) { tube(p, th, t * 1.05, m); ball(p, ...th[7], t * 1.05, t * 1.05, t * 1.05, m); }
   const w0 = at(1.9, R + t * 1.6, y - gap * n * 0.35), w1 = at(1.75, R + 1.5, y - gap * n * 0.8 - 0.75); tube(p, [w0, [(w0[0] + w1[0]) / 2 + side * 0.15, (w0[1] + w1[1]) / 2 - 0.1, (w0[2] + w1[2]) / 2], w1], t * 2.05, m, { n: 40 });
   const s1 = [w1[0] + side * 0.75, w1[1] - 0.6, w1[2] - 0.1]; tube(p, [w1, s1], t * 2.6, matte(sleeve), { n: 20 });
 }

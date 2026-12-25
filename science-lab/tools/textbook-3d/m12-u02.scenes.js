@@ -264,12 +264,13 @@ const fb = (t, f) => one(p => { const b = beaker(p, 0, 0, 0, { r: 2.0, h: 1.75, 
   flask(p, 0, 0.1, 0); balloon(p, 0, 3.05, 0, { f }); return { bal: [0.5 + 0.7 * f, 3.6 + f * 1.2, 0], flask: [-0.75, 1.5, 0], bath: [1.95, 0.7, 0] }; }, { elev: 0.2, turn: 0, view: [6, 8.4], look: [0, 3, 0] });
 // ── 탁구공
 const pong = dent => p => { const geo = new THREE.SphereGeometry(1, 120, 80), a = geo.attributes.position, v = new THREE.Vector3(), d = new THREE.Vector3(-0.25, 0.35, 0.9).normalize(); if (dent) for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); const k = v.dot(d); if (k > 0.55) { const q = (k - 0.55) / 0.45, side = v.clone().addScaledVector(d, -k); v.addScaledVector(d, -0.62 * q * q * (3 - 2 * q)); } a.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals(); mesh(p, geo, paint(0xf39a3c, { roughness: 0.5 }), 0, 1, 0); return { ball: [0.9, 1.3, 0], spot: [-0.22, 1.3, 0.78] }; };
+const pongCrack = p => { const at = pong(true)(p), d = new THREE.Vector3(-0.25, 0.35, 0.9).normalize(), u = new THREE.Vector3(1, 0, 0).addScaledVector(d, -d.x).normalize(), w = new THREE.Vector3().crossVectors(d, u); const on = ([t, f]) => { const v = d.clone().multiplyScalar(Math.cos(t)).addScaledVector(u, Math.sin(t) * Math.cos(f)).addScaledVector(w, Math.sin(t) * Math.sin(f)), k = v.dot(d); if (k > 0.55) { const q = (k - 0.55) / 0.45; v.addScaledVector(d, -0.62 * q * q * (3 - 2 * q)); } v.addScaledVector(d, 0.022); v.y += 1; return v.toArray(); }; const seg = list => { const pts = []; for (let i = 0; i < list.length - 1; i++) for (let j = 0; j < 8; j++) pts.push(on([list[i][0] + (list[i + 1][0] - list[i][0]) * j / 8, list[i][1] + (list[i + 1][1] - list[i][1]) * j / 8])); pts.push(on(list[list.length - 1])); tube(p, pts, 0.02, matte(0x35190a)); }; seg([[1.45, -0.55], [1.18, -0.28], [1.02, -0.62], [0.8, -0.3], [0.62, -0.58], [0.4, -0.25], [0.18, -0.7]]); seg([[1.02, -0.62], [0.96, -1.0], [1.1, -1.22]]); seg([[0.62, -0.58], [0.66, -0.05]]); return at; };
 const pongView = { view: [3, 3], look: [0, 1, 0], elev: 0.3, turn: 0, px: 240 };
 const pongHot = p => { beaker(p, 0, 0, 0, { r: 1.7, h: 2.2, marks: false, spout: false }); pool(p, 1.64, 0.08, 1.6, { color: 0xe9b27c, top: 0xf6d9b6, opacity: 0.45 }); ball(p, 0.1, 1.55, 0.2, 0.72, 0.72, 0.72, paint(0xf39a3c, { roughness: 0.5 })); steam(p, -0.9, 2.2, 0, 12, 0.8, 0xaeb9b3); steam(p, 0.9, 2.2, -0.3, 10, 0.7, 0xaeb9b3); return { ball: [0.8, 1.6, 0.2], water: [1.7, 0.8, 0] }; };
 // ── 여름과 겨울의 자전거 바퀴(겨울은 바닥이 눌림, 과장)
 const season = winter => p => { gradSky(p, winter ? '#aebfd2' : '#6fb0e6', winter ? '#e6edf4' : '#e3f3fb');
   land(p, { w: 12, d: 6, n: 140, base: -1, h: (x, z) => 0, color: (x, z) => winter ? new THREE.Color(abs(z) < 0.9 ? 0xc9d0d9 : 0xf4f8fd) : new THREE.Color(abs(z) < 0.9 ? 0xb4ada2 : 0x86b356) });
-  const R = 1.9, c = wheelSet(p, 0, 0, 0, R, { t: 0.27, flatY: winter ? 0.17 : 0.015 });
+  const R = 1.9, c = wheelSet(p, 0, 0, 0, R, { t: 0.27, flatY: 0.015 });
   if (winter) { for (const [x, s, k] of [[-3.3, 1.2, 1], [3.4, 1.0, 1]]) { tree(p, x, 0, -2.2, s * 1.4, k); for (let i = 0; i < 3; i++) mesh(p, new THREE.ConeGeometry(0.3 * s * (1 - i * 0.15), 0.18 * s, 14), matte(0xf6faff), x, (0.92 + i * 0.38) * s * 1.4, -2.2); }
     const sm = grp(p, 2.55, 0, -0.9); ball(sm, 0, 0.48, 0, 0.5, 0.5, 0.5, matte(0xfbfdff)); ball(sm, 0, 1.18, 0, 0.34, 0.34, 0.34, matte(0xfbfdff)); for (const s of [-1, 1]) ball(sm, s * 0.12, 1.26, 0.31, 0.04, 0.04, 0.03, matte(0x2c2622)); mesh(sm, new THREE.ConeGeometry(0.06, 0.26, 12), matte(0xef7d2d), 0, 1.16, 0.4).rotation.x = H; torus(sm, 0.28, 0.07, matte(0xc9362c), 0, 0.9, 0).rotation.x = H;
     for (let i = 0; i < 130; i++) M.quiet(ball(p, (seed(i) - 0.5) * 8, 0.1 + seed(i + 200) * 4.8, -1 + seed(i + 400) * 2.4, 0.025, 0.025, 0.025, flat(0xffffff))); }
@@ -437,7 +438,7 @@ const dropper = p => { const rub = paint(0xc9593f, { roughness: 0.5 });
   lathe(p, [[0.001, 4.4], [0.23, 4.42], [0.25, 4.6], [0.34, 4.85], [0.36, 5.2], [0.3, 5.5], [0.16, 5.65], [0.001, 5.7]], rub); torus(p, 0.23, 0.035, rub, 0, 4.5, 0).rotation.x = H;
   od(lathe(p, [[0.001, 0.82], [0.1, 0.86], [0.155, 0.99], [0.11, 1.16], [0.045, 1.33], [0.035, 1.42]], tr(0x2f86d6, 0.92)), 7); od(ball(p, -0.05, 1.04, 0.14, 0.025, 0.04, 0.012, flat(0xffffff)), 9);
   K.wrapHand(p, 5.05, 0.37, 1, { t: 0.14, gap: 0.27 }); return { drop: [0.15, 1.0, 0], tip: [0.05, 1.45, 0], bulb: [-0.36, 5.2, 0] }; };
-const palm = (p, y, R, side) => K.wrapHand(p, y, R, side, { t: 0.155, gap: 0.31, sweep: 0.95, sleeve: 0x2f6b4a });
+const palm = (p, y, R, side) => K.wrapHand(p, y, R, side, { t: 0.155, gap: 0.31, sweep: 0.95, sleeve: 0x2f6b4a, back: false });
 const flaskHands = p => { const f = rflask(p, 0, 0, 1.3, 6.2, 4.6, false); palm(p, f.cy - 0.15, 1.25, 1); palm(p, f.cy - 0.15, 1.25, -1); return { drop: [0.09, 4.6, 0], top: [0, 6.2, 0], air: [0, f.cy, 1.3] }; };
 const flaskIce = p => { rflask(p, 0, 0, 1.3, 6.2, 4.6, false); lathe(p, [[0, -0.14], [1.75, -0.14], [2.0, 0.05], [2.1, 0.5]], metal(0xc4ccd4, { roughness: 0.3, side: THREE.DoubleSide })); hoop(p, 0, 0.5, 0, 2.1, 0.05, metal(0xaab4be));
   N(16, i => { const a = i * 0.8 + 0.3, r = 1.45 - 0.28 * (i % 2); ice(p, r * cos(a), 0.34 + 0.3 * (i % 3 === 0), r * sin(a), 0.5, { rot: [0.3 * i, i, 0.2 * i] }); }); return { drop: [0.09, 4.6, 0], top: [0, 6.2, 0], ice: [1.5, 0.6, 0.9] }; };
@@ -469,6 +470,7 @@ const rink = (p, x, w) => { const g = grp(p, x, 0, 0); box(g, w, 0.4, 2.4, matte
 const kid = (p, o) => child(p, 0, 0, { shirt: 0xc9593f, ...o });
 const onIce = p => { rink(p, -2.6, 3.0); rink(p, 2.3, 4.6); kid(grp(p, -2.6, 0.03, 0), {}); const g = grp(p, 3.9, 0.36, 0); g.rotation.z = H; kid(g, { hands: [[-0.44, 0.95, 0.05], [0.44, 0.95, 0.05]] }); return { a: [-2.6, -0.42, 1.2], b: [2.3, -0.42, 1.2] }; };
 const standing = p => { rink(p, 0, 2.6); kid(grp(p, 0, 0.03, 0), {}); return { foot: [0.3, 0.1, 0.2], head: [0, 2.6, 0] }; };
+const floorKid = p => { desk(p, 2.4, 2.0); kid(p, {}); return { foot: [0.3, 0.1, 0.2], head: [0, 2.6, 0] }; };
 // ── 입으로 풍선 불기
 const blower = p => { const g = grp(p, -1.3, 0, 0); g.rotation.y = 1.12; child(g, 0, 0, { shirt: 0x2f6b9f, hands: [[-0.16, 2.0, 0.66], [0.16, 2.0, 0.66]], elbows: [[-0.55, 1.45, 0.3], [0.55, 1.45, 0.3]] });
   g.updateMatrixWorld(); const m = new THREE.Vector3(0, 2.02, 0.45).applyMatrix4(g.matrixWorld);
@@ -476,7 +478,7 @@ const blower = p => { const g = grp(p, -1.3, 0, 0); g.rotation.y = 1.12; child(g
 // ── 어깨끈 두 가지(뒷모습)
 const carrier = wide => p => { child(p, 0, 0, { shirt: 0x7fa8c4 }); const tan = matte(0xc9a46a, { roughness: 0.85 }), leather = matte(0x5a3a22, { side: THREE.DoubleSide });
   const path = [[0.62, 1.08, -0.2], [0.4, 1.3, -0.33], [0.12, 1.56, -0.32], [-0.14, 1.79, -0.27], [-0.25, 1.93, -0.1], [-0.25, 1.9, 0.14], [-0.1, 1.68, 0.3], [0.2, 1.38, 0.31], [0.62, 1.08, 0.12]];
-  if (wide) for (let i = -3; i <= 3; i++) tube(p, path.map(q => [q[0] + 0.72 * i * 0.045, q[1] - 0.7 * i * 0.045, q[2] * 1.05]), 0.034, matte(0x5a3a22), { n: 90 }); else tube(p, path, 0.024, matte(0x5a3a22), { n: 90 });
+  if (wide) for (let i = -3; i <= 3; i++) tube(p, path.map(q => [q[0] + 0.7 * i * 0.045, q[1] + 0.72 * i * 0.045, q[2] * 1.05]), 0.034, matte(0x5a3a22), { n: 90 }); else tube(p, path, 0.024, matte(0x5a3a22), { n: 90 });
   const b = grp(p, 0.72, 0.78, -0.06); box(b, 0.34, 0.6, 0.62, tan, 0, 0, 0, 0.14); box(b, 0.38, 0.22, 0.66, matte(0xb08a52), 0, 0.24, 0, 0.08); ball(b, 0.18, 0.12, 0, 0.035, 0.055, 0.055, metal(0xc9a24a));
   return { strap: [-0.02, 1.68, -0.32], bag: [1.0, 0.7, 0] }; };
 const carrierView = { elev: 0.1, turn: PI, view: [2.8, 3.4], look: [0, 1.45, 0], px: 230 };
@@ -492,8 +494,8 @@ const packs = p => { desk(p, 9.8, 4.0, 0, 0); quilt(p, -2.9, 1.5); quilt(p, 0.7,
   tube(g, [[-0.6, 0.65, 0], [-1.1, 0.95, 0.3], [-1.45, 1.05, 0.8], [-1.85, 0.75, 1.0]], 0.13, matte(0x46534c), { n: 70 }); cyl(g, 0.17, 0.17, 0.3, k, -1.85, 0.68, 1.0);
   return { a: [-2.9, -0.24, 2.0], b: [0.7, -0.24, 2.0], vac: [3.85, 1.2, -0.2] }; };
 // ── 감압 용기 속 풍선: 빼기 전 / 뺀 뒤(풍선은 그리지 않고 물음표 자리)
-const jars = p => { const A2 = grp(p, -3.0, 0, 0); K.bell(A2, {}); K.tiedBalloon(A2, -0.2, 0.36, 0, 0.55); const B2 = grp(p, 2.6, 0, 0); K.bell(B2, {}); torus(B2, 0.34, 0.07, matte(0x8a7f6c), -0.2, 0.43, 0).rotation.x = H;
-  return { a: [-3.0, 0, 2.6], b: [2.6, 0, 2.6], q: [2.4, 1.9, 0], pa: [-0.6, 3.0, 0.6] }; };
+const jars = p => { const A2 = grp(p, -4.4, 0, 0); K.bell(A2, {}); K.tiedBalloon(A2, -0.2, 0.36, 0, 0.55); const B2 = grp(p, 2.8, 0, 0); K.bell(B2, {}); torus(B2, 0.34, 0.07, matte(0x8a7f6c), -0.2, 0.43, 0).rotation.x = H;
+  return { a: [-4.4, 0, 2.6], b: [2.8, 0, 2.6], q: [2.6, 1.9, 0] }; };
 // ── 무게가 다른 두 상자
 const crates = p => { const at = {}; desk(p, 8.6, 3.0); [['A', -1.9, 3, 2], ['B', 2.4, 2, 1]].forEach(([k, x, w, d]) => { cube(p, x, 0, 0, w, 1.5, d); for (const y of [0.12, 1.38]) box(p, w + 0.04, 0.16, d + 0.04, matte(0xa8723f), x, y, 0, 0.03); for (const s of [-1, 1]) box(p, 0.18, 1.5, d + 0.05, matte(0xa8723f), x + s * (w / 2 - 0.09), 0.75, 0, 0.03);
     at['l' + k] = [x - w / 2, 0, d / 2]; at['r' + k] = [x + w / 2, 0, d / 2]; at['k' + k] = [x + w / 2, 0, -d / 2]; at['c' + k] = [x, 0.78, d / 2 + 0.05]; at['t' + k] = [x, 1.5, 0]; }); return at; };
@@ -524,7 +526,7 @@ const sled = p => { snowFloor(p); const g = grp(p, 0, 0.1, 0); const red = paint
   for (let i = 0; i < 5; i++) box(g, 2.9, 0.09, 0.23, wood, -0.05, 0.82, -0.56 + i * 0.28, 0.03); tube(g, [[1.6, 0.6, -0.62], [2.0, 0.35, -0.2], [2.05, 0.2, 0.3], [1.6, 0.6, 0.62]], 0.025, matte(0x8a6a3a), { n: 50 });
   return { base: [0.5, 0.1, 0.72], seat: [-0.8, 0.9, 0.6] }; };
 // ── 주사기 속 묶은 풍선, 끝을 막고 당기기
-const sealSyr = p => { const s = syringe(p, 0, 0, 0, { v: 0.66, L: 3.4, r: 0.85, marks: true, bal: 0.4 }); hand(p, [0.62, s.handle - 0.26, 0.1], [0, PI, 0.05], { curl: 0.75, arm: 1.5 });
+const sealSyr = p => { const s = syringe(p, 0, 0, 0, { v: 0.66, L: 3.4, r: 0.85, marks: true, bal: 0.4 }); hand(p, [0.75, s.handle - 0.36, 0.42], [0, PI, 0.12], { curl: 0.15, arm: 1.5 });
   return { bal: [0.3, 1.2, 0.5], end: [-0.9, 0.2, 0.6], rod: [-0.2, s.handle - 0.9, 0], top: [-0.62, s.handle, 0] }; };
 // ── 눈 위의 아이: 장화 / 눈신
 const winterKid = (g, S, y, z, o = {}) => { const k = grp(g, 0, y, z); k.scale.setScalar(S); child(k, 0, 0, { shirt: 0xc9543f, hands: [[-0.55, 1.05, 0.15], [0.55, 1.05, 0.15]], ...o });
@@ -597,6 +599,7 @@ export const SCENES = {
   'fb-hot': fb('warm', 1),
   'fb-cold': fb('ice', 0),
   'pong-dent': one(pong(true), pongView),
+  'pong-crack': one(pongCrack, pongView),
   'pong-hot': one(pongHot, { view: [5, 5.4], look: [0, 1.9, 0], elev: 0.3, turn: 0 }),
   'pong-ok': one(pong(false), pongView),
   'wheel-summer': one(season(false), seasonView),
@@ -618,8 +621,8 @@ export const SCENES = {
   'pist-n2': one(pistonPair(2.8, 1, 1.45, 3), pairView),
   'pist-x3': one(pistonPair(2.8, 1, 1.9, 2), pairView),
   'dive': one(dive, { elev: 0.07, turn: -0.08, view: [5.8, 6.1], look: [0, 3.4, 0], px: 210 }),
-  'dropper': one(dropper, { elev: 0.1, turn: 0, view: [4.0, 6.0], look: [0.2, 3.2, 0], px: 210 }),
-  'flask-hands': one(flaskHands, flaskView),
+  'dropper': one(dropper, { elev: 0.1, turn: 0, view: [5.0, 6.4], look: [0.3, 3.2, 0], px: 210 }),
+  'flask-hands': one(flaskHands, { ...flaskView, view: [6.4, 8.6], look: [0, 2.5, 0] }),
   'flask-ice': one(flaskIce, flaskView),
   'flask-pair': one(flaskPair, { elev: 0.12, turn: 0, view: [6.8, 5.0], look: [0, 2.8, 0], px: 190 }),
   'lidbox': one(lidBox, { elev: 0.34, turn: -0.15, view: [5.4, 3.6], look: [0, 1.1, 0], px: 210 }),
@@ -635,14 +638,15 @@ export const SCENES = {
   'strap-thin': one(carrier(false), carrierView),
   'strap-wide': one(carrier(true), carrierView),
   'packs': one(packs, { elev: 0.34, turn: -0.1, view: [7.6, 3.4], look: [0, 0.7, 0], px: 180 }),
-  'jars': one(jars, { elev: 0.17, turn: 0, view: [11.6, 4.8], look: [0.7, 2.1, 0], px: 170 }),
+  'jars': one(jars, { elev: 0.17, turn: 0, view: [13, 4.8], look: [0, 2.1, 0], px: 170 }),
   'crates': one(crates, { elev: 0.42, turn: -0.22, view: [7, 3], look: [0.1, 0.8, 0], px: 200 }),
   'stackbox': one(stackBox, { elev: 0.3, turn: -0.2, view: [5.6, 3.8], look: [0, 1.2, 0], px: 220 }),
   'wrapbowl': one(wrapBowl, { elev: 0.38, turn: 0, view: [4.6, 3.2], look: [0, 0.8, 0], px: 220 }),
-  'push-syr': one(pushSyr, { elev: 0.12, turn: 0, view: [5.0, 7.4], look: [0.6, 3.3, 0], px: 170 }),
+  'push-syr': one(pushSyr, { elev: 0.12, turn: 0, view: [6.2, 7.8], look: [0.6, 3.3, 0], px: 170 }),
   'cold-pet': one(coldPet, { elev: 0.2, turn: 0, view: [3.8, 4.4], look: [0, 1.9, 0], px: 220 }),
   'up-balloon': one(upBalloon, { elev: 0.04, turn: 0, view: [3.6, 4.6], look: [0, 2.2, 0], px: 200 }),
   'skate': one(skate, { elev: 0.26, turn: -0.3, view: [3.8, 3.0], look: [0, 1.1, 0], px: 220 }),
   'sled': one(sled, { elev: 0.34, turn: -0.4, view: [4.2, 2.8], look: [0.1, 0.6, 0], px: 210 }),
-  'seal-syr': one(sealSyr, { elev: 0.12, turn: 0, view: [4.4, 9.4], look: [0.4, 4.3, 0], px: 180 }),
+  'seal-syr': one(sealSyr, { elev: 0.12, turn: 0, view: [6.8, 10.2], look: [0.4, 4.3, 0], px: 180 }),
+  'stand': one(floorKid, { elev: 0.2, turn: -0.3, view: [2.4, 3.4], look: [0, 1.3, 0], px: 230 }),
 };

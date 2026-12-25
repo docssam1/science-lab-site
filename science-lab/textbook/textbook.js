@@ -182,7 +182,7 @@ async function flowAnswers(blocks) {
     if (col.scrollHeight > col.clientHeight + 1 && col.children.length > 1) {
       const moved = [col.lastElementChild]; moved[0].remove();
       // 제목만 단 끝에 홀로 남기지 않는다
-      while (col.children.length > 1 && col.lastElementChild.children.length === 1 && col.lastElementChild.firstElementChild.matches('.tb-al')) { moved.unshift(col.lastElementChild); moved[0].remove(); }
+      while (col.children.length > 1 && col.lastElementChild.children.length === 1 && col.lastElementChild.firstElementChild.matches('.tb-al, .tb-ah')) { moved.unshift(col.lastElementChild); moved[0].remove(); }
       ci++; if (ci > 1) { cols = newPage(); ci = 0; }
       col = cols[ci]; col.append(...moved);
     }

@@ -21,8 +21,8 @@ const i2Sensor = () => {
   const s = SHOTS.i2Sensor, w = 320, h = Math.round(w * s.h / s.w), p = fit('i2Sensor', 62, 0, w, h);
   const tag = (at, t, tx, ty, anchor) => { const [x, y] = p.at(at); return lead(x, y, anchor === 'end' ? tx - 46 : tx + 4, ty - 5) + L(tx, ty, t, { size: 15, anchor }); };
   const [px, py] = p.at('plate'), [sx, sy] = p.at('syringe'), [qx, qy] = p.at('sensor'), [lx, ly] = p.at('lcd');
-  return svg(404, h + 4, p.g + lead(px, py, 62, py + 14) + LS(2, py + 19, '누르는 판', { size: 15 }) + lead(sx, sy, 62, sy) + LS(2, sy + 5, '주사기', { size: 15 })
-    + lead(qx, qy, qx + 20, h - 8) + LS(qx + 24, h - 3, '압력 센서', { size: 15 }) + lead(lx, ly, lx, ly - 46) + L(lx, ly - 52, '태블릿', { size: 15 }));
+  return svg(404, h + 24, p.g + lead(px, py, 62, py + 14) + LS(2, py + 19, '누르는 판', { size: 15 }) + lead(sx, sy, 62, sy) + LS(2, sy + 5, '주사기', { size: 15 })
+    + lead(qx, qy, qx, h + 4) + L(qx, h + 18, '압력 센서', { size: 15 }) + lead(lx, ly, lx, ly - 46) + L(lx, ly - 52, '태블릿', { size: 15 }));
 };
 const i3Bath = () => sideLabels('i3Bath', [['syringe', '주사기', 1, -20], ['thermo', '온도계', -1], ['water', '물', 1], ['heater', '가열 장치', 1, -8]]);
 const c2Bag = () => photo('c2Bag', 420, 24, (p, w, h) => L(p.at('a')[0], h + 18, '산 아래') + L(p.at('b')[0], h + 18, '높은 산 위'));

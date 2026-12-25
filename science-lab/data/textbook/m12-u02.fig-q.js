@@ -210,9 +210,9 @@ const exTV = () => {
   return svg(280, 210, o);
 };
 const x1Syr = () => {
-  const sh = SHOTS['seal-syr'], h = 236, w = h * sh.w / sh.h, p = fit('seal-syr', 70, 4, w, h);
+  const sh = SHOTS['seal-syr'], h = 236, w = h * sh.w / sh.h, p = fit('seal-syr', 104, 4, w, h);
   const [bx, by] = p.at('bal'), [ex, ey] = p.at('end'), [tx, ty] = p.at('top');
-  return svg(320, 246, p.g + arr(tx - 16, ty + 34, tx - 16, ty - 8, { c: C.ink, w: 3 }) + LE(tx - 24, ty + 18, '당김', { size: 17 }) + lead(bx, by, 236, by - 24) + LS(204, by - 32, '입구를 묶은 풍선', { size: 17 }) + lead(ex, ey, ex - 26, ey - 10) + LE(ex - 28, ey - 6, '끝을 막음', { size: 17 }));
+  return svg(354, 246, p.g + arr(tx - 16, ty + 34, tx - 16, ty - 8, { c: C.ink, w: 3 }) + LE(tx - 24, ty + 18, '당김', { size: 17 }) + lead(bx, by, 270, by - 24) + LS(238, by - 32, '입구를 묶은 풍선', { size: 17 }) + lead(ex, ey, ex - 26, ey - 10) + LE(ex - 28, ey - 6, '끝을 막음', { size: 17 }));
 };
 const x3Cyl = () => {
   const sh = SHOTS['pist-x3'], w = 320, h = Math.round(w * sh.h / sh.w), p = fit('pist-x3', 0, 4, w, h);
@@ -220,6 +220,39 @@ const x3Cyl = () => {
   return svg(w, h + 28, p.g + arr((ax + bx) / 2 - 17, y, (ax + bx) / 2 + 17, y, { c: C.ink, w: 2.6 }) + L(ax, h + 22, '처음', { size: 15 }) + L(bx, h + 22, '추를 하나 더 올림', { size: 15 }));
 };
 const one3 = (name, w = 300) => () => { const sh = SHOTS[name], h = Math.round(w * sh.h / sh.w); return svg(w, h, fit(name, 0, 0, w, h).g); };
-const upQ = one3('up-balloon', 160), pongQ = one3('pong-dent', 220), dropQ = one3('drop-room', 160);
+const upQ = one3('up-balloon', 160), dropQ = one3('drop-room', 160);
+const pongQ = () => { const a = fit('pong-dent', 4, 0, 132, 118), b = fit('pong-crack', 164, 0, 132, 118); return svg(300, 140, a.g + b.g + L(70, 135, '(가)', { size: 15 }) + L(230, 135, '(나)', { size: 15 })); };
+const d1Bricks = () => {
+  const g = graph({ w: 300, h: 220, l: 46, xm: 4, ym: 2400, ys: 400, xname: '벽돌 수(개)', yname: '압력(N/m²)' });
+  let o = g.g + line(g.X(1), g.Y(400), g.X(4), g.Y(1600), { c: GR, w: 2.4 }) + line(g.X(1), g.Y(1200), g.X(2), g.Y(2400), { w: 2.4, dash: '7 4' });
+  for (const x of [1, 2, 3, 4]) o += circle(g.X(x), g.Y(400 * x), 3.8, GR);
+  for (const x of [1, 2]) o += circle(g.X(x), g.Y(1200 * x), 3.8, C.ink);
+  return svg(300, 220, o + LS(g.X(4) - 20, g.Y(1600) - 10, '(가)') + LS(g.X(2) + 8, g.Y(2400) + 8, '(나)'));
+};
+const d2Points = () => {
+  const g = graph({ xm: 8, ym: 100, ys: 10, yl: 20, xname: '압력(기압)', yname: '부피(mL)' });
+  let o = g.g + curve(g, x => 160 / x, 1.7, 8, { c: GR });
+  for (const [x, y, n] of [[2, 80, 'A'], [4, 40, 'B'], [8, 20, 'C']]) o += circle(g.X(x), g.Y(y), 3.8, C.ink) + L(g.X(x) + 6, g.Y(y) - 8, n);
+  return svg(280, 210, o);
+};
+const d3Time = () => {
+  const g = graph({ xm: 10, ym: 60, ys: 10, xl: 100, xname: '시간', yname: '부피(mL)' });
+  let o = g.g + poly([[0, 40], [2, 40], [4, 48], [6, 48], [7, 24], [10, 24]].map(([x, y]) => [g.X(x), g.Y(y)]), { c: GR, w: 2.6 });
+  for (const x of [2, 4, 6, 7]) o += line(g.X(x), g.Y(0), g.X(x), g.Y(56), { dash: '3 3', w: 1, c: C.soft });
+  o += L(g.X(3), g.Y(56), 'Ⅰ') + L(g.X(6.5), g.Y(56), 'Ⅱ') + L(g.X(1), g.Y(40) - 7, '40', { size: 12 }) + L(g.X(5), g.Y(48) - 7, '48', { size: 12 }) + L(g.X(8.5), g.Y(24) - 7, '24', { size: 12 });
+  return svg(280, 210, o);
+};
+
+const d2Plug = one3('press-before', 150), n3Coin = one3('coin', 200), exRise = one3('rise', 150), n3Bath = one3('i3Bath', 190);
+// 거꾸로 넣은 컵의 단면 모식도. 물속 컵의 공기 높이는 그리지 않는다.
+const x4Cup = () => {
+  const cup = (x, y) => path(`M${x} ${y + 74}V${y}H${x + 52}V${y + 74}`, { w: 3 });
+  let o = rect(8, 62, 304, 126, '#d6ebf5', { c: 'none', sw: 0 }) + line(8, 62, 312, 62, { c: '#2f6f9b', w: 1.6 }) + LS(10, 56, '수면', { size: 13 });
+  o += rect(70, 6, 52, 56, GAS, { c: 'none', sw: 0 }) + cup(70, 6) + L(96, 40, '300 mL', { size: 13 }) + L(96, 92, '(가)', { size: 14 });
+  o += cup(214, 108) + L(240, 145, '?', { size: 18 }) + L(240, 202, '(나)', { size: 14 });
+  o += line(180, 62, 180, 145, { w: 1 }) + line(175, 62, 185, 62, { w: 1 }) + line(175, 145, 185, 145, { w: 1 }) + LE(172, 110, '5 m', { size: 14 }) + line(180, 145, 212, 145, { w: 1, dash: '3 3' });
+  return svg(320, 208, o);
+};
+const t7Pair = () => { const a = fit('fridge', 0, 0, 150, 116), b = fit('airbed', 164, 10, 146, 100); return svg(310, 142, a.g + b.g + L(75, 136, '(가)', { size: 15 }) + L(237, 136, '(나)', { size: 15 })); };
 const tireQ = () => { const a = fit('wheel-summer', 0, 0, 150, 130), b = fit('wheel-winter', 160, 0, 150, 130); return svg(310, 154, a.g + b.g + L(75, 148, '여름') + L(235, 148, '겨울')); };
-export const FIGQ = { upQ, pongQ, dropQ, tireQ, t1Blocks, t2Boxes, n1Desk, n1Balloon, n1Ice, n1Feet, n1Stack, n1Blow, n1Tank, d1Nail, d1Strap, d1Pack, t3Graph, t4Cyl, n2Piston, n2Model, n2Graph, d2Graph, d2Jar, d2Draw, t5Graph, t6Life, n3Pipette, n3Graph, n3Model, d3Graph, d3Drop, d3Draw, d3Bowls, d3Lid, stepGraph, steamBalloon, exSkate, exBoxes, exPV, exTV, x1Syr, x3Cyl };
+export const FIGQ = { upQ, pongQ, dropQ, tireQ, t1Blocks, t2Boxes, n1Desk, n1Balloon, n1Ice, n1Feet, n1Stack, n1Blow, n1Tank, d1Nail, d1Strap, d1Pack, d1Bricks, d2Points, d3Time, n3Coin, d2Plug, t7Pair, n3Bath, exRise, x4Cup, t3Graph, t4Cyl, n2Piston, n2Model, n2Graph, d2Graph, d2Jar, d2Draw, t5Graph, t6Life, n3Pipette, n3Graph, n3Model, d3Graph, d3Drop, d3Draw, d3Bowls, d3Lid, stepGraph, steamBalloon, exSkate, exBoxes, exPV, exTV, x1Syr, x3Cyl };
