@@ -1,0 +1,738 @@
+{
+ "ph-sparrow": {
+  "file": "ph-sparrow.jpg",
+  "name": "참새",
+  "taxon": "Passer montanus saturatus",
+  "grade": "research",
+  "observed_on": "2024-06-03",
+  "photo_id": "430689044",
+  "license": "CC0",
+  "author": "leaf0605",
+  "observation": "https://www.inaturalist.org/observations/064e3df0-552c-4a5c-ab19-6e0e72927eee",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/430689044/original.jpeg",
+  "crop": [
+   0.28,
+   0.28,
+   0.92,
+   0.84
+  ],
+  "size": [
+   1200,
+   787
+  ],
+  "sha256": "edef2975a3d9ea0ddeb551955720b9d1511343b5b156b3534d6dd722bdb062a3"
+ },
+ "ph-magpie": {
+  "file": "ph-magpie.jpg",
+  "name": "까치",
+  "taxon": "Pica serica",
+  "grade": "research",
+  "observed_on": "2021-03-20",
+  "photo_id": "117788437",
+  "license": "CC0",
+  "author": "leaf0605",
+  "observation": "https://www.inaturalist.org/observations/2a7ee6b1-1fe2-4dd2-ad0b-25e8c85fcc6b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/117788437/original.jpeg",
+  "crop": [
+   0.25,
+   0.2,
+   0.85,
+   0.82
+  ],
+  "size": [
+   1200,
+   930
+  ],
+  "sha256": "2b0835542adc02702937bde0df763fefcd3ae10d5744c26fe0f810e6c97de69f"
+ },
+ "ph-swallow": {
+  "file": "ph-swallow.jpg",
+  "name": "제비",
+  "taxon": "Hirundo rustica",
+  "grade": "research",
+  "observed_on": "2025-06-19",
+  "photo_id": "524445300",
+  "license": "CC0",
+  "author": "crazycootlady",
+  "observation": "https://www.inaturalist.org/observations/c9071b05-527e-4631-9f73-7b0574bb8025",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/524445300/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   1050
+  ],
+  "sha256": "7b70707a6b6a7d9be851001875d89b92d9472f0e62fa1ef605e12d1980aab0f3"
+ },
+ "ph-treefrog": {
+  "file": "ph-treefrog.jpg",
+  "name": "청개구리",
+  "taxon": "Dryophytes japonicus",
+  "grade": "research",
+  "observed_on": "2015-04-17",
+  "photo_id": "120571129",
+  "license": "CC0",
+  "author": "heikindai_87",
+  "observation": "https://www.inaturalist.org/observations/079e9a59-2dac-4505-95aa-cb6346295053",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/120571129/original.jpeg",
+  "crop": [
+   0.28,
+   0.25,
+   0.88,
+   0.85
+  ],
+  "size": [
+   1200,
+   800
+  ],
+  "sha256": "58358c9bc0925d64b042437bc1dcfd2a0b0d87e3d45461b743d7b34d2b448e21"
+ },
+ "ph-pondfrog": {
+  "file": "ph-pondfrog.jpg",
+  "name": "참개구리",
+  "taxon": "Pelophylax nigromaculatus",
+  "grade": "research",
+  "observed_on": "2021-10-08",
+  "photo_id": "162220970",
+  "license": "CC0",
+  "author": "konoda",
+  "observation": "https://www.inaturalist.org/observations/09464c11-e10a-43c4-9045-18ea78a36d59",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/162220970/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   1049
+  ],
+  "sha256": "9c38cbf91f0e1f4ff6405c3e8fce894bf279ad2bc3fb2b9e8cfc746bedd69cda"
+ },
+ "ph-crucian": {
+  "file": "ph-crucian.jpg",
+  "name": "붕어",
+  "taxon": "Carassius gibelio",
+  "grade": "research",
+  "observed_on": "2020-06-09",
+  "photo_id": "77847489",
+  "license": "CC0",
+  "author": "elimadmartigan",
+  "observation": "https://www.inaturalist.org/observations/2739bec8-874b-406e-aa06-921d70ff2fe5",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/77847489/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1000,
+   648
+  ],
+  "sha256": "0d6279fd6ca0cc47bdfc745ade2fd7367228c6ebe3d1b3466b4de0138cbf1614"
+ },
+ "ph-carp": {
+  "file": "ph-carp.jpg",
+  "name": "잉어",
+  "taxon": "Cyprinus carpio",
+  "grade": "research",
+  "observed_on": "2025-01-21",
+  "photo_id": "465201567",
+  "license": "CC0",
+  "author": "dougbrown",
+  "observation": "https://www.inaturalist.org/observations/823e4aa5-8454-41d5-8243-739046e38427",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/465201567/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   736
+  ],
+  "sha256": "64548b46b762759f2d2c836bf7fdfc7b6d428eefe1fb7092af5948b2ee90e5a6"
+ },
+ "ph-worm": {
+  "file": "ph-worm.jpg",
+  "name": "지렁이",
+  "taxon": "Aporrectodea caliginosa",
+  "grade": "research",
+  "observed_on": "2023-03-21",
+  "photo_id": "262019696",
+  "license": "CC0",
+  "author": "vladimirpenzyak",
+  "observation": "https://www.inaturalist.org/observations/9700d74b-f8b1-4994-aff7-311fb0c9043b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/262019696/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1200,
+   1600
+  ],
+  "sha256": "c2d4587210a05c28177b98b82e4ff27219bbe14e845f375b8dacd9025a0ad33f"
+ },
+ "ph-snail": {
+  "file": "ph-snail.jpg",
+  "name": "달팽이",
+  "taxon": "Acusta despecta",
+  "grade": "research",
+  "observed_on": "2020-11-28",
+  "photo_id": "243354285",
+  "license": "CC0",
+  "author": "kamataryo",
+  "observation": "https://www.inaturalist.org/observations/f091e502-46ab-4c8b-a983-21dd0535c251",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/243354285/original.jpg",
+  "crop": [
+   0.08,
+   0.2,
+   0.85,
+   0.78
+  ],
+  "size": [
+   1200,
+   904
+  ],
+  "sha256": "2bbb3e200a47b638ca3c1488a938b0c0da04d7ed0347bbe45ff5c4c8d6a419c9"
+ },
+ "ph-ant": {
+  "file": "ph-ant.jpg",
+  "name": "일본왕개미",
+  "taxon": "Camponotus japonicus",
+  "grade": "research",
+  "observed_on": "2024-06-13",
+  "photo_id": "395646812",
+  "license": "CC0",
+  "author": "konoda",
+  "observation": "https://www.inaturalist.org/observations/f9112696-471a-4062-bc88-64b9690eddec",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/395646812/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   933
+  ],
+  "sha256": "3f2317f1e87176ac46fbae96fe2c98bc5b15381f8e3234fc441de14d39a428b7"
+ },
+ "ph-swallowtail": {
+  "file": "ph-swallowtail.jpg",
+  "name": "호랑나비",
+  "taxon": "Papilio xuthus",
+  "grade": "research",
+  "observed_on": "2022-09-07",
+  "photo_id": "228393290",
+  "license": "CC0",
+  "author": "konoda",
+  "observation": "https://www.inaturalist.org/observations/dc0e7dea-91b4-4a54-bafa-1a7646e6908c",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/228393290/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   933
+  ],
+  "sha256": "987367c225b334b6cfac34c057a9db943d33a62ba6a918c00b9e7b9174895e18"
+ },
+ "ph-cabbage": {
+  "file": "ph-cabbage.jpg",
+  "name": "배추흰나비",
+  "taxon": "Pieris rapae",
+  "grade": "research",
+  "observed_on": "2023-06-25",
+  "photo_id": "293895595",
+  "license": "CC0",
+  "author": "truthseqr",
+  "observation": "https://www.inaturalist.org/observations/3a0f0a72-c199-47e2-b5a6-16874007268f",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/293895595/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   1400
+  ],
+  "sha256": "55df2ddf271c357452066bf9bdcd8f70c438c61d1fd3651ff7c6eb2e9481c56c"
+ },
+ "ph-dragonfly": {
+  "file": "ph-dragonfly.jpg",
+  "name": "잠자리",
+  "taxon": "Sympetrum flaveolum",
+  "grade": "research",
+  "observed_on": "2022-08-30",
+  "photo_id": "228597695",
+  "license": "CC0",
+  "author": "bulatik",
+  "observation": "https://www.inaturalist.org/observations/c1c9cde3-d8be-4121-897c-8238239a825d",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/228597695/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1238,
+   773
+  ],
+  "sha256": "c57f7d46503fb3c8baee136ff1850264d124c52b04a2edf5e842b9fef14a47b4"
+ },
+ "ph-spider": {
+  "file": "ph-spider.jpg",
+  "name": "무당거미",
+  "taxon": "Trichonephila clavata",
+  "grade": "research",
+  "observed_on": "2026-08-25",
+  "photo_id": "723963203",
+  "license": "CC0",
+  "author": "feroxara",
+  "observation": "https://www.inaturalist.org/observations/a0db7ecb-07fa-444a-8e83-ac56a3cf83ba",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/723963203/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   2026
+  ],
+  "sha256": "aa01679d6cd97a8e48b7c7d1a40c7c421f3e23d71a60c978d45a78844fd12591"
+ },
+ "ph-chipmunk": {
+  "file": "ph-chipmunk.jpg",
+  "name": "다람쥐",
+  "taxon": "Eutamias sibiricus",
+  "grade": "research",
+  "observed_on": "2024-07-10",
+  "photo_id": "409009788",
+  "license": "CC0",
+  "author": "reosarevok",
+  "observation": "https://www.inaturalist.org/observations/d635b462-0fdc-47c2-9c5b-0d65dca899e8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/409009788/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   1050
+  ],
+  "sha256": "8b50231605b6e89c68efe92bf96fa517967400b92e45e203e93f6572d422565f"
+ },
+ "ph-waterdeer": {
+  "file": "ph-waterdeer.jpg",
+  "name": "고라니",
+  "taxon": "Hydropotes inermis",
+  "grade": "research",
+  "observed_on": "2022-10-02",
+  "photo_id": "234502712",
+  "license": "CC0",
+  "author": "sturuss",
+  "observation": "https://www.inaturalist.org/observations/ae7b7f25-3bd7-4a48-8831-926d7f7baa86",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/234502712/original.jpg",
+  "crop": [
+   0.2,
+   0.22,
+   0.9,
+   0.92
+  ],
+  "size": [
+   847,
+   949
+  ],
+  "sha256": "4ebf2dc6e6feb36152ee1cd55ab766c75530f80efdb398b426acc480e24d6b9f"
+ },
+ "ph-mole": {
+  "file": "ph-mole.jpg",
+  "name": "두더지",
+  "taxon": "Talpa occidentalis",
+  "grade": "research",
+  "observed_on": "2023-08-04",
+  "photo_id": "307057022",
+  "license": "CC0",
+  "author": "luis2",
+  "observation": "https://www.inaturalist.org/observations/18d6422b-e59c-47af-a0eb-9cdf7b43e3b9",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/307057022/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   647
+  ],
+  "sha256": "3a585b7e4fc74d1bdc90c8c3e4e5828b3c5eaaad178d6d9a589391b4ef09e8d9"
+ },
+ "ph-molecricket": {
+  "file": "ph-molecricket.jpg",
+  "name": "땅강아지",
+  "taxon": "Gryllotalpa orientalis",
+  "grade": "research",
+  "observed_on": "2026-05-25",
+  "photo_id": "667636521",
+  "license": "CC0",
+  "author": "konoda",
+  "observation": "https://www.inaturalist.org/observations/65c83bcd-4aee-42ec-9aea-cd3a4ca0e748",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/667636521/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   695
+  ],
+  "sha256": "3583fa86acf09d8aa2ba61efce0dc78f803a848b8c79fe57e9fa8bf7933ae7a4"
+ },
+ "ph-snake": {
+  "file": "ph-snake.jpg",
+  "name": "누룩뱀",
+  "taxon": "Elaphe dione",
+  "grade": "research",
+  "observed_on": "2015-08-25",
+  "photo_id": "84140697",
+  "license": "CC0",
+  "author": "alexey_yabs",
+  "observation": "https://www.inaturalist.org/observations/566c0d4d-0785-4b46-b174-746ac39d3b95",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/84140697/original.jpeg",
+  "crop": [
+   0.0,
+   0.1,
+   0.9,
+   0.8
+  ],
+  "size": [
+   1200,
+   525
+  ],
+  "sha256": "f1096e7ef0b8e3487a9afdcda61834c1d3eb27ab62945eeeee26ef7be8f34511"
+ },
+ "ph-otter": {
+  "file": "ph-otter.jpg",
+  "name": "수달",
+  "taxon": "Lutra lutra",
+  "grade": "research",
+  "observed_on": "2025-10-26",
+  "photo_id": "590980744",
+  "license": "CC0",
+  "author": "paleobiome",
+  "observation": "https://www.inaturalist.org/observations/4106bdcd-b737-45e9-a377-c34b34a8a76b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/590980744/original.jpg",
+  "crop": [
+   0.38,
+   0.37,
+   0.72,
+   0.77
+  ],
+  "size": [
+   696,
+   546
+  ],
+  "sha256": "5ab857770bdaeeac61f122bc31a213318399d5b846fcefb53093302a2daffca6"
+ },
+ "ph-octopus": {
+  "file": "ph-octopus.jpg",
+  "name": "문어",
+  "taxon": "Octopus vulgaris",
+  "grade": "research",
+  "observed_on": "2021-08-14",
+  "photo_id": "150621894",
+  "license": "CC0",
+  "author": "mirela88",
+  "observation": "https://www.inaturalist.org/observations/24744a08-2c86-49e7-8d3c-d17f74443986",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/150621894/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   788
+  ],
+  "sha256": "5093b95cf403d8038eb9b86526b4e825b840acc7d42ba63ea3e1917c094fd7ad"
+ },
+ "ph-fiddler": {
+  "file": "ph-fiddler.jpg",
+  "name": "흰발농게",
+  "taxon": "Austruca lactea",
+  "grade": "research",
+  "observed_on": "2020-07-08",
+  "photo_id": "84845872",
+  "license": "CC0",
+  "author": "leaf0605",
+  "observation": "https://www.inaturalist.org/observations/548787f3-2f72-4521-ae12-20c2ecfb732c",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/84845872/original.jpeg",
+  "crop": [
+   0.28,
+   0.25,
+   0.82,
+   0.75
+  ],
+  "size": [
+   1106,
+   768
+  ],
+  "sha256": "8f7cf1541664e4ab786b4b2cec6bc2e8cb73cc07ca8ac8e736a0ad160581398b"
+ },
+ "ph-mudfish": {
+  "file": "ph-mudfish.jpg",
+  "name": "짱뚱어",
+  "taxon": "Boleophthalmus pectinirostris",
+  "grade": "research",
+  "observed_on": "2021-05-12",
+  "photo_id": "138276821",
+  "license": "CC0",
+  "author": "leaf0605",
+  "observation": "https://www.inaturalist.org/observations/f17d8ca5-0e3f-43ab-bd6e-fc1baea8e685",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/138276821/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   1050
+  ],
+  "sha256": "410453983f6c8d88ef363c05fdd235d18c10d8796b34e4b755ea2f1c42a038f9"
+ },
+ "ph-diving": {
+  "file": "ph-diving.jpg",
+  "name": "물방개",
+  "taxon": "Hydaticus aruspex",
+  "grade": "research",
+  "observed_on": "2020-04-26",
+  "photo_id": "69596817",
+  "license": "CC0",
+  "author": "paulypod",
+  "observation": "https://www.inaturalist.org/observations/789e94cc-1191-4cda-9f6a-89e49b239fe4",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/69596817/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   1301
+  ],
+  "sha256": "b2d8e64aabb5bf274ec773be9d80bfd447e50a0e3bb349d7d0808673dd213db5"
+ },
+ "ph-strider": {
+  "file": "ph-strider.jpg",
+  "name": "소금쟁이",
+  "taxon": "Limnoporus rufoscutellatus",
+  "grade": "research",
+  "observed_on": "2021-05-03",
+  "photo_id": "126399673",
+  "license": "CC0",
+  "author": "terolinjama",
+  "observation": "https://www.inaturalist.org/observations/574cb396-9b5c-4d23-8d57-bbaa82f61141",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/126399673/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   1016
+  ],
+  "sha256": "a37d346f132ecb9313153190dfe979e31acfe1c7e9d2d7ebddde02dd12e9076f"
+ },
+ "ph-camel": {
+  "file": "ph-camel.jpg",
+  "name": "단봉낙타",
+  "taxon": "Camelus dromedarius",
+  "grade": "research",
+  "observed_on": "2010-09-01",
+  "photo_id": "77861714",
+  "license": "CC0",
+  "author": "rich_fuller",
+  "observation": "https://www.inaturalist.org/observations/9591993b-4822-4b5e-9604-e3d0f3b262bf",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/77861714/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   933
+  ],
+  "sha256": "b72d1cb54b1b41fa8c18e15d874eee34bbbbd0773c60aa6411879afa8aa727de"
+ },
+ "ph-polarbear": {
+  "file": "ph-polarbear.jpg",
+  "name": "북극곰",
+  "taxon": "Ursus maritimus",
+  "grade": "research",
+  "observed_on": "2025-06-21",
+  "photo_id": "526819174",
+  "license": "CC0",
+  "author": "anna22",
+  "observation": "https://www.inaturalist.org/observations/42f51b5f-3ec9-485a-91b8-c991dea99315",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/526819174/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   1050
+  ],
+  "sha256": "805d87bd4f04af93674eefc39ffc5c38d6bff1833dce80d0e9cbab1d8b4bedd8"
+ },
+ "ph-penguin": {
+  "file": "ph-penguin.jpg",
+  "name": "황제펭귄",
+  "taxon": "Aptenodytes forsteri",
+  "grade": "research",
+  "observed_on": "2024-02-26",
+  "photo_id": "353906613",
+  "license": "CC0",
+  "author": "stevestevens",
+  "observation": "https://www.inaturalist.org/observations/26c6b9fa-a935-447b-9636-9135df94c278",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/353906613/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   933
+  ],
+  "sha256": "7e5d062a151e6d6f9ad6ca1bb834520cb166705647327ee3aaabcc9f8400b9ee"
+ },
+ "ph-bat": {
+  "file": "ph-bat.jpg",
+  "name": "박쥐",
+  "taxon": "Rhinolophus",
+  "grade": "research",
+  "observed_on": "2015-07-04",
+  "photo_id": "109597128",
+  "license": "CC0",
+  "author": "laiet17",
+  "observation": "https://www.inaturalist.org/observations/9bb44cae-5337-4572-b3f2-ed5846862ebe",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/109597128/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1365,
+   2048
+  ],
+  "sha256": "b970f758687a9c3093226985a37be03f19e54fd7feede2f65ca7eff758e3834c"
+ },
+ "ph-kingfisher": {
+  "file": "ph-kingfisher.jpg",
+  "name": "물총새",
+  "taxon": "Alcedo atthis",
+  "grade": "research",
+  "observed_on": "2022-12-29",
+  "photo_id": "249686586",
+  "license": "CC0",
+  "author": "fake_id",
+  "observation": "https://www.inaturalist.org/observations/0ccca058-7e4c-4927-b221-a45f4da3ebd6",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/249686586/original.jpeg",
+  "crop": [
+   0.18,
+   0.12,
+   0.72,
+   0.84
+  ],
+  "size": [
+   777,
+   778
+  ],
+  "sha256": "1d59ef84338680a9fc75b55a4d396df29197ef673c3b92d919e497599051cbbb"
+ },
+ "ph-ladybug": {
+  "file": "ph-ladybug.jpg",
+  "name": "무당벌레",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2025-10-22",
+  "photo_id": "583347792",
+  "license": "CC0",
+  "author": "ruebezahl",
+  "observation": "https://www.inaturalist.org/observations/05a24292-483f-45df-8d63-39055b8574b3",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/583347792/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   933
+  ],
+  "sha256": "30fc45dbb23eb7af418b8f36ea0aeba71769319eef3e7eb402f3077701edb03e"
+ },
+ "ph-dolphin": {
+  "file": "ph-dolphin.jpg",
+  "name": "돌고래",
+  "taxon": "Tursiops truncatus",
+  "grade": "research",
+  "observed_on": "2023-03-31",
+  "photo_id": "655084197",
+  "license": "CC0",
+  "author": "russnamitz",
+  "observation": "https://www.inaturalist.org/observations/b8b584f6-911e-453c-8366-035a562c2d78",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/655084197/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   934
+  ],
+  "sha256": "83932febcf9b562f5e86fffd1b1a71282ebaf7abae7b75f70d6f5766c5e0b22c"
+ }
+}
