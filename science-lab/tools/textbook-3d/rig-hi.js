@@ -57,7 +57,7 @@ export function createRigHi({ samples = 32 } = {}) {
     const [w, h] = view, W = Math.round(w * px), H = Math.round(h * px), R = Math.max(9, Math.hypot(w, h) * 0.75);
     const lamp = (color, k, map) => { const l = new THREE.DirectionalLight(color, k); l.castShadow = true; Object.assign(l.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 0.5, far: 60 }); l.shadow.mapSize.set(map, map); l.shadow.bias = -0.0006; l.shadow.normalBias = 0.03; l.shadow.radius = 2; scene.add(l, l.target); l.target.position.set(...look); return l; };
     const key = lamp(0xfff4e6, 1.75, 2048), sky = lamp(0xf3f7ff, 1.55, 1024);
-    const fill = new THREE.DirectionalLight(0xe4edff, 0.28); fill.position.set(6, 3, 5); scene.add(fill);
+    const fill = new THREE.DirectionalLight(0xe4edff, 0.42); fill.position.set(6, 3, 5); scene.add(fill);
     const rim = new THREE.DirectionalLight(0xffffff, 0.55); rim.position.set(-3, 5, -7); scene.add(rim);
     scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cdbb, 0.3));
     let floor = null;
@@ -77,7 +77,7 @@ export function createRigHi({ samples = 32 } = {}) {
     const alphaOf = () => { const px4 = new Uint8Array(W * H * 4), r8 = new THREE.WebGLRenderTarget(W, H, { samples: 4 }); renderer.autoClear = true; renderer.setRenderTarget(r8); renderer.clear(); renderer.render(scene, cam); renderer.readRenderTargetPixels(r8, 0, 0, W, H, px4); r8.dispose(); return px4; };
     key.position.copy(new THREE.Vector3(-3.2, 10, 5.2).normalize().multiplyScalar(26)).add(t); sky.castShadow = false; if (floor) floor.material.opacity = ground;
     const box = alphaOf(); if (floor) floor.visible = false; const body = alphaOf(); if (floor) { floor.visible = true; floor.material.opacity = Math.min(0.5, ground * 1.7); } sky.castShadow = true;
-    renderer.setRenderTarget(acc); renderer.clear();
+    renderer.setClearColor(0, 0); renderer.setRenderTarget(acc); renderer.clear();
     const kd = new THREE.Vector3(-3.2, 10, 5.2).normalize(), kx = new THREE.Vector3(1, 0, 0).cross(kd).normalize(), ky = kd.clone().cross(kx).normalize();
     for (let i = 0; i < samples; i++) {
       const a = halton(i + 1, 2), b = halton(i + 1, 3), r = Math.sqrt(a) * 0.16, p = b * Math.PI * 2;

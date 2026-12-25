@@ -76,7 +76,12 @@ export function hotplate(p) { box(p, 3.5, 0.46, 2.9, paint(0xf1ede4), 0, 0.25, 0
 export const bubbles = (p, r, y0, y1, n, s) => N(n, i => { const a = i * 2.4, k = Math.sqrt(seed(i + 49)) * (r - 0.12), f = seed(i * 2 + 7), q = s * (0.6 + 0.9 * f); order(ball(p, k * Math.cos(a), y0 + (y1 - y0) * f, k * Math.sin(a), q, q, q, soft(0xf2fbff, 0.72)), 4); order(ball(p, k * Math.cos(a) - q * 0.3, y0 + (y1 - y0) * f + q * 0.4, k * Math.sin(a) + q * 0.8, q * 0.22, q * 0.26, q * 0.12, new THREE.MeshBasicMaterial({ color: 0xffffff })), 5); });
 // 흰 김과 안개(작은 물방울 무리). 가장자리가 흐린 점을 카메라 쪽으로 세워 겹친다.
 let puffMap; const puff = () => { if (puffMap) return puffMap; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.5, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return puffMap = new THREE.CanvasTexture(c); };
-export const cloud = (p, x, y, z, s, o = 0.3, color = 0xc4d3da) => { const m = quiet(order(mesh(p, new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: puff(), color, toneMapped: false, transparent: true, opacity: o, depthWrite: false }), x, y, z), 9)); return m; };
+const puffAt = (p, x, y, z, s, o = 0.3, color = 0xc4d3da) => { const m = quiet(order(mesh(p, new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: puff(), color, toneMapped: false, transparent: true, opacity: o, depthWrite: false }), x, y, z), 9)); return m; };
+// 하늘의 흰 구름(불투명한 흰색)은 뭉게구름으로, 김과 안개는 옅은 뭉치 하나로 그린다.
+export const cloud = (p, x, y, z, s, o = 0.3, color = 0xc4d3da) => {
+  if (o < 0.8 || color !== 0xffffff) return puffAt(p, x, y, z, s, o, color);
+  const g = grp(p, x, y, z); [[-0.46, -0.06, 0.62], [-0.2, 0.08, 0.86], [0.12, 0.13, 0.98], [0.4, 0.02, 0.76], [0.62, -0.08, 0.5], [-0.06, -0.1, 0.8], [0.26, -0.11, 0.74]].forEach(([a, b, r], i) => { puffAt(g, a * s * 0.8, b * s * 0.8 - 0.03 * s, i * 0.012, r * s * 0.86, 0.5, 0xd3dee6); puffAt(g, a * s * 0.8, b * s * 0.8, 0.1 + i * 0.012, r * s * 0.78, 1, 0xffffff); }); return g;
+};
 export const steam = (p, x, y, z, n = 16, s = 1, color) => N(n * 2, i => { const f = i / (n * 2 - 1); cloud(p, x + Math.sin(i * 1.05) * (0.1 + 0.42 * f) * s, y + f * 1.8 * s, z + 0.02 * i, (0.55 + 0.75 * f) * s, 0.3 * (1 - f * 0.7), color); });
 // 컵 바깥면에 맺힌 물방울
 export const dew = (p, r, y0, y1, n, s = 0.065) => N(n, i => { const a = -1.22 + 2.44 * seed(i * 3 + 1), y = y0 + (y1 - y0) * seed(i + 7), q = s * (0.7 + 0.8 * seed(i + 40)); const d = drop(p, Math.sin(a) * (r + 0.01), y, Math.cos(a) * (r + 0.01), q, { flat: 0.42 }); d.rotation.y = a; });

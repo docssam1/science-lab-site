@@ -37,10 +37,36 @@ export function land(p, { w = 9, d = 6, n = 180, h, color, base = -0.9, layers =
   return h;
 }
 // 나무: 둥근 나무와 뾰족한 나무
+// 잎 뭉치: 어두운 속 덩어리 위에 작은 잎을 수백 장 붙인다.
+const leafGeo = () => { const g = new THREE.PlaneGeometry(1, 1.7, 2, 2), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const u = a.getX(i), v = a.getY(i) / 0.85; a.setXYZ(i, u * (1 - 0.78 * v * v), a.getY(i), -0.22 * u * u * 4 - 0.1 * v * v); } g.computeVertexNormals(); return g; };
+function foliage(g, blobs, cols, n, size, sd) {
+  const im = new THREE.InstancedMesh(leafGeo(), matte(0xffffff, { side: THREE.DoubleSide, roughness: 0.7 }), n), o = new THREE.Object3D(), c = new THREE.Color(), tot = blobs.reduce((v, q) => v + q[3] * q[3], 0); let i = 0;
+  blobs.forEach(([bx, by, bz, r], bi) => { const m = bi === blobs.length - 1 ? n - i : Math.round(n * r * r / tot); for (let j = 0; j < m && i < n; j++, i++) {
+    const yy = 1 - 2 * (j + 0.5) / m, q = Math.sqrt(1 - yy * yy), t = j * 2.39996 + bi + sd, d = new THREE.Vector3(q * Math.cos(t), yy, q * Math.sin(t)), k = r * (0.88 + 0.2 * seed(i * 1.7 + sd));
+    o.position.set(bx + d.x * k, by + d.y * k * 0.88, bz + d.z * k); o.lookAt(o.position.x + d.x, o.position.y + d.y + 0.35, o.position.z + d.z); o.rotateZ(seed(i + sd) * 6.3); o.rotateX((seed(i * 3 + sd) - 0.5) * 1.1); o.scale.setScalar(size * (0.75 + 0.5 * seed(i * 5 + sd))); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+    c.set(cols[Math.floor(seed(i * 7 + sd) * cols.length)]).multiplyScalar(0.82 + 0.26 * (d.y * 0.5 + 0.5) + 0.12 * seed(i * 11)); im.setColorAt(i, c); } });
+  g.add(im); return im;
+}
 export function tree(p, x, y, z, s = 1, kind = 0) {
-  const g = grp(p, x, y, z); g.scale.setScalar(s); g.rotation.y = x * 7; cyl(g, 0.05, 0.08, 0.5, matte(0x7b5535), 0, 0.22, 0, 10);
-  if (kind) N(3, i => mesh(g, new THREE.ConeGeometry(0.36 - i * 0.08, 0.5, 14), matte([0x3f6f3d, 0x4b7f45, 0x5a9050][i]), 0, 0.55 + i * 0.27, 0));
-  else N(6, i => { const a = i * 2.4, m = mesh(g, new THREE.IcosahedronGeometry(0.24 + 0.05 * seed(i + x), 2), matte([0x5b8f42, 0x6da24e, 0x4c7f3a][i % 3]), 0.17 * Math.cos(a) * (i < 5), 0.62 + 0.09 * (i % 3) + (i === 5 ? 0.14 : 0), 0.17 * Math.sin(a) * (i < 5)); m.scale.y = 0.9; }); return g;
+  const g = grp(p, x, y, z), sd = Math.abs(x * 13.7 + z * 5.3); g.scale.setScalar(s); g.rotation.y = x * 7; const bark = matte(0x7a5638, { roughness: 0.95 });
+  if (kind) {
+    lathe(g, [[0.075, 0], [0.05, 0.12], [0.04, 0.5], [0.012, 1.3], [0, 1.34]], bark, 0, 0, 0, 12); const cols = [0x35603a, 0x3f6f40, 0x4c7f47, 0x5a8f50];
+    N(8, i => { const t = i / 7, R = 0.42 * (1 - t) + 0.07, h = 0.3 * (1 - t * 0.45), y0 = 0.3 + t * 0.94, geo = new THREE.ConeGeometry(R, h, 56, 3, true), a = geo.attributes.position; for (let k = 0; k < a.count; k++) { const px = a.getX(k), py = a.getY(k), pz = a.getZ(k), r = Math.hypot(px, pz), an = Math.atan2(pz, px), f = 1 + (r / R) * (0.13 * Math.sin(an * 14 + i * 2.1) + 0.09 * Math.sin(an * 5 + i * 1.3 + sd)); a.setXYZ(k, px * f, py - (r / R) ** 2 * 0.05 * (1 + Math.sin(an * 14 + i * 2.1)), pz * f); } geo.computeVertexNormals(); mesh(g, geo, matte(cols[i % 2], { side: THREE.DoubleSide, roughness: 0.9 }), 0, y0 + 0.02, 0); });
+    const n = 620, im = new THREE.InstancedMesh(leafGeo(), matte(0xffffff, { side: THREE.DoubleSide, roughness: 0.8 }), n), o = new THREE.Object3D(), c = new THREE.Color();
+    for (let i = 0; i < n; i++) { const t = 1 - Math.sqrt(1 - seed(i * 1.3 + sd) * 0.985), tier = Math.floor(t * 8) / 8, fr = t * 8 % 1, R = 0.45 * (1 - tier) + 0.05, r = R * (1 - fr * 0.55), an = i * 2.39996; o.position.set(Math.cos(an) * r, 0.18 + tier * 0.98 + fr * 0.16, Math.sin(an) * r); o.lookAt(o.position.x * 2, o.position.y - 0.12, o.position.z * 2); o.rotateX(H); o.rotateY((seed(i) - 0.5) * 0.7); const q = 0.05 + 0.04 * (1 - t); o.scale.set(q * 0.55, q * 1.2, q); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, c.set(cols[Math.floor(seed(i * 7) * 4)]).multiplyScalar(0.85 + 0.35 * seed(i * 3))); }
+    g.add(im); return g;
+  }
+  lathe(g, [[0.1, 0], [0.068, 0.07], [0.055, 0.2], [0.048, 0.5], [0.02, 0.8]], bark, 0, 0, 0, 14);
+  const blobs = N(6, i => { const a = i * 2.4 + sd, k = i < 5 ? 0.19 : 0; return [k * Math.cos(a), 0.62 + 0.1 * (i % 3) + (i === 5 ? 0.16 : 0), k * Math.sin(a), 0.2 + 0.05 * seed(i + sd)]; });
+  blobs.forEach(([a, b, c, r], i) => { if (i < 5) tube(g, [[0, 0.3, 0], [a * 0.5, b * 0.78, c * 0.5], [a, b, c]], 0.02, bark); const m = mesh(g, new THREE.IcosahedronGeometry(r * 0.9, 3), matte(0x3f6d33, { roughness: 1 }), a, b, c); m.scale.y = 0.88; });
+  foliage(g, blobs, [0x5b8f42, 0x6da24e, 0x4c7f3a, 0x7bb057, 0x5a9445], 900, 0.052, sd); return g;
+}
+// 잔디: area = [x0, x1, z0, z1], h(x, z) = 땅 높이, skip(x, z) = true면 심지 않는다. 땅이 넓게 비어 보일 때 쓴다.
+export function grass(p, area, { n = 2600, h = () => 0, skip, size = 0.11, cols = [0x7fb24f, 0x93c45e, 0x6b9e43, 0xa6cf6e] } = {}) {
+  const g = new THREE.PlaneGeometry(1, 1, 1, 3), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const t = a.getY(i) + 0.5; a.setXYZ(i, a.getX(i) * 0.16 * (1 - t * 0.9), t, 0.28 * t * t); } g.computeVertexNormals();
+  const im = new THREE.InstancedMesh(g, matte(0xffffff, { side: THREE.DoubleSide, roughness: 0.85 }), n), o = new THREE.Object3D(), c = new THREE.Color(); let k = 0;
+  for (let i = 0; i < n; i++) { const x = mix(area[0], area[1], seed(i * 1.37 + 0.3)), z = mix(area[2], area[3], seed(i * 2.11 + 7.7)); if (skip?.(x, z)) continue; o.position.set(x, h(x, z) - 0.01, z); o.rotation.set(0, seed(i * 3) * 6.3, 0); o.scale.setScalar(size * (0.6 + 0.8 * seed(i * 5))); o.updateMatrix(); im.setMatrixAt(k, o.matrix); im.setColorAt(k, c.set(cols[Math.floor(seed(i * 7) * cols.length)])); k++; }
+  im.count = k; p.add(im); return im;
 }
 export const reeds = (p, x, y, z, s = 1, c = 0x7aa24b) => N(7, i => line(p, [x + (seed(i + x) - 0.5) * 0.18 * s, y, z + (seed(i + z) - 0.5) * 0.18 * s], [x + (seed(i + x + 3) - 0.5) * 0.42 * s, y + (0.18 + 0.14 * seed(i)) * s, z + (seed(i + 9) - 0.5) * 0.3 * s], matte(c), 0.012 * s));
 // 바위와 자갈

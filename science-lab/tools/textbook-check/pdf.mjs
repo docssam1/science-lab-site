@@ -1,5 +1,5 @@
 // 교재 단원을 A4 PDF로 만들고 함께 검사한다: node science-lab/tools/textbook-check/pdf.mjs <단원> <저장 폴더> [student,teacher,answers]
-// 넘친 쪽(over)·못 불러온 그림(broken)·오류·쪽마다 찬 정도(fill, %)·쓰면 안 되는 말을 알려 준다.
+// 넘친 쪽(over)·못 불러온 그림(broken)·오류·쪽마다 찬 정도(fill, %)·쓰면 안 되는 말·그림 속 작은 글자(6.5pt 아래)를 알려 준다.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process';
 const require = createRequire(import.meta.url); let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const [unit, out = '.', modes = 'student,teacher,answers'] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
@@ -12,9 +12,11 @@ await Promise.all(modes.split(',').map(async mode => {
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (['error', 'warning'].includes(m.type())) errs.push(m.text().slice(0, 200)); });
   await p.goto(`http://localhost:${port}/science-lab/textbook/?unit=${unit}&mode=${mode}`); await p.waitForFunction(() => window.__tb?.ready, null, { timeout: 60000 }).catch(() => {});
   const info = await p.evaluate(() => ({ ...window.__tb, broken: [...document.images].filter(i => !i.complete || !i.naturalWidth).length, fill: [...document.querySelectorAll('.tb-page')].map(pg => { const b = pg.querySelector('.tb-body'), r = b.getBoundingClientRect(); let max = 0; const skip = ['tb-concept-grid', 'tb-main', 'tb-qcols', 'tb-acols', 'tb-acol', 'tb-open']; b.querySelectorAll('*').forEach(e => { const q = e.getBoundingClientRect(); if (q.height && q.bottom > max && !e.closest('.tb-rail') && !skip.some(c => e.classList.contains(c))) max = q.bottom; }); return pg.dataset.no + ':' + Math.round(100 * (max - r.top) / r.height); }).join(' ') }));
+  const small = await p.evaluate(() => { const z = parseFloat(getComputedStyle(document.getElementById('tb')).zoom) || 1, out = {}; for (const t of document.querySelectorAll('.tb-page svg text')) { if (!t.textContent.trim()) continue; const m = t.getScreenCTM(); if (!m) continue; const pt = parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b) / z * 0.75; if (pt >= 6.45) continue; const n = t.closest('.tb-page').dataset.no; (out[n] ??= [9, t.textContent.trim().slice(0, 12)]); if (pt < out[n][0]) out[n] = [+pt.toFixed(1), t.textContent.trim().slice(0, 12)]; } return Object.entries(out).map(([n, [k, w]]) => `${n}쪽 ${k}pt「${w}」`).join(' · '); });
   await p.emulateMedia({ media: 'print' }); const file = path.join(out, `${unit}-${mode}.pdf`); await p.pdf({ path: file, format: 'A4', printBackground: true, preferCSSPageSize: true });
   let words = ''; try { words = (execFileSync('pdftotext', [file, '-'], { maxBuffer: 1e8 }).toString().match(/모형 값|모형 그림|가상|나만의|실제와 다를 수|undefined|NaN|\{\{|\*\*/g) || []).join(','); } catch {}
   if (info.over?.length || info.broken || errs.length || words || !info.ready) bad++;
+  if (small && mode !== 'answers') console.log(mode, '작은 글자(6.5pt 아래):', small);
   console.log(mode, JSON.stringify(info), errs.slice(0, 6), words ? '쓰면 안 되는 말: ' + words : '');
 }));
 await b.close(); server.close(); process.exit(bad ? 1 : 0);
