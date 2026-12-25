@@ -69,7 +69,7 @@ const l1Shapes = () => {
   const r = fit('rbc', 8, 14, 144, 62), n = fit('neuron', 166, 8, 148, 70), e = fit('epithelium', 334, 10, 138, 68), m = fit('muscle-cell', 26, 116, 188, 44);
   const name = (x, y, s, t) => T(x, y, s, { size: 12, w: 800 }) + T(x, y + 14, t, { size: 11, w: 600, fill: C.soft });
   return svg(480, 190, card(2, 2, 156, 108) + card(162, 2, 156, 108) + card(322, 2, 156, 108) + card(2, 114, 236, 74) + card(242, 114, 236, 74)
-    + r.g + n.g + e.g + m.g + rootHair(292, 116)
+    + r.g + n.g + e.g + m.g + '<g transform="translate(298 117) scale(.86)">' + rootHair(0, 0) + '</g>'
     + name(80, 90, '적혈구', '가운데가 오목한 원반') + name(240, 90, '신경세포', '긴 돌기') + name(400, 90, '상피세포', '납작하고 빽빽이 붙음')
     + T(120, 168, '근육 세포 · 가늘고 긴 모양', { size: 12 }) + T(360, 184, '뿌리털 세포 · 털처럼 뻗은 모양', { size: 12 }));
 };

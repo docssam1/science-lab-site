@@ -44,7 +44,7 @@ const i3Cards = () => {
 const q = (x, y, s, w) => `<rect x="${x - w / 2}" y="${y - 11}" width="${w}" height="22" rx="7" fill="#eaf3ec" stroke="${GRN}" stroke-width="1.4"/>` + txt(x, y + 4.2, s, { size: 11, w: 700 });
 const end = (x, y, s, w = 44) => `<rect x="${x - w / 2}" y="${y - 11}" width="${w}" height="22" rx="3" fill="#fff" stroke="${INK}" stroke-width="1.3"/>` + txt(x, y + 4.4, s, { size: 11.5, w: 800 });
 const br = (x1, y1, x2, y2, s) => arrow(x1, y1, x2, y2) + T((x1 + x2) / 2, (y1 + y2) / 2 + 4, s, { size: 11, w: 800, fill: s === '예' ? GRN : '#a0452e' });
-const i3Key = () => svg(220, 170,
+const i3Key = () => svg(220, 174,
   q(110, 14, '핵이 있는가?', 92) + br(78, 26, 34, 52, '아니요') + br(142, 26, 150, 52, '예') + end(34, 65, '대장균', 50)
   + q(150, 65, '세포벽이 있는가?', 108) + br(118, 77, 62, 104, '아니요') + br(178, 77, 178, 104, '예')
   + q(62, 117, '여러 세포인가?', 100) + q(176, 117, '광합성을 하는가?', 88) + br(38, 129, 24, 148, '아니요') + br(84, 129, 90, 148, '예') + br(154, 129, 142, 148, '예') + br(196, 129, 196, 148, '아니요')
@@ -58,8 +58,9 @@ const i4Web = () => {
 
 // ── 유형
 const t1Cell = () => {
-  const p = fit('cell-plant', 46, 16, 208, 154);
-  return svg(300, 190, p.g + mark(p.at('wall'), 282, 140, '㉠') + mark(p.at('membrane'), 278, 36, '㉡') + mark(p.at('nucleus'), 26, 34, '㉢') + mark(p.at('mito'), 172, 14, '㉣') + mark(p.at('chloro'), 196, 176, '㉤'));
+  const p = fit('cell-plant', 28, 20, 164, 122);
+  const m = (k, x, y, s) => line(x, y, p.at(k)[0], p.at(k)[1], { w: 1.2 }) + `<circle cx="${p.at(k)[0]}" cy="${p.at(k)[1]}" r="2.4" fill="${INK}" stroke="#fff"/><circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="${INK}" stroke-width="1.3"/>` + txt(x, y + 5.4, s, { size: 15, w: 800 });
+  return svg(220, 160, p.g + m('wall', 206, 114, '㉠') + m('membrane', 204, 30, '㉡') + m('nucleus', 14, 28, '㉢') + m('mito', 120, 14, '㉣') + m('chloro', 150, 145, '㉤'));
 };
 const t2View = () => svg(180, 180, view(90, 90, 78, wallCell(30, 36, 50, 40, PINK, false)));
 const t3Animal = () => svg(300, 130, cells(300, 130, [['stomach', '(가)'], ['muscle-cell', '(나)'], ['horse', '(다)'], ['muscle-tissue', '(라)'], ['digestive', '(마)']].map(([n, s]) => [in3d(n, fit, 3)(130), s]), { fill: '#f7f2e7' }));
@@ -80,9 +81,9 @@ const n1Scope = () => {
   return svg(300, 160, m.g + mark(m.at('eyepiece'), 236, 16, '㉠') + mark(m.at('objective'), 232, 66, '㉡') + mark(m.at('stage'), 236, 112, '㉢') + mark(m.at('coarse'), 56, 72, '㉣'));
 };
 const n1Letter = () => {
-  const opt = (x, s, ch) => `<circle cx="${x}" cy="56" r="27" fill="#fbf7ea" stroke="#2c332f" stroke-width="2.5"/>` + txt(x, 66, ch, { size: 30, w: 700 }) + sym(x, 106, s);
+  const opt = (x, s, ch) => `<circle cx="${x}" cy="56" r="25" fill="#fbf7ea" stroke="#2c332f" stroke-width="2.5"/>` + txt(x, 66, ch, { size: 30, w: 700 }) + sym(x, 106, s);
   return svg(300, 120, `<rect x="4" y="34" width="74" height="44" rx="4" fill="#e8f4fb" stroke="#6f9fb8" stroke-width="1.5"/><rect x="26" y="40" width="30" height="32" rx="2" fill="#fff" fill-opacity=".7" stroke="#8cbdd6"/>` + txt(41, 65, 'b', { size: 28, w: 700 })
-    + T(41, 24, '받침유리의 글자', { size: 11 }) + line(88, 8, 88, 112, { c: C.line, dash: '3 3' }) + opt(122, '(가)', 'b') + opt(180, '(나)', 'd') + opt(238, '(다)', 'q') + opt(280 + 0, '(라)', 'p'));
+    + T(43, 24, '받침유리 위', { size: 13.5 }) + line(88, 8, 88, 112, { c: C.line, dash: '3 3' }) + opt(115, '(가)', 'b') + opt(168, '(나)', 'd') + opt(221, '(다)', 'q') + opt(273, '(라)', 'p'));
 };
 const n1Two = () => {
   const a = fit('cell-animal', 4, 20, 138, 112), p = fit('cell-plant', 156, 20, 140, 112);
@@ -110,10 +111,10 @@ const n3Ladder = () => {
   const n = ['계', '㉡', '강', '목', '㉠', '속', '종'];
   return svg(260, 200, n.map((s, i) => { const y = 4 + i * 27, w = 236 - i * 30, hole = s === '㉠' || s === '㉡'; return `<rect x="${130 - w / 2}" y="${y}" width="${w}" height="24" rx="4" fill="${hole ? '#fff7d9' : ['#dcebe0', '#e8f1e4'][i % 2]}" stroke="${GRN}" stroke-width="1.3"/>` + txt(130, y + 16.5, s, { size: 12.5, w: 800 }); }).join(''));
 };
-const n3Key = () => svg(300, 160,
+const n3Key = () => svg(300, 178,
   q(150, 14, '핵이 있는가?', 96) + br(112, 26, 52, 52, '아니요') + br(188, 26, 196, 52, '예') + end(52, 64, '대장균', 54)
   + q(196, 64, '세포벽이 있는가?', 116) + br(160, 76, 106, 102, '아니요') + br(232, 76, 232, 102, '예') + end(106, 114, '잠자리', 50)
-  + q(232, 114, '광합성을 하는가?', 116) + br(206, 126, 176, 144, '예') + br(260, 126, 264, 144, '아니요') + end(172, 147, '고사리', 50) + end(264, 147, '(가)', 46));
+  + q(232, 114, '광합성을 하는가?', 116) + br(206, 126, 176, 154, '예') + br(260, 126, 264, 154, '아니요') + end(172, 165, '고사리', 50) + end(264, 165, '(가)', 46));
 const n3Photos = () => svg(300, 160, [
   [2, 2, '(가)', (x, y) => fit('ecoli-zoom', x, y, 94, 62).g], [102, 2, '(나)', (x, y) => photo('shoe', x, y, 94, 62)], [202, 2, '(다)', (x, y) => photo('mold', x, y, 94, 62)],
   [52, 82, '(라)', (x, y) => photo('fern', x, y, 94, 62)], [152, 82, '(마)', (x, y) => photo('frog', x, y, 94, 62)]]
@@ -186,8 +187,8 @@ const d2Plant = () => {
     + arrow(91, 43, 105, 43) + arrow(195, 43, 209, 43) + `<path d="M262 79Q268 128 250 134" fill="none" stroke="#4b4335" stroke-width="1.4"/>` + arrow(256, 132, 248, 135) + arrow(156, 135, 144, 135));
 };
 const d2Dye = () => {
-  const d = fitX('dye', 30, 4, 160, 182);
-  return svg(220, 190, d.g + T(36, 176, '붉은 물감을 탄 물', { size: 11.5, anchor: 'start' }));
+  const d = fitX('dye', 30, 2, 160, 164);
+  return svg(220, 190, d.g + T(110, 185, '붉은 물감을 탄 물', { size: 11.5 }));
 };
 const d3Graph = () => {
   const g = graph({ w: 260, h: 180, xs: [0, 1, 2, 3, 4], ys: [0, 20, 40, 60, 80, 100], xm: 4.2, ym: 100, xname: '지난 세대 수', yname: '메뚜기의 비율(%)', t: 34 });
@@ -195,11 +196,11 @@ const d3Graph = () => {
   return svg(260, 180, g.g + curve(g, br, { c: '#8a5a2a' }) + curve(g, gr, { c: LEAF, dash: '6 4' })
     + line(126, 9, 148, 9, { c: '#8a5a2a', w: 2 }) + txt(153, 13, '갈색', { size: 11, anchor: 'start' }) + line(192, 9, 214, 9, { c: LEAF, w: 2, dash: '6 4' }) + txt(219, 13, '초록색', { size: 11, anchor: 'start' }));
 };
-const d3Kingdom = () => svg(300, 210,
+const d3Kingdom = () => svg(300, 224,
   q(96, 14, '핵이 있는가?', 96) + br(60, 26, 30, 52, '아니요') + br(136, 26, 172, 52, '예') + end(30, 64, '(가)')
   + q(172, 64, '광합성을 하고 뿌리·줄기·잎이 있는가?', 208) + br(228, 76, 262, 100, '예') + br(128, 76, 112, 100, '아니요') + end(264, 112, '(나)')
   + q(112, 112, '광합성 없이 양분을 흡수하는가?', 180) + br(62, 124, 38, 150, '예') + br(152, 124, 176, 150, '아니요') + end(36, 162, '(다)')
-  + q(176, 162, '먹이를 먹고 세포벽이 없는가?', 168) + br(132, 174, 112, 192, '예') + br(232, 174, 252, 192, '아니요') + end(108, 197, '(라)') + end(256, 197, '(마)'));
+  + q(176, 162, '먹이를 먹고 세포벽이 없는가?', 168) + br(132, 174, 112, 200, '예') + br(232, 174, 252, 200, '아니요') + end(108, 211, '(라)') + end(256, 211, '(마)'));
 const d4Graph = () => {
   const g = graph({ w: 260, h: 180, xs: [1, 2, 3, 4, 5], ys: [0, 10, 20, 30, 40, 50, 60], xm: 5.3, x0: 0.4, ym: 60, xname: '풀어 준 뒤 지난 햇수(년)', yname: '새의 수(마리)' });
   const d = [10, 16, 25, 37, 52].map((v, i) => [i + 1, v]);
@@ -215,11 +216,11 @@ const exCell = () => {
 };
 const exLevels = () => svg(300, 160, cells(300, 160, [['stomach', '(가)'], ['digestive', '(나)'], ['muscle-tissue', '(다)'], ['human-body', '(라)']].map(([n, s]) => [in3d(n, fit, 3)(160), s]), { fill: '#f7f2e7' }));
 const exFox = () => svg(300, 130, cells(300, 130, [['fox-fennec', '(가)'], ['fox-arctic', '(나)']].map(([n, s]) => [in3d(n, fit, 8)(130), s]), { gap: 12 }));
-const exKey = () => svg(300, 160,
+const exKey = () => svg(300, 170,
   q(130, 14, '핵이 있는가?', 96) + br(92, 26, 42, 50, '아니요') + br(170, 26, 184, 50, '예') + end(40, 62, '젖산균', 52)
   + q(184, 62, '광합성을 하는가?', 116) + br(146, 74, 96, 98, '아니요') + br(222, 74, 232, 98, '예')
-  + q(90, 110, '세포벽 없이 여러 세포인가?', 156) + q(234, 110, '뿌리·줄기·잎이 있는가?', 124) + br(54, 122, 42, 142, '예') + br(124, 122, 136, 142, '아니요') + br(236, 122, 236, 142, '예')
-  + end(40, 148, '지렁이', 50) + end(138, 148, '아메바', 50) + end(236, 148, '(나)', 46));
+  + q(90, 110, '세포벽 없이 여러 세포인가?', 156) + q(234, 110, '뿌리·줄기·잎이 있는가?', 124) + br(54, 122, 42, 148, '예') + br(124, 122, 136, 148, '아니요') + br(236, 122, 236, 148, '예')
+  + end(40, 159, '지렁이', 50) + end(138, 159, '아메바', 50) + end(236, 159, '(나)', 46));
 const exGraph = () => {
   const g = graph({ w: 260, h: 180, xs: [0, 1, 2, 3, 4, 5], ys: [0, 5, 10, 15, 20, 25], xm: 5.2, ym: 25, xname: '지난 햇수(년)', yname: '토종 물고기의 종 수(종)' });
   const d = [20, 20, 18, 13, 9, 7].map((v, i) => [i, v]);

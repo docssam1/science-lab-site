@@ -17,7 +17,7 @@ await Promise.all(modes.split(',').map(async mode => {
   const loose = await p.evaluate(() => [...document.querySelectorAll('.tb-page')].map(pg => { const cols = [...pg.querySelectorAll('.md-col')]; if (!cols.length) return null; const h = pg.querySelector('.md-flow').getBoundingClientRect().height, use = cols.map(c => { let sum = 0; for (const k of c.children) sum += k.getBoundingClientRect().height; return Math.min(1, sum / h); }); const v = Math.round(100 * use.reduce((a, x) => a + x, 0) / cols.length); return v < 78 ? `${pg.dataset.no}쪽 ${v}%(${use.map(x => Math.round(100 * x)).join('·')})` : null; }).filter(Boolean).join(' · '));
   const wide = await p.evaluate(() => [...document.querySelectorAll('.tb-page table')].filter(t => t.getBoundingClientRect().right > t.parentElement.getBoundingClientRect().right + 1).map(t => `${t.closest('.tb-page').dataset.no}쪽「${t.textContent.trim().slice(0, 14)}」`).join(' · '));
   await p.emulateMedia({ media: 'print' }); const file = path.join(out, `${unit}-${mode}.pdf`); await p.pdf({ path: file, format: 'A4', printBackground: true, preferCSSPageSize: true });
-  let words = ''; try { words = (execFileSync('pdftotext', [file, '-'], { maxBuffer: 1e8 }).toString().match(/모형 값|모형 그림|가상|나만의|실제와 다를 수|undefined|NaN|\{\{|\*\*/g) || []).join(','); } catch {}
+  let words = ''; try { words = (execFileSync('pdftotext', [file, '-'], { maxBuffer: 1e8 }).toString().match(/모형 값|모형 그림|가상|모형 자료|예시 자료|예시 값|나만의|실제와 다를 수|undefined|NaN|\{\{|\*\*/g) || []).join(','); } catch {}
   if (info.over?.length || info.broken || errs.length || words || !info.ready) bad++;
   if (small && mode !== 'answers') console.log(mode, '작은 글자(6.5pt 아래):', small);
   if (wide) console.log(mode, '칸 밖으로 넘친 표:', wide);

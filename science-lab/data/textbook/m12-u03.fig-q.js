@@ -26,9 +26,9 @@ const dashedO = (cx, cy, rx, ry, rot = 0) => `<ellipse cx="${r1(cx)}" cy="${r1(c
 const i1Axes = () => svg(300, 230, graph({ w: 300, h: 230, xs: range(0, 12, 2), ys: range(0, 350, 50), fx: lin(0, 12), fy: lin(0, 350), xname: '반지름(지구 = 1)', yname: '질량(지구 = 1)' }).g);
 const q1Planets = () => svg(360, 118, pic('mars', 42, 50, 64).g + pic('saturn', 140, 50, 118).g + pic('mercury', 236, 50, 60).g + pic('jupiter', 318, 50, 76).g + [42, 140, 236, 318].map((x, i) => T(x, 110, 'ABCD'[i], { size: 14 })).join(''));
 const q1Scatter = () => {
-  const q = graph({ w: 320, h: 240, xs: range(0, 12, 2), ys: [0.01, 0.1, 1, 10, 100, 1000], fx: lin(0, 12), fy: v => (Math.log10(v) + 2) / 5, xname: '반지름(지구 = 1)', yname: '질량(지구 = 1)' });
+  const q = graph({ w: 320, h: 240, xs: range(0, 12, 2), ys: [0.01, 0.1, 1, 10, 100, 1000], fx: lin(-1.5, 12), fy: v => (Math.log10(v) + 2) / 5, xname: '반지름(지구 = 1)', yname: '질량(지구 = 1)' });
   const mid = [q.X(7.4), (q.Y(318) + q.Y(14.5)) / 2];
-  return svg(320, 240, q.g + dashedO(q.X(0.7), (q.Y(1) + q.Y(0.055)) / 2, 23, 40) + dashedO(mid[0], mid[1], 108, 40, -16) + GROW.map(([a, b]) => dot(q.X(a), q.Y(b))).join('')
+  return svg(320, 240, q.g + dashedO(q.X(0.7), (q.Y(1) + q.Y(0.055)) / 2, 23, 40) + dashedO(mid[0], mid[1], 97, 40, -16) + GROW.map(([a, b]) => dot(q.X(a), q.Y(b))).join('')
     + T(q.X(0.7) + 36, q.Y(0.12), '㉠', { size: 14 }) + T(q.X(7.2), q.Y(5), '㉡', { size: 14 }));
 };
 const n1Two = () => svg(320, 130, pic('jupiter', 62, 56, 100).g + pic('saturn', 220, 56, 184).g + T(62, 124, '(가)', { size: 13 }) + T(220, 124, '(나)', { size: 13 }));
@@ -58,9 +58,9 @@ const d1Radius = () => {
   return svg(320, 210, q.g + [['P', 0.95], ['Q', 0.53], ['R', 11.2], ['S', 3.9]].map(([n, v], i) => { const x = q.X(i + 0.5); return R(x - 18, q.Y(v), 36, q.Y(0) - q.Y(v), '#8a9c8f', 1, INK) + T(x, q.Y(v) - 5, v) + txt(r1(x), 198, n, { size: 13, w: 800 }); }).join(''));
 };
 const d1Density = () => {
-  const q = graph({ w: 320, h: 230, xs: range(0, 12, 2), ys: range(0, 6, 1), fx: lin(0, 12), fy: lin(0, 6), xname: '반지름(지구 = 1)', yname: '평균 밀도(g/cm³)' });
+  const q = graph({ w: 320, h: 230, xs: range(0, 12, 2), ys: range(0, 6, 1), fx: lin(-1.5, 12.2), fy: lin(0, 6), xname: '반지름(지구 = 1)', yname: '평균 밀도(g/cm³)' });
   const pts = [['A', 0.38, 5.4, -6, -8], ['B', 0.95, 5.2, -2, 18], ['C', 1.0, 5.5, 8, -7], ['D', 11.2, 1.3, 0, -9], ['E', 9.4, 0.7, 0, -9], ['F', 3.9, 1.6, 0, -9]];
-  return svg(320, 230, q.g + dashedO(q.X(0.72), q.Y(5.35), 27, 30) + dashedO(q.X(7.55), q.Y(1.3), 100, 30, 0) + pts.map(([n, a, b, dx, dy]) => dot(q.X(a), q.Y(b)) + T(q.X(a) + dx, q.Y(b) + dy, n, { size: 13 })).join('')
+  return svg(320, 230, q.g + dashedO(q.X(0.72), q.Y(5.35), 27, 30) + dashedO(q.X(7.55), q.Y(1.3), 90, 30, 0) + pts.map(([n, a, b, dx, dy]) => dot(q.X(a), q.Y(b)) + T(q.X(a) + dx, q.Y(b) + dy, n, { size: 13 })).join('')
     + T(q.X(0.72) + 40, q.Y(5.3), '㉠', { size: 14 }) + T(q.X(7.2), q.Y(2.5), '㉡', { size: 14 }));
 };
 const d1Small = () => {
@@ -185,16 +185,16 @@ const q3Dirs = () => {
   g += arcA(cx, cy, rr + 14, 100, 160, INK, 2) + T(...pos(cx, cy, rr + 27, 130), '㉢', { size: 14 }) + arcA(cx, cy, rr + 14, 260, 200, INK, 2) + T(...pos(cx, cy, rr + 27, 230), '㉣', { size: 14 });
   return svg(270, 220, g);
 };
-const DIPPER = [[-52, 8], [-34, -4], [-18, -2], [-2, 6], [2, 26], [28, 28], [32, 6]];
+const DIPPER = [[52, 8], [34, -4], [18, -4], [2, -6], [-2, -26], [-32, -26], [-28, -4]];
 const d3Dipper = () => {
   const cx = 160, cy = 222;
   let g = R(0, 0, 300, 262, SKY, 8);
   for (let a = 30; a <= 150; a += 30) g += L(cx, cy, ...pos(cx, cy, 200, a), { color: '#3c496f', w: 0.8 });
   const base = DIPPER.map(([u, v]) => [cx + u, cy - 160 + v]);
   const rot = ([x, y]) => { const r = Math.hypot(x - cx, y - cy), a = Math.atan2(cy - y, x - cx) * 180 / Math.PI; return pos(cx, cy, r, a + 30); };
-  [[base, 'A', 46, -4, '#9fb4e6', '0'], [base.map(rot), 'B', -34, -20, '#f0a36b', '5 2']].forEach(([pts, n, dx, dy, color, dash]) => {
+  [[base, 'A', 14, -30, '#9fb4e6', '0'], [base.map(rot), 'B', -34, -14, '#f0a36b', '5 2']].forEach(([pts, n, dx, dy, color, dash]) => {
     g += P('M' + [...pts, pts[3]].map(q => q.map(r1).join(' ')).join('L'), { color, w: 1.5, dash }) + pts.map(q => star(q[0], q[1], 4.5)).join('');
-    g += L(cx, cy, ...pts[0], { color: '#ffd54a', w: 1, dash: '4 3' }) + W(pts[3][0] + dx, pts[3][1] + dy, n, { size: 15, fill: n === 'A' ? '#c9d6ff' : '#ffc08f' });
+    g += L(cx, cy, ...pts[0], { color: '#ffd54a', w: 1, dash: '4 3' }) + W((n === 'A' ? pts[3] : pts[5])[0] + dx, (n === 'A' ? pts[3] : pts[5])[1] + dy, n, { size: 15, fill: n === 'A' ? '#c9d6ff' : '#ffc08f' });
   });
   return svg(300, 262, g + star(cx, cy, 8, '#ffd54a') + W(cx, cy + 24, '북극성'));
 };
@@ -254,14 +254,20 @@ const q4Umbra = () => {
 const d4SolarSeq = () => svg(340, 132, [0.65, 0, -0.65].map((dx, i) => eclipseFrame(3 + i * 114, 3, 106, dx) + T(56 + i * 114, 126, ['(가)', '(나)', '(다)'][i], { size: 13 })).join(''));
 
 // ── 융합·평가·도전
-const steamPluto = () => svg(480, 299, photo('probe-pluto', 0, 0, 480, 299, 10));
+const shot = (name = 'sun-disk') => { const s = SHOTS[name], h = Math.round(300 * s.h / s.w); return svg(300, h, image(name, 0, 0, 300, h)); };
+const steamPluto = () => {
+  const xs = [52, 148, 250, 352, 436], rows = [['천체', '지름(km)', '태양에서의 거리', '공전 주기', '위성'], ['수성', '약 4880', '0.39', '약 88일', '0'], ['명왕성', '약 2380', '약 39', '약 248년', '5'], ['에리스', '약 2330', '약 68', '약 560년', '1']];
+  let g = photo('probe-pluto', 0, 0, 480, 299, 10) + R(0, 309, 480, 26, '#e8e2d2') + R(0, 361, 480, 26, '#fdf6e3');
+  rows.forEach((row, i) => { g += row.map((v, j) => txt(xs[j], 327 + i * 26, v, { size: 13, w: i && j ? 600 : 800 })).join('') + L(0, 335 + i * 26, 480, 335 + i * 26, { color: '#c9bfa6' }); });
+  return svg(480, 434, g + txt(474, 428, '태양에서의 거리는 지구를 1로 한 값', { size: 11.5, fill: C.soft, anchor: 'end' }));
+};
 const n5Orbits = () => {
-  const sx = 14, cy = 100, id = 'm123hatch';
+  const sx = 14, cy = 100;
   const arc = r => Math.min(62, Math.asin(Math.min(1, 92 / r)) * 180 / Math.PI);
-  let g = `<pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#7c715c" stroke-width="1.6"/></pattern>`;
+  let g = '';
   [[31, 49], [86, 96], [128, 158], [202, 226], [318, 346]].forEach(([a, b], i) => {
     const t = arc(b), [x0, y0] = pos(sx, cy, b, t), [x1, y1] = pos(sx, cy, b, -t), [x2, y2] = pos(sx, cy, a, -t), [x3, y3] = pos(sx, cy, a, t);
-    g += `<path d="M${r1(x0)} ${r1(y0)}A${b} ${b} 0 0 1 ${r1(x1)} ${r1(y1)}L${r1(x2)} ${r1(y2)}A${a} ${a} 0 0 0 ${r1(x3)} ${r1(y3)}z" fill="url(#${id})" stroke="#7c715c" stroke-width=".8"/>`;
+    g += `<path d="M${r1(x0)} ${r1(y0)}A${b} ${b} 0 0 1 ${r1(x1)} ${r1(y1)}L${r1(x2)} ${r1(y2)}A${a} ${a} 0 0 0 ${r1(x3)} ${r1(y3)}z" fill="#e6ddc6" stroke="#b3a78a" stroke-width=".8"/>`;
     g += T(sx + (a + b) / 2, cy + 5, 'ABCDE'[i], { size: 14 });
   });
   [40, 60, 79, 106, 184, 252, 280, 304].forEach(r => { g += P(arcD(sx, cy, r, -arc(r), arc(r)), { color: INK, w: 1.1 }); });
@@ -271,7 +277,7 @@ const n5Orbits = () => {
 };
 const n5Corona = () => {
   const p = pic('corona', 120, 120, 236), c = p.at('corona');
-  return svg(280, 240, clipR(2, 2, 236, 236, p.g, 8) + L(c[0], c[1], 248, 44, { color: '#fff', w: 1.4 }) + L(238, 49, 248, 44, { w: 1.4 }) + O(c[0], c[1], 3, '#c2372c', '#fff', 1) + O(260, 40, 12, '#fff', INK, 1.2) + txt(260, 45, '㉠', { size: 14, w: 800 }));
+  return svg(280, 240, clipR(2, 2, 236, 236, p.g, 8) + L(c[0], c[1], 248, 44, { color: '#fff', w: 1.4 }) + L(238, 49, 248, 44, { w: 1.4 }) + O(c[0], c[1], 3, '#fff', INK, 1) + O(260, 40, 12, '#fff', INK, 1.2) + txt(260, 45, '㉠', { size: 14, w: 800 }));
 };
 const starGrid = (cx, cy, rr, step) => { let g = O(cx, cy, rr, 'none', '#3c496f', 1); for (let a = 0; a < 360; a += step) g += L(cx, cy, ...pos(cx, cy, rr, a), { color: '#3c496f', w: 0.8 }); return g; };
 const n5North = () => {
@@ -319,6 +325,52 @@ const x1Density = () => {
   return svg(380, 230, q.g + v.map((d, i) => { const x = q.X(i + 0.5); return dot(x, q.Y(d), 4.2) + T(x, q.Y(d) - 9, d) + txt(r1(x), 205, names[i], { size: 11.5, w: 700 }); }).join(''));
 };
 
-export const FIGQ = { i1Axes, q1Planets, q1Scatter, n1Two, q1Temp, q1Comet, n1Belt, d1Radius, d1Density, d1Small, q2Spots, q2Graph, n2Photo, q2Atmos, n2Scope, i2Scope, d2Spots, d2Atmos, d2Cycle,
+// ── 그림을 읽어야 풀리는 문항 그림
+const dk = (x, y, w, h) => R(x, y, w, h, '#06070d', 8);
+const tag = (x, y, s, o = {}) => T(x, y, s, { size: 14, ...o });
+const mark = (x, y, n, tx, ty) => lead(x + (tx - x) * 0.82, y + (ty - y) * 0.82, tx, ty) + O(x, y, 11, '#fff', INK, 1.2) + txt(x, y + 5, n, { size: 14, w: 800 });
+const two = (a, b, h = 140) => svg(300, h + 26, a + b + tag(72, h + 20, '(가)') + tag(228, h + 20, '(나)'));
+const n6Sun01 = () => two(dk(2, 0, 140, 140) + pic('sun-disk', 72, 70, 124).g, photo('limb', 158, 0, 140, 140));
+const sunAB = (name, at, b) => { const p = pic(name, 130, 110, 208), a = p.at(at); return svg(300, 222, p.g + mark(22, 40, 'A', ...a) + (b ? mark(282, 110, 'B', 180, 110) : '')); };
+const n6Spot = () => sunAB('sun-day1', 'a', true);
+const n6SunA = () => sunAB('sun-day2', 'a', false);
+const n6Wind = () => {
+  let g = R(0, 0, 300, 140, SKY, 8) + clipR(0, 0, 300, 140, sun(8, 70, 52), 8);
+  [[72, 36], [96, 74], [80, 108], [132, 52], [150, 100], [170, 76], [122, 118], [188, 40]].forEach(([x, y]) => { g += O(x, y, 4, '#ffb26b', 'none', 0) + L(x - 14, y, x - 5, y, { color: '#ffb26b', w: 1.6 }); });
+  return svg(300, 140, g + image('earth', 226, 40, 60, 60) + W(128, 22, '㉠', { size: 17 }) + W(36, 128, '태양') + W(256, 120, '지구'));
+};
+const n6View = () => two(photo('view-jupiter', 2, 0, 140, 140), photo('view-saturn', 158, 0, 140, 140));
+const southSky = () => {
+  let g = R(0, 0, 300, 170, SKY, 8) + P('M12 138Q150 -34 288 138', { color: '#8f9bc4', w: 1.2, dash: '5 4' }) + horizon(0, 146, 300, 24);
+  [[79, 76, '㉠'], [150, 52, '㉡'], [221, 76, '㉢']].forEach(([x, y, n]) => { g += star(x, y, 7, '#ffd54a') + W(x, y - 14, n, { size: 15 }); });
+  return svg(300, 170, g + L(150, 62, 150, 134, { color: '#aab4d4', dash: '3 3' }) + W(36, 163, '동', { size: 13 }) + W(150, 163, '남', { size: 13 }) + W(264, 163, '서', { size: 13 }));
+};
+const n6Day = () => {
+  const cx = 116, cy = 100;
+  let g = earthTop(cx, cy, 52) + O(cx, cy, 3, '#fff', INK, 1) + T(cx, cy - 10, '북극', { size: 12 });
+  [[270, 'A'], [90, '㉠'], [180, '㉡'], [0, '㉢']].forEach(([a, n]) => { g += O(...pos(cx, cy, 52, a), 4.5, RED, '#fff', 1) + tag(...pos(cx, cy - 5, 72, a), n); });
+  return svg(280, 200, g + sunRays(272, 206, [66, 100, 134]) + T(242, 44, '햇빛', { fill: '#a5650c', size: 13 }));
+};
+const n6Moons = () => two(dk(2, 0, 140, 140) + moon3d(1, 72, 70, 50), dk(158, 0, 140, 140) + moon3d(2, 228, 70, 50));
+const n6Two = () => two(photo('eclipse-part', 2, 0, 140, 140), photo('eclipse-blood', 158, 0, 140, 140));
+const n6Planets = () => svg(330, 146, pic('mercury', 55, 62, 88).g + pic('mars', 165, 62, 88).g + pic('uranus', 275, 62, 60).g + ['(가)', '(나)', '(다)'].map((n, i) => tag(55 + i * 110, 140, n)).join(''));
+const n6MS = () => svg(320, 134, pic('mars', 58, 54, 74).g + pic('saturn', 214, 54, 196).g + tag(58, 128, '(가)') + tag(214, 128, '(나)'));
+const manySpots = (cx, cy, list) => sun(cx, cy, 66) + list.map(([u, v, k]) => O(cx + u, cy + v, 6 * k, '#a5520f', 'none', 0) + O(cx + u, cy + v, 3.2 * k, '#3a1a06', 'none', 0)).join('');
+const n6Suns = () => svg(300, 164, manySpots(72, 68, [[-34, -14, 1.4], [-20, -8, 0.8], [8, 16, 1.2], [20, 20, 0.7], [34, -20, 1], [-30, 26, 0.9], [4, -32, 0.8], [42, 10, 0.7], [-6, 40, 0.8]]) + manySpots(228, 68, [[-12, 12, 0.8]]) + tag(72, 156, '(가)') + tag(228, 156, '(나)'));
+const n6Safe = () => two(pic('telescope-filter', 72, 70, 138).g, pic('telescope-proj', 228, 76, 150).g, 146);
+const n6Rot = () => {
+  const cx = 110, cy = 92;
+  return svg(280, 190, earthTop(cx, cy, 46) + T(cx, cy + 4, '북극', { size: 12 }) + arcA(cx, cy, 60, 110, 165, INK, 2.2) + tag(...pos(cx, cy - 4, 78, 138), '㉠') + arcA(cx, cy, 60, 250, 195, INK, 2.2) + tag(...pos(cx, cy + 12, 78, 222), '㉡')
+    + sunRays(272, 186, [58, 92, 126]) + T(240, 36, '햇빛', { fill: '#a5650c', size: 13 }));
+};
+const n6Eclipse = () => svg(330, 134, ['eclipse-moon-part', 'eclipse-blood', 'phase-4'].map((n, i) => photo(n, 2 + i * 110, 0, 106, 106) + tag(55 + i * 110, 128, ['(가)', '(나)', '(다)'][i])).join(''));
+const n6Clock = () => {
+  const cx = 140, cy = 110, a = pos(cx, cy, 76, 90), b = pos(cx, cy, 76, 180);
+  const g = R(0, 0, 280, 214, SKY, 8) + O(cx, cy, 76, 'none', '#8f9bc4', 1.2) + L(cx, cy, ...a, { color: '#aab4d4', dash: '3 3' }) + L(cx, cy, ...b, { color: '#aab4d4', dash: '3 3' });
+  return svg(280, 214, g + star(cx, cy, 8, '#fff') + W(cx, cy + 26, '북극성', { size: 13 }) + star(...a, 8, '#ffd54a') + star(...b, 8, '#ffd54a') + W(a[0], a[1] - 12, '㉠', { size: 16 }) + W(b[0] - 20, b[1] + 6, '㉡', { size: 16 }));
+};
+const d6Spots = () => svg(340, 126, spotRow(['3월 2일', '3월 5일', '3월 8일']));
+
+export const FIGQ = { n6Sun01, n6Spot, n6SunA, n6Wind, n6View, southSky, n6Day, n6Moons, n6Two, n6Planets, n6MS, n6Suns, n6Safe, n6Rot, n6Eclipse, d6Spots, n6Clock, shot, i1Axes, q1Planets, q1Scatter, n1Two, q1Temp, q1Comet, n1Belt, d1Radius, d1Density, d1Small, q2Spots, q2Graph, n2Photo, q2Atmos, n2Scope, i2Scope, d2Spots, d2Atmos, d2Cycle,
   i3Zodiac, t3Zodiac, q3Dipper, q3Trail, q3Sky, q3Arc, q3Angle, q3West, q3Orbit, q3Dirs, d3Dipper, d3Ecliptic, i4Model, q4Orbit, q4Evening, q4Shapes, q4South, q4Eclipse, q4Shadow, q4LunarPos, q4Umbra, d4Orbit, d4SolarSeq,
   steamPluto, n5Orbits, n5Corona, n5North, n5Ring, n5Moon, n5Three, n5Planets, n5Errors, x1Density, x2Polaris };

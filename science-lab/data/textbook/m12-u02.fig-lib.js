@@ -52,20 +52,25 @@ export const gas = (x, y, w, h, n, tail = 8, seed = 1) => {
 };
 // 분동(추)
 export const weight = (cx, bottom, w = 30, h = 15, t = '') => rect(cx - 4, bottom - h - 5, 8, 6, '#8a94a3', { sw: 1 }) + rect(cx - w / 2, bottom - h, w, h, METAL, { rx: 2 }) + (t ? L(cx, bottom - h / 2 + 4, t, { size: 11.5 }) : '');
-// 실린더: 바닥 가운데 (cx, bottom), 속 너비 w, 기체 높이 hg, 벽 높이 H
+// 벽 두께가 있는 입자 상자. (x, y, w, h)는 속 크기
+const WALL = '#cdd9df';
+export const tank = (x, y, w, h) => rect(x - 5, y - 5, w + 10, h + 10, WALL, { sw: 1.4, rx: 4 }) + rect(x, y, w, h, GAS, { sw: 1.2 }) + line(x - 2.5, y + 2, x - 2.5, y + h - 2, { c: '#fff', w: 1.6 });
+// 실린더: 바닥 가운데 (cx, bottom), 속 너비 w, 기체 높이 hg, 벽 높이 H. 벽과 피스톤에 두께
 export const cylinder = (cx, bottom, w, hg, H) => {
-  const x = cx - w / 2;
-  return rect(x, bottom - hg, w, hg, GAS, { c: 'none', sw: 0 }) + poly([[x, bottom - H], [x, bottom], [x + w, bottom], [x + w, bottom - H]], { w: 2.4 }) + rect(x + 1.5, bottom - hg - 8, w - 3, 8, '#8a94a3', { sw: 1.2 });
+  const x = cx - w / 2, t = 6, top = bottom - H;
+  return rect(x, bottom - hg, w, hg, GAS, { c: 'none', sw: 0 })
+    + poly([[x - t, top], [x, top], [x, bottom], [x + w, bottom], [x + w, top], [x + w + t, top], [x + w + t, bottom + t], [x - t, bottom + t], [x - t, top]], { fill: WALL, w: 1.4 })
+    + rect(x + 0.7, bottom - hg - 12, w - 1.4, 12, '#8a94a3', { sw: 1.2, rx: 2 }) + line(x + 3, bottom - hg - 9, x + w - 3, bottom - hg - 9, { c: '#c6ccd4', w: 2 });
 };
 // 그래프 틀
-export const graph = ({ w = 280, h = 210, l = 40, r = 16, t = 28, b = 38, x0 = 0, xm, ym, xs = 1, ys = 10, xl = xs, yl = ys, xname, yname }) => {
+export const graph = ({ w = 280, h = 210, l = 40, r = 16, t = 28, b = 38, x0 = 0, xm, ym, xs = 1, ys = 10, xl = xs, yl = ys, xname, yname, fs = 11.5 }) => {
   const X = v => l + (v - x0) / (xm - x0) * (w - l - r), Y = v => h - b - v / ym * (h - t - b);
   let o = '';
   const near = (v, s) => Math.abs(v / s - Math.round(v / s)) < 1e-6;
-  for (let v = x0; v <= xm + 1e-9; v += xs) { o += line(X(v), Y(0), X(v), Y(ym), { c: GRID, w: 0.8 }); if (near(v, xl) && v !== 0) o += L(X(v), Y(0) + 15, v < 0 ? '−' + -v : v, { size: 11.5, w: 600 }); }
-  for (let v = 0; v <= ym + 1e-9; v += ys) { o += line(X(x0), Y(v), X(xm), Y(v), { c: GRID, w: 0.8 }); if (near(v, yl) && v) o += LE(X(0) - 6, Y(v) + 4, v, { size: 11.5, w: 600 }); }
-  o += line(X(x0), Y(0), X(xm) + 7, Y(0), { w: 1.5 }) + line(X(0), Y(0), X(0), Y(ym) - 7, { w: 1.5 }) + LE(X(0) - 5, Y(0) + 14, '0', { size: 11.5 });
-  o += LE(w - 4, h - 5, xname, { size: 11.5 }) + LS(4, 14, yname, { size: 11.5 });
+  for (let v = x0; v <= xm + 1e-9; v += xs) { o += line(X(v), Y(0), X(v), Y(ym), { c: GRID, w: 0.8 }); if (near(v, xl) && v !== 0) o += L(X(v), Y(0) + 15, v < 0 ? '−' + -v : v, { size: fs, w: 600 }); }
+  for (let v = 0; v <= ym + 1e-9; v += ys) { o += line(X(x0), Y(v), X(xm), Y(v), { c: GRID, w: 0.8 }); if (near(v, yl) && v) o += LE(X(0) - 6, Y(v) + 4, v, { size: fs, w: 600 }); }
+  o += line(X(x0), Y(0), X(xm) + 7, Y(0), { w: 1.5 }) + line(X(0), Y(0), X(0), Y(ym) - 7, { w: 1.5 }) + LE(X(0) - 5, Y(0) + 14, '0', { size: fs });
+  o += LE(w - 4, h - 5, xname, { size: fs }) + LS(4, 14, yname, { size: fs });
   return { g: o, X, Y };
 };
 export const curve = (g, f, a, b, o = {}) => poly(Array.from({ length: 61 }, (_, i) => { const x = a + (b - a) * i / 60; return [g.X(x), g.Y(f(x))]; }), { w: 2.6, ...o });
