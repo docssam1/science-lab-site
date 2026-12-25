@@ -49,7 +49,7 @@ export const FIG = {
   farmQ: () => one('farmQ', 300, 160),
   desalQ: () => { const p = put.fit('sh-desal', 4, 16, 312, 118); return svg(320, 162, `${p.g}${lead(p.at('sea'), 60, 144)}${label(60, 157, '바닷물')}${lead(p.at('clean'), 272, 144)}${label(272, 157, '마실 물')}`); },
   robotQ: () => one('robotQ', 250, 176),
-  seedVault: () => { const p = put.fit('seedVault', 6, 8, 308, 172); return svg(320, 184, `${p.g}${lead(p.at('door'), 34, 62)}${label(34, 55, '입구')}${lead(p.at('room'), 262, 16)}${label(262, 12, '씨앗 방')}`); },
+  seedVault: () => { const p = put.fit('seedVault', 6, 24, 308, 172); return svg(320, 200, `${p.g}${lead(p.at('door'), 34, 78)}${label(34, 71, '입구')}${lead(p.at('room'), 240, 18)}${label(240, 13, '씨앗 방')}`); },
   // ── 02 나의 진로와 과학
   jobs: () => row([['job-cook', '요리사', ''], ['job-athlete', '운동선수', ''], ['job-creator', '크리에이터', ''], ['job-hair', '미용사', ''], ['job-painter', '화가', '']], { h: 112 }),
   baker: () => row([['bk-weigh', '① 재료 재기', ''], ['bk-rise', '② 반죽 부풀리기', ''], ['bk-oven', '③ 오븐에 굽기', ''], ['bk-pack', '④ 식혀 포장하기', '']], { h: 126, size: 11.5 }),
