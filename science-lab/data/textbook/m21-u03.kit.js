@@ -34,8 +34,10 @@ export const eye = (x, y, dir = 180, s = 1) => `<g transform="translate(${r1(x)}
 export const crop = (name, f, x, y, w, h) => { const s = SHOTS[name]; if (!s) throw new Error('3D 그림이 없어요: ' + name); const W = s.w * 100, H = s.h * 100; return `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" viewBox="${r1(f[0] * W)} ${r1(f[1] * H)} ${r1((f[2] - f[0]) * W)} ${r1((f[3] - f[1]) * H)}"><image href="../assets/textbook/m21-u03/${name}.webp" width="${r1(W)}" height="${r1(H)}"/></svg>`; };
 // 파동 그래프. 값의 범위와 눈금을 그대로 받는다. xs·ys는 눈금 간격, xl·yl은 숫자를 적는 간격(0이면 안 적음)
 export const graph = ({ x = 0, y = 0, w, h, l = 30, r = 8, t = 22, b = 30, xm, ym, xs, ys, xl = xs, yl = ys, xname = '', yname = '', size = 11.5 }) => {
-  const X = v => x + l + v / xm * (w - l - r), Y = v => y + t + (ym - v) / (2 * ym) * (h - t - b);
   const num = v => String(+v.toFixed(3)).replace('-', '−');
+  // 맨 오른쪽 눈금 숫자가 그림 밖으로 잘리지 않게 숫자 반 폭만큼 여백을 둔다
+  if (xl && Math.abs(xm / xl - Math.round(xm / xl)) < 1e-6) r = Math.max(r, num(xm).length * size * 0.32 + 3);
+  const X = v => x + l + v / xm * (w - l - r), Y = v => y + t + (ym - v) / (2 * ym) * (h - t - b);
   let o = '';
   for (let i = 0; i * xs <= xm + 1e-9; i++) { const v = i * xs; o += line(X(v), Y(ym), X(v), Y(-ym), { c: GRID, w: 0.9 }); if (xl && v > 1e-9 && Math.abs(v / xl - Math.round(v / xl)) < 1e-6) o += T(X(v), Y(-ym) + 13, num(v), { size, w: 600 }); }
   for (let i = -Math.round(ym / ys); i <= Math.round(ym / ys); i++) { const v = i * ys; o += line(X(0), Y(v), X(xm), Y(v), { c: GRID, w: 0.9 }); if (yl && Math.abs(v / yl - Math.round(v / yl)) < 1e-6) o += TE(X(0) - 5, Y(v) + 4, num(v), { size, w: 600 }); }

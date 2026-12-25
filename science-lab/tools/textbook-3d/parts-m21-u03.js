@@ -443,8 +443,8 @@ export function periscope(p, x, z) {
   box(g, W, t, 0.8, c, 0, top, 0, 0.03); box(g, W, t, 0.8, c, 0, low, 0, 0.03);
   box(g, W + t, top - low, 0.08, inner, 0, (top + low) / 2, -0.44, 0.01);
   for (const [wx, y] of [[-W / 2, top - 0.62], [W / 2, low + 0.62]]) { box(g, t + 0.04, 0.95, 0.72, matte(0x0d141a), wx, y, 0, 0.02); for (const s of [-1, 1]) box(g, t + 0.1, 0.07, 0.78, metal(0xc9a24a), wx, y + s * 0.5, 0, 0.01); }
-  const mir = (y) => { const q = grp(g, 0, y, -0.03); q.rotation.z = PI / 4; box(q, 1.34, 0.09, 0.66, matte(0x54381f), 0, 0, 0, 0.015); box(q, 1.3, 0.025, 0.66, paint(0xdcecf6, { metalness: 0.3, roughness: 0.06, emissive: 0x93abbd, emissiveIntensity: 0.6 }), 0, -0.055, 0, 0.004); return q; };
-  const a = mir(top - 0.62), b = mir(low + 0.62); b.rotation.z = PI / 4 + PI;
+  const mir = (y) => { const q = grp(g, 0, y, -0.03); q.rotation.z = -PI / 4; box(q, 1.34, 0.09, 0.66, matte(0x54381f), 0, 0, 0, 0.015); box(q, 1.3, 0.025, 0.66, paint(0xdcecf6, { metalness: 0.3, roughness: 0.06, emissive: 0x93abbd, emissiveIntensity: 0.6 }), 0, -0.055, 0, 0.004); return q; };
+  const a = mir(top - 0.62), b = mir(low + 0.62); b.rotation.z = -PI / 4 + PI;
   return { top: [x, top - 0.62, z], bottom: [x, low + 0.62, z], inWindow: [x - W / 2, top - 0.62, z], outWindow: [x + W / 2, low + 0.62, z] };
 }
 export function brickWall(p, x, z, { h = 4, w = 0.7, d = 2.2 } = {}) {

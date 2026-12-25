@@ -38,10 +38,11 @@ const mirrorDoll = p => {
 const mirrorSide = withImage => p => {
   box(p, 7.2, 0.16, 1.9, matte(0xdca96a), 0, -0.08, 0, 0.03);
   const u = 1.9, put = x => { const g = grp(p, x, 0, 0); return M.dollOn(g, 0, 1.75, 0, x < 0 ? H - 0.35 : -H + 0.35); };
-  put(-u); if (withImage) M.ghost(put(u), 0.33);
+  put(-u);
+  if (withImage) { const g = grp(p); g.scale.x = -1; M.ghost(M.dollOn(grp(g, -u, 0, 0), 0, 1.75, 0, H - 0.35), 0.33); }
   box(p, 0.09, 3.3, 1.5, matte(0x6f4a2a), 0.05, 1.65, 0, 0.02); box(p, 0.02, 3.2, 1.42, metal(0xdfe7ee, { roughness: 0.08 }), -0.005, 1.66, 0, 0.004);
   box(p, 0.7, 0.12, 1.6, matte(0xa8723f), 0.05, 0.06, 0, 0.04);
-  return { doll: [-u, 1.75, 0], dollTop: [-u - 0.45, 2.45, 0.2], dollFoot: [-u, 1.04, 0], image: [u, 1.75, 0], imageTop: [u + 0.45, 2.45, 0.2], imageFoot: [u, 1.04, 0], mirrorTop: [0, 3.3, 0], mirrorBottom: [0, 0.1, 0], mirrorMid: [0, 1.75, 0] };
+  return { doll: [-u, 1.75, 0], dollTop: [-u, 2.45, 0.2], dollFoot: [-u, 1.04, 0], image: [u, 1.75, 0], imageTop: [u, 2.45, 0.2], imageFoot: [u, 1.04, 0], mirrorTop: [0, 3.3, 0], mirrorBottom: [0, 0.1, 0], mirrorMid: [0, 1.75, 0] };
 };
 const mirrorPair = p => {
   M.mirrorStrip(p, -2.0, 0, true); M.mirrorStrip(p, 2.0, 0, false);
@@ -108,10 +109,10 @@ const periscopeShot = p => {
   M.brickWall(p, -1.05, -0.1, { h: 4.0 });
   const o = M.periscope(p, 0.55, 0);
   A.child(p, 2.42, 0, { turn: -H, shirt: 0x2f6b4a, hip: [0, 0.82, -0.12], chest: [0, 1.4, 0.0], head: [0, 2.0, 0.14], hands: [[-0.34, 1.55, 1.2], [0.34, 1.3, 1.2]], knees: [[-0.24, 0.55, 0.3], [0.24, 0.5, 0.2]], feet: [[-0.24, 0.08, 0.1], [0.24, 0.08, -0.25]] });
-  M.leafTree(p, -3.3, 0, -0.3, 1.55, 3);
-  const b = grp(p, -2.95, 4.05, 0.7); b.scale.setScalar(1.0);
+  M.leafTree(p, -3.3, 0, -0.3, 1.8, 3);
+  const b = grp(p, -2.95, 4.72, 0.7); b.scale.setScalar(1.0);
   M.ball(b, 0, 0, 0, 0.27, 0.22, 0.2, paint(0x3f78b8)); M.ball(b, 0.22, 0.17, 0, 0.16, 0.15, 0.15, paint(0x3f78b8)); M.ball(b, 0.04, -0.07, 0.07, 0.2, 0.14, 0.15, paint(0xf2a33c)); const bk = mesh(b, new THREE.ConeGeometry(0.06, 0.17, 16), paint(0xf0b429), 0.42, 0.15, 0); bk.rotation.z = -H; M.ball(b, 0.27, 0.21, 0.13, 0.03, 0.03, 0.02, paint(0x151515)); const tl = M.ball(b, -0.33, 0.06, 0, 0.2, 0.06, 0.1, paint(0x2f5f94)); tl.rotation.z = -0.4; M.ball(b, -0.03, 0.05, 0.18, 0.18, 0.1, 0.05, paint(0x2f5f94));
-  return { ...o, bird: [-2.9, 4.1, 0.7], eye: [1.9, 1.98, 0.15], wall: [-1.05, 4.1, 0] };
+  return { ...o, bird: [-2.9, 4.77, 0.7], eye: [1.9, 1.98, 0.15], wall: [-1.05, 4.1, 0] };
 };
 const discLab = p => {
   const R = 2.5, cy = 3.05;
@@ -317,7 +318,7 @@ const boardShot = k => p => {
   const bulb = lampRig(p); M.cup(grp(p, -0.45, 1.15, 0.1), 0, 0); const eye = viewer(p, 2.2);
   const card = (x, y0, y1) => box(p, 0.1, y1 - y0, 1.3, matte(0x9b7446, { roughness: 0.9 }), x, (y0 + y1) / 2, 0.1, 0.02);
   if (k === 'b') card(0.6, 1.15, 2.55);
-  if (k === 'c') { card(-0.15, 2.2, 3.0); tube(p, [[-0.15, 3.0, 0.1], [-0.15, 3.7, 0.1]], 0.012, matte(0x555c66)); }
+  if (k === 'c') { card(-0.15, 2.62, 3.22); tube(p, [[-0.15, 3.22, 0.1], [-0.15, 3.5, 0.1]], 0.012, matte(0x555c66)); }
   if (k === 'd') card(-1.35, 1.15, 2.52);
   return { bulb, obj: [-0.45, 1.6, 0.3], eye };
 };

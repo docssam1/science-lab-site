@@ -116,7 +116,7 @@ const d2Ray = () => {
 const d2Mirror = () => fit(300, 152, 'car-mirror', s => { const p = s.at('note'); return rect(p[0] - 104, p[1] - 13, 208, 17, '#eef3f5', 'rx="2" opacity=".93"') + T(p[0], p[1], '사물이 거울에 보이는 것보다 가까이 있음', { size: 10.6 }); });
 const d2Text = () => { const a = put.fit('loupe-big', 4, 0, 140, 132), b = put.fit('loupe-small', 156, 0, 140, 132); return svg(300, 150, a.g + b.g + T(70, 147, '렌즈 A', { size: 13 }) + T(222, 147, '렌즈 B', { size: 13 })); };
 const exLensView = () => { const a = put.fit('loupe-small', 60, 0, 180, 130); return svg(300, 130, a.g + TE(a.at('rim')[0] - 6, a.at('rim')[1] + 4, '렌즈 X', { size: 13 })); };
-const d2Peri = () => fit(320, 196, 'periscope', s => tags(s, [['top', '거울', 50, -2], ['bottom', '거울', 46, -22], ['wall', '담', 0, -10]], 13));
+const d2Peri = () => fit(320, 196, 'periscope', s => tags(s, [['top', '거울', 50, -2], ['bottom', '거울', 0, 37], ['wall', '담', 0, -10]], 13));
 
 // ── 색
 // 겹친 원: 겹친 곳은 색을 숨기고 회색으로 칠한 뒤 기호를 적는다
@@ -234,7 +234,7 @@ const qEyeGrid = () => {
   let o = '';
   for (let i = -5; i <= 2; i++) o += line(X(i), Y(8.4), X(i), Y(-0.4), { c: GRID, w: 0.9 });
   for (let j = 0; j <= 8; j++) o += line(X(-5), Y(j), X(2), Y(j), { c: GRID, w: 0.9 });
-  o += mirrorV(cx, Y(3), Y(1), 1) + eye(X(-4), Y(0), 1, 0) + T(X(-4), Y(0) + 20, 'E', { size: 13 });
+  o += mirrorV(cx, Y(3), Y(1), 1) + eye(X(-4), Y(0), 0, 1) + T(X(-4), Y(0) + 20, 'E', { size: 13 });
   for (const [k, x, y] of [['A', -4, 4], ['B', -2, 8], ['C', -1, 3], ['D', -2, 1]]) o += dot(X(x), Y(y), 4, RAY) + TE(X(x) - 6, Y(y) - 4, k, { size: 13 });
   return svg(300, 262, o + TS(cx + 12, Y(2) + 4, '거울', { size: 12.5 }));
 };
@@ -280,7 +280,7 @@ const e7Body = () => fit(300, 140, 'body-mirror');
 const e8Walk = () => svg(300, 96, mirrorV(232, 8, 70, 1) + dot(82, 40, 9) + T(82, 24, '사람', { size: 13 }) + arrow(98, 40, 148, 40, { w: 2.2 }) + T(123, 30, '0.5 m/초', { size: 12 }) + line(10, 70, 290, 70, { w: 1 }) + TS(240, 24, '거울', { size: 13 }) + arrow(82, 82, 232, 82, { both: true }) + T(157, 94, '2 m', { size: 12 }));
 const e11Road = () => svg(300, 160, crop('road-near', [0, 0, 1, 0.845], 79, 0, 169, 160));
 const e14Paper = () => svg(300, 112, rect(70, 8, 160, 96, '#fff', `stroke="${C.ink}" stroke-width="1.3"`) + T(150, 72, '과학', { size: 44, w: 800, fill: '#141414' }) + TS(236, 30, '흰 종이', { size: 12.5 }) + TE(64, 70, '검은 글씨', { size: 12.5 }) + line(66, 66, 100, 62, { w: 1 }));
-const e16Tank = () => fit(300, 132, 'ripple-tank', s => { const p = s.at('source'); return line(p[0] - 4, p[1] + 6, p[0] - 30, p[1] + 34, { w: 1.2 }) + halo(p[0] - 36, p[1] + 46, 'A', { size: 14 }); });
+const e16Tank = () => fit(300, 172, 'ripple-tank', s => { const p = s.at('source'); return line(p[0] - 4, p[1] + 6, p[0] - 30, p[1] + 34, { w: 1.2 }) + halo(p[0] - 36, p[1] + 46, 'A', { size: 14 }); });
 
 export const FIGQ = { i1Disc, i2Stand, i3Lamp, i4Tab, t1Mirror, t1Ray38, t1Water: water, t1Glass: glass, exMirror, n1Flower, n1Board, n1Points, n1Five, n1Fish, d1Lamp, d1Two, d1Turn, d1Slab,
   d2Body, d2Three, t2Two, t2Clock, n2Grid, n2Road, n2Lens, d2Ray, d2Mirror, d2Text, exLensView, d2Peri,

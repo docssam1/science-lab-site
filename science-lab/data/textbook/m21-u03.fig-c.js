@@ -74,9 +74,9 @@ const l2Glasses = () => {
 const l3Mix = () => {
   const s = put.fit('rgb-torch', 116, 0, 248, 210), L = (key, x, y, t) => { const p = s.at(key); return line(p[0], p[1], x + (x < 240 ? 4 : -4), y - 4, { w: 1 }) + dot(p[0], p[1], 2.2) + (x < 240 ? TE(x, y, t, { size: 13 }) : TS(x, y, t, { size: 13 })); };
   return svg(480, 212, s.g + L('yellow', 108, 60, '노랑(빨강+초록)') + L('magenta', 372, 60, '자홍(빨강+파랑)') + L('cyan', 108, 196, '청록(초록+파랑)') + L('white', 372, 196, '흰색(세 빛 모두)')
-    + TS(s.at('torchRed')[0] + 24, s.at('torchRed')[1] - 8, '빨간 빛', { size: 12.5 }) + TE(s.at('torchGreen')[0] - 2, s.at('torchGreen')[1] + 42, '초록 빛', { size: 12.5 }) + TS(s.at('torchBlue')[0] + 2, s.at('torchBlue')[1] + 42, '파란 빛', { size: 12.5 }));
+    + TS(s.at('torchRed')[0] + 24, s.at('torchRed')[1] - 8, '빨간 빛', { size: 12.5 }) + halo(s.at('torchGreen')[0] - 6, s.at('torchGreen')[1] - 19, '초록 빛', { size: 12.5 }) + halo(s.at('torchBlue')[0] + 6, s.at('torchBlue')[1] - 19, '파란 빛', { size: 12.5 }));
 };
-const l3Apple = () => svg(480, 128, [['light-white', '흰 빛: 빨갛게'], ['light-red', '빨간 빛: 빨갛게'], ['light-green', '초록 빛: 검게']].map(([n, t], i) => crop(n, [0.035, 0.36, 0.245, 0.86], 40 + i * 140, 0, 120, 108) + T(100 + i * 140, 124, t, { size: 13 })).join(''));
+const l3Apple = () => svg(480, 128, [['light-white', '흰 빛: 빨갛게'], ['light-red', '빨간 빛: 빨갛게'], ['light-green', '초록 빛: 검게']].map(([n, t], i) => crop(n, [0.045, 0.521, 0.231, 0.905], 48 + i * 140, 0, 104, 108) + T(100 + i * 140, 124, t, { size: 13 })).join(''));
 const l3Pixel = () => {
   const a = put.fit('monitor', 30, 0, 180, 110), b = put.fit('pixels', 278, 4, 172, 106), s = a.at('spot');
   return svg(480, 130, a.g + line(s[0] + 7, s[1] - 7, 278, 8, { w: 0.9 }) + line(s[0] + 7, s[1] + 7, 278, 104, { w: 0.9 }) + b.g + T(120, 126, '화면', { size: 13 }) + T(364, 126, '확대한 화소: 빨강·초록·파랑 빛', { size: 13 }));
@@ -97,7 +97,7 @@ const l4Dist = () => {
   return svg(480, 176, G.g + wave(G, 1, 4, 8, { c: GRN, w: 2.8 }) + TS(24, 13, '변위', { size: 13 }) + TE(466, G.Y(0) + 17, '거리', { size: 13 })
     + TE(G.X(1) - 8, y1 - 6, '마루', { size: 13 }) + T(G.X(3), ym + 16, '골', { size: 13 })
     + arrow(G.X(1), y1 - 1, G.X(1), G.Y(0), { both: true }) + TS(G.X(1) + 5, G.Y(0.45), '진폭', { size: 13 })
-    + line(G.X(5), y1, G.X(5), y1 - 14, { w: 0.9 }) + line(G.X(1), y1 - 22, G.X(1), y1 - 14, { w: 0.9 }) + arrow(G.X(1) + 18, y1 - 14, G.X(5), y1 - 14, { both: true }) + T(G.X(3), y1 - 19, '파장', { size: 13 }));
+    + line(G.X(5), y1, G.X(5), y1 - 16, { w: 0.9 }) + line(G.X(1), y1, G.X(1), y1 - 16, { w: 0.9 }) + arrow(G.X(1), y1 - 13, G.X(5), y1 - 13, { both: true }) + T(G.X(3), y1 - 19, '파장', { size: 13 }));
 };
 const l4Time = () => {
   const G = graph({ x: 20, w: 440, h: 170, l: 46, r: 56, t: 26, b: 26, xm: 2, ym: 1.5, xs: 0.25, ys: 0.5, xl: 0.5, yl: 0 });
