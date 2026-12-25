@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const mode = ['student', 'teacher', 'answers'].includes(params.get('mode')) ? params.get('mode') : 'student';
-const V = '7';
+const V = '8';
 const teacher = mode === 'teacher';
 const $root = document.getElementById('tb');
 
@@ -244,7 +244,7 @@ function build() {
     <h3 class="tb-h plain">스스로 확인하기</h3>
     <table class="tb-table tb-self"><thead><tr><th>할 수 있나요?</th><th>잘해요</th><th>보통</th><th>더 연습</th><th>다시 볼 쪽</th></tr></thead><tbody>${S.self.map(r => `<tr><td>${fmt(r[0])}</td><td><span class="tb-check"></span></td><td><span class="tb-check"></span></td><td><span class="tb-check"></span></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
     <div class="tb-oneline"><b>이 단원을 한 문장으로</b><p>${fmt(S.oneLead)}</p>${lines(2, S.one)}</div>
-    <aside class="tb-box tb-box-lab3d"><h4><span>3D 실험실</span>${fmt(S.lab.title)}</h4><div class="tb-box-in"><div>${S.lab.text.map(t => `<p>${fmt(t)}</p>`).join('')}<p class="tb-url">${esc(S.lab.url)}</p></div></div></aside>
+    <aside class="tb-box tb-box-lab3d"><h4><span>${esc(S.lab.label || '3D 실험실')}</span>${fmt(S.lab.title)}</h4><div class="tb-box-in"><div>${S.lab.text.map(t => `<p>${fmt(t)}</p>`).join('')}<p class="tb-url">${esc(S.lab.url)}</p></div></div></aside>
   </div>`, { strip: false });
   ends.summary = pages.length;
   pages.forEach((h, i) => { pages[i] = h.replace(/\{@([\w.]+)(~)?([\w.]*)\}/g, (_, a, dash, b) => { if (!at[a]) console.warn('쪽 이름 없음', a); return b ? `${at[a]}~${at[b]}` : dash ? `${at[a]}~${ends[a]}` : `${at[a]}`; }); });
