@@ -4,6 +4,7 @@ import { THREE } from './rig.js';
 import { grp, mesh, box, cyl, torus, tube, line, paint, matte, metal, glass, lathe, clip, compass, COL } from './parts.js';
 import { cell, holder, croc, wire, link, bare, socket, knife, glow, bolt, winding, enamel, chains, pile, RED, BLACK, COPPER, BRASS, BASE } from './parts-s62-u03.js';
 import { roundedBoxGeometry } from '../../scenes/_kit.js';
+import { tree, grass } from './parts-land.js';
 
 const PI = Math.PI, H = PI / 2, { sin, cos, hypot, sqrt, abs, min, max } = Math;
 const V = (a) => new THREE.Vector3(...a);
@@ -65,7 +66,7 @@ export function silk(p, x, z, { w = 3.0, d = 2.2, color = 0xe6cb8e } = {}) {
 // ── 고무풍선. 원점은 매듭
 export function balloon(p, x, y, z, color, { s = 1, tilt = 0 } = {}) {
   const g = grp(p, x, y, z); g.rotation.z = tilt; g.scale.setScalar(s);
-  const m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.46, clearcoat: 0.35, clearcoatRoughness: 0.55 });
   lathe(g, [[0.001, 0.06], [0.07, 0.08], [0.2, 0.17], [0.45, 0.4], [0.68, 0.7], [0.8, 1.04], [0.81, 1.38], [0.69, 1.72], [0.46, 1.96], [0.22, 2.08], [0.001, 2.12]], m, 0, 0, 0, 96);
   lathe(g, [[0.001, -0.05], [0.09, -0.04], [0.05, 0.02], [0.045, 0.06], [0.08, 0.09]], m, 0, 0, 0, 32); torus(g, 0.055, 0.022, m, 0, 0.03, 0).rotation.x = H;
   const hl = quiet(ball(g, -0.36, 1.55, 0.62, 0.09, 0.2, 0.04, basic(0xffffff, { transparent: true, opacity: 0.55 }))); hl.rotation.z = 0.5;
@@ -137,7 +138,7 @@ export function metalBar(p) {
   return { A: [-L / 2, y, 0], B: [L / 2, y, 0], mid: [0, y, 0], top: [0, y + r, 0], bottom: [0, y - r, 0] };
 }
 export function metalSpheres(p, gap) {
-  const r = 0.85, h = 1.9, y = h + 0.07 + r, m = metal(0xc3ccd6, { roughness: 0.22 }), out = {};
+  const r = 0.85, h = 1.9, y = h + 0.07 + r, m = metal(0xc3ccd6, { roughness: 0.52, metalness: 0.75 }), out = {};
   for (const s of [-1, 1]) { const x = s * (r + gap / 2); insulStand(p, x, 0, h); mesh(p, new THREE.SphereGeometry(r, 96, 64), m, x, y, 0); cyl(p, 0.2, 0.24, 0.1, m, x, y - r + 0.03, 0, 32); out[s < 0 ? 'A' : 'B'] = [x, y, 0]; }
   return { ...out, touch: [0, y, 0] };
 }
@@ -178,9 +179,9 @@ export function lamp(p, x, z, lv = 0) {
   for (const k of [-1, 1]) tube(g, [[k * 0.06, 0.8, 0], [k * 0.08, 1.06, 0], [k * 0.17, 1.33, 0]], 0.017, lead);
   cyl(g, 0.06, 0.045, 0.22, glass(0x9fc4d6, 0.6), 0, 0.9, 0, 16);
   const coil = N(121, i => { const t = i / 120, a = t * PI * 16; return [-0.17 + 0.34 * t, 1.33 + cos(a) * 0.045, sin(a) * 0.045]; });
-  tube(g, coil, 0.014, lv === 2 ? basic(0xff7a00) : lv === 1 ? basic(0xc2500a) : metal(0x3f464f), { n: 360 });
+  const fil = tube(g, coil, lv === 2 ? 0.022 : 0.014, lv === 2 ? basic(0xff6a00, { transparent: true, depthTest: false }) : lv === 1 ? basic(0xc2500a) : metal(0x3f464f), { n: 360 });
   const hl = quiet(ball(g, -0.24, 1.5, 0.36, 0.05, 0.12, 0.025, basic(0xffffff, { transparent: true, opacity: 0.85 }))); hl.renderOrder = 6;
-  if (lv === 2) { glow(g, 0, 1.33, 0, 2.4); glow(g, 0, 1.33, 0.1, 1.1); }
+  if (lv === 2) { fil.renderOrder = 20; glow(g, 0, 1.33, 0, 2.4); glow(g, 0, 1.33, 0.1, 0.8); }
   if (lv === 1) glow(g, 0, 1.33, 0, 0.75);
   return { left: [x - 0.68, 0.34, z], right: [x + 0.68, 0.34, z], bulb: [x, 1.35, z], base: [x, 0.3, z + 0.5] };
 }
@@ -318,10 +319,10 @@ export function poleBlock(p, x, y, face, color, { w = 1.3, h = 2.0, d = 2.4 } = 
 // 전동기. pose: h(코일 수평), v(코일 수직), comm: half(정류자) rings(고리 두 개)
 export function motorModel(p, { pose = 'h', comm = 'half' } = {}) {
   const cy = 2.35, a = 1.02, back = -1.15, front = 1.1, cz = 1.85;
-  wood(p, 8.6, 6.6, 0.0, 0, 0.9, 0xb98a58);
+  wood(p, 8.6, 7.2, 0.0, 0, 1.2, 0xb98a58);
   for (const s of [-1, 1]) { box(p, 1.5, cy - 1.0, 2.5, matte(0x6e7884), s * 2.25, (cy - 1.0) / 2, 0, 0.05); poleBlock(p, s * 2.15, cy, -s, s < 0 ? COL.n : COL.s); box(p, 0.22, 2.3, 2.6, metal(0x8d98a5), s * 2.9, cy - 0.05, 0, 0.05); }
-  stick(p, [0, cy, -2.0], [0, cy, 2.75], 0.07, metal(0xb9c2cc), 24);
-  for (const z of [-1.85, 2.6]) { extrude(p, [[-0.42, 0], [0.42, 0], [0.16, cy + 0.16], [-0.16, cy + 0.16]], 0.14, paint(0x3c4856), 0, 0, z); torus(p, 0.13, 0.06, metal(0xd0a552), 0, cy, z); }
+  stick(p, [0, cy, -2.0], [0, cy, 3.3], 0.07, metal(0xb9c2cc), 24);
+  for (const z of [-1.85, 3.15]) { extrude(p, [[-0.42, 0], [0.42, 0], [0.16, cy + 0.16], [-0.16, cy + 0.16]], 0.14, paint(0x3c4856), 0, 0, z); torus(p, 0.13, 0.06, metal(0xd0a552), 0, cy, z); }
   const ang = pose === 'v' ? H : 0, rot = (lx, ly, z) => [lx * cos(ang) - ly * sin(ang), cy + lx * sin(ang) + ly * cos(ang), z];
   const cu = metal(COPPER, { roughness: 0.28, metalness: 0.7 });
   for (let k = 0; k < 3; k++) {
@@ -331,14 +332,14 @@ export function motorModel(p, { pose = 'h', comm = 'half' } = {}) {
   }
   cyl(p, 0.17, 0.17, 0.34, paint(0x2b313a), 0, cy, back, 24).rotation.x = H;
   cyl(p, 0.17, 0.17, 0.3, paint(0x2b313a), 0, cy, front, 24).rotation.x = H;
-  if (comm === 'half') cyl(p, 0.3, 0.3, 0.56, paint(0x23272d), 0, cy, cz, 40).rotation.x = H;
-  const out = { N: [-2.2, cy + 0.4, 1.27], S: [2.2, cy + 0.4, 1.27], sideA: rot(-a, 0, 0), sideB: rot(a, 0, 0), backEnd: rot(0, 0, back), axis: [0, cy, 2.75], center: [0, cy, 0] };
-  const br = metal(0xd9b25a, { roughness: 0.25 }), R = 0.36;
+  if (comm === 'half') cyl(p, 0.25, 0.25, 0.46, paint(0x23272d), 0, cy, cz, 40).rotation.x = H;
+  const out = { N: [-2.2, cy + 0.4, 1.27], S: [2.2, cy + 0.4, 1.27], sideA: rot(-a, 0, 0), sideB: rot(a, 0, 0), backEnd: rot(0, 0, back), axis: [0, cy, 3.3], center: [0, cy, 0] };
+  const br = metal(0xd9b25a, { roughness: 0.25 }), R = 0.42;
   const bz = comm === 'half' ? [cz, cz] : [1.55, 2.15], bx = comm === 'half' ? R + 0.03 : R;
   for (const s of [-1, 1]) {
     tube(p, [rot(s * 0.3, 0, front), rot(s * 0.3, 0, front + 0.25), rot(s * 0.29, 0, comm === 'half' ? cz - 0.2 : (s < 0 ? bz[0] : bz[1]))], 0.038, cu, { n: 60 });
     if (comm === 'half') {
-      const g = new THREE.CylinderGeometry(R, R, 0.5, 48, 1, false, (s < 0 ? PI : 0) + 0.24, PI - 0.48); g.rotateX(H); g.rotateZ(ang);
+      const g = new THREE.CylinderGeometry(R, R, 0.5, 48, 1, false, (s < 0 ? PI : 0) + 0.3, PI - 0.6); g.rotateX(H); g.rotateZ(ang);
       mesh(p, g, new THREE.MeshStandardMaterial({ color: 0xe0b455, metalness: 0.85, roughness: 0.24, side: THREE.DoubleSide }), 0, cy, cz);
     } else {
       const z = s < 0 ? bz[0] : bz[1]; const t = torus(p, R - 0.07, 0.09, br, 0, cy, z); t.scale.z = 1.3;
@@ -353,9 +354,9 @@ export function motorModel(p, { pose = 'h', comm = 'half' } = {}) {
     out[s < 0 ? 'brushA' : 'brushB'] = [s * (bx + 0.11), cy + 0.2, z + 0.1];
   }
   out.comm = [0, cy + R, comm === 'half' ? cz + 0.2 : 1.85];
-  const bat = holder(p, 0, 3.5, { n: 2, marks: 'none', flip: true });
-  for (const [s, from, c] of [[-1, bat.plus, RED], [1, bat.minus, BLACK]]) { const z = s < 0 ? bz[0] : bz[1], q = [s * (bx + 0.74), 0.55, z + 0.1]; wire(p, [from, [s * 2.7, 0.45, 3.4], [s * 2.4, 0.14, 2.8], [s * 1.6, 0.3, z + 0.35], q], c, 0.055); cyl(p, 0.08, 0.08, 0.12, br, q[0], q[1], q[2] - 0.05, 16); }
-  out.battery = [0, 0.7, 3.95]; out.batPlus = bat.plus; out.batMinus = bat.minus;
+  const bat = holder(p, 0, 4.1, { n: 2, marks: 'none', flip: true });
+  for (const [s, from, c] of [[-1, bat.plus, RED], [1, bat.minus, BLACK]]) { const z = s < 0 ? bz[0] : bz[1], q = [s * (bx + 0.74), 0.55, z + 0.1]; wire(p, [from, [s * 2.7, 0.45, 4.0], [s * 2.4, 0.14, 3.0], [s * 1.6, 0.3, z + 0.35], q], c, 0.055); cyl(p, 0.08, 0.08, 0.12, br, q[0], q[1], q[2] - 0.05, 16); }
+  out.battery = [0, 0.7, 4.55]; out.batPlus = bat.plus; out.batMinus = bat.minus;
   return out;
 }
 
@@ -450,7 +451,7 @@ export { cell, holder, croc, wire, link, bare, socket, knife, glow, RED, BLACK, 
 
 // ═══ 가전제품과 생활 속 물건 ═══
 const shell = (c, o = {}) => paint(c, { roughness: 0.28, ...o });
-const cord = (p, pts, color = 0x2b2f35, r = 0.055) => tube(p, pts, r, matte(color, { roughness: 0.5 }), { n: 160 });
+const cord = (p, pts, color = 0x2b2f35, r = 0.055) => { const m = matte(color, { roughness: 0.5 }); tube(p, pts, r, m, { n: 160 }); for (const q of [pts[0], pts[pts.length - 1]]) ball(p, ...q, r, r, r, m, 16); };
 // 콘센트에 꽂는 플러그(바닥에 누운 모양은 아래로 꽂는다). 원점은 꽂히는 면
 export function plug(p, x, y, z, color = 0xf2efe8) {
   const g = grp(p, x, y, z); lathe(g, [[0.001, 0], [0.26, 0], [0.28, 0.05], [0.27, 0.22], [0.2, 0.34], [0.1, 0.4], [0.08, 0.52], [0.001, 0.52]], shell(color), 0, 0, 0, 40); return [x, y + 0.5, z];
@@ -461,7 +462,9 @@ export function kettle(p, x, z, s = 1) {
   lathe(g, [[0.001, 0.22], [0.92, 0.23], [0.98, 0.34], [0.96, 0.8], [0.86, 1.45], [0.72, 1.92], [0.66, 2.02], [0.001, 2.04]], steel, 0, 0, 0);
   lathe(g, [[0.001, 2.03], [0.66, 2.02], [0.6, 2.14], [0.3, 2.22], [0.001, 2.23]], dark, 0, 0, 0); lathe(g, [[0.001, 2.2], [0.14, 2.22], [0.18, 2.34], [0.12, 2.42], [0.001, 2.43]], dark, 0, 0, 0, 32);
   tube(g, [[-0.62, 1.98, 0], [-1.15, 2.05, 0], [-1.45, 1.75, 0], [-1.42, 0.95, 0], [-1.1, 0.62, 0], [-0.9, 0.55, 0]], 0.13, dark);
-  const sp = [[0.7, 1.45], [1.02, 1.7], [1.24, 1.93], [1.42, 2.04]]; for (let i = 0; i < 3; i++) { const r = 0.24 - i * 0.055; stick(g, [...sp[i], 0], [...sp[i + 1], 0], r, steel, 32); ball(g, ...sp[i + 1], 0, r * 0.98, r * 0.98, r * 0.98, steel); }
+  { const cv = new THREE.CubicBezierCurve3(V([0.68, 1.5, 0]), V([1.08, 1.6, 0]), V([1.14, 1.98, 0]), V([1.44, 2.06, 0])), ns = 40, nr = 32, geo = new THREE.TubeGeometry(cv, ns, 1, nr), at = geo.attributes.position;
+    for (let i = 0; i <= ns; i++) { const c = cv.getPointAt(i / ns), r = 0.27 - 0.17 * (i / ns); for (let j = 0; j <= nr; j++) { const k = i * (nr + 1) + j, v = new THREE.Vector3().fromBufferAttribute(at, k).sub(c).multiplyScalar(r).add(c); at.setXYZ(k, v.x, v.y, v.z); } }
+    geo.computeVertexNormals(); mesh(g, geo, steel); const lip = torus(g, 0.098, 0.016, steel, 1.44, 2.06, 0); lip.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), cv.getTangentAt(1)); ball(g, 1.43, 2.057, 0, 0.012, 0.07, 0.07, dark); }
   const win = box(g, 0.14, 0.85, 0.05, glass(0x8fd0ee, 0.75), 0.02, 1.05, 0.93, 0.03); win.rotation.x = -0.12; N(5, i => box(g, 0.09, 0.015, 0.02, matte(0x2b313a), 0.02, 0.75 + i * 0.16, 0.97 - i * 0.019, 0.003));
   ball(g, -1.0, 0.4, 0.0, 0.07, 0.07, 0.07, basic(0xff7a2a));
   cord(g, [[-0.9, 0.1, -0.3], [-1.7, 0.06, -0.2], [-1.9, 0.06, 0.5], [-1.5, 0.06, 0.9]]);
@@ -739,8 +742,8 @@ export function streetLamp(p, x, z, h = 6.2, dir = 1) {
   const m = metal(0x4a5562, { roughness: 0.45 });
   cyl(p, 0.2, 0.24, 0.3, m, x, 0.15, z, 24); cyl(p, 0.08, 0.13, h, m, x, h / 2, z, 24); tube(p, [[x, h - 0.1, z], [x + dir * 0.25, h + 0.35, z], [x + dir * 1.1, h + 0.42, z]], 0.07, m);
   box(p, 0.85, 0.2, 0.45, paint(0x2b313a), x + dir * 1.35, h + 0.4, z, 0.09); quiet(box(p, 0.6, 0.07, 0.32, basic(0xfff2bc), x + dir * 1.35, h + 0.28, z, 0.03));
-  glow(p, x + dir * 1.35, h + 0.22, z + 0.3, 2.6);
-  const cone = quiet(mesh(p, new THREE.CylinderGeometry(0.28, 1.9, h + 0.2, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide }), x + dir * 1.35, (h + 0.25) / 2, z)); cone.renderOrder = 2;
+  glow(p, x + dir * 1.35, h + 0.22, z + 0.3, 2.3);
+  const cone = quiet(mesh(p, new THREE.CylinderGeometry(0.28, 1.9, h + 0.2, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: 0.028, depthWrite: false, side: THREE.DoubleSide }), x + dir * 1.35, (h + 0.25) / 2, z)); cone.renderOrder = 2;
 }
 // 해 질 무렵 전기 버스 차고. 가운데 정사각형 안에 버스, 충전기, 가로등, 전선이 모인다
 export function depot(p) {
@@ -748,7 +751,6 @@ export function depot(p) {
   [[0, '#1f3566'], [0.3, '#4a5f96'], [0.5, '#b97f97'], [0.63, '#f3a46b'], [0.72, '#ffd08a'], [1, '#ffd9a0']].forEach(([k, col]) => gr.addColorStop(k, col)); x2.fillStyle = gr; x2.fillRect(0, 0, 16, 512);
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; sc.background = tx;
   const flat = (col, o = {}) => matte(col, { roughness: 0.95, ...o });
-  glow(p, -5.6, 2.6, -16, 4.5);
   N(46, i => { const bx = -13 + i * 0.6 + 0.3 * rnd(i), bh = 1.6 + 1.9 * rnd(i + 5) * (0.6 + 0.4 * sin(i * 1.7)), bw = 0.55 + 0.5 * rnd(i + 2); box(p, bw, bh, 0.4, flat(i % 2 ? 0x4a4a72 : 0x57517a), bx, bh / 2, -12 - (i % 3) * 0.3, 0.04); N(Math.floor(bh * 3), j => { if (rnd(i * 31 + j) < 0.45) quiet(box(p, 0.09, 0.12, 0.02, basic(0xffd98a), bx - bw / 4 + (j % 2) * bw / 2, 0.45 + Math.floor(j / 2) * 0.45, -11.78 - (i % 3) * 0.3, 0.005)); }); });
   const leaf = [0x2e4a44, 0x39574a, 0x44604a];
   N(70, i => { const tx2 = -12 + i * 0.36, r = 0.45 + 0.35 * rnd(i + 11); const g = new THREE.IcosahedronGeometry(r, 3), a = g.attributes.position; for (let k = 0; k < a.count; k++) { const v = new THREE.Vector3().fromBufferAttribute(a, k), n = v.clone().normalize(), f = 1 + 0.2 * sin(n.x * 9 + i) * sin(n.y * 8 + i * 2) + 0.12 * sin(n.z * 14 + n.x * 11); a.setXYZ(k, v.x * f, v.y * f, v.z * f); } g.computeVertexNormals(); mesh(p, g, flat(leaf[i % 3]), tx2, 0.6 + 0.35 * rnd(i), -9.6 - 0.5 * rnd(i + 3)); });
@@ -757,23 +759,28 @@ export function depot(p) {
   for (const lx of [-8.2, -2.75, 2.75, 8.2]) box(p, 0.14, 0.02, 7.6, flat(0xe9e3cf), lx, 0.012, -0.6, 0.004);
   box(p, 24, 0.02, 0.16, flat(0xf3bd3a), 0, 0.014, 4.1, 0.004);
   const steel = metal(0x5a6473, { roughness: 0.45 });
-  for (const px of [-8.2, -2.75, 2.75, 8.2]) { box(p, 0.3, 4.7, 0.3, steel, px, 2.35, -4.0, 0.05); stick(p, [px, 4.6, -4.0], [px, 5.05, -1.0], 0.09, steel); stick(p, [px, 3.7, -4.0], [px, 4.85, -2.5], 0.06, steel); }
-  const roof = box(p, 18.2, 0.22, 5.0, paint(0x2f4a5c), 0, 5.05, -2.6, 0.06); roof.rotation.x = -0.1;
-  N(12, i => { const q = box(p, 1.38, 0.05, 3.9, metal(0x23406e, { roughness: 0.2 }), -8.25 + i * 1.5, 5.24, -2.65, 0.02); q.rotation.x = -0.1; });
-  box(p, 18.2, 0.2, 0.14, paint(0x1f9e8a), 0, 4.78, -0.08, 0.04);
-  for (const lx of [-5.5, 0, 5.5]) { quiet(box(p, 2.6, 0.08, 0.2, basic(0xfff1c2), lx, 4.66, -1.2, 0.03)); glow(p, lx, 4.55, -1.0, 1.7); }
+  for (const px of [-10.4, -3.9, 2.9, 10.4]) { box(p, 0.3, 4.7, 0.3, steel, px, 2.35, -4.4, 0.05); stick(p, [px, 4.6, -4.4], [px, 4.75, -1.2], 0.09, steel); }
+  const roof = grp(p, 0, 5.05, -2.9); roof.rotation.x = -0.02;
+  box(roof, 21.4, 0.2, 3.9, paint(0x2f4a5c), 0, 0, 0, 0.06);
+  N(14, i => { box(roof, 1.38, 0.06, 3.5, metal(0x2b4c86, { roughness: 0.45 }), -9.75 + i * 1.5, 0.13, 0, 0.02); for (const k of [-0.6, 0.6]) box(roof, 1.38, 0.015, 0.035, metal(0xb9c2cc), -9.75 + i * 1.5, 0.17, k, 0.004); });
+  box(roof, 21.4, 0.24, 0.14, paint(0x1f9e8a), 0, -0.03, 2.0, 0.04);
+  for (const lx of [-6.5, -0.5, 5.6]) quiet(box(p, 2.8, 0.09, 0.18, basic(0xfff1c2), lx, 4.86, -0.98, 0.03));
   const out = {};
-  [[-6.3, 0x2f7fc1], [-0.5, 0x1f9e8a], [5.9, 0x2f7fc1]].forEach(([bx, col], i) => {
-    const bus = ebus(p, bx, -1.5, { s: 0.92, turn: -0.62, color: col });
-    const ch = charger(p, bx - 2.1, 1.75, 1.12);
-    const mid = [(bus.port[0] + ch.out[0]) / 2 + 0.2, 0.09, 2.75];
-    tube(p, [ch.out, [ch.out[0] + 0.15, 0.2, ch.out[2] + 0.55], mid, [bus.port[0] - 0.1, 0.12, bus.port[2] + 0.6], bus.port], 0.085, matte(0x1b1e22), { n: 140 });
+  [[-7.9, 0x2f7fc1], [-0.3, 0x1f9e8a], [7.3, 0x2f7fc1]].forEach(([bx, col], i) => {
+    const bus = ebus(p, bx, -1.6, { s: 0.88, turn: -0.66, color: col });
+    const ch = charger(p, bx - 3.55, 1.0, 1.0);
+    const mid = [(bus.port[0] + ch.out[0]) / 2 + 0.3, 0.09, 2.6];
+    tube(p, [ch.out, [ch.out[0] + 0.2, 0.2, ch.out[2] + 0.55], mid, [bus.port[0] - 0.15, 0.12, bus.port[2] + 0.65], bus.port], 0.085, matte(0x1b1e22), { n: 140 });
     if (i === 1) { out.bus = bus.front; out.roof = bus.roof; out.charger = ch.screen; out.cable = mid; out.port = bus.port; }
   });
-  streetLamp(p, -4.9, 1.2, 6.2, 1); streetLamp(p, 4.7, 1.6, 6.2, -1);
+  streetLamp(p, -6.3, 3.0, 6.3, 1); streetLamp(p, 6.3, 3.0, 6.3, -1);
+  box(p, 34, 0.24, 0.3, flat(0xb8b4aa), 0, 0.1, 4.5, 0.06); box(p, 34, 0.16, 12, flat(0x3f5f46), 0, 0.02, 10.6, 0.04);
+  grass(p, [-12, 12, 4.75, 9.5], { n: 3200, size: 0.3, cols: [0x5d8a52, 0x6f9c5a, 0x4c7a48, 0x7ca962] });
+  for (const [tx3, k] of [[-11.2, 1.5], [-4.6, 1.15], [3.4, 1.25], [11, 1.55]]) tree(p, tx3, 0, -7.6, k);
+  for (const bx of [-4.6, -1.6, 1.4, 4.4]) { cyl(p, 0.13, 0.15, 0.6, paint(0xf3bd3a), bx, 0.3, 4.05, 20); cyl(p, 0.135, 0.135, 0.1, paint(0x2b313a), bx, 0.45, 4.05, 20); ball(p, bx, 0.6, 4.05, 0.13, 0.07, 0.13, paint(0xf3bd3a), 20); }
   const wood2 = flat(0x6a5240);
   for (const px of [-9.4, -3.4, 3.4, 9.4]) { cyl(p, 0.11, 0.15, 8.6, wood2, px, 4.3, -6.4, 16); for (const y of [8.35, 7.9]) { box(p, 1.3, 0.1, 0.1, wood2, px, y, -6.4, 0.02); for (const k of [-0.55, 0, 0.55]) cyl(p, 0.05, 0.06, 0.14, paint(0xbfe0ee), px + k, y + 0.11, -6.4, 12); } }
   const wm = basic(0x23283a);
   for (const [a, b] of [[-13, -9.4], [-9.4, -3.4], [-3.4, 3.4], [3.4, 9.4], [9.4, 13]]) for (const y of [8.48, 8.03]) for (const k of [-0.55, 0.55]) quiet(tube(p, N(13, i => { const t = i / 12; return [a + (b - a) * t + k, y - 0.55 * 4 * t * (1 - t), -6.4]; }), 0.017, wm));
-  return { ...out, lamp: [-3.55, 6.5, 1.2], wire: [0, 7.5, -6.4] };
+  return { ...out, lamp: [-4.95, 6.6, 3.0], wire: [0, 7.5, -6.4] };
 }

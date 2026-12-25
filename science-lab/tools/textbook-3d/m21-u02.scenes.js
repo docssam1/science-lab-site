@@ -188,31 +188,31 @@ const clouds = (p, list) => list.forEach(([x, y, z, s], i) => { for (let k = 0; 
 const ridge = (p, z, hh, color, sd, w = 70) => { const sh = new THREE.Shape(); sh.moveTo(-w / 2, -3); for (let i = 0; i <= 140; i++) { const x = -w / 2 + w * i / 140; sh.lineTo(x, hh * (0.6 + 1.1 * fbm(x * 0.16 + sd, sd) + 0.18 * fbm(x * 0.9, sd))); } sh.lineTo(w / 2, -3); const m = mesh(p, new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color, toneMapped: false }), 0, 0, z); m.userData.noShadow = true; return m; };
 const opener = p => {
   skyBack(p, [[0, '#6fb1e4'], [0.42, '#aed6f1'], [0.66, '#e6f3fa'], [1, '#e6f3fa']]);
-  clouds(p, [[-8.5, 7.3, -18, 1.3], [1.2, 8.2, -20, 0.9], [10.5, 6.2, -18, 1.1]]);
+  clouds(p, [[-4.6, 8.4, -18, 1.2], [0.6, 9.4, -20, 0.85], [6.0, 8.6, -18, 0.75]]);
   ridge(p, -19, 2.6, 0xa9c4d4, 3); ridge(p, -16, 1.6, 0x8fb0a6, 8);
   const river = z => 2.1 + 1.0 * Math.sin(z * 0.55 + 0.6) + 0.5 * ss(0, 6, z), wid = z => 0.34 + 0.5 * ss(-1, 5, z), shore = x => 3.4 - 0.55 * (x - 2);
-  const mount = (x, z) => { const q = Math.hypot((x + 7.0) / 3.7, (z + 2.6) / 4.0); return q < 1 ? 4.9 * Math.pow(1 - q * q, 1.15) * (1 + 0.34 * fbm(x * 0.9, z * 0.9) + 0.14 * Math.abs(fbm(x * 3, z * 3)) * 2) : 0; };
+  const mount = (x, z) => { const q = Math.hypot((x + 5.2) / 3.2, (z + 3.0) / 3.8); return q < 1 ? 5.6 * Math.pow(1 - q * q, 1.15) * (1 + 0.34 * fbm(x * 0.9, z * 0.9) + 0.14 * Math.abs(fbm(x * 3, z * 3)) * 2) : 0; };
   const h = (x, z) => { let y = 0.1 + 0.18 * fbm(x * 0.45, z * 0.45) + mount(x, z); const k = Math.abs(x - river(z)); if (z > -8) y -= 0.55 * ss(wid(z) + 0.4, wid(z) - 0.15, k); y -= 0.65 * ss(-0.4, 1.0, z - shore(x)) * ss(2.0, 3.6, x); return y; };
   A.land(p, { w: 34, d: 24, n: 620, base: -1.6, h, layers: [0x5c412c, 0xa4713f, 0xc29a62, 0x8a8378], color: (x, z, y, sl) => {
     if (mount(x, z) > 0.25) { const n = A.noise(x * 17 + z * 9, y * 19 + z * 13), c = G.hex(0xd9d0c4); if (n > 0.72) c.set(0xe8c9bb); else if (n < 0.3) c.set(0x8e877f); c.multiplyScalar(0.9 + 0.35 * fbm(x * 2, y * 1.5 + z)); if (mount(x, z) < 1.1 && fbm(x * 2.5, z * 2.5) > 0) c.lerp(G.hex(0x769a4c), 0.8); return c.getHex(); }
     const k = Math.abs(x - river(z)); if (k < wid(z) + 0.28 || (x > 2.4 && z - shore(x) > -0.75)) return fbm(x * 5, z * 5) > 0 ? 0xd9c08f : 0xc9ab7c; return fbm(x * 0.7, z * 0.7) > 0.03 ? 0x7fa84e : fbm(x * 3, z * 3) > 0 ? 0x8fb75a : 0x99bd63; },
     water: (x, z) => (Math.abs(x - river(z)) < wid(z) + 0.45 && z > -8) || (x > 2 && z - shore(x) > -0.8) ? -0.14 : -9, wcolor: (x, z, dep) => { const c = G.hex(0x8fd2e6).lerp(G.hex(0x2f7fb6), cl(dep * 1.3)); if (dep < 0.07 && z - shore(x) > -0.9 && x > 2.5) c.set(0xf2fbff); else if (A.noise(x * 2.4 + z, z * 8) > 0.74) c.lerp(G.hex(0xdff4fc), 0.55); return c.getHex(); } });
-  const vol = grp(p, 4.6, 0.1, -10.5); A.volcano(vol, { R: 4.4, top: 4.4, vent: 0.55, lava: [[1.35, 2.2, 0.06], [2.0, 1.6, 0.045]], soft: 1.3 }); A.plume(p, 4.6, 4.5, -10.5, 1.05, { lean: 1.1 });
-  const cliff = grp(p, -1.0, 0, -4.6); cliff.rotation.y = 0.12; F.strata(cliff, { w: 6.4, d: 2.6, h: 3.3, wave: 0.08, rough: 1.3, res: 90, cover: 'grass', warp: x => 0.22 * Math.sin(x * 0.5 + 0.4), top: (x, q) => 3.0 + 0.45 * fbm(x * 0.5, q * 0.6) - 0.8 * ss(1.8, 3.2, x), layers: [{ t: 0.5, k: 'mud', c: 0x86705f }, { t: 0.42, k: 'sand', c: 0xd9b97e }, { t: 0.26, k: 'mud', c: 0x5f5854 }, { t: 0.55, k: 'sand', c: 0xbf8a58 }, { t: 0.36, k: 'gravel' }, { t: 0.34, k: 'mud', c: 0x9c5f49 }, { t: 0.8, k: 'sand', c: 0xe2c794 }] });
-  [[-2.6, -0.3], [-1.4, 0.2], [0.1, -0.5], [1.2, 0.1]].forEach(([x, z], i) => A.tree(cliff, x, 3.0 + 0.45 * fbm(x * 0.5, z * 0.6), z, 0.62 + 0.14 * (i % 3), i % 2));
+  const vol = grp(p, 3.2, 0.1, -10.5); A.volcano(vol, { R: 4.2, top: 4.0, vent: 0.55, lava: [[1.35, 2.2, 0.06], [2.0, 1.6, 0.045]], soft: 1.3 }); A.plume(p, 3.2, 4.1, -10.5, 1.0, { lean: 0.7 });
+  const cliff = grp(p, -0.5, 0, -4.6); cliff.rotation.y = 0.12; F.strata(cliff, { w: 5.4, d: 2.6, h: 3.3, wave: 0.08, rough: 1.3, res: 90, cover: 'grass', warp: x => 0.22 * Math.sin(x * 0.5 + 0.4), top: (x, q) => 3.0 + 0.45 * fbm(x * 0.5, q * 0.6) - 0.8 * ss(1.8, 3.2, x), layers: [{ t: 0.5, k: 'mud', c: 0x86705f }, { t: 0.42, k: 'sand', c: 0xd9b97e }, { t: 0.26, k: 'mud', c: 0x5f5854 }, { t: 0.55, k: 'sand', c: 0xbf8a58 }, { t: 0.36, k: 'gravel' }, { t: 0.34, k: 'mud', c: 0x9c5f49 }, { t: 0.8, k: 'sand', c: 0xe2c794 }] });
+  [[-2.1, -0.3], [-1.1, 0.2], [0.2, -0.5], [1.3, 0.1]].forEach(([x, z], i) => A.tree(cliff, x, 3.0 + 0.45 * fbm(x * 0.5, z * 0.6), z, 0.62 + 0.14 * (i % 3), i % 2));
   [[-2.8, -2.6, 0.34, 4], [-1.9, -2.3, 0.2, 9], [1.9, -2.9, 0.28, 2]].forEach(([x, z, r, sd]) => F.chunk(p, sd % 2 ? 'sand' : 'mud', x, h(x, z) - 0.05, z, r, { sd, sh: [1.3, 0.8, 1], seg: 120 }));
-  const rk = grp(p, -3.9, h(-3.9, 3.0) - 0.08, 3.0); rk.scale.setScalar(0.66); rk.rotation.y = 0.18;
+  const rk = grp(p, -2.9, h(-2.9, 3.2) - 0.08, 3.2); rk.scale.setScalar(0.66); rk.rotation.y = 0.18;
   G.crackRock(rk, { gap: 0.6, top: 2.3, name: 'quartzite' });
   const bark = matte(0x664830, { roughness: 0.95 });
   G.taper(rk, [[0.05, 1.9, 0.45], [0.0, 2.35, 0.45], [0.12, 2.85, 0.4], [0.08, 3.3, 0.4]], 0.25, 0.12, bark); A.tree(rk, 0.08, 2.6, 0.4, 1.7, 0);
   G.taper(rk, [[0, 2.2, 0.6], [-0.1, 1.7, 0.9], [0.1, 1.3, 0.9], [-0.05, 0.8, 0.9]], 0.14, 0.015, bark);
   [[-1, 0.55], [1, 0.62]].forEach(([sd, l]) => G.taper(rk, [[0, 2.3, 0.5], [sd * l, 2.42, 0.85], [sd * l * 1.6, 2.28, 1.0], [sd * l * 2.1, 1.95, 1.0], [sd * l * 2.4, 1.4, 1.05]], 0.13, 0.015, bark));
-  [[-0.6, 4.2, 0.26], [-1.1, 3.9, 0.14], [0.2, 4.6, 0.11], [-5.9, 3.9, 0.3]].forEach(([x, z, r], i) => A.boulder(p, x, h(x, z) + r * 0.4, z, r, 0xbdb3a6));
-  A.grass(p, [-9, 1.2, 0.4, 7], { n: 5200, h: (x, z) => h(x, z), skip: (x, z) => Math.abs(x - river(z)) < wid(z) + 0.4 || mount(x, z) > 0.6 || Math.hypot(x + 3.9, z - 3.0) < 1.2, size: 0.15 });
-  A.grass(p, [3.2, 9, -7, 0.6], { n: 2600, h: (x, z) => h(x, z), skip: (x, z) => Math.abs(x - river(z)) < wid(z) + 0.4 || z - shore(x) > -1, size: 0.14 });
-  [[-9.4, 1.6], [-8.4, 3.2], [-6.9, 1.9], [-5.9, 0.9], [4.6, -3.4], [5.6, -4.6], [6.8, -2.4], [8.2, -4.0], [7.4, -5.8], [-3.6, -7.4], [-2.0, -8.0], [9.4, -2.2]].forEach(([x, z], i) => A.tree(p, x, h(x, z) - 0.03, z, 0.85 + 0.22 * (i % 3), i % 2));
+  [[0.2, 4.4, 0.26], [-0.4, 4.0, 0.14], [0.8, 4.9, 0.11], [-4.8, 4.3, 0.3]].forEach(([x, z, r], i) => A.boulder(p, x, h(x, z) + r * 0.4, z, r, 0xbdb3a6));
+  A.grass(p, [-7, 1.2, 0.4, 8], { n: 5600, h: (x, z) => h(x, z), skip: (x, z) => Math.abs(x - river(z)) < wid(z) + 0.4 || mount(x, z) > 0.6 || Math.hypot(x + 2.9, z - 3.2) < 1.2, size: 0.15 });
+  A.grass(p, [3.0, 7, -7, 0.6], { n: 2600, h: (x, z) => h(x, z), skip: (x, z) => Math.abs(x - river(z)) < wid(z) + 0.4 || z - shore(x) > -1, size: 0.14 });
+  [[-5.3, 2.0], [-4.5, 3.0], [-5.0, 0.9], [4.0, -3.4], [4.9, -4.6], [5.2, -2.4], [3.6, -5.6], [-3.0, -7.4], [-1.6, -8.0], [5.8, -1.6]].forEach(([x, z], i) => A.tree(p, x, h(x, z) - 0.03, z, 0.85 + 0.22 * (i % 3), i % 2));
   [[0.1, 2.5, 0.9, 0x2f6b4a, false], [0.95, 2.2, -0.5, 0xd9713c, true]].forEach(([x, z, turn, shirt, up]) => { const k = grp(p, x - 0.9, h(x - 0.9, z), z); k.scale.setScalar(0.56); A.child(k, 0, 0, { turn, shirt, hands: up ? [[-0.5, 1.0, 0.1], [0.55, 1.75, 0.55]] : undefined }); });
-  return { volcano: [4.6, 4.6, -10.5], cliff: [-1.0, 1.7, -3.2], mountain: [-7.0, 3.8, -1.4], rock: [-4.0, 1.1, 3.8], river: [river(2), 0, 2], sea: [6.5, 0, 4] };
+  return { volcano: [3.2, 4.2, -10.5], cliff: [-0.5, 1.7, -3.2], mountain: [-4.6, 3.8, -1.4], rock: [-3.0, 1.1, 4.0], river: [river(2), 0, 2], sea: [4.8, 0, 4] };
 };
 // 지구계의 다섯 구성 요소가 한 장면에
 const system = p => {
@@ -234,5 +234,51 @@ const system = p => {
 };
 Object.assign(SCENES, {
   'system': { bleed: true, elev: 0.16, turn: -0.08, px: 140, view: [13, 9], look: [0, 2.1, 0], ground: 0, build: system },
-  'open': { bleed: true, elev: 0.19, turn: 0, px: 150, view: [15.4, 10.8], look: [0, 2.7, -1], ground: 0, build: opener },
+  'open': { bleed: true, elev: 0.36, turn: 0, px: 180, view: [11.8, 11.6], look: [0, 3.0, -1], ground: 0, build: opener },
+});
+
+const wave = p => {
+  skyBack(p, [[0, '#7fbbe6'], [0.45, '#bfe0f4'], [1, '#e9f5fb']], -10, 14, 2);
+  clouds(p, [[-3.2, 4.4, -8, 0.7], [2.6, 4.0, -8, 0.6]]);
+  const edge = z => -0.9 + 0.35 * Math.sin(z * 1.7) + 0.3 * fbm(z * 1.4, 3);
+  const h = (x, z) => x < edge(z) ? 2.5 + 0.25 * fbm(x * 0.8, z * 0.8) - 1.9 * ss(edge(z) - 0.3, edge(z), x) * (0.25 + 0.2 * fbm(z * 5, x)) : -0.9;
+  A.land(p, { w: 10, d: 5, n: 320, base: -1.6, h, layers: [0x6d5a48, 0x9a7a55, 0xb99a6c, 0x8a7a68], color: (x, z, y) => y > 2.1 ? (fbm(x * 3, z * 3) > 0 ? 0x7fa84e : 0x93b95d) : (fbm(x * 1.5, y * 7) > 0.05 ? 0xb08d62 : fbm(y * 9, z) > 0 ? 0x8c6f52 : 0xc4a57a), water: (x, z) => x > edge(z) - 0.2 ? 0 : -9, wcolor: (x, z) => { const d = x - edge(z); if (d < 0.55 || Math.abs(d - 1.5 - 0.2 * Math.sin(z * 3)) < 0.13) return 0xf4fbff; return A.noise(x * 6 + z, z * 6) > 0.7 ? 0x8fd2e6 : 0x3f8fc2; } });
+  for (let i = 0; i < 170; i++) { const z = -2.4 + 4.8 * seed(i), x = edge(z) + 0.05 + 0.55 * seed(i + 1) * seed(i + 2), y = 0.02 + 0.95 * Math.pow(seed(i + 3), 2.2); W.ball(p, x, y, z, 0.05 + 0.11 * seed(i + 4) * (1 - y * 0.6), 0.05 + 0.08 * seed(i + 5), 0.08, matte(0xf6fbff, { roughness: 0.6 })); }
+  [[-3.4, -0.6], [-2.6, 1.0], [-4.2, 0.8]].forEach(([x, z], i) => A.tree(p, x, h(x, z) - 0.05, z, 0.7, i % 2));
+  [[0.1, 1.9, 0.3], [-0.2, 2.3, 0.18], [0.7, 2.2, 0.14]].forEach(([x, z, r]) => A.boulder(p, x, 0.02, z, r, 0x9b8a74));
+  return { cliff: [-1.5, 1.6, 2.4], sea: [2.6, 0.05, 1.2] };
+};
+const leafy = p => {
+  skyBack(p, [[0, '#7fbbe6'], [0.45, '#bfe0f4'], [1, '#e9f5fb']], -10, 14, 2);
+  clouds(p, [[-2.8, 4.3, -8, 0.6], [3.0, 3.9, -8, 0.7]]);
+  const h = (x, z) => 0.1 + 0.12 * fbm(x * 0.7, z * 0.7);
+  A.land(p, { w: 10, d: 5, n: 240, base: -1.2, h, layers: [0x5c412c, 0xa4713f, 0xc29a62], color: (x, z) => fbm(x * 2, z * 2) > 0 ? 0x7fa84e : 0x93b95d });
+  A.tree(p, -1.4, h(-1.4, 0) - 0.05, 0, 2.3, 0); A.tree(p, -3.3, h(-3.3, -0.8) - 0.05, -0.8, 1.4, 1); A.tree(p, 0.2, h(0.2, -1.2) - 0.05, -1.2, 1.2, 0);
+  A.grass(p, [-4.6, 4.6, -2.2, 2.2], { n: 2600, h, size: 0.16 });
+  return { leaf: [-1.4, 2.6, 0.4], air: [2.4, 2.8, 0] };
+};
+const paper = p => {
+  box(p, 7.6, 0.06, 6.0, matte(0xfdfbf4, { roughness: 0.9 }), 0, 0.03, 0);
+  const ox = -2.8, oz = 2.4, at = (r, a) => [ox + r * Math.cos(a), 0.085, oz - r * Math.sin(a)];
+  const R = 4.6, fill = [[R, 0xc9774a], [R * 0.547, 0xf0a93e], [R * 0.203, 0xf6dc7a]];
+  fill.forEach(([r, c], i) => { const m = mesh(p, new THREE.CircleGeometry(r, 64, 0, H), matte(c, { roughness: 0.95 }), ox, 0.065 + i * 0.002, oz); m.rotation.x = -H; });
+  const ink = matte(0x2d2a26);
+  [R, R * 0.547, R * 0.203].forEach(r => tube(p, Array.from({ length: 33 }, (_, i) => at(r, i / 32 * H)), 0.018, ink));
+  tube(p, [at(0, 0), at(R, 0)], 0.018, ink); tube(p, [at(0, 0), at(R, H)], 0.018, ink);
+  const steel = metal(0xc8ced5, { roughness: 0.25 }), tip = at(R, 0.82), top = [ox + 1.5, 3.9, oz - 1.6];
+  G.taper(p, [at(0, 0), [(ox + top[0]) / 2, 1.98, (oz + top[2]) / 2], top], 0.025, 0.11, steel);
+  G.taper(p, [top, [(tip[0] + top[0]) / 2, 2.2, (tip[2] + top[2]) / 2], [tip[0], 0.55, tip[2]]], 0.11, 0.07, steel);
+  G.taper(p, [[tip[0], 0.62, tip[2]], [tip[0], 0.3, tip[2]]], 0.085, 0.085, paint(0xe0a521));
+  G.taper(p, [[tip[0], 0.3, tip[2]], [tip[0], 0.085, tip[2]]], 0.08, 0.008, matte(0x4a3a2a));
+  W.ball(p, top[0], top[1], top[2], 0.17, 0.17, 0.17, steel);
+  G.taper(p, [top, [top[0], top[1] + 0.55, top[2]]], 0.07, 0.07, paint(0x2f3438));
+  [[0xc0432f, 2.3, 1.3, 0.2], [0x2f7a55, 2.7, 1.4, 0.05], [0xe0a521, 3.1, 1.5, -0.08]].forEach(([c, x, z, a]) => { const g = grp(p, x, 0.2, z); g.rotation.y = a; const b = cyl(g, 0.11, 0.11, 2.4, paint(c), 0, 0, 0); b.rotation.x = H; const t = mesh(g, new THREE.ConeGeometry(0.11, 0.36, 12), matte(0xd8b384), 0, 0, -1.38); t.rotation.x = -H; });
+  return { center: at(0, 0), arc: at(R, 0.5) };
+};
+Object.assign(SCENES, {
+  'inter-wave': { bleed: true, elev: 0.2, turn: 0, px: 150, view: [7.6, 5.6], look: [-0.3, 1.5, 0], ground: 0, build: wave },
+  'inter-plant': { bleed: true, elev: 0.18, turn: 0, px: 150, view: [7.6, 5.6], look: [0, 2.0, 0], ground: 0, build: leafy },
+  'compass-paper': one(paper, { elev: 0.72, turn: -0.12, view: [8.4, 7.4], look: [0, 1.0, 0], px: 200 }),
+  'streak-one': one(streakRow([['chalcopyrite', '#2f3b2c', sm(K.chalco)]]), { elev: 0.75, turn: 0, view: [3.8, 4.6], look: [0, 0.4, 0.3], px: 250 }),
+  'sandstone-bed': spec('sandstone', { sd: 8, q: 24, sh: [1.32, 0.8, 0.95], steps: 8, lumpy: 0.09, cut: 14 }),
 });

@@ -114,20 +114,21 @@ const l2MilkyWay = () => { const top = 22, p = pic('l2MilkyWay', 0, top, 480);
   const [mx, my] = p.at('milky'), [lx, ly] = p.at('lane');
   return svg(480, r1(top + p.h + 2), p.g + N(330, 14, '은하수(희뿌연 띠)') + lead(330, 19, mx + 40, my - 8) + N(120, 14, '어두운 틈(티끌 구름)') + lead(130, 19, lx, ly)); };
 
+const BIG = { size: 14.5 };
 const l2Side = () => { const y0 = 56, p = pic('l2Side', 0, y0, 300), h = p.h;
   const c = p.at('center'), s = p.at('sun'), l = p.at('left'), r = p.at('right'), gl = p.at('globular'), dk = p.at('disk'), bu = p.at('bulge');
   let g = p.g;
-  g += N(c[0], 14, '중심부(볼록)') + lead(c[0], 19, bu[0], bu[1]) + N(s[0] + 8, 36, '태양계') + lead(s[0] + 4, 41, s[0], s[1] - 3);
-  g += N(56, 36, '구상 성단') + lead(70, 41, gl[0], gl[1]) + N(42, y0 + h + 17, '원반') + lead(46, y0 + h + 4, dk[0], dk[1] + 2);
+  g += N(c[0], 14, '중심부(볼록)', BIG) + lead(c[0], 19, bu[0], bu[1]) + N(s[0] + 8, 36, '태양계', BIG) + lead(s[0] + 4, 41, s[0], s[1] - 3);
+  g += N(56, 36, '구상 성단', BIG) + lead(70, 41, gl[0], gl[1]) + N(42, y0 + h + 17, '원반', BIG) + lead(46, y0 + h + 4, dk[0], dk[1] + 2);
   const yd = y0 + h + 30;
   g += L(c[0], y0 + h - 2, c[0], yd - 14, { color: SOFT, w: 0.8, dash: '3 3' }) + L(s[0], y0 + h - 2, s[0], yd - 14, { color: SOFT, w: 0.8, dash: '3 3' });
-  g += A(c[0] + 20, y0 + h + 9, c[0], y0 + h + 9) + A(s[0] - 20, y0 + h + 9, s[0], y0 + h + 9) + L(c[0] + 16, y0 + h + 9, s[0] - 16, y0 + h + 9, { w: 1.4 }) + N((c[0] + s[0]) / 2, y0 + h + 24, '약 3만 광년');
-  g += A(150, yd + 10, l[0], yd + 10) + A(150, yd + 10, r[0], yd + 10) + L(l[0], yd + 2, l[0], yd + 18) + L(r[0], yd + 2, r[0], yd + 18) + N(150, yd + 26, '지름 약 10만 광년');
+  g += A(c[0] + 20, y0 + h + 9, c[0], y0 + h + 9) + A(s[0] - 20, y0 + h + 9, s[0], y0 + h + 9) + L(c[0] + 16, y0 + h + 9, s[0] - 16, y0 + h + 9, { w: 1.4 }) + N((c[0] + s[0]) / 2, y0 + h + 24, '약 3만 광년', BIG);
+  g += A(150, yd + 10, l[0], yd + 10) + A(150, yd + 10, r[0], yd + 10) + L(l[0], yd + 2, l[0], yd + 18) + L(r[0], yd + 2, r[0], yd + 18) + N(150, yd + 26, '지름 약 10만 광년', BIG);
   return svg(300, r1(yd + 32), g); };
 
 const l2Top = () => { const y0 = 30, p = pic('l2Top', 20, y0, 220), h = p.h;
   const [bx, by] = p.at('bar'), [ax, ay] = p.at('arm'), [sx, sy] = p.at('sun'), [cx, cy] = p.at('center');
-  return svg(260, r1(y0 + h + 30), p.g + N(46, 16, '나선팔') + lead(46, 21, ax, ay) + N(206, 16, '막대 구조') + lead(204, 21, bx, by) + N(sx, y0 + h + 20, '태양계') + lead(sx, y0 + h + 6, sx, sy + 3)); };
+  return svg(260, r1(y0 + h + 30), p.g + N(46, 16, '나선팔', BIG) + lead(46, 21, ax, ay) + N(206, 16, '막대 구조', BIG) + lead(204, 21, bx, by) + N(sx, y0 + h + 20, '태양계', BIG) + lead(sx, y0 + h + 6, sx, sy + 3)); };
 
 const under = (name, list, extra = 24) => () => { const p = pic(name, 0, 0, 480), h = p.h;
   return svg(480, r1(h + extra), p.g + list.map(([k, s]) => N(p.at(k)[0], h + 17, s, { size: 12.5 })).join('')); };

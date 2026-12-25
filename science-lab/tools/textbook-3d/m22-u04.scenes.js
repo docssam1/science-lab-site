@@ -296,7 +296,9 @@ export const SCENES = {
 
   // ── 우리은하
   'l2Top': sky(7.5, 6.5, (F, W, Hh) => { const cx = W / 2, cy = Hh / 2, R = Hh * 0.475; bgStars(F, round(W * Hh / 3200), 13, 0.5); U.galaxyFace(F, cx, cy, R); const sy = cy + 0.58 * R; F.star(cx, sy, rgb('#ffe14a'), 1.6, 6.5, { halo: 0.2, white: 0.35 }); return { sun: [cx, sy], center: [cx, cy], bar: [cx + 0.2 * R * cos(-1.08), cy + 0.2 * R * sin(-1.08)], arm: [cx + 0.72 * R * cos(3.5), cy + 0.72 * R * sin(3.5)], edge: [cx + R, cy] }; }, 260),
+  'n2TopQ': sky(7.5, 6.5, (F, W, Hh) => { const cx = W / 2, cy = Hh / 2, R = Hh * 0.475; bgStars(F, round(W * Hh / 3200), 13, 0.5); U.galaxyFace(F, cx, cy, R); const sy = cy + 0.58 * R; return { sun: [cx, sy], center: [cx, cy], bar: [cx + 0.2 * R * cos(-1.08), cy + 0.2 * R * sin(-1.08)], arm: [cx + 0.72 * R * cos(3.5), cy + 0.72 * R * sin(3.5)], edge: [cx + R, cy] }; }, 260),
   'l2Side': sky(7.7, 4.2, (F, W, Hh) => { const cx = W / 2, cy = Hh / 2, R = W * 0.47; bgStars(F, round(W * Hh / 3200), 19, 0.45); U.galaxyEdge(F, cx, cy, R); F.star(cx + 0.6 * R, cy, rgb('#ffe14a'), 1.7, 6, { halo: 0.2, white: 0.3 }); return { sun: [cx + 0.6 * R, cy], center: [cx, cy], bulge: [cx + 0.08 * R, cy - 0.09 * R], disk: [cx - 0.55 * R, cy], lane: [cx - 0.3 * R, cy], globular: [cx - 0.34 * R, cy - 0.45 * R], globular2: [cx + 0.14 * R, cy + 0.43 * R], left: [cx - R, cy], right: [cx + R, cy] }; }, 260),
+  'n2SideQ': sky(7.7, 4.2, (F, W, Hh) => { const cx = W / 2, cy = Hh / 2, R = W * 0.47; bgStars(F, round(W * Hh / 3200), 19, 0.45); U.galaxyEdge(F, cx, cy, R); return { sun: [cx + 0.6 * R, cy], center: [cx, cy], bulge: [cx + 0.08 * R, cy - 0.09 * R], disk: [cx - 0.55 * R, cy], lane: [cx - 0.3 * R, cy], globular: [cx - 0.34 * R, cy - 0.45 * R], globular2: [cx + 0.14 * R, cy + 0.43 * R], left: [cx - R, cy], right: [cx + R, cy] }; }, 260),
 
   // ── 성단
   'l2Open': sky(4.4, 4.4, (F, W, Hh) => { openC()(F, W, Hh); return { c: [W / 2, Hh / 2] }; }, 300),

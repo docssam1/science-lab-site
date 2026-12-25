@@ -1,12 +1,17 @@
 // 「별과 우주」 탐구·문항·마무리 그림. 답에 해당하는 이름·값은 그림에 쓰지 않는다. 두 단 쪽에 들어가므로 viewBox 너비는 300 안팎.
 import { C, svg, txt } from '../../textbook/figures.js';
-import { INK, RED, SOFT, STAR, SUN, EARTH, ORB, NIGHT, r1, rnd, T, N, L, P, O, R, A, lead, pos, arc, pic, sun, earth, star } from './m22-u04.fig-c.js';
+import { INK, RED, SOFT, STAR, SUN, EARTH, ORB, NIGHT, r1, rnd, T, N, L, P, O, R, A, lead, pos, arc, image, pic, sun, earth, star } from './m22-u04.fig-c.js';
 
 const BLUE = '#2b5ea0';
 const sub = (a, b) => `${a}<tspan baseline-shift="sub" font-size="9">${b}</tspan>`;
 const vt = (x, y, s) => `<g transform="translate(${x} ${y}) rotate(-90)">${N(0, 0, s, { size: 11.5 })}</g>`;
 const sky = (x, y, w, h) => R(x, y, w, h, NIGHT, 6);
 const dotStar = (x, y, r = 2, fill = '#fff') => O(x, y, r, fill, 'none', 0);
+// 3D 사진을 칸에 잘라 놓는다. z 배율, dx·dy 보이는 자리(0~1), flip 좌우 뒤집기.
+const photo = (name, x, y, w, h, { z = 1, dx = 0.5, dy = 0.5, flip = false } = {}) => {
+  const s = Math.max(w, h) * z, g = image(name, -(s - w) * dx, -(s - h) * dy, s, s);
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="hidden">${flip ? `<g transform="translate(${w} 0) scale(-1 1)">${g}</g>` : g}</svg>`;
+};
 
 // ── 탐구
 const i1Light = () => { const y0 = 30, p = pic('i1Light', 0, y0, 300);
@@ -43,6 +48,14 @@ const n1Shift = () => {
     return g; };
   return svg(300, 130, panel(1, false) + panel(157, true) + N(72, 126, '처음') + N(228, 126, '6개월 뒤'));
 };
+const n1Photo = () => { const c = 26, X = u => 20 + u * c, Y = v => 6 + v * c;
+  let g = sky(2, 2, 296, 138);
+  for (let u = 0; u <= 10; u++) g += L(X(u), Y(0), X(u), Y(5), { color: '#3b476a', w: 0.9 });
+  for (let v = 0; v <= 5; v++) g += L(X(0), Y(v), X(10), Y(v), { color: '#3b476a', w: 0.9 });
+  [[0.5, 0.6], [3.4, 0.4], [9.3, 0.7], [1.6, 4.4], [6.4, 4.6], [9.5, 3.5], [0.4, 2.6], [5.5, 1.3]].forEach(([u, v]) => { g += dotStar(X(u), Y(v), 2); });
+  g += L(X(2), Y(3), X(8), Y(3), { color: '#fff', w: 1.2, dash: '4 3' });
+  [[2, '1월'], [8, '7월']].forEach(([u, s]) => { g += star(X(u), Y(3), 7, '#ffd34d', '#ffd34d') + N(X(u), Y(3) - 12, 'X', { size: 13, fill: '#fff' }) + N(X(u), Y(3) + 22, s, { size: 12, fill: '#fff' }); });
+  return svg(300, 142, g); };
 const n1Screen = () => {
   // 스크린은 비스듬히 본 네모(가로를 줄이고 기울임)
   const Q = (cx, cy, u, v) => [cx + u * 0.5, cy + v + u * 0.22];
@@ -104,25 +117,12 @@ const d1Chart = () => {
 // ── 02
 // 옆에서 본 우리은하의 윤곽
 const side = (cx, cy, a) => `<ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="11" fill="#d7dce8" stroke="#55607a" stroke-width="1.3"/><ellipse cx="${cx}" cy="${cy}" rx="${r1(a * 0.25)}" ry="26" fill="#c3cadb" stroke="#55607a" stroke-width="1.3"/><ellipse cx="${cx}" cy="${cy}" rx="${r1(a * 0.27)}" ry="10" fill="#c3cadb"/>`;
-const n2Side = () => {
-  const cx = 145, cy = 98, a = 130;
-  let g = side(cx, cy, a);
-  [[-80, -44], [-40, -62], [30, -48], [76, -34], [-70, 40], [-22, 56], [44, 50], [92, 36], [6, -76]].forEach(([u, v]) => { g += O(cx + u, cy + v, 4, '#8a93a8', '#55607a', 1); });
-  [['㉠', cx, cy, cx - 30, 40], ['㉡', cx + a * 0.6, cy, cx + a * 0.6 - 4, 140], ['㉢', cx + a - 4, cy, cx + a - 2, 140], ['㉣', cx + 62, cy - 68, cx + 100, 22]].forEach(([s, x, y, lx, ly]) => { g += lead(lx, ly < y ? ly + 5 : ly - 13, x, y) + O(x, y, 3.6, RED, '#fff', 1) + N(lx, ly + 2, s, { size: 15 }); });
-  return svg(300, 166, g);
-};
-const spiralArm = (cx, cy, R0, th0) => { let d = ''; for (let i = 0; i <= 60; i++) { const t = i / 60, r = R0 * (0.34 + 0.6 * t), th = th0 + t * 250; const [x, y] = pos(cx, cy, r, th); d += (i ? 'L' : 'M') + r1(x) + ' ' + r1(y); } return d; };
-const n2Top = () => {
-  const cx = 130, cy = 112, R0 = 100;
-  let g = O(cx, cy, R0, '#f1f3f8', '#55607a', 1.3);
-  for (const th of [0, 180]) g += P(spiralArm(cx, cy, R0, th), { color: '#b9c2d8', w: 15 });
-  for (const th of [90, 270]) g += P(spiralArm(cx, cy, R0, th), { color: '#cfd6e6', w: 8 });
-  g += `<ellipse cx="${cx}" cy="${cy}" rx="36" ry="13" fill="#98a3bf" stroke="#55607a" stroke-width="1.2"/>`;
-  const t = (0.6 - 0.34) / 0.6, B = pos(cx, cy, 0.6 * R0, 180 + t * 250);
-  const put = (s, x, y, lx, ly) => lead(lx, ly < y ? ly + 4 : ly - 12, x, y) + O(x, y, 4, RED, '#fff', 1) + N(lx, ly, s, { size: 15 });
-  g += put('A', cx, cy, 20, 30) + put('B', B[0], B[1], 244, 30) + put('C', cx + R0 - 2, cy, 250, 160);
-  return svg(260, 216, g);
-};
+// 3D 그림 위의 빨간 점 + 기호
+const mark = (s, x, y, lx, ly) => lead(lx, ly < y ? ly + 4 : ly - 13, x, y) + O(x, y, 3.8, RED, '#fff', 1) + N(lx, ly, s, { size: 15 });
+const n2Side = () => { const y0 = 20, p = pic('n2SideQ', 0, y0, 300), h = p.h, [sx, sy] = p.at('sun'), [cx, cy] = p.at('center'), [rx] = p.at('right');
+  return svg(300, r1(y0 + h + 22), p.g + mark('㉠', cx, cy, 116, 14) + mark('㉡', sx, sy, sx - 8, y0 + h + 17) + mark('㉢', rx - 3, cy, 286, y0 + h + 17) + mark('㉣', 190, y0 + h * 0.2, 232, 14)); };
+const n2Top = () => { const y0 = 4, p = pic('n2TopQ', 30, y0, 220), h = p.h, [cx, cy] = p.at('center'), [sx, sy] = p.at('sun'), [ex, ey] = p.at('edge');
+  return svg(280, r1(y0 + h + 24), p.g + mark('A', cx, cy, 14, 40) + mark('B', sx, sy, sx, y0 + h + 19) + mark('C', ex, ey, 266, y0 + h - 20)); };
 const n2Season = () => {
   const E = (x, y) => { const toSun = x < 112 ? 1 : -1; return O(x, y, 13, '#2b3b66', 'none', 0) + P(`M${x} ${y - 13}A13 13 0 0 ${toSun > 0 ? 1 : 0} ${x} ${y + 13}z`, { fill: '#8fc4ee', color: 'none' }) + O(x, y, 13, 'none', INK, 1.2); };
   let g = `<ellipse cx="112" cy="80" rx="78" ry="44" fill="none" stroke="${ORB}" stroke-width="1.3" stroke-dasharray="5 4"/>`;
@@ -166,36 +166,20 @@ const d2Bars = () => {
   g += R(182, 9, 13, 13, '#3d4f7c', 2) + N(200, 20, 'P', { anchor: 'start' }) + R(230, 9, 13, 13, 'url(#m224h)', 2, INK, 1) + N(248, 20, 'Q', { anchor: 'start' });
   return svg(300, 200, g);
 };
-const d2Sky = () => {
-  const cx = 138, cy = 92, a = 128;
-  let g = `<ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="13" fill="#e3e7f0"/><ellipse cx="${cx}" cy="${cy}" rx="34" ry="28" fill="#d5dbe8"/>`;
-  for (let i = 0; i < 420; i++) { const u = (rnd(i + 1) - rnd(i + 501)) * a * 1.05, k = Math.max(0, 1 - (u / a) ** 2), h = (Math.abs(u) < 34 ? 26 * Math.sqrt(1 - (u / 34) ** 2) : 0) + 12 * Math.sqrt(k), v = (rnd(i + 901) - rnd(i + 1301)) * h; g += O(cx + u, cy + v, 1.2, '#4a5470', 'none', 0); }
-  const ex = cx + a * 0.6;
-  g += A(ex, cy, ex + 62, cy, RED, 2.6) + A(ex, cy, ex, cy - 62, RED, 2.6) + earth(ex, cy, 6);
-  g += T(ex + 56, cy - 9, '㉠', { size: 15, fill: RED }) + T(ex + 14, cy - 50, '㉡', { size: 15, fill: RED }) + N(ex - 6, cy + 44, '지구') + lead(ex - 6, cy + 30, ex, cy + 3);
-  return svg(300, 146, g);
-};
-const nebPanels = (order, id) => () => {
-  let g = `<defs><radialGradient id="${id}r"><stop offset="0" stop-color="#ffb0a0"/><stop offset=".55" stop-color="#d4453c"/><stop offset="1" stop-color="#d4453c" stop-opacity="0"/></radialGradient><radialGradient id="${id}b"><stop offset="0" stop-color="#e4efff"/><stop offset=".5" stop-color="#5c8fe0"/><stop offset="1" stop-color="#5c8fe0" stop-opacity="0"/></radialGradient></defs>`;
-  order.forEach((kind, i) => { const x = 1 + i * 101, cx = x + 48, cy = 56;
-    g += R(x, 2, 96, 108, NIGHT, 7);
-    if (kind === 'emit') { g += `<ellipse cx="${cx - 4}" cy="${cy + 2}" rx="44" ry="36" fill="url(#${id}r)"/><ellipse cx="${cx + 14}" cy="${cy - 12}" rx="28" ry="24" fill="url(#${id}r)"/>` + star(cx - 8, cy - 4, 6, '#cfe0ff', '#cfe0ff') + star(cx + 6, cy + 4, 4.5, '#cfe0ff', '#cfe0ff'); }
-    if (kind === 'reflect') { g += `<ellipse cx="${cx}" cy="${cy}" rx="42" ry="40" fill="url(#${id}b)"/>` + star(cx, cy, 10, '#fff', '#fff'); for (let k = 0; k < 5; k++) g += P(`M${cx - 30 + k * 3} ${cy + 8 + k * 7}q24 -10 50 -2`, { color: '#a9c6f5', w: 1.2 }); }
-    if (kind === 'dark') { g += R(x + 6, 24, 84, 64, '#d9b9b2', 26) + P(`M${cx - 26} ${cy + 20}c-10-12 2-24 12-22c-4-16 16-28 24-14c14-6 26 10 14 20c10 12-6 24-18 14c-8 12-28 12-32 2z`, { fill: '#171317', color: 'none' }); }
-    for (let k = 0; k < 14; k++) g += dotStar(x + 6 + 84 * rnd(k + i * 17), 8 + (k % 2 ? 4 + 12 * rnd(k + 33) : 86 + 12 * rnd(k + 55)), 1);
-    g += N(x + 48, 128, ['(가)', '(나)', '(다)'][i], { size: 13 }); });
-  return svg(300, 134, g);
-};
-const exNeb = nebPanels(['emit', 'reflect', 'dark'], 'm224n');
-const exNeb2 = nebPanels(['reflect', 'dark', 'emit'], 'm224m');
+const d2Sky = () => { const p = pic('n2SideQ', 0, 0, 300), h = p.h, [ex, ey] = p.at('sun');
+  const out = (x2, y2) => A(ex, ey, x2, y2, '#fff', 4.6) + A(ex, ey, x2, y2, RED, 2.6);
+  return svg(300, r1(h + 22), p.g + out(ex - 62, ey) + out(ex, ey - 62) + earth(ex, ey, 6) + T(ex - 56, ey - 9, '㉠', { size: 15, fill: RED }) + T(ex + 14, ey - 50, '㉡', { size: 15, fill: RED }) + lead(ex, h + 8, ex, ey + 7) + N(ex, h + 18, '지구')); };
+const PHOTO = { emit: 'l2Emission', reflect: 'l2Reflect', dark: 'l2Dark' };
+const nebPanels = list => () => svg(300, 134, list.map(([kind, o], i) => { const x = 1 + i * 101; return photo(PHOTO[kind], x, 2, 96, 108, o) + N(x + 48, 128, ['(가)', '(나)', '(다)'][i], { size: 13 }); }).join(''));
+const exNeb = nebPanels([['emit', { z: 1.1 }], ['reflect', {}], ['dark', {}]]);
+const exNeb2 = nebPanels([['reflect', { z: 1.3, flip: true, dy: 0.4 }], ['dark', { z: 1.15, flip: true, dy: 0.3 }], ['emit', { z: 1.35, flip: true, dx: 0.35, dy: 0.6 }]]);
 
 // ── 03
-const n3Balloon = () => {
-  const ball = (cx, cy, r, s) => { let g = P(`M${cx - 5} ${cy + r}l-5 10h20l-5-10`, { fill: '#e8e2f6', w: 1.3 }) + O(cx, cy, r, '#eee9f9', '#5a4c8a', 1.6);
-    [['㉠', -0.45, -0.34], ['㉡', 0.48, -0.16], ['㉢', -0.04, 0.5]].forEach(([t, u, v]) => { g += O(cx + u * r, cy + v * r, 10, '#fff', INK, 1.2) + N(cx + u * r, cy + v * r + 4.5, t, { size: 13 }); });
-    return g + N(cx, 168, s); };
-  return svg(300, 174, ball(52, 78, 40, '부풀리기 전') + A(102, 78, 140, 78, INK, 2.2) + ball(222, 72, 68, '부풀린 뒤'));
-};
+const n3Balloon = () => { const p = pic('l3Balloon', 0, 4, 300), h = p.h;
+  let g = p.g;
+  [['A', '㉠', -11, -7], ['B', '㉡', 11, -7], ['C', '㉢', -11, 13]].forEach(([k, s, dx, dy]) => { for (const n of [1, 2]) { const [x, y] = p.at(k + n); g += T(x + dx, y + dy, s, { size: 13 }); } });
+  g += A(88, 4 + h * 0.55, 160, 4 + h * 0.55, INK, 2.4);
+  return svg(300, r1(h + 26), g + N(p.at('small')[0], h + 21, '부풀리기 전') + N(p.at('big')[0], h + 21, '부풀린 뒤')); };
 const n3Raisin = () => {
   const rai = (x, y, s, dx, dy) => `<ellipse cx="${x}" cy="${y}" rx="6.5" ry="5" fill="#5a3324" stroke="#2c170f"/>` + T(x + dx, y + dy, s, { size: 13 });
   const panel = (cx, cy, k, rx, ry, ab, ac, s) => { const u = 17 * k, Ax = cx - 0.95 * u - 4, Ay = cy + 0.55 * u, B = [Ax + 2 * u, Ay], Cc = pos(Ax, Ay, 3 * u, 52);
@@ -224,6 +208,10 @@ const d3Band = () => {
     vals.forEach((v, i) => { g += O(X(v), y - 3, 4.5, INK, '#fff', 1) + T(X(v), y - 12, 'PQRS'[i], { size: 13 }); });
     return g + N(296, y + 34, 'cm', { size: 11.5, anchor: 'end', fill: SOFT }); };
   return svg(300, 148, row(40, '늘이기 전', [0, 2, 5, 9]) + row(110, '늘인 뒤', [0, 6, 15, 27]));
+};
+const d3Graph = () => {
+  const one = (x, y, s, path) => L(x + 16, y + 6, x + 16, y + 68, { w: 1.3 }) + L(x + 16, y + 68, x + 94, y + 68, { w: 1.3 }) + P(path.map(([c, ...p]) => c + p.map((v, i) => i % 2 ? r1(y + 68 - v) : r1(x + 16 + v)).join(' ')).join(''), { color: BLUE, w: 2.2 }) + N(x + 52, y + 98, s, { size: 13 }) + N(x + 52, y + 81, '처음 거리', { size: 11.5, w: 600 }) + vt(x + 9, y + 37, '늘어난 거리');
+  return svg(300, 210, one(0, 0, '(가)', [['M', 0, 32], ['L', 74, 32]]) + one(100, 0, '(나)', [['M', 0, 54], ['L', 72, 6]]) + one(200, 0, '(다)', [['M', 0, 0], ['Q', 14, 50, 74, 52]]) + one(48, 106, '(라)', [['M', 0, 0], ['L', 72, 54]]) + one(152, 106, '(마)', [['M', 0, 26], ['L', 72, 56]]));
 };
 const d3Balloon = () => {
   const cx = 130, cy = 98, r = 66;
@@ -254,12 +242,7 @@ const exDist = () => {
   ['㉠', '㉡', '㉢', '㉣'].forEach((s, i) => { const x = X(i + 1); g += L(x, 62, x, 42, { w: 2 }) + R(x - 7, 24, 14, 18, '#3d4f7c', 3, INK) + O(x - 5, 33, 3.4, '#fff', INK, 1) + N(x, 14, s, { size: 14 }); });
   return svg(300, 88, g);
 };
-const exClusters = () => {
-  let g = R(4, 2, 140, 118, NIGHT, 8) + R(156, 2, 140, 118, NIGHT, 8);
-  for (let i = 0; i < 260; i++) { const r = 50 * rnd(i + 3) ** 1.7, t = rnd(i + 701) * 360; const [x, y] = pos(74, 61, r, t); g += dotStar(x, y, 1.5 + rnd(i + 9), i % 3 ? '#ff9a62' : '#f4d36a'); }
-  [[-44, -26], [-14, -38], [30, -30], [48, -4], [-30, 6], [4, -8], [22, 14], [-6, 30], [40, 34], [-46, 34], [-20, -10], [12, -26], [30, 0], [-4, 6]].forEach(([u, v], i) => { g += star(226 + u, 61 + v, 3.5 + 2.5 * rnd(i + 2), '#9dc0ff', '#9dc0ff'); });
-  return svg(300, 140, g + N(74, 136, '(가)', { size: 13 }) + N(226, 136, '(나)', { size: 13 }));
-};
+const exClusters = () => svg(300, 140, photo('l2Glob', 4, 2, 140, 118, { z: 1.25, flip: true }) + photo('l2Open', 156, 2, 140, 118, { z: 1.1, dy: 0.55 }) + N(74, 136, '(가)', { size: 13 }) + N(226, 136, '(나)', { size: 13 }));
 const exBalloon = () => { const a = pic('balloonSmall', 0, 22, 112), b = pic('balloonBig', 140, 0, 160);
   let g = a.g + b.g;
   [a, b].forEach(p => [['A', '㉮', -13, -8], ['B', '㉯', 13, -8], ['C', '㉰', -13, 12]].forEach(([k, s, dx, dy]) => { const [x, y] = p.at(k); g += T(x + dx, y + dy, s, { size: 13 }); }));
@@ -281,4 +264,4 @@ const steamVoyager = () => { const y0 = 24, p = pic('steamVoyager', 0, y0, 480),
   const dn = (k, x, s) => { const [u, v] = p.at(k); return N(x, y0 + h + 18, s) + lead(x, y0 + h + 5, u, v); };
   return svg(480, r1(y0 + h + 24), p.g + up('dish', 190, '전파 안테나') + up('camera', 366, '카메라') + dn('mag', 80, '자기장 측정 장대') + dn('power', 280, '전기를 만드는 장치') + dn('record', 420, '금빛 음반')); };
 
-export const FIGQ = { i1Light, i3Balloon, t1Sky, n1Shift, n1Screen, n1Lamps, n1Stars, d1Triangle, d1Bars, d1Chart, n2Side, n2Top, n2Season, n2Neb, n2Dark, d2Map, d2Bars, d2Sky, exNeb, exNeb2, exShift, exDist, exClusters, n3Balloon, n3Raisin, n3Probes, n3Moon, d3Band, d3Balloon, exBalloon, xGrid, steamVoyager };
+export const FIGQ = { i1Light, i3Balloon, t1Sky, n1Shift, n1Photo, n1Screen, n1Lamps, n1Stars, d1Triangle, d1Bars, d1Chart, n2Side, n2Top, n2Season, n2Neb, n2Dark, d2Map, d2Bars, d2Sky, exNeb, exNeb2, exShift, exDist, exClusters, n3Balloon, n3Raisin, n3Probes, n3Moon, d3Band, d3Graph, d3Balloon, exBalloon, xGrid, steamVoyager };

@@ -475,3 +475,60 @@ export function lungModelG(p, state = 'flat') {
   lathe(p, [[0, y + d - 0.62], [0.26, y + d - 0.6], [0.28, y + d - 0.45], [0.12, y + d - 0.38], [0.1, y + d - 0.08], [0.22, y + d], [0, y + d + 0.02]], paint(0xc25a1a), 0, 0, 0, 40);
   return { tube: [0, y + 4.6, 0.15], stopper: [0.5, y + 4.1, 0.2], balloon: [0.6 + 0.05 * big, y + 1.95 - 0.7 * (0.35 + 0.65 * big), 0.55], balloonL: [-(0.6 + 0.05 * big), y + 1.95 - 0.7 * (0.35 + 0.65 * big), 0.55], bottle: [1.46, y + 1.5, 0.3], membrane: [0.8, y + d * 0.7, 1.0], handle: [0, y + d - 0.55, 0.3], clamp: [-0.4, y + 2.35, 0.3] };
 }
+
+// ── 앞에서 본 윗몸 윤곽(머리 없이). 머리는 옆에서 본 단면(profileHead)을 얹는다.
+const torsoOnly = () => join(0.2,
+  cap([0, 8.05, -0.04], [0, 7.75, -0.04], 0.3, 0.34), ell([0, 7.0, 0], [1.02, 0.95, 0.62]), ell([0, 6.0, 0], [0.84, 0.95, 0.54]), ell([0, 4.95, 0], [0.96, 0.78, 0.58]), cap([-0.85, 7.6, -0.05], [0.85, 7.6, -0.05], 0.36),
+  chain([[-0.47, 4.85, 0, 0.48], [-0.55, 2.55, 0, 0.29]], 0.06), chain([[0.47, 4.85, 0, 0.48], [0.55, 2.55, 0, 0.29]], 0.06));
+export function torsoGhost(p, lo, hi) {
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: C(0xb9775c) }, b: { value: 0.08 }, r: { value: 0.56 } },
+    vertexShader: 'varying vec3 n; void main(){ n = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 c; uniform float b; uniform float r; varying vec3 n; void main(){ float e = 1.0 - abs(normalize(n).z); gl_FragColor = vec4(c, clamp(b + r * pow(e, 2.0), 0.0, 1.0));\n#include <colorspace_fragment>\n }' });
+  const g = blob(p, torsoOnly(), lo, hi, 0.04, m); g.renderOrder = 20; g.userData.noShadow = true; return g;
+}
+
+const loop = (pts, n = 14) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'centripetal').getPoints(pts.length * n);
+function slab(p, pts, z, depth, mat, { edge = null, er = 0.012 } = {}) {
+  const c = loop(pts), s = new THREE.Shape(c.map(v => new THREE.Vector2(v.x, v.y)));
+  const m = mesh(p, new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.015, bevelSegments: 3, curveSegments: 8 }), mat, 0, 0, z);
+  m.userData.noShadow = true;
+  if (edge) hush(tube(p, c.map(v => [v.x, v.y, z + depth + 0.012]), er, edge, { n: c.length * 2 }));
+  return m;
+}
+
+// ── 옆에서 본 머리 단면(얼굴이 보는 사람 왼쪽). 코안·입안·혀·이·인두, glands면 침샘 셋.
+export function profileHead(p, { glands = false, air = false } = {}) {
+  const skin = matte(0xf4d6c1, { roughness: 0.75 }), line0 = matte(0xb9775c, { roughness: 0.7 });
+  slab(p, [[0.05, 10.04], [0.5, 9.88], [0.7, 9.45], [0.66, 9.02], [0.46, 8.66], [0.34, 8.4], [0.32, 8.05], [0.34, 7.82], [0.0, 7.78], [-0.3, 7.82], [-0.29, 8.14], [-0.34, 8.32], [-0.56, 8.4], [-0.66, 8.52], [-0.61, 8.66], [-0.67, 8.74], [-0.6, 8.8], [-0.69, 8.88], [-0.64, 8.96], [-0.85, 9.03], [-0.84, 9.1], [-0.62, 9.38], [-0.62, 9.52], [-0.55, 9.82], [-0.32, 9.99]], -0.2, 0.08, skin, { edge: line0, er: 0.016 });
+  slab(p, [[0.02, 9.93], [0.45, 9.77], [0.58, 9.42], [0.46, 9.2], [0.12, 9.34], [-0.28, 9.4], [-0.5, 9.52], [-0.45, 9.78], [-0.28, 9.91]], -0.11, 0.02, matte(0xe9bfae, { roughness: 0.6 }));
+  [[[-0.42, 9.68], [-0.24, 9.8], [-0.08, 9.66], [0.1, 9.8], [0.3, 9.68]], [[-0.34, 9.52], [-0.12, 9.58], [0.06, 9.48], [0.26, 9.56], [0.45, 9.46]]].forEach(q => hush(tube(p, q.map(([x, y]) => [x, y, -0.07]), 0.014, matte(0xcf9a88), { n: 60 })));
+  slab(p, [[-0.73, 9.03], [-0.56, 9.19], [-0.25, 9.3], [0.08, 9.27], [0.2, 9.12], [0.14, 8.97], [-0.2, 8.945], [-0.62, 8.965]], -0.1, 0.05, flesh(0x9c4a52, { roughness: 0.55 }), { edge: flesh(0xd98c94) });
+  [[[-0.55, 9.12], [-0.3, 9.2], [0.02, 9.18]], [[-0.55, 9.04], [-0.3, 9.09], [0.04, 9.07]], [[-0.6, 8.985], [-0.3, 9.0], [0.02, 8.985]]].forEach(q => pipe(p, q.map(([x, y]) => [x, y, -0.02]), t => 0.012 + 0.022 * sin(PI * t), flesh(0xe7a0a2)));
+  pipe(p, [[-0.58, 8.9, 0], [-0.3, 8.915, 0], [-0.04, 8.9, 0], [0.04, 8.84, 0]], 0.028, flesh(0xf0e2c2, { roughness: 0.6 }));
+  slab(p, [[-0.6, 8.8], [-0.45, 8.875], [-0.05, 8.87], [0.14, 8.76], [0.14, 8.58], [0.02, 8.48], [-0.42, 8.52], [-0.58, 8.64], [-0.62, 8.73]], -0.1, 0.05, flesh(0x7e3138, { roughness: 0.6 }), { edge: flesh(0xd97f7c), er: 0.016 });
+  slab(p, [[-0.47, 8.645], [-0.32, 8.745], [-0.08, 8.775], [0.07, 8.7], [0.09, 8.54], [-0.06, 8.51], [-0.3, 8.555], [-0.45, 8.59]], -0.04, 0.09, flesh(0xe98a86));
+  for (const [y, h] of [[8.815, 0.085], [8.665, 0.08]]) box(p, 0.075, h, 0.09, flesh(0xfdfaf0), -0.54, y, 0.02, 0.028);
+  slab(p, [[0.05, 9.2], [0.24, 9.14], [0.25, 8.7], [0.2, 8.45], [0.08, 8.34], [0.0, 8.44], [0.08, 8.6], [0.1, 8.85], [0.02, 9.02]], -0.085, 0.05, flesh(0xc4606a, { roughness: 0.55 }));
+  if (air) {
+    const tr = flesh(0x7fb0aa);
+    pipe(p, [[0.14, 8.4, -0.01], [0.04, 8.26, 0.02], [-0.02, 8.1, 0.04], [0, 7.7, 0.05], [0, 7.18, 0.02]], 0.095, tr);
+    for (let y = 7.28; y < 8.36; y += 0.11) torus(p, 0.097, 0.022, flesh(0xd5e4e0), -0.012 * cl((y - 7.6) / 0.6), y, 0.045).rotation.x = H;
+  } else pipe(p, [[0.13, 8.44, -0.03], [0.1, 8.15, -0.06], [0.03, 7.8, -0.08], [0, 7.4, -0.1], [0.03, 6.75, -0.08], [0.16, 6.36, 0.05]], 0.082, flesh(0xd98c6a));
+  if (glands) {
+    const gl = flesh(0xeab04a, { roughness: 0.5 });
+    for (const [c, r, k] of [[[0.4, 8.84, 0.04], [0.15, 0.23, 0.08], -0.3], [[0.05, 8.39, 0.1], [0.14, 0.09, 0.07], 0.3], [[-0.3, 8.475, 0.1], [0.15, 0.06, 0.06], 0.1]]) {
+      const ca = cos(k), sa = sin(k), e = ell(c, r);
+      blob(p, (x, y, z) => { const u = x - c[0], v = y - c[1]; return e(c[0] + u * ca - v * sa, c[1] + u * sa + v * ca, z) + 0.012 * sin(70 * x) * sin(66 * y) * sin(60 * z); }, [c[0] - 0.3, c[1] - 0.3, c[2] - 0.15], [c[0] + 0.3, c[1] + 0.3, c[2] + 0.15], 0.009, gl);
+    }
+    for (const q of [[[0.3, 8.86, 0.08], [0.12, 8.86, 0.09], [-0.12, 8.8, 0.08]], [[0.0, 8.42, 0.13], [-0.14, 8.53, 0.1], [-0.33, 8.57, 0.08]], [[-0.3, 8.51, 0.11], [-0.34, 8.56, 0.09]]]) pipe(p, q, 0.016, gl, { m: 8 });
+  }
+}
+
+// ── 가슴우리: 폐를 가리지 않게 등 쪽에서 옆구리까지만.
+export function ribsSide(p, { spread = 1.16 } = {}) {
+  const bm = flesh(0xe6d5ae, { roughness: 0.55, clearcoat: 0.2 });
+  for (let i = 0; i < 9; i++) {
+    const y = 7.78 - i * 0.185, w = (0.48 + 0.42 * pow(sin(PI * min(1, (i + 1.4) / 12.5)), 0.8)) * spread;
+    for (const s of [-1, 1]) pipe(p, [[s * 0.13, y, -0.62], [s * w * 0.6, y + 0.01, -0.62], [s * w * 0.95, y - 0.09, -0.3], [s * w, y - 0.17, 0.12], [s * w * 0.9, y - 0.25, 0.42]], 0.04, bm, { m: 12 });
+  }
+}
