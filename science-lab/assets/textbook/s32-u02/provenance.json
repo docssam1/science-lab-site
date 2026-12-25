@@ -1,0 +1,186 @@
+{
+ "ph-crab": {
+  "file": "ph-crab.jpg",
+  "name": "흰발농게",
+  "taxon": "Austruca lactea",
+  "grade": "research",
+  "observed_on": "2021-06-21",
+  "photo_id": "141624278",
+  "license": "CC0",
+  "author": "leaf0605",
+  "observation": "https://www.inaturalist.org/observations/d8d84352-52f8-462b-95db-01ead70e2997",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/141624278/original.jpeg",
+  "crop": [
+   0.2,
+   0.1,
+   0.8,
+   0.75
+  ],
+  "size": [
+   900,
+   732
+  ],
+  "sha256": "c62ce065b9ffd94bed53f5404b4e54732ad90c57f795ea9cf63bd7282c156543"
+ },
+ "ph-goby": {
+  "file": "ph-goby.jpg",
+  "name": "짱뚱어",
+  "taxon": "Boleophthalmus pectinirostris",
+  "grade": "research",
+  "observed_on": "2024-09-01",
+  "photo_id": "456968882",
+  "license": "CC0",
+  "author": "leaf0605",
+  "observation": "https://www.inaturalist.org/observations/124a67f2-7d55-436d-a45b-a108df264ea8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/456968882/original.jpeg",
+  "crop": [
+   0.0,
+   0.15,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   574
+  ],
+  "sha256": "1d9043f7ce62eaac8202115dc0609b6370ef72e6a3e1c510507f2be2a2b91176"
+ },
+ "ph-saltwort": {
+  "file": "ph-saltwort.jpg",
+  "name": "퉁퉁마디",
+  "taxon": "Salicornia perennis",
+  "grade": "research",
+  "observed_on": "2024-08-03",
+  "photo_id": "415073276",
+  "license": "CC0",
+  "author": "patricklm35",
+  "observation": "https://www.inaturalist.org/observations/9cfb5210-654e-4cb0-811d-9cf30c865ca4",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/415073276/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   507
+  ],
+  "sha256": "b03b8a8434c5bbb17b6cd32b8c3a50c5f273069fe1669baa04e75bfece0b448f"
+ },
+ "ph-clam": {
+  "file": "ph-clam.jpg",
+  "name": "바지락",
+  "taxon": "Ruditapes philippinarum",
+  "grade": "research",
+  "observed_on": "2025-12-27",
+  "photo_id": "603033516",
+  "license": "CC0",
+  "author": "patricklm35",
+  "observation": "https://www.inaturalist.org/observations/7aae423c-90fd-4619-b455-5b189ec640b8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/603033516/original.jpg",
+  "crop": [
+   0.12,
+   0.05,
+   0.9,
+   0.95
+  ],
+  "size": [
+   900,
+   585
+  ],
+  "sha256": "05b413df7497caa7211b055937e2751d2b756e9e288f8f78846780cc4ce4b8c8"
+ },
+ "ph-turtle": {
+  "file": "ph-turtle.jpg",
+  "name": "푸른바다거북",
+  "taxon": "Chelonia mydas",
+  "grade": "research",
+  "observed_on": "2025-02-18",
+  "photo_id": "472237967",
+  "license": "CC0",
+  "author": "jujuwild",
+  "observation": "https://www.inaturalist.org/observations/7ede126d-a3d4-401e-be82-cfc5a4120ab8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/472237967/original.jpg",
+  "crop": [
+   0.15,
+   0.1,
+   0.85,
+   0.95
+  ],
+  "size": [
+   900,
+   820
+  ],
+  "sha256": "2fc31a6d406eb6ae4728da6ac66b28d546779c4f1e3f991b50df09d9739d0991"
+ },
+ "ph-dolphin": {
+  "file": "ph-dolphin.jpg",
+  "name": "돌고래",
+  "taxon": "Stenella attenuata",
+  "grade": "research",
+  "observed_on": "2024-01-15",
+  "photo_id": "346476746",
+  "license": "CC0",
+  "author": "stevestevens",
+  "observation": "https://www.inaturalist.org/observations/7e51b9ad-341a-4a3d-9e6a-1b14fb2cb128",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/346476746/original.jpeg",
+  "crop": [
+   0.1,
+   0.15,
+   0.75,
+   0.85
+  ],
+  "size": [
+   798,
+   572
+  ],
+  "sha256": "220da0c2d2668c03cd201d179ae8f87e1ecea698f546cb0f766e0466f8c02c9e"
+ },
+ "ph-coral": {
+  "file": "ph-coral.jpg",
+  "name": "산호",
+  "taxon": "Acropora gemmifera",
+  "grade": "research",
+  "observed_on": "2021-11-02",
+  "photo_id": "168209755",
+  "license": "CC0",
+  "author": "jeanpaulboerekamps",
+  "observation": "https://www.inaturalist.org/observations/222cbe07-c080-496b-9a78-9f9d2bb2cc9b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/168209755/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   788
+  ],
+  "sha256": "1f274c2f244118c8f32ef681e129f4c38da1629c9a8a4d87716bcece14448075"
+ },
+ "ph-carp": {
+  "file": "ph-carp.jpg",
+  "name": "붕어",
+  "taxon": "Carassius gibelio",
+  "grade": "research",
+  "observed_on": "2020-06-09",
+  "photo_id": "77847460",
+  "license": "CC0",
+  "author": "elimadmartigan",
+  "observation": "https://www.inaturalist.org/observations/2739bec8-874b-406e-aa06-921d70ff2fe5",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/77847460/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   566
+  ],
+  "sha256": "a141e1dcb7c800ccdfb08eda433b1b19c637a89b3404ac916480defd2ca1a74e"
+ }
+}
