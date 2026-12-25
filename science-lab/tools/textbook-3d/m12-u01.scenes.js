@@ -86,7 +86,7 @@ const drag = ({ surface = 'wood', two = false, side = false, pull = 0.32 }) => p
   let y = top;
   if (surface === 'sand') { box(p, 7.9, 0.05, 2.0, matte(0x9a7a52, { roughness: 1 }), 0, top + 0.025, 0, 0.01); N(2600, i => ball(p, (seed(i) - 0.5) * 7.8, top + 0.053, (seed(i + 5000) - 0.5) * 1.95, 0.016 + 0.012 * seed(i + 2), 0.013, 0.016, matte([0x6b4f30, 0xc9a876, 0x8a6a44][i % 3]))); y = top + 0.062; }
   if (surface === 'glass') { quiet(box(p, 7.9, 0.09, 2.0, new THREE.MeshPhysicalMaterial({ color: 0xbfe6ee, roughness: 0.03, metalness: 0.1, transparent: true, opacity: 0.55, clearcoat: 1, depthWrite: false }), 0, top + 0.045, 0, 0.015)); for (const s of [-1, 1]) { line(p, [-3.95, top + 0.092, s * 1.0], [3.95, top + 0.092, s * 1.0], matte(0x5fa9b8), 0.016); line(p, [s * 3.95, top + 0.092, -1.0], [s * 3.95, top + 0.092, 1.0], matte(0x5fa9b8), 0.016); } for (const [x, l] of [[-0.55, 1.3], [-0.3, 0.9], [3.35, 1.2], [3.58, 0.8]]) line(p, [x - 0.22, top + 0.095, l / 2], [x + 0.22, top + 0.095, -l / 2], soft(0xffffff, 0.7), 0.014); y = top + 0.095; }
-  const w = 1.7, h = side ? 1.0 : 0.7, d = side ? 0.7 : 1.0, bx = -2.55;
+  const w = side ? 0.8 : 1.7, h = side ? 1.5 : 0.7, d = 1.0, bx = -2.55;
   woodBlock(p, bx, y, 0, { w, h, d, hy: 0.35 });
   if (two) woodBlock(p, bx, y + h, 0, { w, h, d, hook: false });
   const hy = y + 0.35, hx = bx + w / 2 + 0.19, ringX = hx + 2.46 + pull;
@@ -423,14 +423,39 @@ const magnetShot = p => {
   for (const x of [-0.95, 1.05]) cyl(p, 0.07, 0.1, 0.72, matte(0xbfb6a4), x, 0.36, 0);
   return { magnet: [-0.05, 1.0, 0.26], nail: [0.32, 1.0, 0.1] };
 };
-const rainShot = p => { slab(p, 4.0, 2.0, 0x8cb862, 0.2); const cm = matte(0xc9d3de, { roughness: 1 }); [[-1.0, 3.15, 0.55], [-0.4, 3.45, 0.72], [0.4, 3.4, 0.66], [1.05, 3.15, 0.5], [0, 3.1, 0.62]].forEach(([x, y, r]) => ball(p, x, y, 0, r, r * 0.8, r * 0.8, cm)); N(26, i => drop(p, -1.5 + 3.0 * ((i * 0.381) % 1), 0.45 + 2.3 * seed(i + 4), 0.5 * (seed(i + 8) - 0.5), 0.07)); return { top: [0, 3.0, 0.5], low: [0, 0.3, 0.5] }; };
+const rainShot = p => {
+  slab(p, 4.2, 2.0, 0x7d9c4c, 0.22); box(p, 4.2, 0.14, 2.0, matte(0x8a5a35), 0, -0.29, 0, 0.03);
+  A.grass(p, [-2.02, 2.02, -0.92, 0.92], { n: 900, size: 0.13, skip: (x, z) => (x / 1.15) ** 2 + (z / 0.62) ** 2 < 1 });
+  const pool = mesh(p, new THREE.CircleGeometry(1, 64), soft(0x6fbfe6, 0.92), 0, 0.012, 0); pool.rotation.x = -H; pool.scale.set(1.15, 0.62, 1);
+  for (const [x, z, r] of [[-0.55, 0.1, 0.2], [0.35, -0.2, 0.26], [0.62, 0.25, 0.14], [-0.1, 0.34, 0.11]]) for (const k of [1, 0.55]) { const t = torus(p, r * k, 0.011, matte(0xf2fbff), x, 0.022, z); t.rotation.x = H; t.scale.set(1, 0.6, 1); for (let q = 0; q < 3; q++) if (k === 1) drop(p, x + (q - 1) * r * 0.7, 0.09 + 0.05 * (q % 2), z, 0.025); }
+  const geo = new THREE.SphereGeometry(1, 48, 32);
+  const lobes = [[-1.15, 3.2, 0, 0.56, 0.44], [-0.55, 3.52, 0.05, 0.74, 0.68], [0.3, 3.62, -0.05, 0.82, 0.76], [1.02, 3.34, 0, 0.66, 0.56], [1.45, 3.12, 0.05, 0.42, 0.34], [-0.1, 3.18, 0.3, 0.8, 0.48], [0.62, 3.15, 0.34, 0.6, 0.42], [-0.72, 3.14, 0.3, 0.6, 0.4]];
+  lobes.forEach(([x, y, z, r, ry], n) => { const g = geo.clone(), a = g.attributes.position, col = []; for (let i = 0; i < a.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(a, i), k = 1 + 0.09 * sin(v.x * 7 + n) * sin(v.y * 8 - n * 2) * sin(v.z * 6 + 1) + 0.04 * sin(v.x * 15 + v.y * 13 + v.z * 14); v.multiplyScalar(k); v.y = v.y < -0.45 ? -0.45 + (v.y + 0.45) * 0.3 : v.y; a.setXYZ(i, v.x, v.y, v.z); const c = new THREE.Color(0x8796a8).lerp(new THREE.Color(0xeef2f6), Math.max(0, Math.min(1, (v.y + 0.45) * 0.85 + (y - 3.2) * 0.45))); col.push(c.r, c.g, c.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); const m = mesh(p, g, matte(0xffffff, { vertexColors: true, roughness: 1, emissive: 0x2a333f }), x, y, z); m.scale.set(r, ry, r * 0.8); m.userData.noShadow = true; });
+  N(60, i => { const x = -1.45 + 2.95 * ((i % 12) + 0.15 + 0.7 * seed(i * 3.7 + 2)) / 12, y = 0.35 + 2.25 * ((Math.floor(i / 12) + 0.1 + 0.9 * seed(i * 5.3 + 11)) / 5), z = 1.0 * (seed(i + 8) - 0.5); line(p, [x + 0.035, y + 0.3, z], [x, y + 0.05, z], soft(0x6bb6e2, 0.6), 0.011); drop(p, x, y, z, 0.042); });
+  return { top: [0, 3.0, 0.5], low: [0, 0.3, 0.5] };
+};
 const damShot = p => {
-  slab(p, 5.2, 2.2, 0xb9b0a0, 0.2); const rock = matte(0x8d877f);
-  box(p, 1.4, 2.7, 1.5, rock, -1.7, 1.35, 0, 0.18); box(p, 1.2, 0.12, 0.8, soft(C.water, 0.85), -1.65, 2.74, 0, 0.04);
-  tube(p, [[-1.1, 2.72, 0], [-0.55, 2.62, 0], [-0.22, 2.1, 0], [-0.12, 0.2, 0]], 0.17, soft(C.water, 0.8), { n: 60 });
-  const g = grp(p, 0.55, 1.35, 0), w = matte(C.woodD); for (const z of [-0.3, 0.3]) torus(g, 0.82, 0.07, w, 0, 0, z); for (let i = 0; i < 8; i++) { const b = grp(g, 0, 0, 0); b.rotation.z = i * PI / 4 + 0.2; box(b, 1.05, 0.07, 0.6, w, 0.52, 0, 0, 0.02); } cyl(g, 0.13, 0.13, 1.1, metal(), 0, 0, 0).rotation.x = H;
-  for (const z of [-0.55, 0.55]) line(p, [0.55, 1.35, z], [0.95, 0, z], metal(), 0.07);
-  box(p, 3.4, 0.14, 1.4, soft(C.water, 0.7), 0.85, 0.08, 0, 0.03);
+  slab(p, 5.4, 2.4, 0x7d9c4c, 0.18); box(p, 5.4, 0.16, 2.4, matte(0x8a5a35), 0, -0.26, 0, 0.03);
+  A.grass(p, [-2.65, 2.65, -1.15, 1.15], { n: 800, size: 0.13, skip: (x, z) => x > -1.2 && x < 2.45 && Math.abs(z) < 0.95 });
+  const tone = [0x9b948a, 0x8a837a, 0xaaa398, 0x7f786f];
+  for (let r = 0; r < 8; r++) { let x = -2.5; let k = 0; while (x < -1.08) { let w = 0.36 + 0.3 * seed(r * 7 + k); if (x + w > -1.2) w = -1.0 - x; box(p, w - 0.025, 0.31, 1.5 + 0.07 * seed(r + k * 5), matte(tone[(r * 3 + k) % 4], { roughness: 0.96 }), x + w / 2, 0.17 + r * 0.33, 0.03 * (seed(k + r * 11) - 0.5), 0.09); x += w; k++; } }
+  const wd = matte(0xa8723f), wl = matte(0xd9a766);
+  box(p, 1.62, 0.09, 0.74, wd, -1.62, 2.69, 0, 0.02); for (const z of [-0.36, 0.36]) box(p, 1.62, 0.24, 0.08, wl, -1.62, 2.82, z, 0.02); box(p, 0.09, 0.24, 0.72, wl, -2.4, 2.82, 0, 0.02);
+  box(p, 1.56, 0.1, 0.62, soft(C.water, 0.82), -1.62, 2.8, 0, 0.03);
+  const fall = [[-0.9, 2.8, 0], [-0.55, 2.7, 0], [-0.3, 2.35, 0], [-0.2, 1.8, 0]];
+  for (const [dz, r] of [[-0.19, 0.075], [-0.07, 0.11], [0.07, 0.11], [0.19, 0.075]]) tube(p, fall.map(([x, y], i) => [x + (i > 1 ? 0.03 * sin(dz * 30) : 0), y, dz]), r, soft(0x6fc4ee, 0.78), { n: 50 });
+  for (const dz of [-0.12, 0.02, 0.15]) tube(p, fall.map(([x, y]) => [x + 0.06, y + 0.04, dz]), 0.018, soft(0xffffff, 0.85), { n: 50 });
+  N(26, i => drop(p, -0.42 + 0.34 * seed(i + 3), 0.5 + 1.4 * seed(i + 9), 0.5 * (seed(i + 4) - 0.5), 0.035));
+  const g = grp(p, 0.55, 1.35, 0);
+  for (const z of [-0.34, 0.34]) { torus(g, 0.9, 0.065, wd, 0, 0, z); torus(g, 0.62, 0.035, wd, 0, 0, z); for (let i = 0; i < 8; i++) line(g, [0, 0, z], [0.9 * cos(i * PI / 4 + 0.2), 0.9 * sin(i * PI / 4 + 0.2), z], wd, 0.045); torus(g, 0.14, 0.05, metal(0x6d757f), 0, 0, z); }
+  for (let i = 0; i < 16; i++) { const b = grp(g, 0, 0, 0); b.rotation.z = i * PI / 8 + 0.2; box(b, 0.34, 0.06, 0.7, wl, 0.9, 0, 0, 0.015); box(b, 0.05, 0.19, 0.7, wd, 1.05, 0.08, 0, 0.012); }
+  cyl(g, 0.085, 0.085, 1.25, metal(), 0, 0, 0).rotation.x = H;
+  for (const z of [-0.6, 0.6]) { for (const x of [0.1, 1.0]) line(p, [x, 0, z], [0.55, 1.36, z], wd, 0.075); line(p, [0.27, 0.5, z], [0.83, 0.5, z], wd, 0.05); box(p, 0.24, 0.2, 0.12, wl, 0.55, 1.35, z, 0.04); }
+  box(p, 3.3, 0.16, 1.7, soft(0x4fa9d8, 0.85), 0.72, 0.07, 0, 0.05);
+  for (const [x, z, r] of [[-0.18, 0, 0.3], [-0.18, 0.02, 0.5], [1.5, 0.3, 0.3], [1.9, -0.35, 0.22]]) { const t = torus(p, r, 0.012, matte(0xf2fbff), x, 0.155, z); t.rotation.x = H; t.scale.set(1, 0.7, 1); }
+  N(34, i => ball(p, -0.42 + 0.5 * seed(i + 61), 0.16 + 0.06 * seed(i + 2), 0.55 * (seed(i + 71) - 0.5), 0.05, 0.035, 0.05, matte(0xf4fcff)));
+  N(22, i => A.pebble(p, -0.9 + 3.3 * seed(i + 5), 0.1, (i % 2 ? 1 : -1) * (0.9 + 0.12 * seed(i)), 0.1 + 0.08 * seed(i + 1), tone[i % 4]));
   return { water: [-0.2, 2.0, 0.2], wheel: [0.55, 1.35, 0.6] };
 };
 const plumbShot = p => {
@@ -567,12 +592,23 @@ const vSpring = load => p => { box(p, 2.4, 0.22, 1.6, paint(C.dark), 0, 0.11, 0,
 const vView = { elev: 0.08, turn: 0, view: [3.6, 5.0], look: [0, 2.2, 0], px: 180, ground: 0.14 };
 const bagHang = (p, pull = 0.64) => { const ringY = 4.6; const s = meter(p, 0, ringY, 0, { pull }); stand(p, -1.7, 0, ringY + 0.16, { h: 5.6 }); const top = ringY - 2.46 - pull; const g = grp(p, 0, top - 1.15, 0); box(g, 1.1, 0.85, 0.75, matte(0xd8c49a, { roughness: 0.95 }), 0, 0.43, 0, 0.26); torus(g, 0.16, 0.035, matte(0x6a5238), 0, 0.95, 0); line(g, [-0.34, 0.8, 0.38], [0.34, 0.8, 0.38], matte(0x8a6a48), 0.02); return { face: s.face, obj: [0, top - 0.7, 0.4] }; };
 const hangView = { elev: 0.08, turn: 0, view: [4.6, 6.4], look: [-0.5, 2.9, 0], px: 160, ground: 0 };
-const flourScale = p => { box(p, 2.3, 0.62, 1.9, paint(0xf1ede4), 0, 0.31, 0, 0.2); cyl(p, 0.2, 0.2, 0.3, metal(), 0, 0.7, -0.15); box(p, 2.3, 0.1, 1.7, metal(0xc4ccd4, { roughness: 0.35 }), 0, 0.9, -0.1, 0.05);
-  const g = grp(p, 0, 0.96, -0.1); box(g, 1.3, 1.45, 0.8, matte(0xeadbb8, { roughness: 0.95 }), 0, 0.73, 0, 0.3); box(g, 1.0, 0.16, 0.56, matte(0xd8c49a), 0, 1.52, 0, 0.06); box(g, 0.8, 0.55, 0.04, matte(C.cream), 0, 0.75, 0.41, 0.02); for (let i = 0; i < 5; i++) { ball(g, -0.2 + i * 0.1, 0.75 + 0.09 * Math.abs(i - 2) - 0.08, 0.45, 0.035, 0.08, 0.02, matte(0xc9a24a)); } line(g, [0, 0.55, 0.44], [0, 0.9, 0.44], matte(0xc9a24a), 0.016);
-  const d = grp(p, 0, 0.33, 0.98); cyl(d, 0.34, 0.34, 0.06, paint(C.green), 0, 0, 0).rotation.x = H; cyl(d, 0.28, 0.28, 0.02, matte(0xfdfbf4), 0, 0, 0.035).rotation.x = H;
-  return { dial: [0, 0.33, 1.02], bag: [0, 1.7, 0.35], top: [0, 2.6, 0] };
+const flourScale = p => {
+  const body = paint(0x3f8f86, { roughness: 0.3 }), chrome = metal(0xcfd6dd, { roughness: 0.22 });
+  for (const x of [-0.72, 0.72]) for (const z of [-0.45, 0.45]) cyl(p, 0.12, 0.14, 0.12, matte(0x2c333c), x, 0.06, z);
+  box(p, 1.9, 1.0, 1.25, body, 0, 0.6, 0, 0.34); box(p, 1.7, 0.1, 1.08, chrome, 0, 1.13, 0, 0.04);
+  const d = grp(p, 0, 0.62, 0.66); cyl(d, 0.5, 0.5, 0.08, chrome, 0, 0, 0).rotation.x = H; cyl(d, 0.43, 0.43, 0.02, matte(0xfdfbf4), 0, 0, 0.045).rotation.x = H; torus(d, 0.465, 0.035, chrome, 0, 0, 0.045);
+  N(40, i => { const a = i * PI / 20, q = i % 5 ? 0.35 : 0.31; line(d, [cos(a) * q, sin(a) * q, 0.07], [cos(a) * 0.4, sin(a) * 0.4, 0.07], matte(C.dark), i % 5 ? 0.007 : 0.013); });
+  line(d, [0.06, -0.09, 0.085], [-0.18, 0.27, 0.085], paint(C.red), 0.018); ball(d, 0, 0, 0.09, 0.05, 0.05, 0.03, chrome); cyl(p, 0.16, 0.2, 0.22, chrome, 0, 1.28, 0); lathe(p, [[0, 0], [0.5, 0.0], [0.92, 0.05], [1.05, 0.14], [1.08, 0.2], [1.02, 0.2], [0.9, 0.11], [0.5, 0.07], [0, 0.07]], chrome, 0, 1.36, 0);
+  const geo = new THREE.SphereGeometry(1, 96, 64), a = geo.attributes.position, sq = (v, e) => Math.sign(v) * Math.pow(Math.abs(v), e);
+  for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), pinch = y > 0.6 ? 1 - (y - 0.6) * 0.75 : 1, fold = 1 + 0.025 * sin(x * 11 + y * 7) * cos(z * 9 - y * 5) + 0.015 * sin(y * 23 + x * 5);
+    a.setXYZ(i, sq(x, 0.55) * 0.64 * fold * (1 + 0.07 * (1 - y * y)), sq(y, 0.6) * 0.72, sq(z, 0.6) * 0.42 * fold * pinch); }
+  geo.computeVertexNormals(); const paper = matte(0xe9d8b0, { roughness: 0.95 }); mesh(p, geo, paper, 0, 2.14, 0);
+  box(p, 1.04, 0.2, 0.14, paper, 0, 2.9, 0, 0.05); box(p, 1.08, 0.09, 0.2, matte(0xc9a870), 0, 2.98, 0, 0.03); for (let k = 0; k < 11; k++) line(p, [-0.45 + k * 0.09, 2.82, 0.09], [-0.45 + k * 0.09, 2.92, 0.09], matte(0xa8864f), 0.008);
+  box(p, 0.82, 0.66, 0.04, matte(C.cream), 0, 2.06, 0.44, 0.02); for (const y of [1.78, 2.34]) box(p, 0.82, 0.05, 0.03, matte(C.red), 0, y, 0.466, 0.01);
+  for (const [x, t] of [[-0.18, -0.22], [0, 0], [0.18, 0.22]]) { line(p, [x * 0.3, 1.84, 0.475], [x, 2.2, 0.475], matte(0xb08a34), 0.012); for (let k = 0; k < 4; k++) for (const s of [-1, 1]) { const g = ball(p, x * (0.72 + k * 0.1) + s * 0.04 + t * k * 0.04, 2.08 + k * 0.055, 0.475, 0.026, 0.05, 0.014, matte(0xd2a63e)); g.rotation.z = -s * 0.6 - t; } }
+  return { dial: [0, 0.62, 0.74], bag: [0, 2.14, 0.45], top: [0, 3.0, 0] };
 };
-const flourView = { elev: 0.22, turn: -0.18, view: [3.8, 3.6], look: [0, 1.25, 0], px: 190 };
+const flourView = { elev: 0.2, turn: -0.18, view: [3.8, 4.2], look: [0, 1.55, 0], px: 210 };
 // 마찰 생활
 const sanding = p => { box(p, 6.4, 0.22, 2.4, matte(0xdff0f8, { roughness: 0.14 }), 0, -0.11, 0, 0.05); for (const [x, z] of [[-2.6, 0.6], [-0.4, -0.7], [1.0, 0.7]]) line(p, [x, 0.004, z], [x + 0.9, 0.004, z - 0.35], soft(0xffffff, 0.9), 0.018);
   child(p, -1.5, 0, { turn: H, shirt: C.red, hip: [0, 0.95, 0], chest: [0, 1.6, 0.1], head: [0, 2.18, 0.16], hands: [[-0.34, 1.3, 0.62], [0.42, 1.45, 0.85]] });
@@ -596,11 +632,14 @@ const ballsUnder = p => { tank(p, 0, 0, 5.8, 2.9, 1.8); const lv = 2.35; waterBl
   return out; };
 const tankView = { elev: 0.12, turn: 0, view: [6.6, 4.2], look: [0, 1.4, 0], px: 200 };
 const ballsView = { elev: 0.1, turn: 0, view: [6.6, 6.0], look: [0, 2.3, 0], px: 170 };
-const foil = p => { tank(p, 0, 0, 5.4, 2.4, 1.8); const lv = 1.75; waterBlock(p, 0, 0, 5.34, 1.74, 0.01, lv, { opacity: 0.24 }); const al = metal(0xd5dbe1, { roughness: 0.42, flatShading: true });
-  const geo = new THREE.IcosahedronGeometry(0.42, 1), a = geo.attributes.position; for (let i = 0; i < a.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(a, i), k = 1 + 0.2 * sin(v.x * 23 + v.y * 17) * cos(v.z * 19); a.setXYZ(i, v.x * k, v.y * k, v.z * k); } geo.computeVertexNormals(); mesh(p, geo, al, -1.4, 0.42, 0);
-  const shp = new THREE.Shape(); [[-0.85, -0.3], [0.85, -0.3], [1.2, 0.3], [-1.2, 0.3]].forEach((q, i) => shp[i ? 'lineTo' : 'moveTo'](...q));
-  const hull = grp(p, 1.2, lv + 0.02, 0); for (const z of [-0.55, 0.55]) { const e = new THREE.ExtrudeGeometry(shp, { depth: 0.04, bevelEnabled: false }); mesh(hull, e, al, 0, 0, z); }
-  box(hull, 1.75, 0.04, 1.1, al, 0, -0.3, 0, 0.01); for (const s of [-1, 1]) { const w = box(hull, 0.04, 0.7, 1.12, al, s * 1.03, 0, 0, 0.01); w.rotation.z = -s * 0.53; }
+const crumple = (geo, amp, f) => { const a = geo.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); const k = sin(v.x * f + v.y * f * 0.7) * cos(v.z * f * 0.9 - v.x * f * 0.4) + 0.6 * sin(v.y * f * 1.9 + v.z * f * 1.3) * cos(v.x * f * 2.3); v.multiplyScalar(1 + amp * k); a.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals(); return geo; };
+const foil = p => { tank(p, 0, 0, 5.4, 2.4, 1.8); const lv = 1.75; waterBlock(p, 0, 0, 5.34, 1.74, 0.01, lv, { opacity: 0.2 }); const al = metal(0xdde3e9, { roughness: 0.3, flatShading: true, side: THREE.DoubleSide }), crease = metal(0xaab3bd, { roughness: 0.4 });
+  { const g = new THREE.IcosahedronGeometry(0.43, 7), at = g.attributes.position, v = new THREE.Vector3(), pk = N(70, k => new THREE.Vector3(seed(k * 1.3 + 5) - 0.5, seed(k * 2.9 + 1) - 0.5, seed(k * 4.7 + 9) - 0.5).normalize()); for (let i = 0; i < at.count; i++) { v.fromBufferAttribute(at, i).normalize(); let d1 = 9, d2 = 9, j = 0; pk.forEach((q, k) => { const d = v.distanceTo(q); if (d < d1) { d2 = d1; d1 = d; j = k; } else if (d < d2) d2 = d; }); v.multiplyScalar(0.43 * (0.84 + 0.3 * seed(j * 3.1) + Math.min(0.14, (d2 - d1) * 0.42))); at.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); mesh(p, g, al, -1.4, 0.43, 0); }
+  const hull = grp(p, 1.2, lv + 0.02, 0);
+  const sheet = pts => { const [A0, B0, C0, D0] = pts.map(q => new THREE.Vector3(...q)), n = 22, m = 10, P = [], I = []; for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const u = i / n, w = j / m, q = A0.clone().lerp(B0, u).lerp(D0.clone().lerp(C0, u), w), e = Math.min(u, 1 - u, w, 1 - w) > 0.001 ? 1 : 0, k = e * (seed(i * 7.3 + j * 3.1 + q.x * 11 + q.z * 5) - 0.5) * 0.045; P.push(q.x + k * 0.4, q.y + k, q.z + k); } for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + 1, c = a + n + 2, d = a + n + 1; I.push(a, b, d, b, c, d); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const f = g.toNonIndexed(); f.computeVertexNormals(); mesh(hull, f, al); };
+  const b0 = [[-0.82, -0.3, -0.42], [0.82, -0.3, -0.42], [0.82, -0.3, 0.42], [-0.82, -0.3, 0.42]], t0 = [[-1.24, 0.32, -0.6], [1.24, 0.32, -0.6], [1.24, 0.32, 0.6], [-1.24, 0.32, 0.6]];
+  sheet(b0); for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0]]) sheet([b0[i], b0[j], t0[j], t0[i]]);
+  for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0]]) { line(hull, t0[i], t0[j], crease, 0.028); line(hull, b0[i], b0[j], crease, 0.01); } for (let i = 0; i < 4; i++) line(hull, b0[i], t0[i], crease, 0.012);
   return { ball: [-1.4, 0.45, 0.42], boat: [1.2, lv + 0.1, 0.6], water: [2.6, lv, 0.9] };
 };
 const stoneBottom = p => { tank(p, 0, 0, 5.0, 2.6, 1.8); const lv = 2.0; waterBlock(p, 0, 0, 4.94, 1.74, 0.01, lv, { opacity: 0.26 }); rock(p, 0, 0.5, 0, 1.15); return { stone: [0, 0.55, 0.6], top: [0, 1.05, 0], bottom: [0, 0.02, 0.5], water: [2.4, lv, 0.9] }; };
@@ -617,9 +656,17 @@ const ferris = p => { const R = 2.3, cy = 2.9, m = paint(C.cream); box(p, 5.4, 0
   return { hub: [0, cy, 0.6], top: [0, cy + R, 0] };
 };
 const kickBall = p => { slab(p, 4.6, 2.0, 0x9cc06c, 0.14); child(p, -0.9, 0, { turn: H, shirt: C.blue, hip: [0, 1.0, -0.06], chest: [0, 1.64, -0.18], head: [0, 2.22, -0.16], hands: [[-0.75, 1.5, -0.3], [0.7, 1.55, 0.2]], feet: [[-0.18, 0.08, -0.18], [0.16, 0.66, 0.82]] }); soccer(p, 0.55, 1.15, 0, 0.3); return { ball: [0.55, 1.15, 0.3], foot: [-0.05, 0.66, 0.2] }; };
-const carSide = p => { box(p, 2.0, 0.5, 0.9, paint(C.red), 0, 0.55, 0, 0.2); box(p, 0.5, 0.45, 0.9, paint(C.red), -0.75, 0.85, 0, 0.16); for (const x of [-0.6, 0.65]) for (const z of [-0.42, 0.42]) F.wheel(p, x, 0.24, z, 0.24, 0.14);
-  for (const [x, c] of [[-0.3, 0xd9a441], [0.42, C.green]]) { ball(p, x, 1.34, 0, 0.26, 0.27, 0.26, skinM()); ball(p, x - 0.04, 1.45, -0.03, 0.27, 0.2, 0.27, matte(0x3a2b22)); box(p, 0.42, 0.45, 0.5, paint(c), x, 0.95, 0, 0.14); for (const s of [-1, 1]) ball(p, x + 0.2, 1.33, 0.09 * s + 0.06, 0.03, 0.04, 0.02, matte(0x2a2320)); }
-  line(p, [0.85, 0.8, -0.4], [0.85, 0.8, 0.4], metal(), 0.04); return { bottom: [0, 0.0, 0] }; };
+const carSide = p => {
+  const sh = new THREE.Shape(); sh.moveTo(-1.08, 0.44); sh.lineTo(0.72, 0.44); sh.bezierCurveTo(1.2, 0.44, 1.26, 0.68, 1.08, 0.82); sh.bezierCurveTo(0.96, 0.92, 0.8, 0.98, 0.66, 0.96); sh.bezierCurveTo(0.58, 0.95, 0.56, 0.8, 0.46, 0.78); sh.lineTo(0.12, 0.76); sh.bezierCurveTo(0.04, 0.78, 0.04, 1.02, -0.06, 1.06); sh.lineTo(-0.16, 1.06); sh.bezierCurveTo(-0.24, 0.98, -0.2, 0.78, -0.32, 0.76); sh.lineTo(-0.68, 0.76); sh.bezierCurveTo(-0.78, 0.8, -0.78, 1.14, -0.9, 1.18); sh.bezierCurveTo(-1.04, 1.2, -1.12, 1.06, -1.12, 0.9); sh.lineTo(-1.14, 0.56); sh.quadraticCurveTo(-1.14, 0.44, -1.08, 0.44);
+  for (const z of [0.4, -0.48]) mesh(p, new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.025, bevelSegments: 3, curveSegments: 32 }), paint(C.red, { roughness: 0.26 }), 0, 0, z);
+  box(p, 1.94, 0.16, 0.86, paint(0x9c2f26), -0.1, 0.5, 0, 0.06); box(p, 0.34, 0.36, 0.88, paint(C.red), 0.86, 0.68, 0, 0.16);
+  tube(p, [[-1.08, 0.66, 0.49], [-0.4, 0.62, 0.5], [0.4, 0.62, 0.5], [1.12, 0.68, 0.47]], 0.035, paint(C.yellow)); ball(p, 1.14, 0.74, 0.3, 0.06, 0.085, 0.085, paint(0xfff2b8));
+  for (const [x, c] of [[-0.54, 0xd9a441], [0.3, C.green]]) { const g = small(p, x, 0.34, -0.02, 0.56); child(g, 0, 0, { turn: H, shirt: c, hip: [0, 0.62, -0.06], chest: [0, 1.26, -0.04], head: [0, 1.86, 0.02], hands: [[-0.16, 1.06, 0.55], [0.16, 1.06, 0.55]], feet: [[-0.18, 0.2, 0.34], [0.18, 0.2, 0.34]], knees: [[-0.18, 0.6, 0.36], [0.18, 0.6, 0.36]] });
+    line(p, [x + 0.33, 0.93, -0.42], [x + 0.33, 0.93, 0.42], metal(0xc4ccd4), 0.032); for (const z of [-0.4, 0.4]) line(p, [x + 0.33, 0.93, z], [x + 0.4, 0.72, z], metal(), 0.028); }
+  box(p, 1.8, 0.1, 0.5, metal(0x4a525c), -0.02, 0.37, 0, 0.03);
+  for (const x of [-0.72, 0.62]) { box(p, 0.46, 0.12, 0.9, metal(0x6d757f), x, 0.28, 0, 0.04); for (const z of [-0.47, 0.47]) for (const dx of [-0.17, 0.17]) { const w = grp(p, x + dx, 0.15, z); torus(w, 0.105, 0.045, matte(0x20262e), 0, 0, 0); cyl(w, 0.085, 0.085, 0.07, metal(0xc4ccd4), 0, 0, 0).rotation.x = H; cyl(w, 0.026, 0.026, 0.11, metal(0x4a525c), 0, 0, 0).rotation.x = H; } }
+  return { bottom: [0, 0.0, 0] };
+};
 const lampShot = p => { box(p, 3.0, 0.24, 1.2, matte(0xe9e2d2), 0, 4.2, 0, 0.04); cyl(p, 0.22, 0.22, 0.1, metal(), 0, 4.04, 0); line(p, [0, 4.0, 0], [0, 2.3, 0], matte(0x2c333c), 0.035);
   cyl(p, 0.2, 0.2, 0.3, metal(0xc9a24a), 0, 2.16, 0); lathe(p, [[1.0, 0], [0.92, 0.18], [0.66, 0.52], [0.34, 0.72], [0.18, 0.8], [0.001, 0.82]], paint(C.green, { side: THREE.DoubleSide }), 0, 1.3, 0); torus(p, 1.0, 0.035, metal(0xc9a24a), 0, 1.3, 0).rotation.x = H;
   ball(p, 0, 1.2, 0, 0.3, 0.33, 0.3, new THREE.MeshBasicMaterial({ color: 0xfff0b0, toneMapped: false }));
@@ -656,7 +703,21 @@ const longView = { elev: 0.05, turn: 0, view: [4.2, 7.2], look: [-0.6, 3.2, 0], 
 const hangHand = p => { const top = 6.0; stand(p, -1.7, 0, top, { h: top + 0.5 }); torus(p, 0.07, 0.022, metal(), 0, top - 0.02, 0); coil(p, [0, top, 0], [0, 3.7, 0], { r: 0.28, turns: 17, t: 0.035, neck: 0.16 }); const g = grp(p, 0, 3.7, 0); g.scale.setScalar(2.0); hookWeight(g, 0, 0, 0, { r: 0.33 }); line(p, [0, 2.88, 0], [0, 1.65, 0], matte(0x3d3a34), 0.022); grip(p, 0, 1.6, 0, { sleeve: C.green, rot: -0.3 }); return { spring: [0.3, 4.8, 0], weight: [0.66, 3.2, 0.2], str: [0, 2.3, 0], hand: [0, 1.55, 0] }; };
 const hhView = { elev: 0.06, turn: 0, view: [4.6, 6.4], look: [-0.3, 3.7, 0], px: 160, ground: 0 };
 const seesaw43 = p => { slab(p, 9.4, 2.6, 0xd9ccb0, 0.14); const o = F.seesaw(p, { d: 3.6, m: 3, s: 0.98, shirt: C.red }, { d: 2.7, m: 4, s: 1.12, shirt: C.green }); return o; };
-const crates = p => { const tone = [0x2f7a56, 0xd9a441, 0x3f6f9f]; for (const [x, y, i] of [[-0.62, 0, 0], [0.62, 0, 1], [0, 0.82, 2]]) { box(p, 1.16, 0.8, 1.0, paint(tone[i]), x, y + 0.4, 0, 0.03); for (let k = 0; k < 6; k++) line(p, [x - 0.45 + k * 0.18, y + 0.08, 0.505], [x - 0.45 + k * 0.18, y + 0.72, 0.505], matte(0x2c333c), 0.012); } return { top: [0, 1.62, 0], mid: [0, 0.8, 0.5] }; };
+const crates = p => {
+  const tone = [0x2f7a56, 0xd9a441, 0x3f6f9f];
+  for (const [cx, cy, i] of [[-0.64, 0, 0], [0.64, 0, 1], [0, 0.84, 2]]) {
+    const g = grp(p, cx, cy, 0), main = paint(tone[i], { roughness: 0.55, clearcoat: 0.2 }), edge = paint(new THREE.Color(tone[i]).multiplyScalar(0.62).getHex(), { roughness: 0.5 }), W = 1.2, Hh = 0.8, D = 1.3;
+    box(g, W - 0.08, Hh - 0.08, D - 0.08, main, 0, Hh / 2, 0, 0.015);
+    for (let k = 0; k < 9; k++) for (const x of [-W / 2 + 0.03, W / 2 - 0.03]) box(g, 0.05, Hh - 0.14, 0.07, main, x, Hh / 2, -D / 2 + 0.14 + k * 0.128, 0.015);
+    for (let k = 0; k < 8; k++) box(g, 0.075, 0.05, D - 0.14, main, -W / 2 + 0.13 + k * 0.134, Hh - 0.035, 0, 0.012);
+    for (const x of [-W / 2 + 0.035, W / 2 - 0.035]) { for (const z of [-D / 2 + 0.035, D / 2 - 0.035]) box(g, 0.07, Hh, 0.07, edge, x, Hh / 2, z, 0.012); for (const y of [0.035, Hh - 0.035]) box(g, 0.07, 0.07, D, edge, x, y, 0, 0.012); }
+    for (const z of [-D / 2 + 0.035, D / 2 - 0.035]) for (const y of [0.035, Hh - 0.035]) box(g, W, 0.07, 0.07, edge, 0, y, z, 0.012);
+    for (const x of [-W / 2 + 0.05, W / 2 - 0.05]) for (const y of [0.05, Hh - 0.05]) for (const z of [-D / 2 + 0.05, D / 2 - 0.05]) { box(g, 0.11, 0.11, 0.11, metal(0x9aa3ad, { roughness: 0.45 }), x, y, z, 0.015); box(g, 0.05, 0.03, 0.012, matte(0x20262e), x, y, z + (z > 0 ? 0.052 : -0.052), 0.006); }
+    for (const x of [-0.27, 0.27]) box(g, 0.5, Hh - 0.16, 0.03, main, x, Hh / 2, D / 2 - 0.02, 0.008); line(g, [0, 0.08, D / 2], [0, Hh - 0.08, D / 2], matte(0x20262e), 0.01);
+    for (const x of [-0.4, -0.16, 0.16, 0.4]) { line(g, [x, 0.07, D / 2 + 0.025], [x, Hh - 0.07, D / 2 + 0.025], metal(0xc4ccd4), 0.016); line(g, [x, 0.3, D / 2 + 0.045], [x + (x < 0 ? 0.11 : -0.11), 0.3, D / 2 + 0.045], metal(0x6d757f), 0.016); for (const y of [0.11, Hh - 0.11]) box(g, 0.06, 0.035, 0.03, metal(0x6d757f), x, y, D / 2 + 0.015, 0.008); }
+  }
+  return { top: [0, 1.66, 0], mid: [0, 0.8, 0.65] };
+};
 
 export const SCENES = {
   'open': { bleed: true, elev: 0.26, turn: -0.08, px: 150, view: [15.6, 7.3], look: [-0.1, 2.4, 0], ground: 0.22, build: opener },
@@ -721,8 +782,8 @@ export const SCENES = {
   'door': one(doorShot, { elev: 0.18, turn: -0.26, view: [6, 5], look: [0.3, 1.55, 0], px: 180 }),
   'sled': one(sledShot, { elev: 0.24, turn: -0.14, view: [7.6, 3.8], look: [0.4, 0.7, 0], px: 180 }),
   'magnet': one(magnetShot, { elev: 0.24, turn: -0.1, view: [5, 3.4], look: [0, 0.7, 0], px: 200 }),
-  'rain': one(rainShot, { elev: 0.14, turn: -0.1, view: [6, 5], look: [0, 1.9, 0], px: 180 }),
-  'dam': one(damShot, { elev: 0.22, turn: -0.2, view: [7, 4.8], look: [0, 1.4, 0], px: 180 }),
+  'rain': one(rainShot, { elev: 0.14, turn: -0.1, view: [6, 6], look: [0, 2.1, 0], px: 180 }),
+  'dam': one(damShot, { elev: 0.24, turn: -0.2, view: [7, 4.8], look: [0, 1.4, 0], px: 180 }),
   'plumb': one(plumbShot, { elev: 0.14, turn: -0.22, view: [4.6, 4.6], look: [-0.2, 1.65, 0], px: 180 }),
   'slope': one(slopeShot, { elev: 0.18, turn: -0.1, view: [6, 4], look: [0, 1.0, 0], px: 190 }),
   'q-cart': one(qCart, { elev: 0.2, turn: 0, view: [4.6, 2.8], look: [0, 0.95, 0], px: 180 }),

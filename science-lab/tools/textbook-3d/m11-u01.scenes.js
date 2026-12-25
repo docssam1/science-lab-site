@@ -23,10 +23,10 @@ const roof = p => {
   N(30, i => { const x = -11.6 + i * 0.8; line(p, [x, 0.95, -3.95], [x, 1.85, -3.95], metal(0x6f857a), 0.035); ball(p, x, 1.87, -3.95, 0.055, 0.055, 0.055, metal(0x6f857a)); box(p, 0.16, 0.04, 0.16, metal(0x56685f), x, 1.0, -3.95, 0.008); });
   for (const [y, r] of [[1.82, 0.05], [1.45, 0.022], [1.18, 0.022]]) line(p, [-12, y, -3.95], [12, y, -3.95], metal(0x6f857a), r);
   N(11, i => { const x = -9.6 + i * 1.95, h = 0.9 + 1.7 * seed(i + 2), c = [0xd9cfbd, 0xc9a98f, 0xb4c2c9, 0xe2d7c2, 0xb9b0a2][i % 5], w = 1.45, zz = -9.2 - 0.8 * seed(i + 8); box(p, w, h + 1, 1.3, matte(c), x, h / 2 - 0.5, zz, 0.03); box(p, w + 0.14, 0.12, 1.44, matte(0x8f857a), x, h + 0.04, zz, 0.02); if (i % 3 === 0) { cyl(p, 0.25, 0.25, 0.4, matte(0x7f8f96), x - 0.3, h + 0.3, zz, 24); line(p, [x + 0.4, h, zz], [x + 0.4, h + 0.8, zz], metal(), 0.018); } else box(p, 0.55, 0.3, 0.5, matte(0xa79d8f), x + 0.2, h + 0.25, zz, 0.03); N(Math.floor(h / 0.5) + 1, k => N(3, m => { const wx = x - 0.45 + m * 0.45, wy = 0.3 + k * 0.5; if (wy > h - 0.25) return; box(p, 0.3, 0.32, 0.03, matte(0xf3eee2), wx, wy, zz + 0.66, 0.008); box(p, 0.24, 0.26, 0.03, matte(seed(i * 9 + k * 3 + m) > 0.8 ? 0xf4d98a : 0x6f8d9e), wx, wy, zz + 0.68, 0.006); box(p, 0.015, 0.26, 0.02, matte(0xf3eee2), wx, wy, zz + 0.7, 0.002); box(p, 0.34, 0.04, 0.09, matte(0x9b9184), wx, wy - 0.18, zz + 0.7, 0.006); })); });
-  N(16, i => ball(p, -13 + i * 1.75, 0.2 + 0.9 * seed(i + 3), -14.5, 2.1, 2.3 + 1.2 * seed(i), 1, matte(i % 2 ? 0x7fa675 : 0x94b785)));
-  N(90, i => ball(p, -12 + 24 * seed(i + 11), 0.5 + 2.6 * seed(i + 41), -13.5, 0.34, 0.3, 0.3, matte([0x6d9663, 0x87ad74, 0xa1c08b][i % 3])));
+  N(16, i => ball(p, -13 + i * 1.75, -1.0 + 0.5 * seed(i + 3), -14.5, 2.1, 1.5 + 0.7 * seed(i), 1, matte(i % 2 ? 0x7fa675 : 0x94b785)));
+  N(90, i => ball(p, -12 + 24 * seed(i + 11), -0.2 + 0.9 * seed(i + 41), -13.5, 0.34, 0.3, 0.3, matte([0x6d9663, 0x87ad74, 0xa1c08b][i % 3])));
   N(16, i => tree(p, -10 + i * 1.33 + 0.4 * seed(i), -0.6, -6.6 - 1.2 * seed(i + 5), 0.72 + 0.34 * seed(i + 2), i % 2));
-  for (const [x, y, s] of [[-3.1, 6.0, 1.3], [1.9, 6.5, 1.0], [4.4, 5.4, 0.8]]) W.cloud(p, x, y, -11, s, 1, 0xffffff);
+  for (const [x, y, s] of [[-3.0, 3.7, 1.25], [1.3, 3.95, 0.9], [4.0, 3.2, 0.8]]) W.cloud(p, x, y, -11, s, 1, 0xffffff);
   box(p, 14, 0.3, 0.55, matte(0x8d6a48), 0, 0.13, -3.45, 0.03); grass(p, [-6.9, 6.9, -3.68, -3.22], { n: 1500, h: () => 0.28, size: 0.2 }); N(34, i => { const x = -6.6 + i * 0.4; ball(p, x, 0.48 + 0.05 * seed(i), -3.45 + 0.1 * (seed(i + 5) - 0.5), 0.045, 0.045, 0.045, paint([0xe8b33a, 0xd9602f, 0xf2eee0, 0xc8476a][i % 4])); });
   const bed = (x, z, w, kind) => {
     const g = grp(p, x, 0, z), wd = matte(0xa8723f), wl = matte(0xc08c52);
@@ -189,8 +189,8 @@ const eggs = p => {
   for (const [x, c, fizz] of [[-1.6, 0xe6cf7a, true], [1.6, 0xcfe8f5, false]]) {
     const g = grp(p, x, 0, 0), r = 0.95, h = 2.2;
     cyl(g, r - 0.06, r - 0.06, 1.55, glass(c, fizz ? 0.3 : 0.14), 0, 0.82, 0, 56).userData.noShadow = true;
-    const e = P.lathe(g, [[0, -0.6], [0.2, -0.57], [0.36, -0.46], [0.45, -0.27], [0.47, -0.05], [0.43, 0.2], [0.33, 0.42], [0.18, 0.56], [0, 0.6]], matte(0xc98f5a, { roughness: 0.55 }), 0, 0.57, 0.1); e.rotation.z = H - 0.12;
-    N(110, i => { const u = seed(i) * PI * 1.9 - PI * 0.95, yy = seed(i + 4) * 0.9 - 0.45, rr = 0.47 * Math.sqrt(1 - (yy / 0.62) ** 2) + 0.004; ball(g, yy, 0.57 + 0.12 * yy + rr * sin(u) * 0.9, 0.1 + rr * cos(u), 0.009, 0.009, 0.006, matte(0x8f5f37)); });
+    const e = P.lathe(g, [[0, -0.62], [0.2, -0.59], [0.35, -0.49], [0.45, -0.32], [0.48, -0.12], [0.45, 0.1], [0.37, 0.33], [0.26, 0.52], [0.13, 0.65], [0, 0.69]], matte(0xf0d3ae, { roughness: 0.5 }), 0, 0.57, 0.1); e.rotation.z = H - 0.12;
+    N(110, i => { const u = seed(i) * PI * 1.9 - PI * 0.95, yy = seed(i + 4) * 0.9 - 0.45, rr = 0.47 * Math.sqrt(1 - (yy / 0.62) ** 2) + 0.004; ball(g, yy, 0.57 + 0.12 * yy + rr * sin(u) * 0.9, 0.1 + rr * cos(u), 0.009, 0.009, 0.006, matte(0xb98a5e)); });
     if (fizz) N(70, i => { const u = seed(i + 20) * PI * 1.8 - PI * 0.9, yy = seed(i + 30) * 0.95 - 0.47, rr = 0.47 * Math.sqrt(1 - (yy / 0.64) ** 2) + 0.02; ball(g, yy, 0.57 + 0.12 * yy + rr * sin(u), 0.1 + rr * cos(u), 0.024 + 0.02 * seed(i), 0.024 + 0.02 * seed(i), 0.024, glass(0xffffff, 0.75, { roughness: 0.02 })); });
     if (fizz) N(14, i => ball(g, (seed(i) - 0.5) * 1.1, 1.0 + 0.55 * seed(i + 6), (seed(i + 2) - 0.5) * 0.8, 0.025, 0.025, 0.025, glass(0xffffff, 0.8)));
     P.lathe(g, [[0, 0.02], [r - 0.12, 0.02], [r - 0.03, 0.05], [r, 0.14], [r, h - 0.08], [r + 0.015, h - 0.02], [r + 0.07, h + 0.02], [r + 0.05, h + 0.06], [r - 0.01, h + 0.04]], glass(0xbfdfee, 0.16, { side: THREE.DoubleSide })).userData.noShadow = true;
@@ -207,7 +207,7 @@ const straws = p => {
 };
 
 export const SCENES = {
-  'open': { bleed: true, elev: 0.3, turn: -0.08, px: 170, view: [9.4, 8.6], look: [0, 2.15, 0], ground: 0.2, build: roof },
+  'open': { bleed: true, elev: 0.22, turn: -0.08, px: 210, view: [9.4, 8.6], look: [0, 2.15, 0], ground: 0.2, build: roof },
   'ice-two': one(iceTwo, { elev: 0.24, turn: 0, view: [7.6, 4.4], look: [0, 0.9, 0] }),
   'sugar': one(sugar, { elev: 0.2, turn: 0, view: [8.8, 6.6], look: [0, 1.7, 0] }),
   'sprouts': one(sprouts, { elev: 0.62, turn: 0, view: [11.4, 5.4], look: [0.4, 0.5, 0], px: 170 }),

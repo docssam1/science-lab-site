@@ -30,10 +30,10 @@ const t1Pots = () => {
   return svg(300, 162, a.g + [['a', '(가)', '화단 흙', '물 200 mL'], ['b', '(나)', '모래', '물 100 mL']].map(([k, n, s, w]) => { const x = (a.at(k)[0] + a.at(k + 'water')[0]) / 2; return T(x, 14, n, { size: 13 }) + T(x, 140, s) + T(x, 156, w); }).join(''));
 };
 const dFan = () => {
-  const a = fit('fan', 4, 22, 292, 100), p = a.at('a'), q = a.at('b'), f = a.at('fan');
-  return svg(300, 140, a.g + T(p[0], 16, '(가)', { size: 13 }) + T(q[0], 16, '(나)', { size: 13 }) + T(f[0] + 4, 134, '선풍기') + T(q[0], 134, '젖은 손수건'));
+  const a = fit('fan', 4, 20, 292, 74), p = a.at('a'), q = a.at('b'), f = a.at('fan');
+  return svg(300, 112, a.g + T(p[0], 16, '(가)', { size: 13 }) + T(q[0], 16, '(나)', { size: 13 }) + T(f[0] + 4, 108, '선풍기') + T(q[0], 108, '젖은 손수건'));
 };
-const dSugarGraph = () => svg(300, 196, bars({ w: 300, h: 196, ym: 100, ys: 20, yname: '모두 녹는 데 걸린 시간(초)', xname: '물의 온도(℃)', bottom: 40 }, [['20', 80], ['40', 50], ['60', 30]], '초'));
+const dSugarGraph = () => svg(300, 152, bars({ w: 300, h: 152, ym: 100, ys: 20, yname: '모두 녹는 데 걸린 시간(초)', xname: '물의 온도(℃)', bottom: 40 }, [['20', 80], ['40', 50], ['60', 30]], '초'));
 const qCool = () => {
   const f = frame({ w: 300, h: 210, ym: 80, ys: 20, yname: '물의 온도(℃)', xname: '시간(분)', bottom: 40 }), X = m => f.x0 + 12 + m * 7;
   const line = (v, dash, color) => `<path d="M${v.map((t, i) => `${X(i * 10)} ${r1(f.Y(t))}`).join('L')}" fill="none" stroke="${color}" stroke-width="2.2" ${dash ? `stroke-dasharray="${dash}"` : ''}/>` + v.map((t, i) => `<circle cx="${X(i * 10)}" cy="${r1(f.Y(t))}" r="3" fill="${color}"/>`).join('');
@@ -59,9 +59,19 @@ const qMix = () => {
 const qScope = () => { const a = fit('scope', 40, 4, 140, 150); return svg(220, 158, a.g); };
 const qCar = () => svg(300, 200, bars({ w: 300, h: 200, ym: 120, ys: 20, yname: '이산화 탄소의 양(승용차를 100으로 할 때)', bottom: 40 }, [['승용차', 100, '#8a847a'], ['버스', 35], ['지하철', 20], ['자전거', 0]]));
 const steamChick = () => {
-  const a = fit('chickens', 70, 4, 340, 100), w = a.at('white'), b = a.at('brown');
-  return svg(480, 126, a.g + T(w[0], 120, '흰쌀 모이') + T(b[0], 120, '현미 모이'));
+  const a = fit('chickens', 30, 0, 420, 112), w = a.at('white'), b = a.at('brown');
+  let g = a.g + T(w[0], 126, '흰쌀 모이 무리') + T(b[0], 126, '현미 모이 무리');
+  const cols = [8, 118, 244, 360, 472], rows = [['닭 무리', '다르게 한 것', '같게 한 것', '나타난 결과'], ['첫째 무리', '흰쌀 모이', '기르는 곳, 돌보기', '병의 증상이 나타남'], ['둘째 무리', '현미 모이', '기르는 곳, 돌보기', '증상이 거의 없음']];
+  g += `<rect x="8" y="138" width="464" height="24" fill="#e3eee6"/>` + rows.map((r, i) => `<path d="M8 ${138 + i * 24}H472" stroke="${C.line}" stroke-width="1"/>` + r.map((t, k) => txt((cols[k] + cols[k + 1]) / 2, 154 + i * 24, t, { size: 11.5, w: i && k ? 600 : 800 })).join('')).join('')
+    + `<path d="M8 210H472M8 138V210M118 138V210M244 138V210M360 138V210M472 138V210" stroke="${C.line}" stroke-width="1" fill="none"/>`;
+  const steps = [['1890년대', '에이크만', '닭의 모이 비교'], ['1901년', '흐레인스', '모자라서 병'], ['1912년', '풍크 · 홉킨스', '비타민 연구'], ['1926년', '쌀겨에서', '결정을 얻음'], ['1929년', '노벨상', '생리·의학']];
+  g += txt(8, 232, '연구가 이어진 차례', { anchor: 'start', size: 12, w: 800, fill: '#1f7a52' }) + `<path d="M48 250H432" stroke="#1f7a52" stroke-width="2"/>`
+    + steps.map(([y, n, m], i) => { const x = 48 + i * 96; return `<circle cx="${x}" cy="250" r="5" fill="#1f7a52" stroke="#fff" stroke-width="1.5"/>` + txt(x, 270, y, { size: 12, w: 800 }) + txt(x, 286, n, { size: 11.5 }) + txt(x, 302, m, { size: 11.5, fill: C.soft }); }).join('');
+  return svg(480, 310, g);
 };
+const qSeed = () => svg(300, 196, bars({ w: 300, h: 196, ym: 20, ys: 5, yname: '싹튼 씨앗 수(개, 20개 중)', xname: '온도(℃)', bottom: 40 }, [['10', 3], ['20', 15], ['30', 18], ['40', 2]]));
+const qPower = () => svg(300, 230, bars({ w: 300, h: 230, ym: 5000, ys: 1000, left: 44, yname: '한 달에 쓴 전기의 양(kWh)', bottom: 40 }, [['1월', 4500, '#8a9a90'], ['2월', 4200, '#8a9a90'], ['3월', 3600], ['4월', 3300]]));
+const qPower2 = () => svg(300, 230, bars({ w: 300, h: 230, ym: 6000, ys: 1000, left: 44, yname: '한 달에 쓴 전기의 양(kWh)', bottom: 40 }, [['1월', 5200, '#8a9a90'], ['2월', 4800, '#8a9a90'], ['3월', 3900], ['4월', 3500]]));
 const eSteps = () => {
   const card = (y, mark, lines) => `<rect x="4" y="${y}" width="292" height="44" rx="8" fill="${C.tint}" stroke="${C.line}" stroke-width="1.2"/>`
     + txt(14, y + 27, mark, { anchor: 'start', size: 13, w: 800, fill: '#1f7a52' }) + lines.map((s, i) => txt(48, y + 19 + i * 17, s, { anchor: 'start', size: 12 })).join('');
@@ -83,4 +93,4 @@ const x1Straw = () => {
   return svg(300, 148, a.g + l.map((p, i) => T(p[0] - 4, p[1] + 4, rows[i][0], { anchor: 'end' })).join('') + rows.map(([n, s], i) => txt(60, 104 + i * 18, n + ' ' + s, { anchor: 'start', size: 12 })).join(''));
 };
 
-export const FIGQ = { i1Wrap, i1Graph, t1Ramp, t1Pots, dFan, dSugarGraph, qCool, i2Waste, i2Graph, t3Farm, qMix, qScope, qCar, steamChick, eSteps, eEgg, eBean, x1Straw };
+export const FIGQ = { i1Wrap, i1Graph, t1Ramp, t1Pots, dFan, dSugarGraph, qCool, i2Waste, i2Graph, t3Farm, qMix, qScope, qCar, steamChick, qSeed, qPower, qPower2, eSteps, eEgg, eBean, x1Straw };

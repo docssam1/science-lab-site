@@ -42,13 +42,13 @@ const l1Solve = () => {
 };
 const l2History = () => {
   const items = [['press', '인쇄술'], ['loco', '증기 기관차'], ['scope', '현미경'], ['medicine', '항생제와 백신']];
-  return svg(480, 132, items.map(([n, label], i) => fit(n, 4 + i * 120, 2, 112, 108).g + T(60 + i * 120, 126, label)).join(''));
+  return svg(480, 158, items.map(([n, label], i) => fit(n, 2 + i * 119, 2, 118, 134).g + T(61 + i * 119, 153, label)).join(''));
 };
 const l2Tech = () => {
-  const a = fit('self-car', 2, 22, 172, 84), b = fit('robot', 184, 8, 118, 100), c = fit('farm', 310, 12, 168, 96), l = a.at('lidar'), s = c.at('sensor');
-  return svg(480, 130, a.g + b.g + c.g + lead(l[0] + 30, 14, l[0] + 4, l[1] + 2) + T(l[0] + 34, 16, '감지기', { anchor: 'start' })
-    + lead(s[0] + 4, 14, s[0], s[1] - 2) + T(s[0] + 4, 11, '감지기')
-    + T(88, 124, '자율 주행 자동차') + T(243, 124, '배달 로봇') + T(394, 124, '사물 인터넷 농장'));
+  const a = fit('self-car', 2, 34, 190, 90), b = fit('robot', 188, 18, 114, 110), c = fit('farm', 300, 22, 180, 108), l = a.at('lidar'), s = c.at('sensor');
+  return svg(480, 148, a.g + b.g + c.g + lead(l[0] + 30, 18, l[0] + 4, l[1] + 2) + T(l[0] + 34, 20, '감지기', { anchor: 'start' })
+    + lead(s[0] + 4, 18, s[0], s[1] - 2) + T(s[0] + 4, 14, '감지기')
+    + T(96, 143, '자율 주행 자동차') + T(245, 143, '배달 로봇') + T(392, 143, '사물 인터넷 농장'));
 };
 const l2Three = () => {
   const O = (x, y, c) => `<circle cx="${x}" cy="${y}" r="62" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="1.6"/>`;
@@ -60,8 +60,8 @@ const l2Three = () => {
     + lead(358, 172, 314, 154) + txt(364, 178, '모두의 건강과 안전', { size: 11.5, anchor: 'start' }));
 };
 const l2Energy = () => {
-  const a = fit('energy', 90, 0, 260, 148), w = a.at('wind'), s = a.at('sun');
-  return svg(480, 154, a.g + lead(92, 40, w[0] - 6, w[1] + 4) + T(88, 42, '풍력 발전기', { anchor: 'end' }) + lead(376, 118, s[0] + 26, s[1] - 2) + T(380, 120, '태양 전지판', { anchor: 'start' }));
+  const a = fit('energy', 62, 0, 356, 198), w = a.at('wind'), s = a.at('sun');
+  return svg(480, 202, a.g + lead(70, 34, w[0] - 6, w[1] + 4) + T(68, 30, '풍력 발전기', { anchor: 'end' }) + lead(410, 170, s[0] + 30, s[1] + 4) + T(414, 174, '태양 전지판', { anchor: 'start' }));
 };
 const map = ({ blank, answer } = {}) => {
   const slot = (x, y, w, mark, word) => `<rect x="${x}" y="${y}" width="${w}" height="26" rx="6" fill="#fff8e6" stroke="#b98b2e" stroke-width="1.3"/>`
@@ -72,7 +72,7 @@ const map = ({ blank, answer } = {}) => {
     + box(271, 30, 90, 30, ['설계와 수행']) + to(362, 45, 372, 45) + box(374, 30, 102, 30, ['해석과 결론']);
   g += `<path d="M316 61V74" stroke="${C.soft}" stroke-width="1.1"/>` + slot(186, 76, 72, '㉡', '조작') + txt(262, 93, '변인만 바꾸고,', { size: 11.5, anchor: 'start' }) + txt(352, 93, '통제 변인은 같게', { size: 11.5, anchor: 'start' });
   g += to(87, 137, 97, 128) + box(99, 112, 96, 30, ['과학의 발전']) + to(196, 127, 208, 127) + box(210, 112, 118, 30, ['문명의 변화']) + to(329, 127, 341, 127) + box(343, 112, 133, 30, ['첨단 과학기술']);
-  g += to(87, 153, 97, 164) + slot(99, 154, 96, '㉢', '지속가능') + txt(200, 171, '발전', { size: 12, w: 800, anchor: 'start' }) + to(232, 167, 246, 167)
+  g += to(87, 153, 97, 164) + (blank ? slot(99, 154, 96, '㉢', '지속가능') + txt(200, 171, '발전', { size: 12, w: 800, anchor: 'start' }) : slot(99, 154, 130, '', '지속가능발전')) + to(232, 167, 246, 167)
     + box(248, 152, 104, 30, ['개인의 실천']) + box(360, 152, 116, 30, ['사회의 제도']);
   return svg(480, 186, g);
 };

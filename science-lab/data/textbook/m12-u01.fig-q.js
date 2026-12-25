@@ -107,9 +107,10 @@ const t4Bag = () => {
 // ── 01 힘의 표현과 평형
 const n1Scenes = () => {
   let o = '';
-  [['q-clay', '(가)', 0, 0], ['foot-ball', '(나)', 150, 0], ['q-racket', '(다)', 0, 100], ['q-cart1', '(라)', 150, 100]].forEach(([n, k, x, y]) => {
+  [['q-clay', '(가)', 0, 0], ['magnet', '(나)', 150, 0], ['q-racket', '(다)', 0, 100], ['q-cart1', '(라)', 150, 100]].forEach(([n, k, x, y]) => {
     o += rect(x + 2, y + 2, 146, 96, 'none', `rx="6" stroke="${C.line}"`) + img(n, x + 14, y + 6, 130, 88).g + LS(x + 7, y + 17, k);
   });
+  o += motion(266, 25, 236, 25);
   return svg(300, 200, o);
 };
 const n1Grid = () => {
@@ -153,11 +154,11 @@ const n1Three = () => {
     + force(l[0], l[1] - 15, -7 * k, 0) + LE(l[0] - 7 * k - 4, l[1] - 11, 'B 7 N') + force(l[0], l[1] + 13, -4 * k, 0, { c: C.green }) + LE(l[0] - 4 * k - 4, l[1] + 17, 'C 4 N'));
 };
 const d1Cart = () => {
-  const p = img('q-cart4', 0, 34, 300, 96), a = p.at('l1'), b = p.at('r1'), k = 1.2;
+  const p = img('q-cart4', 0, 40, 300, 96), a = p.at('l1'), b = p.at('r1'), k = 1.2;
   let o = p.g; const y1 = 14, y2 = 33, xl = 74, xr = 226;
   o += force(xl, y1, 40 * k, 0) + LE(xl - 6, y1 + 4, '40 N') + force(xl, y2, 55 * k, 0) + LE(xl - 6, y2 + 4, '55 N');
   o += force(xr, y1, -58, 0, { dash: true }) + LS(xr + 6, y1 + 4, '(가)') + force(xr, y2, -30 * k, 0) + LS(xr + 6, y2 + 4, '30 N');
-  return svg(300, 130, o);
+  return svg(300, 142, o);
 };
 const d1Vectors = () => {
   const s = 18, x0 = 6, y0 = 8; let o = grid(x0, y0, 16, 10, s);
@@ -175,7 +176,7 @@ const d1Pulley = () => {
   o += path([[174, 93], [246, 93]], { w: 1.4 });
   o += `<path d="M246 93C262 93 265 84 265 76V142" fill="none" stroke="${C.ink}" stroke-width="1.4"/>` + dot(126, 63, 3) + dot(174, 93, 3);
   const w = x => rect(x - 13, 142, 26, 26, '#caa14a', `rx="3" stroke="${C.ink}" stroke-width="1.2"`) + L(x, 176, '3 N');
-  return svg(300, 180, o + w(35) + w(265));
+  return svg(300, 194, `<g transform="translate(0 7)">${o + w(35) + w(265)}</g>`);
 };
 const d1Graph = () => {
   const g = graph({ w: 300, h: 210, xm: 6, ym: 500, xs: 1, ys: 50, yl: 100, xname: '시간(초)', yname: '힘의 크기(N)', b: 34, t: 28 });
@@ -273,7 +274,7 @@ const pullStill = (dir, label) => {
   return p.g + force(a[0], a[1], dir * len, 0) + L(a[0] + dir * 34, a[1] - 9, label) + (dir > 0 ? LE(70, 34, '정지') : LS(236, 34, '정지'));
 };
 const n3Still = () => svg(300, 100, pullStill(1, '6 N'));
-const n3Slope = () => { const p = img('incline', 30, 4, 240, 152); return svg(300, 160, p.g + L(236, 40, '정지해 있다')); };
+const n3Slope = () => { const p = img('incline', 30, 4, 240, 152); return svg(300, 160, p.g + L(236, 40, '정지해 있다', { size: 13 })); };
 const n3Blocks = () => {
   let o = '';
   [['drag-q-flat', '(가)', 0, 4], ['drag-q-stand', '(나)', 150, 4], ['drag-q-two', '(다)', 66, 66]].forEach(([n, k, x, y]) => {
@@ -413,7 +414,7 @@ const stepBar = () => {
 };
 const steamMark = () => {
   let o = rect(0, 0, 480, 210, '#eaf5fb') + `<path d="M24 14H456L436 196H62Z" fill="#2b3a52"/>` + `<path d="M36 112H445L436 196H62Z" fill="#a8362c"/>`;
-  o += `<g stroke="#fff" stroke-width="4" fill="none"><circle cx="170" cy="112" r="34"/><path d="M118 112H222"/><path d="M300 62V148"/><path d="M300 68H340M300 100H340M300 132H340"/></g>`;
+  o += `<g stroke="#fff" stroke-width="4" fill="none"><circle cx="170" cy="100" r="34"/><path d="M118 100H222"/><path d="M300 62V148"/><path d="M300 68H340M300 100H340M300 132H340"/></g>`;
   o += [['F', 68], ['S', 100], ['W', 132]].map(([t, y]) => L(352, y + 6, t, { size: 18, w: 800, fill: '#fff' })).join('');
   o += L(372, 74, '민물', { size: 13, fill: '#fff', anchor: 'start' }) + L(372, 106, '여름 바다', { size: 13, fill: '#fff', anchor: 'start' }) + L(372, 138, '겨울 바다', { size: 13, fill: '#fff', anchor: 'start' });
   o += `<path d="M0 172q20-7 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V210H0Z" fill="#7fbfe0" opacity=".82"/>`;
@@ -422,6 +423,28 @@ const steamMark = () => {
 };
 
 // ── 평가·도전
+const n1Kick = () => svg(300, 130, img('foot-ball', 40, 2, 220, 126).g);
+const n2Apple = () => svg(300, 150, img('apple', 40, 2, 220, 146).g);
+const n2Pull = () => svg(300, 80, img('hs-pull', 30, 4, 240, 72).g);
+const exThrow = () => svg(300, 150, img('throw', 30, 2, 240, 146).g);
+const n3Float = () => svg(300, 120, img('float-tube', 30, 2, 240, 116).g);
+const n1Hang = () => svg(300, 140, img('hang-ball', 60, 2, 180, 136).g);
+const boxPull = (left, right) => {
+  const p = img('q-crate', 70, 4, 160, 82), a = p.at('right'), l = p.at('left'), k = 4.5;
+  return svg(300, 90, p.g + force(a[0], a[1], right * k, 0) + LS(a[0] + 6, a[1] - 9, right + ' N') + force(l[0], l[1], -left * k, 0) + LE(l[0] - 6, l[1] - 9, left + ' N'));
+};
+const n1Box = () => boxPull(8, 14);
+const n2Throw = () => {
+  let o = line(10, 134, 290, 134, { w: 1.4 }) + `<path d="M36 126Q150 -54 264 126" stroke="${C.ink}" stroke-width="1" fill="none" stroke-dasharray="4 4"/>`;
+  o += ball(79, 69, 9) + ball(150, 36, 9) + ball(221, 69, 9) + L(62, 62, 'A', { size: 14 }) + L(150, 19, 'B', { size: 14 }) + L(238, 62, 'C', { size: 14 });
+  return svg(300, 140, o);
+};
+const exBox = () => boxPull(13, 5);
+const exBuoy = () => {
+  const a = img('buoy-out', 70, 2, 60, 140), b = img('buoy-full', 170, 2, 60, 140), fa = a.at('face'), fb = b.at('face');
+  return svg(300, 160, a.g + b.g + plate(fa[0], fa[1], '7.2 N', 36) + plate(fb[0], fb[1], '5.4 N', 36) + L(100, 156, '공기 중') + L(200, 156, '물속'));
+};
+const exTug = () => svg(300, 66, img('q-tug', 0, 4, 300, 58).g);
 const exArrows = () => {
   const s = 20; let o = grid(0, 4, 15, 7, s);
   const A = (i, j, dx, dy, t, tx, ty) => force(i * s, 4 + j * s, dx * s, dy * s) + L(tx * s, 4 + ty * s, t, { size: 12.5 });
@@ -434,8 +457,8 @@ const exRing = () => {
   return svg(300, 90, p.g + plate(a[0], a[1] + 1, '6.5 N', 40) + plate(b[0], b[1] + 1, '?', 40) + L(150, 86, '고리는 정지해 있다', { size: 11.5 }));
 };
 const exBow = () => {
-  const p = img('bow', 46, 6, 190, 160), n = p.at('nock');
-  return svg(260, 170, p.g + motion(n[0] - 36, n[1] + 2, n[0] - 80, n[1] + 2) + L(n[0] - 58, n[1] - 8, '당긴 방향'));
+  const p = img('bow', 40, 4, 210, 184), n = p.at('nock');
+  return svg(260, 192, p.g + motion(n[0] - 36, n[1] + 2, n[0] - 80, n[1] + 2) + L(n[0] - 58, n[1] - 8, '당긴 방향'));
 };
 const exGraph = () => {
   const g = graph({ w: 260, h: 190, xm: 8, ym: 24, xs: 1, ys: 2, yl: 4, xl: 1, xname: '추의 무게(N)', yname: '용수철 전체 길이(cm)', b: 34, t: 26 });
@@ -481,6 +504,7 @@ const x4Balloon = () => {
 
 export const FIGQ = {
   i1Card, i2Spring, i3Water, i4Toys, t1Grid, t1Cart, t2Graph, t3Stone, t4Bag,
+  n1Kick, n2Apple, n3Float, n2Pull, exThrow, n1Hang, n1Box, n2Throw, exBox, exBuoy, exTug,
   n1Scenes, n1Grid, n1Cards, n1Push, n1Tug, n1Point, n1Three, d1Cart, d1Vectors, d1Pulley, d1Graph, d1Students, d1Ring,
   n2Globe, n2Scale, n2Spring, n2Graph, d2Pulls, d2Press, d2Graph, d2Moon, d2Kitchen,
   n3Slide, n3Still, n3Slope, n3Blocks, n3Depth, n3Three, n3Boat, d3Floors, d3Graph, d3Ice, d3Balls, d3Foil,
