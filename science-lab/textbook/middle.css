@@ -85,3 +85,6 @@
 .md-tcheck th:nth-child(2) { width: 19mm; } .md-tcheck th:nth-child(3) { width: 14mm; }
 /* 표의 짧은 낱말이 한 글자씩 접히지 않게(「정/지」 ✕) */
 .tb-table td, .tb-table th { overflow-wrap: break-word; }
+
+/* 교사용: 괄호 안 답이 길면 다음 줄로 넘긴다(잘리지 않게) */
+.is-middle.is-teacher .tb-paren { white-space: normal; }

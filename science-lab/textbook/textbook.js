@@ -329,7 +329,7 @@ async function main() {
   await Promise.all([...document.fonts].map(f => f.load().catch(() => {}))); // 높이를 재기 전에 글꼴을 모두 불러온다
   const middle = book.stage === 'middle' ? await import(`./middle.js?v=${V}`) : null;
   if (middle) {
-    BOGI = 'ㄱㄴㄷㄹㅁ'; document.body.classList.add('is-middle');
+    BOGI = 'ㄱㄴㄷㄹㅁ'; document.body.classList.add('is-middle'); if (teacher) document.body.classList.add('is-teacher');
     await document.fonts.ready;
     middle.use({ book, mode, teacher, esc, pad, fmt, fig, figure, tableHtml, block, page, pages, mark, at, ends, fillPageNumbers, lines, checkItem, answerText, pathHtml, conceptPage, railItem, $root, startLesson() { hNo = 0; quickNo = 0; }, want });
   }
