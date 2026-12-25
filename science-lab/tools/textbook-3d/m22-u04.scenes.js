@@ -186,7 +186,7 @@ function bulb(p, x, y, z, s = 1, on = true) {
   cyl(g, 0.135, 0.12, 0.16, paint(0xe9e7e0), 0, -0.08, 0, 32); cyl(g, 0.11, 0.11, 0.2, metal(0xc8ced6, { roughness: 0.3 }), 0, -0.25, 0, 32); for (let i = 0; i < 5; i++) torus(g, 0.112, 0.012, metal(0xa7aeb7), 0, -0.17 - i * 0.04, 0).rotation.x = H;
   return g;
 }
-const halo = (p, x, y, z, r, a = 0.8) => { const m = art(p, canvas(512, 512, g => { const v = g.createRadialGradient(256, 256, 0, 256, 256, 256); v.addColorStop(0, `rgba(255,236,160,${a})`); v.addColorStop(0.25, `rgba(255,220,110,${a * 0.45})`); v.addColorStop(1, 'rgba(255,210,90,0)'); g.fillStyle = v; g.fillRect(0, 0, 512, 512); }), 2 * r, 2 * r, x, y, z); return m; };
+const halo = (p, x, y, z, r, a = 0.8) => { if (U.isHi(p)) a *= 0.34; const m = art(p, canvas(512, 512, g => { const v = g.createRadialGradient(256, 256, 0, 256, 256, 256); v.addColorStop(0, `rgba(255,236,160,${a})`); v.addColorStop(0.25, `rgba(255,220,110,${a * 0.45})`); v.addColorStop(1, 'rgba(255,210,90,0)'); g.fillStyle = v; g.fillRect(0, 0, 512, 512); }), 2 * r, 2 * r, x, y, z); return m; };
 function sensorBox(p, x, y, z) {
   const g = grp(p, x, y, z), wh = paint(0xeeece4, { roughness: 0.45 }), D = matte(0x2b3138);
   box(g, 0.34, 0.5, 0.5, wh, 0.05, 0, 0, 0.08); box(g, 0.06, 0.36, 0.36, paint(0x2f6b4a), 0.24, 0, 0, 0.03);
@@ -204,10 +204,9 @@ function ruler(p, x0, x1, y, z, ticks) {
 const lightScene = close => p => {
   const desk = matte(0x3b2c22, { roughness: 0.55 }), D = metal(0x555d68, { roughness: 0.4 });
   const L = close ? 1.1 : 1.0;
-  art(p, canvas(1400, 1000, (g, W, Hh) => { const v = g.createRadialGradient(W * 0.22, Hh * 0.38, 0, W * 0.22, Hh * 0.38, W * 0.85); v.addColorStop(0, '#4a4f66'); v.addColorStop(0.5, '#272c42'); v.addColorStop(1, '#161a2b'); g.fillStyle = v; g.fillRect(0, 0, W, Hh); }), 16, 11, 0, 2.2, -3.2);
+  art(p, canvas(1400, 1000, (g, W, Hh) => { const v = g.createRadialGradient(W * 0.22, Hh * 0.38, 0, W * 0.22, Hh * 0.38, W * 0.85); v.addColorStop(0, '#4a4f66'); v.addColorStop(0.5, '#272c42'); v.addColorStop(1, '#161a2b'); g.fillStyle = v; g.fillRect(0, 0, W, Hh); g.globalCompositeOperation = 'lighter'; const e = g.createRadialGradient(503, 618, 0, 503, 618, 200); e.addColorStop(0, 'rgb(140,112,58)'); e.addColorStop(0.3, 'rgb(76,60,32)'); e.addColorStop(0.65, 'rgb(24,19,10)'); e.addColorStop(1, 'rgb(0,0,0)'); g.fillStyle = e; g.fillRect(303, 418, 400, 400); }), 16, 11, 0, 2.2, -3.2);
   box(p, 12, 0.3, 3.6, desk, 0, -0.15, 0.1, 0.05);
   const bx = -2.25, by = 1.45; cyl(p, 0.5, 0.56, 0.14, D, bx, 0.07, 0, 48); cyl(p, 0.05, 0.05, by - 0.45, D, bx, (by - 0.45) / 2 + 0.1, 0); cyl(p, 0.17, 0.15, 0.3, matte(0x22262d), bx, by - 0.36, 0, 32); bulb(p, bx, by, 0, 1.0);
-  halo(p, bx, by + 0.3, -0.35, 1.75);
   const l = new THREE.PointLight(0xffe2a8, 9, 6, 1.6); l.position.set(bx, by + 0.3, 0.6); p.add(l);
   ruler(p, bx, bx + 4.0, 0.035, 0.75, 100);
   const sx = bx + 2.4; cyl(p, 0.3, 0.34, 0.1, D, sx, 0.05, 0, 40); cyl(p, 0.04, 0.04, by - 0.0, D, sx, (by) / 2 + 0.05, 0); sensorBox(p, sx, by + 0.3, 0);
@@ -229,9 +228,9 @@ export const SCENES = {
     art(p, F.canvas(), W, Hh, 0, 2.95, -13);
     M.ridge(p, -11, 1.45, 2.0, 0x3d5084, 0x2b3a68, 4); M.ridge(p, -9, 0.55, 1.5, 0x26365f, 0x18264a, 11); M.ridge(p, -7.4, -0.25, 1.15, 0x172646, 0x101c36, 19);
     // 골짜기 마을의 불빛
-    const lamps = [];
+    const lamps = [], soft = U.isHi(p) ? 0.2 : 1;
     for (let i = 0; i < 190; i++) { const c = i % 3, x = [-3.7, -2.5, -4.5][c] + (seed(i + 5) + seed(i + 25) - 1) * [1.35, 0.9, 0.7][c], y = [-0.38, -0.62, 0.02][c] + (seed(i + 45) - 0.5) * [0.34, 0.26, 0.12][c] - 0.02; lamps.push([x, y, seed(i + 65)]); }
-    art(p, canvas(1400, 640, (g, cw, ch) => { const to = (x, y) => [(x + 6.5) / 7 * cw, (1.2 - y) / 3.2 * ch]; const glowAt = (x, y, r, a) => { const [u, v] = to(x, y), e = g.createRadialGradient(u, v, 0, u, v, r); e.addColorStop(0, `rgba(255,186,96,${a})`); e.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = e; g.fillRect(u - r, v - r, 2 * r, 2 * r); }; glowAt(-3.5, -0.42, 260, 0.2); for (const [x, y, s] of lamps) { glowAt(x, y, 7 + 9 * s * s, 0.34); const [u, v] = to(x, y); g.fillStyle = s > 0.82 ? '#e4f1ff' : s > 0.4 ? '#ffd98e' : '#ffae60'; g.beginPath(); g.arc(u, v, 1.1 + 2.1 * s * s, 0, 7); g.fill(); } }), 7, 3.2, -3, -0.4, -6.9);
+    art(p, canvas(1400, 640, (g, cw, ch) => { const to = (x, y) => [(x + 6.5) / 7 * cw, (1.2 - y) / 3.2 * ch]; const glowAt = (x, y, r, a) => { const [u, v] = to(x, y), e = g.createRadialGradient(u, v, 0, u, v, r); e.addColorStop(0, `rgba(255,186,96,${a})`); e.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = e; g.fillRect(u - r, v - r, 2 * r, 2 * r); }; if (soft === 1) glowAt(-3.5, -0.42, 260, 0.2); for (const [x, y, s] of lamps) { glowAt(x, y, 7 + 9 * s * s, 0.34 * soft); const [u, v] = to(x, y); g.fillStyle = s > 0.82 ? '#e4f1ff' : s > 0.4 ? '#ffd98e' : '#ffae60'; g.beginPath(); g.arc(u, v, 1.9 + 2.4 * s * s, 0, 7); g.fill(); } }), 7, 3.2, -3, -0.4, -6.9);
     // 산꼭대기
     const top = (x, z) => -2.05 + 3.0 * exp(-(pow(abs(x - 1.15) / 3.3, 3.2) + pow(abs(z + 0.6) / 3.6, 2.6))) + 0.22 * fbm(x * 0.8 + 3, z * 0.8) + 0.08 * fbm(x * 2.4, z * 2.4);
     const PATH = [[-0.3, 6], [0.5, 4.2], [-0.2, 2.6], [0.9, 1.4], [1.45, 0.3]], pd = (x, z) => { let d = 9; for (let i = 0; i < 4; i++) { const [ax, az] = PATH[i], [bx, bz] = PATH[i + 1], vx = bx - ax, vz = bz - az, t = cl(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); d = min(d, hypot(x - ax - vx * t, z - az - vz * t)); } return d + 0.12 * fbm(x * 3, z * 3); };
@@ -239,7 +238,7 @@ export const SCENES = {
     const dx = 1.55, dz = -0.8, dy = top(dx, dz);
     cyl(p, 2.02, 2.3, 1.25, matte(0x8d8a82), dx, dy - 0.48, dz, 56); for (const q of [-0.16, -0.46]) torus(p, 2.06 - q * 0.16, 0.014, matte(0x6d6a64), dx, dy + q, dz).rotation.x = H; torus(p, 2.02, 0.04, matte(0xaaa69c), dx, dy + 0.14, dz).rotation.x = H;
     for (let i = 0; i < 60; i++) { const a = i / 60 * 2 * PI; boulder(p, dx + 2.2 * sin(a), top(dx + 2.2 * sin(a), dz + 2.2 * cos(a)), dz + 2.2 * cos(a), 0.12 + 0.07 * seed(i + 3), 0x6f7078); }
-    M.dome(p, dx, dy + 0.12, dz, { r: 1.72, face: -0.52 });
+    const obs = M.dome(p, dx, dy + 0.12, dz, { r: 1.72, face: -0.52 }); if (U.isHi(p)) obs.traverse(o => { if (o.material?.transparent || o.isSprite) o.visible = false; });
     const lamp = new THREE.PointLight(0xffc47a, 5, 5, 1.6); lamp.position.set(dx - 0.9, dy + 0.9, dz + 2.3); p.add(lamp);
     for (const [x, z, s, k] of [[-2.9, -2.6, 1.5, 1], [-1.95, -3.4, 1.7, 1], [-3.8, -1.2, 1.15, 1], [4.15, -1.9, 1.75, 1], [4.75, -0.2, 1.25, 1], [3.6, -3.4, 1.6, 0], [-1.0, -4.1, 1.2, 1], [-4.6, -2.6, 1.3, 1], [-4.2, 1.6, 1.5, 1], [4.4, 1.9, 1.35, 1], [5.2, 2.6, 1.6, 1], [-5.0, 2.8, 1.8, 1], [3.6, 3.6, 0.85, 1]]) tree(p, x, top(x, z) - 0.06, z, s, k);
     grass(p, [-6, 6, -3.4, 5.4], { n: 10000, h: top, size: 0.14, cols: [0x426c3c, 0x52804a, 0x365c33, 0x608a52], skip: (x, z) => pd(x, z) < 0.36 || hypot(x - dx, z - dz) < 2.2 });
@@ -271,7 +270,7 @@ export const SCENES = {
     bare(ball(p, x0, cy, 0, 0.13, 0.13, 0.13, M.flatMat(0xfff6c8))); torus(p, 0.075, 0.02, al, x0, cy - 0.12, 0).rotation.x = H; halo(p, x0, cy, 0.2, 0.55, 0.95);
     for (let d = 1; d <= 3; d++) {
       const x = x0 + d * U0, s = d * c, g = grp(p, x, cy, 0);
-      const q = canvas(600, 600, (g2, W) => { const n = d, m = W / n; g2.fillStyle = 'rgba(255,255,255,.94)'; g2.fillRect(0, 0, W, W); g2.fillStyle = ['', '#ffc92e', '#ffdd7c', '#ffeaac'][d]; g2.fillRect(0, 0, W, W); g2.strokeStyle = '#5d6b80'; g2.lineWidth = 16 / Math.sqrt(d); for (let i = 0; i <= n; i++) { g2.beginPath(); g2.moveTo(i * m, 0); g2.lineTo(i * m, W); g2.moveTo(0, i * m); g2.lineTo(W, i * m); g2.stroke(); } });
+      const q = canvas(600, 600, (g2, W) => { const n = d, m = W / n; g2.fillStyle = 'rgba(255,255,255,.94)'; g2.fillRect(0, 0, W, W); g2.fillStyle = (U.isHi(p) ? ['', '#e0bc12', '#e0d072', '#e0dba4'] : ['', '#ffc92e', '#ffdd7c', '#ffeaac'])[d]; g2.fillRect(0, 0, W, W); g2.strokeStyle = '#5d6b80'; g2.lineWidth = 16 / Math.sqrt(d); for (let i = 0; i <= n; i++) { g2.beginPath(); g2.moveTo(i * m, 0); g2.lineTo(i * m, W); g2.moveTo(0, i * m); g2.lineTo(W, i * m); g2.stroke(); } });
       const t = art(g, q, s, s, 0, 0, 0, { side: THREE.DoubleSide, opacity: 0.93 }); t.rotation.y = -H;
       for (const k of [-1, 1]) { box(g, 0.05, s + 0.1, 0.05, al, 0, 0, k * (s / 2 + 0.025), 0.012); box(g, 0.05, 0.05, s + 0.1, al, 0, k * (s / 2 + 0.025), 0, 0.012); }
       cyl(g, 0.04, 0.04, cy - s / 2 - 0.08, al, 0, -(s / 2 + (cy - s / 2) / 2), 0); box(p, 0.36, 0.1, 0.8, metal(0x555d68), x, 0.05, 0, 0.03);
@@ -287,7 +286,7 @@ export const SCENES = {
 
   // ── 별의 색
   'l1Stars': starRow(9.6, 2.6, ['blue', 'white', 'pale', 'yellow', 'orange', 'red'], 0.5),
-  'n1Stars': starRow(6.6, 3.0, ['yellow', 'blue', 'red', 'white'], 0.56),
+  'n1Stars': starRow(6.6, 3.85, ['yellow', 'blue', 'red', 'white'], 0.56),
   'starBlue': starOne('blue'),
   'starWhite': starOne('white'),
   'starPale': starOne('pale'),
