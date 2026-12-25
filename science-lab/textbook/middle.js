@@ -23,24 +23,34 @@ function measure(htmls) {
 const GAP = 7 * mm;
 function flowPages(kind, htmls, opt = {}) {
   if (!htmls.length) return;
-  const { H, hs } = measure(htmls);
-  const columns = [[]]; let used = 0;
+  const all = measure(opt.extra ? [...htmls, opt.extra] : htmls), { H } = all, hs = all.hs.slice(0, htmls.length), extraH = all.hs[htmls.length] || 0;
   const top = opt.top ? 12 * mm : 0; // 첫 쪽 머리 줄(평가 점수 칸 등)
   const room = c => H - (c < 2 ? top : 0);
-  htmls.forEach((h, i) => {
-    const need = hs[i] + (columns.at(-1).length ? GAP : 0);
-    if (columns.at(-1).length && used + need > room(columns.length - 1)) { columns.push([]); used = 0; }
-    columns.at(-1).push(i); used += hs[i] + (columns.at(-1).length > 1 ? GAP : 0);
-  });
-  // 마지막 쪽은 두 단의 높이가 비슷하게 다시 나눈다.
-  const c0 = columns.length - (columns.length % 2 || 2), tail = columns.slice(c0).flat(), sumOf = l => l.reduce((s, i) => s + hs[i] + GAP, 0);
-  let best = null;
-  for (let k = 1; k < tail.length; k++) { const a = sumOf(tail.slice(0, k)), b = sumOf(tail.slice(k)); if (Math.max(a, b) - GAP <= room(c0) && (!best || Math.max(a, b) < best.m)) best = { k, m: Math.max(a, b) }; }
-  if (best) columns.splice(c0, 2, tail.slice(0, best.k), tail.slice(best.k));
+  // 차례를 지키면서 쪽수는 가장 적게, 단마다 찬 정도는 고르게 나눈다(빈 자리는 문항 사이의 풀이 자리가 된다).
+  const split = (h, pages) => {
+    const K = pages * 2, n = h.length, best = Array.from({ length: K + 1 }, () => Array(n + 1).fill(null));
+    best[0][0] = { cost: 0 };
+    for (let k = 1; k <= K; k++) for (let j = 0; j <= n; j++) {
+      let sum = 0;
+      for (let i = j; i >= 0; i--) {
+        if (i < j) sum += h[i] + (j - i > 1 ? GAP : 0);
+        if (i < j - 1 && sum > room(k - 1)) break;
+        const prev = best[k - 1][i]; if (!prev || (i < j && sum > room(k - 1) && j - i > 1)) continue;
+        const free = Math.max(0, room(k - 1) - sum), cost = prev.cost + free * free;
+        if (!best[k][j] || cost < best[k][j].cost) best[k][j] = { cost, i };
+      }
+    }
+    if (!best[K][n]) return null;
+    const cols = []; for (let k = K, j = n; k > 0; k--) { const i = best[k][j].i; cols.unshift(Array.from({ length: j - i }, (_, x) => i + x)); j = i; }
+    return cols;
+  };
+  let pages = 1, columns = null;
+  while (!(columns = split(hs, pages))) pages++;
+  if (opt.extra) { const more = split([...hs, extraH], pages); if (more) { columns = more; htmls = [...htmls, opt.extra]; hs.push(extraH); } }
   for (let c = 0; c < columns.length; c += 2) {
     const col = j => {
       const list = columns[j] || [], sum = list.reduce((s, i) => s + hs[i], 0);
-      const gap = list.length > 1 ? Math.min((room(j) - sum) / (list.length - 1), opt.maxGap ? opt.maxGap * mm : 22 * mm) : 0;
+      const gap = list.length > 1 ? Math.min((room(j) - sum) / (list.length - 1), opt.maxGap ? opt.maxGap * mm : 26 * mm) : 0;
       return `<div class="md-col" style="gap:${Math.max(gap, 0).toFixed(1)}px">${list.map(i => htmls[i]).join('')}</div>`;
     };
     const last = !columns[c + 1];
@@ -48,6 +58,13 @@ function flowPages(kind, htmls, opt = {}) {
   }
   const rest = columns.map((l, j) => Math.round(100 * (l.reduce((s, i) => s + hs[i], 0) + (l.length - 1) * GAP) / room(j)));
   (window.__mdfill ??= []).push(`${kind}${opt.lesson ? opt.lesson.no : ''} ${rest.join('/')}`);
+}
+// 유형 점검표: 이 중단원의 문항을 유형별로 모아 어느 유형에서 틀렸는지 찾게 한다(색인 ix에서 저절로 만든다).
+function typeCheck(L) {
+  const pick = (list, id) => list.map((it, i) => it.ix?.[0] === id ? i + 1 : 0).filter(Boolean).join('  ');
+  const rows = T.book.topics.map(t => [t, pick(L.drill, t.id), pick(L.deep, t.id)]).filter(r => r[1] || r[2]);
+  return `<section class="md-tcheck"><h3>유형 점검</h3><p>틀린 문항의 번호에 ○표 한다. 두 개 넘게 표시한 유형은 개념과 유형 익히기를 다시 본다.</p>
+    <table class="tb-table"><thead><tr><th>유형</th><th>내신</th><th>실력</th></tr></thead><tbody>${rows.map(([t, a, b]) => `<tr><td>${T.esc(t.name)}</td><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></section>`;
 }
 const item = (it, n) => T.checkItem(it, n).replace('<div class="tb-qbody">', `<div class="tb-qbody">${ixTag(it)}`);
 // 서술형: 줄 + 채점 요소(교사용)
@@ -105,7 +122,7 @@ export function build() {
     T.mark(`${li + 1}.type`);
     for (let i = 0; i < L.types.length; i += 2) T.page('type', `<div class="md-types">${L.types.slice(i, i + 2).map((t, k) => typeCard(t, i + k + 1)).join('')}</div>`, { lesson: L, strip: false });
     T.mark(`${li + 1}.drill`); flowPages('drill', L.drill.map((it, i) => any(it, i + 1)), { lesson: L });
-    T.mark(`${li + 1}.deep`); flowPages('deep', L.deep.map((it, i) => any(it, i + 1)), { lesson: L });
+    T.mark(`${li + 1}.deep`); flowPages('deep', L.deep.map((it, i) => any(it, i + 1)), { lesson: L, extra: typeCheck(L) });
   });
   B.lessons.forEach((L, i) => { T.ends[`${i + 1}`] = (T.at[`${i + 2}`] || T.pages.length + 1) - 1; });
   // 고등으로 한 걸음(학교 시험 범위가 아닌 선택 쪽)
@@ -119,7 +136,7 @@ export function build() {
   T.mark('read');
   const R = B.steam, rq = (it, i) => (it.rubric ? essay : item)(it, i + 1).replace('<span class="tb-tag tb-tag-open">서술형</span>', it.open ? '<span class="tb-tag tb-tag-open">논술형</span>' : '');
   T.page('steam', `<div class="tb-concept-grid"><div class="tb-main"><div class="tb-steam-head"><small>${T.esc(R.kicker)}</small><h2>${T.fmt(R.title)}</h2></div>
-    <div class="tb-passage">${R.paras.map(t => `<p>${T.fmt(t)}</p>`).join('')}</div>${T.figure(R.fig, R.cap)}</div>
+    <div class="tb-passage">${R.paras.map(t => `<p>${T.fmt(t)}</p>`).join('')}</div>${T.figure(R.fig, R.cap, R.w)}</div>
     <aside class="tb-rail"><div class="tb-rail-sec"><h5>낱말 풀이</h5>${R.words.map(T.railItem).join('')}</div><div class="tb-rail-memo"><b>읽으면서 메모하기</b></div></aside></div>`, { strip: false });
   T.page('steam', `<div class="tb-essays">${R.items.map(rq).join('')}</div>`, { strip: false });
   T.ends.read = T.pages.length;

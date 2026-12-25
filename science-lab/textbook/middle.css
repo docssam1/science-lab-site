@@ -78,3 +78,8 @@
 .is-middle .tb-rail-tip b { margin-left: 12mm; white-space: nowrap; font-size: 8pt; }
 
 .md-a-type { grid-template-columns: 7.4mm minmax(0, 1fr) !important; } .md-a-type > i { white-space: nowrap; }
+
+.md-tcheck { border: .3mm solid var(--line); border-radius: 2.4mm; padding: 3.4mm 3.6mm 3.6mm; background: var(--sec-t); }
+.md-tcheck h3 { margin: 0 0 1mm; font-size: 11pt; color: var(--sec-d); } .md-tcheck p { margin: 0 0 2mm; font-size: 8.6pt; line-height: 1.5; color: var(--soft); }
+.md-tcheck .tb-table { margin: 0; background: #fff; } .md-tcheck td:first-child { text-align: left; } .md-tcheck td { white-space: pre-wrap; font-size: 9pt; }
+.md-tcheck th:nth-child(2) { width: 19mm; } .md-tcheck th:nth-child(3) { width: 14mm; }

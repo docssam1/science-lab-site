@@ -22,8 +22,9 @@ const SECTIONS = {
 let book, FIG;
 let blanks = []; // 지금 짜는 쪽의 빈칸 정답
 // 글 표시: {{빈칸}} · **굵게** · ==형광== · [[분자/분모]] · _{아래} · ^{위} · 줄바꿈
+const UNIT = /(\d) (?=(?:kg|mg|g|km|cm|mm|m|N|J|W|V|A|Ω|Hz|Pa|kcal|cal|℃|°C|mL|L|kWh|hPa|psu|기압|cm³|cm²|m²)(?![a-zA-Z]))/g; // 숫자와 단위가 두 줄로 갈라지지 않게(중등)
 function fmt(s) {
-  return esc(s)
+  return esc(book?.stage === 'middle' ? String(s).replace(UNIT, '$1\u00a0') : s)
     .replace(/\{\{(.+?)\}\}/g, (_, a) => {
       blanks.push(a);
       const mark = CIRC[(blanks.length - 1) % CIRC.length];
@@ -130,7 +131,7 @@ function choiceList(it) {
 const answerText = it => it.choices ? (Array.isArray(it.a) ? it.a : [it.a]).map(i => NUM[i]).join(', ') : it.a;
 function checkItem(it, n) {
   const tagHtml = it.tag ? `<span class="tb-tag tb-tag-${it.tag === '중요' ? 'key' : 'deep'}">${it.tag}</span>` : '';
-  const bogi = it.bogi ? `<div class="tb-bogi"><span>보기</span><ul>${it.bogi.map((t, i) => `<li><i>${BOGI[i]}</i>${fmt(t)}</li>`).join('')}</ul></div>` : '';
+  const bogi = it.bogi ? `<div class="tb-bogi"><span>보기</span><ul>${it.bogi.map((t, i) => `<li><i>${BOGI[i]}</i><div>${fmt(t)}</div></li>`).join('')}</ul></div>` : '';
   const paren = `<span class="tb-paren">( <b>${teacher ? esc(answerText(it)) : ''}</b> )</span>`;
   const tail = it.choices ? '' : it.write ? lines(it.write, it.a) : '';
   return `<article class="tb-q"><div class="tb-qno">${pad(n)}${tagHtml}</div><div class="tb-qbody">
