@@ -54,12 +54,13 @@ export const nephronPlan = ({ w = 300, h = 180, names = false, step = ['여과',
   let o = '';
   // 세뇨관과 집합관
   o += thick([[X(84), gy], [X(116), gy - 8], [X(150), gy + 6], [X(184), gy - 6], [X(218), gy + 4], [X(258), gy]], urine, 15);
-  o += thick([[X(266), gy - 34], [X(266), gy + 10], [X(266), h - 26]], urine, 17);
   // 모세 혈관: 콩팥 동맥 → 사구체 → 세뇨관 둘레 → 콩팥 정맥
   o += curve([[X(2), gy - 40], [X(24), gy - 26], [X(38), gy - 8]], { c: vesselC, w: 8 });
   o += curve([[X(40), gy + 12], [X(34), gy + 36], [X(56), cy - 8], [X(96), cy]], { c: vesselC, w: 6.5 });
   o += curve([[X(96), cy], [X(120), cy - 6], [X(150), cy + 4], [X(176), cy - 4]], { c: '#9a4a6e', w: 6.5 });
   o += curve([[X(176), cy - 4], [X(210), cy + 3], [X(240), cy], [X(298), cy]], { c: vein, w: 6.5 });
+  // 집합관(정맥 앞에 그린다)
+  o += thick([[X(266), gy - 34], [X(266), gy + 10], [X(266), h - 26]], urine, 17);
   // 보먼주머니
   const R = 31;
   o += `<path d="M${X(52) - 20} ${gy - R + 7}C${X(52) + 6} ${gy - R - 12} ${X(52) + R + 6} ${gy - 24} ${X(86)} ${gy - 7}L${X(86)} ${gy + 8}C${X(52) + R + 6} ${gy + 26} ${X(52) + 4} ${gy + R + 12} ${X(52) - 20} ${gy + R - 7}" fill="#fbeec6" stroke="${INK}" stroke-width="1.6"/>`;

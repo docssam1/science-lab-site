@@ -114,7 +114,7 @@ const l2Heart = () => {
   const P = (k, dx = 0, dy = 0) => { const [x, y] = a.at(k); return [x + dx, y + dy]; };
   return svg(360, 270, a.g
     + inHeart([P('ra', 4, 6), P('rv', -6, -12)]) + inHeart([P('la', -4, 6), P('lv', 2, -12)])
-    + inHeart([P('rv', 8, 4), P('paTrunk', 0, 6)]) + inHeart([P('lv', 4, -6), P('ao', -2, 52)])
+    + inHeart([P('rv', 8, 4), P('paTrunk', 0, 6)]) + inHeart([P('lv', 4, -6), P('ao', -2, 80)])
     + inHeart([P('vc', 0, -4), P('vc', 0, 26)]) + inHeart([P('pv', -4, 0), P('pv', -30, 0)])
     + L(58, '대정맥', 'vc', 'l') + L(134, '우심방', 'ra', 'l') + L(172, '판막', 'valveL', 'l') + L(212, '우심실', 'rv', 'l')
     + L(30, '대동맥', 'ao', 'r') + L(92, '폐동맥', 'pa', 'r') + L(126, '폐정맥', 'pv', 'r') + L(176, '좌심방', 'la', 'r') + L(218, '좌심실', 'lv', 'r'));

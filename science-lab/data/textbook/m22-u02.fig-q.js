@@ -19,15 +19,15 @@ const n1Tubes = () => tubeRow([['one-blue', '㉠', '청람색'], ['one-pink', '�
 // ── 소화
 const t2Where = () => {
   const X = [0, 90, 160, 230, 300].map((v, i) => [2, 92, 160, 228, 298][i]);
-  let o = rect(2, 4, 296, 30, '#f2ecdc') + rect(2, 4, 296, 90, 'none', `stroke="${INK}" stroke-width="1.3"`);
-  [34, 54, 74].forEach(y => { o += line(2, y, 298, y, { w: 1 }); });
-  [92, 160, 228].forEach(x => { o += line(x, 4, x, 94, { w: 1 }); });
+  let o = rect(2, 4, 296, 30, '#f2ecdc') + rect(2, 4, 296, 84, 'none', `stroke="${INK}" stroke-width="1.3"`);
+  [34, 52, 70].forEach(y => { o += line(2, y, 298, y, { w: 1 }); });
+  [92, 160, 228].forEach(x => { o += line(x, 4, x, 88, { w: 1 }); });
   ['영양소', '입', '위', '소장'].forEach((t, i) => { o += txt([47, 126, 194, 263][i], 24, t, { size: 13, w: 800 }); });
   [['(가)', [1, 0, 1]], ['(나)', [0, 1, 1]], ['(다)', [0, 0, 1]]].forEach(([n, v], i) => {
-    const y = 49 + i * 20;
+    const y = 48 + i * 18;
     o += txt(47, y, n, { size: 13, w: 700 }) + v.map((on, k) => on ? `<circle cx="${[126, 194, 263][k]}" cy="${y - 4.5}" r="7" fill="${INK}"/>` : '').join('');
   });
-  return svg(300, 96, o);
+  return svg(300, 92, o);
 };
 const n1Organs = () => {
   const a = shot('body-digest', 80, 4, 140, 302);
@@ -58,15 +58,15 @@ const d1Ph = () => {
 const d1Duct = () => {
   const a = shot('bile-duct', 6, 20, 288, 262);
   const [bx, by] = a.at('block');
-  return svg(300, 310, a.g + lab(30, 14, '간', a.at('liver'), 'm', { size: 13 }) + lab(34, 212, '쓸개', a.at('gallbladder'), 'm', { size: 13 }) + lab(264, 270, '이자', a.at('pancreas'), 'm', { size: 13 }) + lab(110, 302, '소장', a.at('intestine'), 'm', { size: 13 })
+  return svg(300, 310, a.g + lab(30, 14, '간', a.at('liver'), 'm', { size: 13 }) + lab(34, 212, '쓸개', a.at('gallbladder'), 'm', { size: 13 }) + lab(276, 142, '이자', a.at('pancreas'), 'm', { size: 13 }) + lab(110, 302, '소장', a.at('intestine'), 'm', { size: 13 })
     + line(bx - 8, by - 6, bx + 8, by + 6, { c: RED, w: 4 }) + line(bx - 8, by + 6, bx + 8, by - 6, { c: RED, w: 4 }) + lead(204, by - 12, [bx + 8, by - 1]) + M(208, by - 14, '㉠'));
 };
 const routeBox = (x, y, w, t) => node(x, y, w, 34, t, { fill: '#fff', size: 13 });
 const d1Route = () => {
-  const v = shot('villus', 0, 2, 76, 156);
+  const v = shot('villus', 0, 17, 76, 141);
   const row = (y, sym, mid, mw, from) => path([from, [82, y + 17], [86, y + 17]], { w: 1.4 }) + flow([[82, y + 17], [98, y + 17]], { w: 1.6, head: 8 }) + routeBox(100, y, 46, sym)
     + flow([[148, y + 17], [164, y + 17]], { w: 1.6, head: 8 }) + routeBox(166, y, mw, mid) + flow([[168 + mw, y + 17], [184 + mw, y + 17]], { w: 1.6, head: 8 }) + routeBox(186 + mw, y, 48, '심장');
-  return svg(300, 160, v.g + row(26, '㉠', '간', 40, v.at('capillary')) + row(102, '㉡', '림프관', 60, v.at('lacteal')) + T(48, 14, '융털', { size: 12.5 }));
+  return svg(300, 160, v.g + row(26, '㉠', '간', 40, v.at('capillary')) + row(102, '㉡', '림프관', 60, v.at('lacteal')) + T(38, 12, '융털', { size: 12.5 }));
 };
 const d1Surface = () => {
   const a = shot('tube-smooth', 6, 4, 138, 92), b = shot('tube-folds', 156, 4, 138, 92);
@@ -82,7 +82,7 @@ const t3Speed = () => {
   ['㉠', '㉡', '㉢'].forEach((t, i) => { o += T(X(i + 0.5), 91, t, { size: 14, w: 800 }); });
   return svg(212, 96, o + curve(pts, { w: 2.6 }));
 };
-const t4Circ = () => circuit({ w: 300, h: 184, chambers: true, lung: '㉠', body: '㉡', marks: { heart: '㉢' } }).replace('viewBox="0 0 300 184"', 'viewBox="40 0 220 184"');
+const t4Circ = () => circuit({ w: 300, h: 156, chambers: true, lung: '㉠', body: '㉡', marks: { heart: '㉢' } }).replace('viewBox="0 0 300 156"', 'viewBox="40 0 220 156"');
 const n2Tube = () => {
   const a = shot('blood-tube', 100, 4, 100, 152);
   return svg(300, 160, a.g + lead(204, a.at('top')[1], a.at('top')) + TS(208, a.at('top')[1] + 5, '(가)', { size: 14, w: 800 }));
@@ -112,7 +112,7 @@ const n2Press = () => {
   return svg(300, 160, o + path(top, { c: RED, w: 2.2 }) + TE(X(3), 156, '혈관', { size: 11.5 }));
 };
 const n2Lung = () => circuit({ w: 300, h: 240, lung: '폐', body: '온몸', arrows: false });
-const n2Circ = () => circuit({ w: 300, h: 240, lung: '폐', body: '온몸', names: { pa: '폐동맥', pv: '폐정맥', ao: '대동맥', vc: '대정맥' } });
+const n2Circ = () => circuit({ w: 300, h: 240, lung: '폐', body: '온몸', names: { pa: '㉠', pv: '㉡', ao: '㉢', vc: '㉣' } });
 const n2Rbc = () => {
   const a = shot('rbc', 20, 2, 260, 106);
   return svg(300, 130, a.g + T(a.at('top')[0], 124, '겉모양', { size: 12.5 }) + T(a.at('cut')[0], 124, '자른 면', { size: 12.5 }));
@@ -121,7 +121,7 @@ const d2Valve = () => {
   const a = shot('heart-plain-sys', 24, 26, 232, 248);
   const P = (k, dx = 0, dy = 0) => { const [x, y] = a.at(k); return [x + dx, y + dy]; };
   const A = pts => flow(pts, { c: INK, w: 6, head: 14 }) + flow(pts, { c: '#fff', w: 3, head: 10 });
-  return svg(280, 308, a.g + A([P('rv', 8, 6), P('paTrunk', 0, 4)]) + A([P('lv', 2, -4), P('ao', -2, 56)])
+  return svg(280, 308, a.g + A([P('rv', 8, 6), P('paTrunk', 0, 4)]) + A([P('lv', 2, -4), P('ao', -2, 80)])
     + lab(48, 18, '동맥 쪽 판막', P('semiL', -2, -2), 'm', { size: 12.5 }) + lead(70, 288, P('valveL', 0, 2)) + TS(14, 302, '심방과 심실 사이 판막', { size: 12.5 }));
 };
 const d2Area = () => {
@@ -154,10 +154,10 @@ const t5Press = () => {
   return svg(300, 105, o + curve(pts, { w: 2.8 }));
 };
 const air = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#eef5fa" stroke="#8c2f27" stroke-width="1.5"/>`;
-const t6Gas = () => svg(300, 122, air(150, 34, 31) + T(150, 33, '폐포', { size: 13, w: 800 })
-  + capillary(20, 88, 260, 32, { from: '#d9d4d0', to: '#d9d4d0', id: 't6' })
-  + flow([[126, 52], [126, 106]], { w: 3.2, head: 11 }) + TE(118, 82, '㉠', { size: 15, w: 800 }) + flow([[174, 106], [174, 52]], { w: 3.2, head: 11, dash: '6 3' }) + TS(182, 82, '㉡', { size: 15, w: 800 })
-  + TS(24, 84, '모세 혈관', { size: 12 }));
+const t6Gas = () => svg(300, 110, air(150, 29, 27) + T(150, 28, '폐포', { size: 13, w: 800 })
+  + capillary(20, 76, 260, 30, { from: '#d9d4d0', to: '#d9d4d0', id: 't6' })
+  + flow([[128, 44], [128, 94]], { w: 3.2, head: 11 }) + TE(120, 70, '㉠', { size: 15, w: 800 }) + flow([[172, 94], [172, 44]], { w: 3.2, head: 11, dash: '6 3' }) + TS(180, 70, '㉡', { size: 15, w: 800 })
+  + TS(24, 72, '모세 혈관', { size: 12 }));
 const n3Resp = () => {
   const a = shot('resp', 50, 2, 150, 304);
   return svg(260, 308, a.g + lead(228, a.at('diaphragm')[1] + 20, a.at('diaphragm')) + M(232, a.at('diaphragm')[1] + 22, '㉠'));
@@ -197,9 +197,25 @@ const d3Exch = () => svg(300, 310,
   + line(6, 166, 294, 166, { c: C.line, dash: '4 3' })
   + capillary(20, 182, 260, 34, { from: '#d9d4d0', to: '#d9d4d0', id: 'd3b' }) + TS(24, 232, '모세 혈관', { size: 12 })
   + [0, 1, 2].map(i => box(46 + i * 72, 250, 66, 42, '#fbeacb', { r: 10 }) + `<circle cx="${96 + i * 72}" cy="278" r="7" fill="#c9a0c8" stroke="#6d4a70"/>`).join('') + T(150, 306, '조직 세포', { size: 12 }) + gasPair([200, 266], 'C', 'D'));
+const d3Part = () => svg(300, 112,
+  capillary(20, 24, 260, 34, { from: '#d9d4d0', to: '#d9d4d0', id: 'd3p' })
+  + flow([[96, 12], [204, 12]], { w: 2.4, head: 10 }) + T(56, 17, '㉠', { size: 15, w: 800 }) + T(244, 17, '㉡', { size: 15, w: 800 })
+  + box(88, 72, 124, 34, '#f4efe2', { dash: '5 4' }) + T(150, 94, '어느 부분?', { size: 13, w: 800 }));
 const d3Btb = () => {
-  const a = shot('btb-blow', 92, 0, 120, 118);
-  return svg(300, 120, a.g + lab(236, 96, '파란색 BTB 용액', a.at('liquid'), 'm', { size: 12 }).replace('text-anchor="middle"', 'text-anchor="middle"'));
+  const a = shot('btb-blow', 6, 2, 176, 184);
+  return svg(300, 190, a.g + lab(196, 172, '파란색 BTB 용액', a.at('liquid'), 'r', { size: 12.5 }));
+};
+
+// 도전: 폐의 부피와 압력을 한 시간 축에
+const x2Breath = () => {
+  const X = v => 46 + v * 116;
+  const axis = (y0, top) => line(X(0), y0, X(2) + 8, y0, { w: 1.3 }) + tri(X(2) + 14, y0, 1, 0, 8, 4, INK) + line(X(0), y0 + (top ? 0 : 38), X(0), y0 - (top ? 70 : 38), { w: 1.3 }) + tri(X(0), y0 - (top ? 76 : 44), 0, -1, 8, 4, INK);
+  const u = Array.from({ length: 41 }, (_, i) => i / 20);
+  const vol = u.map(t => [X(t), 80 - 14 - 44 * (1 - Math.cos(t * Math.PI)) / 2]);
+  const pre = u.map(t => [X(t), 160 + 30 * Math.sin(t * Math.PI)]);
+  return svg(300, 222, axis(80, true) + axis(160, false) + TS(X(0) + 6, 10, '폐의 부피', { size: 12 }) + TS(X(0) + 6, 112, '폐 속 압력 − 대기압', { size: 12 })
+    + TE(X(0) - 5, 164, '0', { size: 12 }) + TE(X(0) - 5, 134, '+', { size: 14 }) + TE(X(0) - 5, 194, '−', { size: 14 }) + TE(X(2) + 14, 176, '시간', { size: 12 })
+    + line(X(1), 18, X(1), 196, { c: SOFT, dash: '4 3' }) + curve(vol, { w: 2.8 }) + curve(pre, { w: 2.8 }) + T(X(0.5), 214, '(가)', { size: 13, w: 800 }) + T(X(1.5), 214, '(나)', { size: 13, w: 800 }));
 };
 
 // ── 배설과 세포호흡
@@ -257,7 +273,7 @@ const d4Flow = () => svg(300, 182,
   + flow([[166, 52], [112, 112]], { w: 2, head: 10, dash: '6 3' }) + node(8, 114, 104, 42, ['재흡수', '하루 ? L'], { size: 13, fill: '#eef5ea' }));
 const d4Beans = () => {
   const a = shot('beans', 4, 2, 292, 150);
-  return svg(300, 182, a.g + T(a.at('germ')[0], 168, '싹 튼 콩', { size: 12.5, w: 800 }) + T(a.at('boiled')[0], 168, '삶은 콩', { size: 12.5, w: 800 }) + lab(a.at('lime1')[0] - 4, 18, '석회수', a.at('lime1'), 'm', { size: 12 }) + lab(a.at('lime2')[0] - 20, 18, '석회수', a.at('lime2'), 'm', { size: 12 }));
+  return svg(300, 182, a.g + T(a.at('germ')[0], 168, '싹 튼 콩', { size: 12.5, w: 800 }) + T(a.at('boiled')[0], 168, '삶은 콩', { size: 12.5, w: 800 }) + T(a.at('lime1')[0], 168, '석회수', { size: 12.5, w: 800 }) + T(a.at('lime2')[0] - 6, 168, '석회수', { size: 12.5, w: 800 }));
 };
 const d4Waste = () => {
   const nd = (x, y, w, t, o = {}) => node(x, y, w, 30, t, { size: 12.5, ...o });
@@ -318,8 +334,8 @@ const e10Neph = () => nephronPlan({ w: 300, h: 248, step: ['(가)', '(나)', '(�
 const x1Clamp = () => {
   const a = shot('lungmodel-clamp', 90, 2, 120, 232);
   const [hx, hy] = a.at('handle');
-  return svg(300, 245, a.g + lab(62, 110, '㉠', a.at('balloonL'), 'l', { size: 16 }) + lab(62, 68, '집게', a.at('clamp'), 'l', { size: 12.5 }) + flow([[hx - 40, hy - 30], [hx - 40, hy + 6]], { c: RED, w: 4.5, head: 14 }) + TE(hx - 48, hy - 8, '당긴다', { size: 12.5, fill: RED })
+  return svg(300, 245, a.g + lab(62, 110, '㉠', a.at('balloonL'), 'l', { size: 16 }) + lab(62, 68, '집게', a.at('clamp'), 'l', { size: 12.5 }) + flow([[hx - 40, hy - 30], [hx - 40, hy + 6]], { c: RED, w: 4.5, head: 14 }) + TE(hx - 55, hy - 8, '당긴다', { size: 12.5, fill: RED })
     + lab(236, 120, '풍선', a.at('balloon'), 'r', { size: 12.5 }) + lab(236, 210, '고무막', a.at('membrane'), 'r', { size: 12.5 }));
 };
 
-export const FIGQ = { t1Tubes, t2Where, n1Tubes, n1Organs, n1Organs2, n1Villus, d1Temp, d1Ph, d1Duct, d1Route, d1Surface, t3Speed, t4Circ, n2Tube, n2Cells, n2Heart, n2Press, n2Lung, n2Circ, n2Rbc, d2Valve, d2Area, d2Arm, d2Circ, d2Tie, t5Press, t6Gas, n3Resp, n3Chest, n3Model, n3Lime, n3Tissue, d3Vol, d3Model, d3Exch, d3Btb, n4Urinary, n4Waste, n4Neph, n4Graph, n4Cell, n4Sys, d4Flow, d4Map, d4Beans, d4Waste, e1Organs, e3Villus, e2Amount, e4Cell, e5Heart, e6Circ, e7Alv, e8Model, e9Waste, e10Neph, x1Clamp };
+export const FIGQ = { t1Tubes, t2Where, n1Tubes, n1Organs, n1Organs2, n1Villus, d1Temp, d1Ph, d1Duct, d1Route, d1Surface, t3Speed, t4Circ, n2Tube, n2Cells, n2Heart, n2Press, n2Lung, n2Circ, n2Rbc, d2Valve, d2Area, d2Arm, d2Circ, d2Tie, t5Press, t6Gas, n3Resp, n3Chest, n3Model, n3Lime, n3Tissue, d3Vol, d3Model, d3Exch, d3Part, d3Btb, n4Urinary, n4Waste, n4Neph, n4Graph, n4Cell, n4Sys, d4Flow, d4Map, d4Beans, d4Waste, e1Organs, e3Villus, e2Amount, e4Cell, e5Heart, e6Circ, e7Alv, e8Model, e9Waste, e10Neph, x1Clamp, x2Breath };
