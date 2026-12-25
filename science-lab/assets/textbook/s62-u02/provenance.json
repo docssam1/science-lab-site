@@ -1,0 +1,71 @@
+{
+ "ph-abies": {
+  "file": "ph-abies.jpg",
+  "name": "구상나무",
+  "taxon": "Abies koreana",
+  "grade": "research",
+  "observed_on": "2025-05-26",
+  "photo_id": "510948048",
+  "license": "CC0",
+  "author": "sarahcrowdersplants",
+  "observation": "https://www.inaturalist.org/observations/fc393ea2-699b-40b8-98ad-479a99f4a4b5",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/510948048/original.jpg",
+  "crop": [
+   0,
+   0.24,
+   0.9,
+   0.86
+  ],
+  "size": [
+   1200,
+   1099
+  ],
+  "sha256": "4ffa6d6bfa63511fbe466afae1a3ddb6cbaf9d62c251694343441f338b81b2fd"
+ },
+ "ph-bear": {
+  "file": "ph-bear.jpg",
+  "name": "북극곰",
+  "taxon": "Ursus maritimus",
+  "grade": "research",
+  "observed_on": "2024-06-16",
+  "photo_id": "395649602",
+  "license": "CC0",
+  "author": "stevestevens",
+  "observation": "https://www.inaturalist.org/observations/86213e9b-caa1-41a4-b698-2726f939a675",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/395649602/original.jpeg",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "size": [
+   1200,
+   675
+  ],
+  "sha256": "4516a7f2f7fc78a75adde135a1a834424f5e3614b4a013555f1ed3b5b326729b"
+ },
+ "ph-coral": {
+  "file": "ph-coral.jpg",
+  "name": "산호(아크로포라속)",
+  "taxon": "Acropora gemmifera",
+  "grade": "research",
+  "observed_on": "2024-10-30",
+  "photo_id": "446982898",
+  "license": "CC0",
+  "author": "andrew2285",
+  "observation": "https://www.inaturalist.org/observations/b11f81b4-8747-4d0f-8679-eeb7562dc966",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/446982898/original.png",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "size": [
+   1200,
+   672
+  ],
+  "sha256": "58e0bb8984e70928da087ff52f8a5d565a9e6f6e660770c447f1d20f85d24f8e"
+ }
+}
