@@ -1,7 +1,7 @@
 // 교재 그림용 3D 부품: 땅 단원(땅 덩어리, 강물, 나무, 집, 화산, 암석, 사람).
 // 땅 높이판과 화산 모양의 비율은 안쌤 줄기과학 앱(docssam1/anssaem-julgi-science-advisor, js/lab.js)과 우리 흙 언덕(v2/hill-sim.js)을 참고해 새로 짰다.
 import { THREE } from './rig.js';
-import { grp, mesh, box, cyl, lathe, tube, line, paint, matte, metal, glass } from './parts.js';
+import { torus, grp, mesh, box, cyl, lathe, tube, line, paint, matte, metal, glass } from './parts.js';
 import { seed, cloud, ball } from './parts-water.js';
 const PI = Math.PI, H = PI / 2;
 export const N = (n, f) => Array.from({ length: n }, (_, i) => f(i));
@@ -97,9 +97,36 @@ export function specimen(p, kind, x, y, z, s = 1, sd = 3) {
 }
 // 어린이. 관절 자리로 자세를 만든다. j: 손·발·무릎 자리
 export function child(p, x, z, { turn = 0, shirt = 0x2f6b4a, hair = 0x3a2b22, hip = [0, 0.95, 0], chest = [0, 1.62, 0], head = [0, 2.2, 0.05], hands = [[-0.5, 1.0, 0.1], [0.5, 1.0, 0.1]], elbows, feet = [[-0.2, 0.08, 0.05], [0.2, 0.08, 0.05]], knees, bag = false, tilt = 0 } = {}) {
-  const g = grp(p, x, 0, z); g.rotation.y = turn; const skin = matte(0xf3cda6), top = matte(shirt), pants = matte(0x4b5568), v = (a, b, t, o = [0, 0, 0]) => a.map((q, i) => q + (b[i] - q) * t + o[i]);
-  tube(g, [hip, v(hip, chest, 0.5), chest], 0.29, top); ball(g, ...chest, 0.31, 0.27, 0.28, top); ball(g, ...hip, 0.29, 0.24, 0.28, pants);
-  [-1, 1].forEach((s, i) => { const sh = [chest[0] + 0.27 * s, chest[1] + 0.06, chest[2]], hp = [hip[0] + 0.14 * s, hip[1] - 0.05, hip[2]], e = elbows?.[i] || v(sh, hands[i], 0.5, [0.08 * s, -0.04, 0]), k = knees?.[i] || v(hp, feet[i], 0.5, [0, 0, 0.05]); tube(g, [sh, e, hands[i]], 0.095, top, { n: 40 }); ball(g, ...hands[i], 0.12, 0.12, 0.12, skin); tube(g, [hp, k, feet[i]], 0.13, pants, { n: 40 }); const f = ball(g, feet[i][0], feet[i][1], feet[i][2] + 0.09, 0.13, 0.09, 0.23, paint(0xf4f1ea)); f.userData.k = 1; });
-  const hd = grp(g, ...head); hd.rotation.x = tilt; ball(hd, 0, 0, 0, 0.4, 0.42, 0.39, skin); const hr = mesh(hd, new THREE.SphereGeometry(0.44, 40, 24, 0, 2 * PI, 0, PI * 0.56), matte(hair), 0, 0.04, -0.05); hr.rotation.x = -0.34; for (const s of [-1, 1]) { ball(hd, 0.14 * s, -0.02, 0.37, 0.036, 0.05, 0.02, matte(0x2a2320)); ball(hd, 0.23 * s, -0.12, 0.32, 0.06, 0.035, 0.02, matte(0xf0a58c)); } tube(hd, [[-0.06, -0.17, 0.365], [0, -0.185, 0.375], [0.06, -0.17, 0.365]], 0.012, matte(0x8a4a3a));
+  const g = grp(p, x, 0, z), v = (a, b, t, o = [0, 0, 0]) => a.map((q, i) => q + (b[i] - q) * t + o[i]); g.rotation.y = turn;
+  const skin = matte(0xf2c9a2, { roughness: 0.62 }), top = matte(shirt, { roughness: 0.86 }), dark = matte(C(shirt).multiplyScalar(0.72), { roughness: 0.86 }), pants = matte(0x46536b, { roughness: 0.88 }), sole = matte(0x5a6270), V = q => new THREE.Vector3(...q);
+  const aim = (m, a, b) => { m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), V(b).sub(V(a)).normalize()); return m; };
+  // 윗옷: 어깨에서 허리로 이어지는 몸통, 깃, 밑단
+  const low = v(hip, chest, 0.02); tube(g, [low, v(hip, chest, 0.5, [0, 0, 0.01]), chest], 0.292, top, { n: 40 }); ball(g, ...chest, 0.325, 0.27, 0.28, top); const hem = grp(g, ...low); aim(hem, hip, chest); torus(hem, 0.283, 0.024, dark, 0, 0, 0).rotation.x = H;
+  ball(g, hip[0], hip[1] - 0.05, hip[2], 0.272, 0.24, 0.262, pants);
+  tube(g, [v(chest, head, 0.3), v(chest, head, 0.62)], 0.12, skin); const nk = grp(g, ...v(chest, head, 0.42)); aim(nk, chest, head); torus(nk, 0.135, 0.034, dark, 0, 0, 0).rotation.x = H;
+  [-1, 1].forEach((s, i) => {
+    const sh = [chest[0] + 0.27 * s, chest[1] + 0.07, chest[2]], hp = [hip[0] + 0.14 * s, hip[1] - 0.05, hip[2]], h = hands[i], f = feet[i], e = elbows?.[i] || v(sh, h, 0.5, [0.08 * s, -0.04, 0]), k = knees?.[i] || v(hp, f, 0.5, [0, 0, 0.05]);
+    const wr = v(e, h, 0.78), an = v(k, f, 0.8); ball(g, ...sh, 0.115, 0.115, 0.115, top);
+    tube(g, [sh, e, wr], 0.096, top, { n: 40 }); const cf = grp(g, ...wr); aim(cf, e, h); torus(cf, 0.086, 0.022, dark, 0, 0, 0).rotation.x = H; tube(g, [wr, h], 0.062, skin);
+    const hd = grp(g, ...h); aim(hd, e, h); ball(hd, 0, 0, 0, 0.088, 0.108, 0.07, skin); ball(hd, 0, 0.085, 0.012, 0.076, 0.062, 0.058, skin); const th = ball(hd, -0.075 * s, 0.03, 0.045, 0.034, 0.068, 0.034, skin); th.rotation.z = 0.5 * s;
+    tube(g, [hp, k, an], 0.128, pants, { n: 40 }); const pc = grp(g, ...an); aim(pc, k, f); torus(pc, 0.112, 0.022, matte(0x39455a), 0, 0, 0).rotation.x = H; tube(g, [an, f], 0.07, matte(0xf5f3ee));
+    const ft = ball(g, f[0], f[1] + 0.015, f[2] + 0.085, 0.118, 0.098, 0.215, paint(0xf4f1ea)); ft.userData.k = 1; const so = ball(g, f[0], f[1] - 0.045, f[2] + 0.09, 0.126, 0.042, 0.228, sole); so.userData.k = 1; ball(g, f[0], f[1] + 0.02, f[2] + 0.21, 0.092, 0.07, 0.09, paint(shirt)).userData.k = 1;
+  });
+  // 머리: 앞머리와 옆머리 선이 있는 머리카락, 귀, 눈썹, 눈, 코, 입
+  const hd = grp(g, ...head); hd.rotation.x = tilt; ball(hd, 0, 0, 0, 0.395, 0.415, 0.385, skin);
+  const hg = new THREE.SphereGeometry(1, 120, 40), pa = hg.attributes.position, uv = hg.attributes.uv;
+  for (let i = 0; i < pa.count; i++) {
+    const az = uv.getX(i) * 2 * PI, t = 1 - uv.getY(i), fr = Math.cos(az), sd = Math.sin(az), wave = 0.05 * Math.sin(az * 9 + 0.6) + 0.03 * Math.sin(az * 17);
+    const lim = fr > 0.62 ? 1.02 + wave - 0.16 * Math.exp(-(((az > PI ? az - 2 * PI : az) - 0.32) ** 2) / 0.012) : fr > 0.12 ? mix(1.72, 1.04 + wave, ss(0.12, 0.62, fr)) : fr > -0.25 ? mix(1.95, 1.72, ss(-0.25, 0.12, fr)) + wave * 0.4 : 2.12 + wave * 0.5;
+    const th = Math.min(1, t / 0.94) * lim, edge = t > 0.94 ? (t - 0.94) / 0.06 : 0, lock = 0.012 * Math.sin(az * 23 + 5 * th) * Math.min(1, th * 1.4) + 0.01 * Math.sin(az * 11 + 2), r = (0.452 + lock) * (1 - edge * 0.14) + 0.018 * Math.exp(-((th - 0.75) ** 2) * 5);
+    pa.setXYZ(i, Math.sin(th) * sd * r * 0.985, Math.cos(th) * r * 1.02 + 0.012, Math.sin(th) * fr * r * 0.975 - 0.012);
+  }
+  hg.computeVertexNormals(); mesh(hd, hg, matte(hair, { roughness: 0.52, side: THREE.DoubleSide }), 0, 0, 0);
+  for (const s of [-1, 1]) {
+    ball(hd, 0.392 * s, -0.045, 0.03, 0.05, 0.088, 0.062, skin); ball(hd, 0.41 * s, -0.045, 0.045, 0.034, 0.055, 0.04, matte(0xe0a982));
+    ball(hd, 0.142 * s, -0.035, 0.352, 0.042, 0.056, 0.026, matte(0x2a211e, { roughness: 0.25 })); ball(hd, 0.142 * s + 0.014, -0.014, 0.376, 0.013, 0.015, 0.008, matte(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.6 }));
+    tube(hd, [[0.085 * s, 0.062, 0.375], [0.145 * s, 0.08, 0.362], [0.205 * s, 0.064, 0.335]], 0.012, matte(C(hair).multiplyScalar(0.9))); ball(hd, 0.235 * s, -0.135, 0.292, 0.062, 0.036, 0.024, matte(0xf0a98e));
+  }
+  ball(hd, 0, -0.085, 0.388, 0.03, 0.026, 0.028, matte(0xe9b48d)); tube(hd, [[-0.075, -0.178, 0.35], [-0.035, -0.2, 0.36], [0.035, -0.2, 0.36], [0.075, -0.178, 0.35]], 0.012, matte(0x8f4638));
   if (bag) { const b = grp(g, head[0], head[1] + 0.5, head[2]); box(b, 0.95, 0.28, 0.72, paint(0xd9a441), 0, 0, 0, 0.12); box(b, 0.5, 0.05, 0.4, paint(0xb98330), 0, 0.15, 0, 0.02); } return g;
 }

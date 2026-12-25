@@ -315,6 +315,7 @@ async function main() {
   } catch (e) { $root.innerHTML = '<p class="tb-msg">이 단원의 새 교재는 아직 준비 중이에요.</p>'; console.error(e); return; }
   document.title = `${book.sem} ${book.no}단원 ${book.title} · 지필드 과학`;
   document.body.dataset.mode = mode;
+  await Promise.all([...document.fonts].map(f => f.load().catch(() => {}))); // 높이를 재기 전에 글꼴을 모두 불러온다
   const middle = book.stage === 'middle' ? await import(`./middle.js?v=${V}`) : null;
   if (middle) {
     BOGI = 'ㄱㄴㄷㄹㅁ'; document.body.classList.add('is-middle');
@@ -326,7 +327,7 @@ async function main() {
   await document.fonts.ready;
   fitPages();
   if (mode !== 'student') await flowAnswers(middle ? middle.answers() : answerBlocks());
-  const over = [...$root.querySelectorAll('.tb-page')].filter(p => { const b = p.querySelector('.tb-body'); return b.scrollHeight > b.clientHeight + 2 || p.querySelector('[data-over]'); }).map(p => +p.dataset.no);
+  const over = [...$root.querySelectorAll('.tb-page')].filter(p => { const b = p.querySelector('.tb-body'); return b.scrollHeight > b.clientHeight + 2 || p.querySelector('[data-over]') || [...p.querySelectorAll('.tb-acol')].some(c => c.scrollHeight > c.clientHeight + 2); }).map(p => +p.dataset.no);
   over.forEach(n => $root.querySelector(`.tb-page[data-no="${n}"]`).classList.add('over'));
   if (over.length) console.warn('넘친 쪽', over);
   window.__tb = { pages: $root.querySelectorAll('.tb-page').length, over, ready: true };

@@ -15,7 +15,20 @@ export function mesh(p, geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mes
 export const box = (p, w, h, d, mat, x, y, z, r = 0.04) => mesh(p, roundedBoxGeometry(w, h, d, r, 4), mat, x, y, z);
 export const cyl = (p, r1, r2, h, mat, x, y, z, n = 72) => mesh(p, new THREE.CylinderGeometry(r1, r2, h, n), mat, x, y, z);
 export const torus = (p, R, r, mat, x, y, z) => mesh(p, new THREE.TorusGeometry(R, r, 18, 80), mat, x, y, z);
-export const lathe = (p, pts, mat, x, y, z, n = 96) => mesh(p, new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(...q)), n), mat, x, y, z);
+// 돌려 만든 옆선: 완만하게 꺾인 곳은 매끈한 곡선으로 잇고, 뚜렷한 모서리와 곧은 벽은 그대로 둔다.
+function round2(pts) {
+  const v = pts.map(q => new THREE.Vector2(...q)), n = v.length; if (n < 4) return v;
+  const soft = v.map((p, i) => { if (!i || i === n - 1) return false; const a = p.clone().sub(v[i - 1]), b = v[i + 1].clone().sub(p), la = a.length(), lb = b.length(); if (la < 1e-6 || lb < 1e-6 || la > lb * 3.2 || lb > la * 3.2) return false; const t = Math.abs(a.angleTo(b)); return t > 0.05 && t < 0.8; });
+  const out = [v[0]];
+  for (let i = 0; i < n - 1; i++) {
+    if (!soft[i] && !soft[i + 1]) { out.push(v[i + 1]); continue; }
+    const a = v[i], b = v[i + 1], L = a.distanceTo(b), dir = b.clone().sub(a).normalize(), tan = j => v[j + 1].clone().sub(v[j - 1]).normalize();
+    const ta = (soft[i] ? tan(i) : dir).clone().multiplyScalar(L), tb = (soft[i + 1] ? tan(i + 1) : dir).clone().multiplyScalar(L);
+    for (let k = 1; k <= 8; k++) { const t = k / 8, t2 = t * t, t3 = t2 * t; out.push(new THREE.Vector2(Math.max(0, a.x * (2 * t3 - 3 * t2 + 1) + ta.x * (t3 - 2 * t2 + t) + b.x * (3 * t2 - 2 * t3) + tb.x * (t3 - t2)), a.y * (2 * t3 - 3 * t2 + 1) + ta.y * (t3 - 2 * t2 + t) + b.y * (3 * t2 - 2 * t3) + tb.y * (t3 - t2))); }
+  }
+  return out;
+}
+export const lathe = (p, pts, mat, x, y, z, n = 96) => mesh(p, new THREE.LatheGeometry(round2(pts), n), mat, x, y, z);
 export function tube(p, pts, r, mat, { curve = 'centripetal', n = 0 } = {}) {
   const c = new THREE.CatmullRomCurve3(pts.map(q => q.isVector3 ? q : V3(...q)), false, curve);
   return mesh(p, new THREE.TubeGeometry(c, n || Math.max(24, pts.length * 5), r, 12, false), mat);

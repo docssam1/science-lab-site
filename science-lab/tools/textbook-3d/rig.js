@@ -51,7 +51,7 @@ export function createRig() {
 }
 
 // 반사용 작은 사진 스튜디오(engine.js와 같은 배치)
-function studio(renderer) {
+export function studio(renderer) {
   const room = new THREE.Scene(), geo = new THREE.SphereGeometry(20, 32, 16), col = [], pos = geo.attributes.position;
   const top = new THREE.Color(0xffffff), mid = new THREE.Color(0xe8eaec), low = new THREE.Color(0x8a8d92);
   for (let i = 0; i < pos.count; i++) { const y = pos.getY(i) / 20, c = mid.clone().lerp(y > 0 ? top : low, Math.min(1, Math.abs(y) * 1.4)); col.push(c.r, c.g, c.b); }
