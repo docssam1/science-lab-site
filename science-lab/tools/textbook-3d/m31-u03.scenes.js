@@ -86,6 +86,13 @@ export const SCENES = {
     tree(p, -5.5, coastTop(-5.5) - 0.05, -1.9, 0.95, 1); tree(p, -3.3, coastTop(-3.3) - 0.05, -0.9, 0.6, 0);
     return { well: [-1.3, coastTop(-1.3) + 1.8, -0.4], wellWater: [-1.3, coastWt(-1.3), 0], groundwater: [-3.8, -0.4, 0], waterTable: [-3.0, coastWt(-3), 0], sea: [4.8, -0.4, 0], seaGround: [3.2, -2.0, 0], beach: [2.0, coastTop(2), 0], village: [-3.5, 2.4, -1.5] };
   }),
+  'd1WellPlain': secShot(p => {
+    M.section(p, { top: coastTop, wt: x => coastTop(x) < 0 ? 0 : coastWt(x), rockTop: x => -2.7 - 0.1 * Math.sin(x), salt: x => x > 2.6 ? 0 : -99, sea: 0, well: { x: -1.3, r: 0.3, deep: -0.6 }, sand: x => x > 1.4 });
+    M.wellHead(p, -1.3, coastTop(-1.3) - 0.02, -0.4);
+    house(p, -4.3, coastTop(-4.3) - 0.05, -1.3, 1.15, { turn: 0.3, style: 'tile' }); house(p, -2.7, coastTop(-2.7) - 0.05, -2.1, 0.95, { turn: -0.2, roof: 0x3f7fb0 }); house(p, 0.1, coastTop(0.1) - 0.05, -1.7, 1.0, { turn: 0.15, roof: 0xb4512e });
+    tree(p, -5.5, coastTop(-5.5) - 0.05, -1.9, 0.95, 1); tree(p, -3.3, coastTop(-3.3) - 0.05, -0.9, 0.6, 0);
+    return { well: [-1.3, coastTop(-1.3) + 1.8, -0.4], wellWater: [-1.3, coastWt(-1.3), 0], groundwater: [-3.8, -0.4, 0], waterTable: [-3.0, coastWt(-3), 0], sea: [4.8, -0.4, 0], seaGround: [3.2, -2.0, 0], beach: [2.0, coastTop(2), 0], village: [-3.5, 2.4, -1.5] };
+  }),
   'i2Tank': one(p => M.tank(p), { view: [17, 11], look: [0, 3.95, 0], elev: 0.2, turn: -0.08, px: 150 }),
   'tankOff': one(p => M.tank(p, { lamp: false, fan: false }), { view: [17, 11], look: [0, 3.95, 0], elev: 0.2, turn: -0.08, px: 150 }),
   'tankLamp': one(p => M.tank(p, { lamp: true, fan: false }), { view: [17, 11], look: [0, 3.95, 0], elev: 0.2, turn: -0.08, px: 150 }),
