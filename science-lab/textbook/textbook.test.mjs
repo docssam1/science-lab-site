@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const dir = new URL('../data/textbook/', import.meta.url);
-const units = fs.readdirSync(dir).filter(f => /^[a-z0-9-]+\.js$/.test(f)).map(f => f.slice(0, -3));
+const units = fs.readdirSync(dir).filter(f => /^s[0-9]+-u[0-9]+\.js$/.test(f)).map(f => f.slice(0, -3)); // 초등. 중등(m…)은 middle.test.mjs
 for (const id of units) {
   const { book } = await import(new URL(id + '.js', dir));
   const { FIG } = await import(new URL(id + '.figures.js', dir));

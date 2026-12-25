@@ -3,24 +3,25 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const mode = ['student', 'teacher', 'answers'].includes(params.get('mode')) ? params.get('mode') : 'student';
-const V = '8';
+const V = '9';
 const teacher = mode === 'teacher';
 const $root = document.getElementById('tb');
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CIRC = 'ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝ';
 const NUM = '①②③④⑤';
-const BOGI = '㉠㉡㉢㉣㉤';
+let BOGI = '㉠㉡㉢㉣㉤'; // 중등(book.stage === 'middle')은 ㄱㄴㄷㄹㅁ
 const pad = n => String(n).padStart(2, '0');
 
 const SECTIONS = {
   open: ['단원 열기', 'key'], concept: ['개념 익히기', 'key'], check: ['개념 다지기', 'green'], essay: ['서술형 잡기', 'violet'],
+  inq: ['탐구 활동', 'rose'], type: ['유형 익히기', 'green'], drill: ['내신 다지기', 'violet'], deep: ['실력 높이기', 'blue'], step: ['고등으로 한 걸음', 'rose'], exam: ['대단원 평가', 'navy'], top: ['도전 문제', 'violet'],
   steam: ['융합 읽기', 'blue'], make: ['창의 탐구', 'rose'], summary: ['단원 정리', 'navy'], answers: ['정답과 해설', 'ink'],
 };
 
 let book, FIG;
 let blanks = []; // 지금 짜는 쪽의 빈칸 정답
-// 글 표시: {{빈칸}} · **굵게** · ==형광== · 줄바꿈
+// 글 표시: {{빈칸}} · **굵게** · ==형광== · [[분자/분모]] · _{아래} · ^{위} · 줄바꿈
 function fmt(s) {
   return esc(s)
     .replace(/\{\{(.+?)\}\}/g, (_, a) => {
@@ -33,6 +34,8 @@ function fmt(s) {
     .replace(/\( ([㉠-㉤]) \)([가-힣]*)/g, '<span class="nb">( $1 )$2</span>')
     .replace(/([㉠-㉤])([가-힣,]+)/g, '<span class="nb">$1$2</span>')
     .replace(/==(.+?)==/g, '<mark>$1</mark>')
+    .replace(/\[\[(.+?)\/(.+?)\]\]/g, '<span class="tb-frac"><i>$1</i><i>$2</i></span>')
+    .replace(/_\{(.+?)\}/g, '<sub>$1</sub>').replace(/\^\{(.+?)\}/g, '<sup>$1</sup>')
     .replace(/\n/g, '<br>');
 }
 const fig = (name, opt) => {
@@ -75,6 +78,8 @@ function block(b) {
   if (b.flow) return `<div class="tb-flow">${b.flow.map((t, i) => `<div><i>${i + 1}</i>${fmt(t)}</div>`).join('<b></b>')}</div>`;
   if (b.fig) return figure(b.fig, b.cap, b.w);
   if (b.table) return tableHtml(b.table);
+  if (b.quick) return quickHtml(b.quick);
+  if (b.key) return `<div class="tb-keybox">${[].concat(b.key).map(t => `<p>${fmt(t)}</p>`).join('')}</div>`;
   if (b.cols) return `<div class="tb-cols" style="--g:${b.ratio || '1fr 1fr'}">${b.cols.map(c => `<div>${c.map(block).join('')}</div>`).join('')}</div>`;
   if (b.lab) {
     const L = b.lab;
@@ -92,6 +97,16 @@ function block(b) {
     return `<aside class="tb-box tb-box-${B.kind}"><h4><span>${names[B.kind]}</span>${fmt(B.title)}</h4><div class="tb-box-in ${B.fig ? 'has-fig' : ''}"><div>${(B.text || []).map(t => `<p>${fmt(t)}</p>`).join('')}</div>${B.fig ? figure(B.fig, B.cap, B.w) : ''}</div></aside>`;
   }
   return '';
+}
+// 바로 확인: 물음 속 (?) 자리에 답 칸을 넣고, 자리가 없으면 끝에 괄호를 붙인다. 번호는 꼭지 안에서 이어진다.
+let quickNo = 0;
+function quickHtml(list) {
+  const slot = a => `<span class="tb-slot" style="--n:${Math.max(2, [...String(a)].length)}"><b>${teacher ? esc(a) : ''}</b></span>`;
+  return `<section class="tb-now"><h4>바로 확인</h4><ol>${list.map(it => {
+    const a = [].concat(it.a); let k = 0;
+    const text = it.q.includes('(?)') ? fmt(it.q).replace(/\(\?\)/g, () => slot(a[k++])) : `${fmt(it.q)}<span class="tb-paren">( <b>${teacher ? esc(a.join(', ')) : ''}</b> )</span>`;
+    return `<li class="${it.wide ? 'wide' : ''}"><i>${++quickNo}</i><div>${text}${it.fig ? figure(it.fig, it.cap, it.w) : ''}</div></li>`;
+  }).join('')}</ol></section>`;
 }
 function railItem(r) {
   if (r.word) return `<div class="tb-rail-word"><b>${esc(r.word)}</b>${r.hanja ? `<small>${esc(r.hanja)}</small>` : ''}<p>${fmt(r.mean)}</p></div>`;
@@ -247,6 +262,9 @@ function build() {
     <aside class="tb-box tb-box-lab3d"><h4><span>${esc(S.lab.label || '3D 실험실')}</span>${fmt(S.lab.title)}</h4><div class="tb-box-in"><div>${S.lab.text.map(t => `<p>${fmt(t)}</p>`).join('')}<p class="tb-url">${esc(S.lab.url)}</p></div></div></aside>
   </div>`, { strip: false });
   ends.summary = pages.length;
+  fillPageNumbers();
+}
+function fillPageNumbers() {
   pages.forEach((h, i) => { pages[i] = h.replace(/\{@([\w.]+)(~)?([\w.]*)\}/g, (_, a, dash, b) => { if (!at[a]) console.warn('쪽 이름 없음', a); return b ? `${at[a]}~${at[b]}` : dash ? `${at[a]}~${ends[a]}` : `${at[a]}`; }); });
 }
 
@@ -259,7 +277,7 @@ function spread(kids, rest, cap) {
 }
 function fitPages() {
   $root.querySelectorAll('.tb-page').forEach(pg => {
-    if (pg.matches('.k-answers')) return;
+    if (pg.matches('.k-answers') || pg.querySelector('.md-flow')) return;
     const body = pg.querySelector('.tb-body'), H = body.clientHeight;
     const cols = body.querySelector('.tb-qcols');
     if (cols) {
@@ -296,11 +314,17 @@ async function main() {
   } catch (e) { $root.innerHTML = '<p class="tb-msg">이 단원의 새 교재는 아직 준비 중이에요.</p>'; console.error(e); return; }
   document.title = `${book.sem} ${book.no}단원 ${book.title} · 지필드 과학`;
   document.body.dataset.mode = mode;
-  if (mode !== 'answers') build();
+  const middle = book.stage === 'middle' ? await import(`./middle.js?v=${V}`) : null;
+  if (middle) {
+    BOGI = 'ㄱㄴㄷㄹㅁ'; document.body.classList.add('is-middle');
+    await document.fonts.ready;
+    middle.use({ book, mode, teacher, esc, pad, fmt, fig, figure, tableHtml, block, page, pages, mark, at, ends, fillPageNumbers, lines, checkItem, answerText, pathHtml, conceptPage, railItem, $root, startLesson() { hNo = 0; quickNo = 0; } });
+  }
+  if (mode !== 'answers') { if (middle) middle.build(); else build(); }
   $root.innerHTML = pages.join('');
   await document.fonts.ready;
   fitPages();
-  if (mode !== 'student') await flowAnswers(answerBlocks());
+  if (mode !== 'student') await flowAnswers(middle ? middle.answers() : answerBlocks());
   const over = [...$root.querySelectorAll('.tb-page')].filter(p => { const b = p.querySelector('.tb-body'); return b.scrollHeight > b.clientHeight + 2 || p.querySelector('[data-over]'); }).map(p => +p.dataset.no);
   over.forEach(n => $root.querySelector(`.tb-page[data-no="${n}"]`).classList.add('over'));
   if (over.length) console.warn('넘친 쪽', over);

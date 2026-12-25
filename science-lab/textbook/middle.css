@@ -1,0 +1,76 @@
+/* 중등 교재 지면(body.is-middle). 색·글꼴은 textbook.css와 같고, 글자는 조금 작게, 문제는 두 단으로 이어 흐른다. */
+.is-middle .tb-page { font-size: 9.7pt; line-height: 1.6; }
+.is-middle .tb-table { font-size: 9pt; }
+.is-middle .tb-concept-grid { grid-template-columns: minmax(0, 1fr) 38mm; gap: 5mm; }
+.is-middle .tb-page.even .tb-concept-grid { grid-template-columns: 38mm minmax(0, 1fr); }
+.tb-keybox { border: .4mm solid var(--sec); border-radius: 1.4mm; background: var(--sec-t); padding: 2mm 4mm; margin: 1mm 0 2.6mm; text-align: center; font-family: var(--serif); font-weight: 600; }
+.tb-keybox p + p { margin-top: 1mm; }
+
+/* 바로 확인 */
+.tb-now { border-top: .4mm solid var(--sec); border-bottom: .25mm solid var(--line); padding: 2.2mm 0 1.6mm; margin: 3mm 0 0; }
+.tb-now h4 { margin: 0 0 1.6mm; font-size: 9pt; font-weight: 700; color: var(--sec-d); }
+.tb-now ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm 6mm; font-size: 9.1pt; line-height: 1.55; font-family: var(--serif); }
+.tb-now li { display: grid; grid-template-columns: 5mm minmax(0, 1fr); }
+.tb-now li.wide { grid-column: 1 / -1; }
+.tb-now li > i { font-style: normal; font-family: var(--sans); font-weight: 700; color: var(--sec); }
+.tb-now .tb-paren b { min-width: 9mm; font-size: 10.5pt; }
+.tb-slot { display: inline-block; vertical-align: baseline; border-bottom: .3mm solid var(--soft); min-width: calc(var(--n) * 1em + 4mm); height: 1.35em; margin: 0 .6mm; text-align: center; }
+.tb-slot b { font-family: var(--hand); color: var(--red); font-size: 10.5pt; line-height: 1.2; }
+
+/* 두 단 문제 */
+.md-flow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 10mm; height: 100%; }
+.md-flow.has-top { height: calc(100% - 12mm); }
+.md-flow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .25mm solid var(--line); }
+.md-col { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.md-measure { visibility: hidden; }
+.is-middle .tb-q { font-size: 9.5pt; grid-template-columns: 9mm minmax(0, 1fr); }
+.is-middle .tb-qno { font-size: 13.5pt; }
+.is-middle .tb-choices li, .is-middle .tb-bogi li { line-height: 1.48; }
+.is-middle .tb-choices.wide { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 6mm; }
+.md-ix { float: right; margin-left: 2mm; font-size: 6.6pt; font-weight: 700; color: var(--red); border: .25mm solid var(--red); border-radius: 1mm; padding: 0 1mm; line-height: 1.5; }
+.md-essay .tb-lines { --lh: 7.6mm; }
+.md-essay .tb-model { font-size: 10.6pt; }
+.md-score { height: 12mm; display: flex; align-items: center; gap: 2mm; font-size: 8.6pt; font-weight: 700; color: var(--soft); }
+.md-score b { min-width: 28mm; border-bottom: .3mm solid var(--soft); height: 6mm; margin-right: 6mm; text-align: right; color: var(--ink); }
+
+/* 탐구 활동 */
+.md-inq-head { border-bottom: .5mm solid var(--sec); padding-bottom: 2.4mm; margin-bottom: 3mm; }
+.md-inq-head small { font-size: 8.8pt; font-weight: 700; color: var(--sec); }
+.md-inq-head h2 { margin: .4mm 0 1mm; font-size: 17pt; font-weight: 700; letter-spacing: -.04em; line-height: 1.25; }
+.md-inq-head p, .md-safe, .md-kit { font-family: var(--serif); }
+.md-inq-part { display: grid; grid-template-columns: 15mm minmax(0, 1fr); gap: 3mm; margin-bottom: 3mm; }
+.md-inq-part > h4, .md-inq-q > h4 { margin: 0; font-size: 9pt; font-weight: 700; color: var(--sec-d); }
+.md-inq-part > h4 { border-top: .4mm solid var(--sec); padding-top: 1mm; }
+.md-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5mm; align-items: center; }
+.md-side .tb-fig, .md-side .tb-table { margin: 0; }
+.md-kit { margin-bottom: 1.4mm !important; } .md-kit b, .md-safe b { font-family: var(--sans); color: var(--sec-d); margin-right: 1mm; }
+.md-safe { margin-top: 1.6mm !important; font-size: 9pt; }
+.md-inq-q { background: var(--tint); border-radius: 2mm; padding: 3mm 4mm; }
+.md-inq-q > h4 { margin-bottom: 2mm; }
+.md-inq-q .tb-q + .tb-q { margin-top: 3mm; }
+
+/* 유형 익히기 */
+.md-types { display: flex; flex-direction: column; gap: 7mm; }
+.md-type header { display: flex; align-items: center; gap: 2.4mm; border-bottom: .5mm solid var(--sec); padding-bottom: 1.4mm; margin-bottom: 2.4mm; }
+.md-type header span { background: var(--sec); color: #fff; font-size: 8.6pt; font-weight: 700; border-radius: 1mm; padding: .4mm 2mm; }
+.md-type header h3 { margin: 0; font-size: 13pt; font-weight: 700; letter-spacing: -.03em; }
+.md-type-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7mm; }
+.md-lab { display: inline-block; font-size: 8.4pt; font-weight: 700; color: var(--sec-d); }
+.md-ex, .md-try > div { font-size: 9.4pt; }
+.md-sol { background: var(--sec-t); border-radius: 1.6mm; padding: 2.4mm 3mm; }
+.md-sol > b { font-size: 8.4pt; color: var(--sec-d); }
+.md-ans { font-family: var(--serif); font-weight: 700; margin-top: 1mm !important; }
+.md-try { display: flex; flex-direction: column; justify-content: space-between; gap: 3mm; }
+.md-work { min-height: 11mm; font-family: var(--hand); color: var(--red); font-size: 10.4pt; line-height: 1.35; }
+.md-out { text-align: right; font-weight: 700; } .md-out b { display: inline-block; min-width: 26mm; border-bottom: .3mm solid var(--soft); font-family: var(--hand); color: var(--red); font-size: 11pt; text-align: center; min-height: 5mm; }
+
+/* 단원 열기·정리·고등으로 한 걸음 */
+.md-toc { margin: 5mm 0 0; } .md-toc td:nth-child(2) { text-align: left; } .md-toc td b { font-family: var(--sans); margin-right: 3mm; } .md-toc td span { color: var(--soft); font-size: 8.8pt; }
+.md-ready { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 7mm; font-size: 9.4pt; }
+.md-ready > div { display: grid; grid-template-columns: 5mm minmax(0, 1fr); }
+.md-ready i { font-style: normal; font-weight: 700; color: var(--sec); }
+.md-note { font-size: 8.8pt; font-weight: 700; color: var(--sec-d); background: var(--sec-t); border-radius: 1.4mm; padding: 1.4mm 3mm; margin-bottom: 3mm !important; }
+.md-fix li { margin-bottom: 1.6mm; } .md-fix .tb-lines { --lh: 7mm; }
+.md-line { display: flex; flex-wrap: wrap; gap: .6mm 3.4mm; margin-bottom: 2.4mm; font-family: var(--serif); font-weight: 600; }
+.md-line i { font-style: normal; font-family: var(--sans); font-weight: 700; color: var(--key-d); margin-right: 1mm; }
+.md-wrong { color: var(--soft); }
