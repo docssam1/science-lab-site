@@ -1,0 +1,97 @@
+/* 교재 만들기 화면. 아래 .cv 는 책 표지(화면 미리보기와 인쇄가 같은 모양, 교재 색). */
+.bd { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 28px; align-items: start; }
+.bd-top { grid-column: 1 / -1; }
+.bd-form { display: grid; gap: 16px; min-width: 0; }
+.bd-form section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; min-width: 0; }
+.bd h2 { margin: 0 0 12px; font-size: 19px; }
+.bd-hint { margin: 0 0 10px; color: var(--sub); font-size: 15px; }
+.bd-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bd-way { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line-d); border-radius: 10px; cursor: pointer; min-height: 44px; }
+.bd-way:has(input:checked) { border-color: var(--navy); background: var(--soft); box-shadow: inset 0 0 0 1px var(--navy); }
+.bd-way input { margin: 5px 0 0; accent-color: var(--navy); }
+.bd small { display: block; font-size: 14px; color: var(--sub); line-height: 1.5; }
+.bd-sub:not(:empty) { margin-top: 14px; }
+.bd-sub .pt-seg button { min-height: 44px; }
+.bd-check { display: flex; align-items: center; gap: 10px; min-height: 44px; min-width: 0; cursor: pointer; }
+.bd-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--navy); }
+.bd-check input:disabled ~ span { color: var(--sub); }
+.bd-check i { font-style: normal; display: inline-block; min-width: 2.6em; font-size: 14px; font-weight: 700; color: var(--navy); }
+.bd-units, .bd-lessons { list-style: none; margin: 0; padding: 0; }
+.bd-units > li { border-top: 1px solid var(--line); }
+.bd-unit { display: flex; align-items: center; gap: 10px; }
+.bd-unit .bd-check { flex: 1; }
+.bd-more { flex: none; min-height: 44px; min-width: 84px; border: 0; background: none; color: var(--navy); font-weight: 650; font-size: 14px; cursor: pointer; }
+.bd-more::after { content: " ▾"; }
+.bd-more[aria-expanded="true"]::after { content: " ▴"; }
+.bd-wait { flex: none; min-width: 84px; text-align: center; font-size: 14px; color: var(--sub); }
+.bd-lessons { padding: 0 0 8px 30px; }
+.bd-kinds { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; column-gap: 20px; }
+.bd-kinds + .bd-kinds { margin-top: 12px; border-top: 1px solid var(--line); }
+.bd-kinds legend { float: left; width: 100%; padding: 6px 0 0; font-weight: 700; font-size: 14px; color: var(--sub); }
+.bd-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+.bd-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.bd-fields > * { min-width: 0; }
+.bd-fields input { width: 100%; }
+.bd-fields .pt-seg button { min-height: 44px; }
+
+.bd-side { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 20px; min-width: 0; }
+.bd-cover { position: relative; width: 210px; max-width: 100%; aspect-ratio: 210 / 297; margin: 0 auto; overflow: hidden; box-shadow: 0 3px 16px rgba(27, 35, 64, .2); }
+#bd-cover { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.bd-total { margin: 14px 0 6px; text-align: center; }
+.bd-total b { font-size: 24px; }
+.bd-volumes { margin: 0 0 8px; padding-left: 18px; font-size: 14px; }
+#bd-go { display: grid; gap: 8px; margin-top: 8px; }
+#bd-go .pt-btn { justify-content: center; text-align: center; }
+#bd-go [disabled] { opacity: .45; cursor: default; }
+.bd-side h3 { margin: 18px 0 4px; font-size: 15px; }
+#bd-toc { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+#bd-toc li { padding: 7px 0; border-top: 1px solid var(--line); }
+
+@media (max-width: 960px) {
+  .bd { display: block; }
+  .bd-side { position: static; max-height: none; margin-top: 16px; }
+}
+@media (max-width: 560px) {
+  .bd-ways, .bd-extras, .bd-fields { grid-template-columns: 1fr; }
+  .bd-form section { padding: 16px; }
+  .bd-lessons { padding-left: 14px; }
+}
+
+/* ── 책 표지(A4). 교재 색: 따뜻한 종이와 깊은 초록. */
+.cv { position: relative; width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; padding: 18mm 18mm 16mm; box-sizing: border-box; font-family: "Pretendard Variable", "Pretendard", sans-serif; text-align: left; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cv * { box-sizing: border-box; }
+.cv > * { position: relative; }
+.cv header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+.cv-series { font-size: 10pt; font-weight: 700; letter-spacing: .2em; padding-top: 3mm; border-top: .5mm solid currentColor; min-width: 42mm; }
+.cv-vol { font-size: 13pt; font-weight: 600; white-space: nowrap; }
+.cv h1 { margin: 17mm 0 0; font-size: 40pt; line-height: 1.22; font-weight: 700; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.cv h1.long { font-size: 32pt; }
+.cv-sub { margin: 4mm 0 0; font-size: 13pt; font-weight: 500; line-height: 1.5; }
+.cv-sub b { margin-left: 4mm; font-weight: 700; }
+.cv figure { flex: 1; min-height: 0; margin: 6mm 0; display: flex; align-items: center; justify-content: center; }
+.cv figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cv ul { list-style: none; margin: 0 0 9mm; padding: 0; font-size: 11.5pt; font-weight: 600; line-height: 1.5; }
+.cv li { display: flex; gap: 3mm; padding: 1.7mm 0; border-top: .25mm solid; }
+.cv li i { font-style: normal; flex: none; width: 11mm; }
+.cv footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm; font-size: 10.5pt; font-weight: 600; }
+.cv-name { display: flex; align-items: flex-end; gap: 3mm; }
+.cv-name em { font-style: normal; display: inline-block; width: 52mm; min-height: 8mm; padding: 0 2mm 1mm; font-size: 15pt; border-bottom: .35mm solid currentColor; }
+.cv-pub { letter-spacing: .08em; }
+.cv-big { position: absolute !important; font-weight: 200; line-height: .8; letter-spacing: -.05em; white-space: nowrap; }
+/* 밝은 표지 */
+.cv-a { background: #fdfbf5; color: #2a241c; }
+.cv-a .cv-big { right: 10mm; top: 36mm; font-size: 150pt; color: #e9f0e7; }
+.cv-a .cv-series, .cv-a .cv-vol, .cv-a li i { color: #2f6b4a; }
+.cv-a .cv-sub { color: #7a6f5c; }
+.cv-a .cv-sub b { color: #b4512e; }
+.cv-a li { border-color: #e2d9c6; }
+.cv-a figure img { filter: drop-shadow(0 5mm 5mm rgba(42, 36, 28, .16)); }
+/* 초록 표지 */
+.cv-b { background: #1e4631; color: #fdfbf5; }
+.cv-b::before { content: ""; position: absolute; inset: 9mm; border: .35mm solid #a87c22; }
+.cv-b .cv-big { right: 15mm; bottom: 92mm; font-size: 120pt; color: rgba(217, 166, 46, .34); }
+.cv-b .cv-series, .cv-b .cv-vol, .cv-b li i, .cv-b .cv-sub b { color: #e6bd5c; }
+.cv-b .cv-sub { color: #d5e0d8; }
+.cv-b figure img { padding: 6mm; background: radial-gradient(closest-side, #fdfbf5 99%, transparent 100%); }
+.cv-b figure img { width: auto; height: auto; max-width: 112mm; max-height: 100%; aspect-ratio: 1; object-fit: contain; }
+.cv-b li { border-color: rgba(168, 124, 34, .6); }

@@ -32,7 +32,7 @@ const xtal = (p, kind, x, y, z, planes, o = {}) => rock(p, kind, x, y, z, 1, { p
 export function quartz(p, x, y, z, s = 1, { h = 2, r = 0.42, tilt = 0, lean = 0, turn = 0, clear = 0.86, sd = 1 } = {}) {
   const g = grp(p, x, y, z); g.rotation.set(lean, turn, tilt, 'YXZ'); g.scale.setScalar(s); const half = h / 2;
   const pl = [...ringP(6, [r, r * 0.88, r * 0.97]), ...Array.from({ length: 6 }, (_, i) => { const a = i * PI / 3, k = i % 2 ? 1.04 : 0.95; return [[cos(a) * 0.78, 0.63, sin(a) * 0.78], (r * 0.78 + half * 0.63) * k]; }), [[0, -1, 0], half]];
-  xtal(g, 'quartz', 0, 0, 0, pl, { opacity: clear, sd, seg: 360 }); return g;
+  xtal(g, 'quartz', 0, 0, 0, pl, { opacity: clear, sd, seg: 360 }); g.traverse(o => o.material && o.material.color.set(0xc6dae6)); return g;
 }
 export function feldspar(p, x, y, z, s = 1, { turn = 0 } = {}) {
   const g = grp(p, x, y, z); g.rotation.y = turn; g.scale.setScalar(s);
@@ -58,9 +58,30 @@ export function pyroxene(p, x, y, z, s = 1, { h = 1.35, turn = 0, lean = 0, sd =
   const pl = [...ringP(4, 0.55), ...ringP(4, 0.68, PI / 4), [[0.55, 1, 0], h / 2 + 0.1], [[-0.2, 1, 0.55], h / 2 + 0.2], [[-0.2, 1, -0.55], h / 2 + 0.2], [[0, -1, 0], h / 2]];
   xtal(g, 'pyroxene', 0, 0, 0, pl, { sd, q: 60, lumpy: 0.03, bump: 2 }); return g;
 }
-export function olivine(p, x, y, z, s = 1) { return rock(p, 'olivine', x, y, z, s * 0.9, { sd: 19, sh: [1.2, 0.82, 1], cut: 16, q: 14, lumpy: 0.3, pebbles: 520, psize: 0.62, prough: 0.08, colors: [0x86a62f, 0x9fb63c, 0x6f8c24, 0xb4c250, 0x58731f], seg: 440, tex: 1536, bump: 1.6, opacity: 0.96 }); }
+export function olivine(p, x, y, z, s = 1) { return rock(p, 'olivine', x, y, z, s * 0.9, { sd: 19, sh: [1.2, 0.82, 1], cut: 11, q: 34, lumpy: 0.34, pebbles: 900, psize: 0.42, prough: 0.05, colors: [0x86a62f, 0x9fb63c, 0x6f8c24, 0xb4c250, 0x58731f], seg: 440, tex: 1536, bump: 1.6, opacity: 0.96 }); }
 export const rhombP = (s = 1) => { const a = [0.92, 0.38, 0.08], b = [-0.1, 0.96, 0.26], c = [0.12, 0.02, 0.99]; return [[a, 0.8 * s], [a.map(v => -v), 0.8 * s], [b, 0.55 * s], [b.map(v => -v), 0.55 * s], [c, 0.62 * s], [c.map(v => -v), 0.62 * s]]; };
-export function calcite(p, x, y, z, s = 1, { turn = 0.55, clear = 0.82 } = {}) { const g = grp(p, x, y, z); g.rotation.y = turn; g.scale.setScalar(s); xtal(g, 'calc', 0, 0, 0, rhombP(), { opacity: clear, q: 80, tex: 1536, bump: 0.6, lumpy: 0.018 }); return g; }
+// 방해석: 기울어진 육면체(쪼개짐 모양). 속이 비쳐 보이고 쪼개짐 선이 있다.
+export function calcite(p, x, y, z, s = 1, { turn = 0.55, clear = 0.84 } = {}) {
+  const g = grp(p, x, y, z); g.rotation.y = turn; g.scale.setScalar(s);
+  const H_ = 1.163, W = 1.3, D_ = 0.95, at = (u, v, w) => [u * W + 0.5 * (v - 0.5) * H_ + 0.18 * w * D_, v * H_, w * D_ + 0.2 * (v - 0.5) * H_];
+  const cv = document.createElement('canvas'); cv.width = cv.height = 512; const cx = cv.getContext('2d'); cx.fillStyle = '#eef1f0'; cx.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 150; i++) { const a = seed(i * 3) * 512, b = seed(i * 3 + 1) * 512, L = 40 + 260 * seed(i * 3 + 2) ** 2; cx.strokeStyle = seed(i + 9) < 0.6 ? `rgba(255,255,255,${0.25 + 0.5 * seed(i)})` : `rgba(150,170,180,${0.1 + 0.22 * seed(i)})`; cx.lineWidth = 0.6 + 5 * seed(i + 4) ** 3; const d = i % 3 ? [1, 0.42] : [0.3, -1]; cx.beginPath(); cx.moveTo(a, b); cx.lineTo(a + d[0] * L, b + d[1] * L); cx.stroke(); }
+  for (let i = 0; i < 40; i++) { const a = seed(i + 70) * 512, b = seed(i + 71) * 512, r = 20 + 80 * seed(i + 72), g_ = cx.createRadialGradient(a, b, 0, a, b, r); g_.addColorStop(0, `rgba(${i % 4 ? '255,255,255' : '214,200,170'},.4)`); g_.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = g_; cx.fillRect(a - r, b - r, 2 * r, 2 * r); }
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const face = (f, mat, order) => { const pos = [], ix = []; [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([a_, b_]) => pos.push(...at(...f(a_, b_)))); ix.push(0, 1, 2, 0, 2, 3); const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); q.setIndex(ix); q.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); q.computeVertexNormals(); const m = mesh(g, q, mat); m.renderOrder = order; return m; };
+  const F = [(a_, b_) => [a_ - 0.5, b_, 0.5], (a_, b_) => [0.5 - a_, b_, -0.5], (a_, b_) => [0.5, b_, 0.5 - a_], (a_, b_) => [-0.5, b_, a_ - 0.5], (a_, b_) => [a_ - 0.5, 1, 0.5 - b_], (a_, b_) => [a_ - 0.5, 0, b_ - 0.5]];
+  const tone = [0xd9ebf0, 0xc3d8e0, 0xb7d0da, 0xcfe2e8, 0xeef8fa, 0xa9c2cc];
+  F.forEach((f, i) => face(f, new THREE.MeshPhysicalMaterial({ color: tone[i], map: tx, roughness: 0.12, clearcoat: 1, transparent: true, opacity: clear, side: THREE.DoubleSide, depthWrite: false }), [3, 1, 4, 1, 5, 1][i]));
+  const thin = (o, c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, side: THREE.DoubleSide });
+  [[0.3, 0.28, 0.62], [0.72, 0.55, 0.45], [0.5, 0.76, 0.3], [0.2, 0.62, 0.35]].forEach(([u, v, k], i) => { const m = face((a_, b_) => [u - 0.5 + (a_ - 0.5) * k * 0.7, v + (b_ - 0.5) * k * 0.12 + (a_ - 0.5) * 0.1, (i % 2 ? -0.1 : 0.15) + (b_ - 0.5) * k], thin(0.34, 0xffffff), 2); m.userData.noShadow = true; });
+  const edge = (a_, b_, r, o) => { const m = tube(g, [at(...a_), at(...b_)], r, new THREE.MeshStandardMaterial({ color: o, roughness: 0.15, metalness: 0.1 }), { n: 8 }); m.userData.noShadow = true; };
+  const C_ = (i, j, k) => [i - 0.5, j, k - 0.5];
+  for (const j of [0, 1]) for (const k of [0, 1]) edge(C_(0, j, k), C_(1, j, k), 0.007, 0xf4fdff);
+  for (const i of [0, 1]) for (const k of [0, 1]) edge(C_(i, 0, k), C_(i, 1, k), 0.007, 0xeaf8fc);
+  for (const i of [0, 1]) for (const j of [0, 1]) edge(C_(i, j, 0), C_(i, j, 1), 0.007, 0xe2f4f9);
+  edge([-0.5, 0.36, 0.504], [0.12, 0.39, 0.504], 0.003, 0xffffff);
+  return g;
+}
 export function cube(p, x, y, z, a, rot = [0, 0, 0], sd = 1) {
   const g = grp(p, x, y, z); g.rotation.set(...rot);
   const m = xtal(g, 'pyrite', 0, 0, 0, [[[1, 0, 0], a], [[-1, 0, 0], a], [[0, 1, 0], a], [[0, -1, 0], a], [[0, 0, 1], a], [[0, 0, -1], a]], { sd, q: 80, lumpy: 0.006, tex: 768, seg: 260, k: 1 }); m.position.y = 0; return g;
@@ -87,8 +108,8 @@ export function reagent(p, x, z, { h = 1.9, r = 0.6 } = {}) { const g = grp(p, x
   lathe(g, [[0, 0], [r - 0.06, 0], [r, 0.08], [r, h * 0.68], [r * 0.85, h * 0.76], [r * 0.4, h * 0.82], [r * 0.38, h * 0.93], [r * 0.45, h * 0.95]], new THREE.MeshPhysicalMaterial({ color: 0x8a4a1c, roughness: 0.08, transparent: true, opacity: 0.86, clearcoat: 1 }), 0, 0, 0);
   cyl(g, r * 0.48, r * 0.48, h * 0.11, paint(0x2f3438), 0, h * 0.99, 0); for (let i = 0; i < 26; i++) { const a = i / 26 * 2 * PI; box(g, 0.025, h * 0.1, 0.025, paint(0x23272b), r * 0.48 * cos(a), h * 0.99, r * 0.48 * sin(a), 0.008); }
   const l = mesh(g, new THREE.CylinderGeometry(r + 0.006, r + 0.006, h * 0.34, 64, 1, true, -0.95, 1.9), matte(0xf8f5ea), 0, h * 0.4, 0); l.material.side = THREE.DoubleSide; return g; }
-export const foam = (p, x, y, z, rx, rz, n = 130, s = 1) => { for (let i = 0; i < n; i++) { const a = i * 2.39996, k = sqrt((i + 0.5) / n) * (0.85 + 0.3 * seed(i)), r = (0.022 + 0.06 * seed(i + 3) ** 2) * s * (1.2 - 0.5 * k); const m = ball(p, x + cos(a) * k * rx, y + r * 0.55 + 0.05 * (1 - k) * seed(i + 9), z + sin(a) * k * rz, r, r, r, new THREE.MeshPhysicalMaterial({ color: 0xf4fbff, roughness: 0.03, transparent: true, opacity: 0.5, clearcoat: 1, depthWrite: false })); m.userData.noShadow = true; } };
-export const splash = (p, x, y, z, r) => { const m = ball(p, x, y, z, r, r * 0.22, r * 0.8, new THREE.MeshPhysicalMaterial({ color: 0xd6eef8, roughness: 0.02, transparent: true, opacity: 0.45, clearcoat: 1, depthWrite: false })); m.userData.noShadow = true; return m; };
+export const foam = (p, x, y, z, rx, rz, n = 130, s = 1) => { for (let i = 0; i < n; i++) { const a = i * 2.39996, k = sqrt((i + 0.5) / n) * (0.85 + 0.3 * seed(i)), r = (0.022 + 0.06 * seed(i + 3) ** 2) * s * (1.2 - 0.5 * k); const m = ball(p, x + cos(a) * k * rx, y + r * 0.55 + 0.09 * (1 - k) * seed(i + 9), z + sin(a) * k * rz, r, r, r, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.03, transparent: true, opacity: 0.86, clearcoat: 1, depthWrite: false })); m.userData.noShadow = true; m.renderOrder = 7; } };
+export const splash = (p, x, y, z, r) => { const m = ball(p, x, y, z, r, r * 0.22, r * 0.8, new THREE.MeshPhysicalMaterial({ color: 0xd6eef8, roughness: 0.02, transparent: true, opacity: 0.45, clearcoat: 1, depthWrite: false })); m.userData.noShadow = true; m.renderOrder = 6; return m; };
 
 // 조흔판(유약을 안 바른 흰 자기)과 긁은 자국
 export function streakPlate(p, x, z, color, { w = 1.9, d = 1.7 } = {}) {

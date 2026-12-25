@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교재 만들기 · 지필드 과학</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../textbook/textbook.css?v=9">
+<link rel="stylesheet" href="../textbook/middle.css?v=10">
+<link rel="stylesheet" href="bind.css?v=1">
+<link rel="stylesheet" href="dict.css?v=1">
+<link rel="stylesheet" href="book.css?v=1">
+</head>
+<body data-mode="student">
+<header class="bk-tools">
+  <div class="bk-row">
+    <a class="bk-btn" href="index.html#/bind">고르기로 돌아가기</a>
+    <h1 id="bk-title">교재를 만들고 있어요</h1>
+    <button type="button" class="bk-btn main" id="bk-print" disabled>인쇄하기</button>
+  </div>
+  <progress id="bk-bar" max="1" value="0" aria-label="만든 정도"></progress>
+  <p id="bk-status" role="status" aria-live="polite">준비하고 있어요.</p>
+</header>
+<main id="tb"></main>
+<div id="bk-frames" aria-hidden="true"></div>
+<script type="module" src="book.js?v=1"></script>
+</body>
+</html>

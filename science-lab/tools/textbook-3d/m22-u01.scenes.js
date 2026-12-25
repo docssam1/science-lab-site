@@ -1,0 +1,74 @@
+// 중등 2-2 1단원 「식물과 에너지」 교재 그림 장면. 한 줄 = 그림 하나.
+import { THREE } from './rig.js';
+import * as P from './parts.js';
+import * as M from './parts-m22-u01.js';
+import * as P0 from './parts-s61-u03.js';
+import * as L from './parts-m11-u02-life.js';
+import { tomato } from './parts-s51-u03.js';
+import { tree, grass } from './parts-land.js';
+const { grp, box, cyl, torus, tube, line, paint, matte, metal, mesh, lathe } = P;
+const PI = Math.PI, H = PI / 2, { sin, cos } = Math;
+const one = (build, o = {}) => ({ elev: 0.3, turn: -0.3, px: 200, view: [11, 8], look: [0, 1.5, 0], ground: 0.2, ...o, build });
+const leafView = { elev: 0.3, turn: 0.36, view: [10.4, 7.2], look: [0, 1.6, -0.6], px: 260, ground: 0.14 };
+const stomaView = { elev: 1.05, turn: 0, view: [7.6, 5.8], look: [0, 0.2, 0], px: 200, ground: 0.14 };
+
+export const SCENES = {
+  'leafCut': one(p => M.leafCut(p), leafView),
+  'leafPlain': one(p => M.leafCut(p, { plain: true }), leafView),
+  'stomaOpen': one(p => M.stomaTop(p, 0, 0, { open: true }), stomaView),
+  'stomaPair': one(p => { const a = M.stomaTop(p, -2.5, 0, { open: true, W: 4.5, D: 4.6, s: 1, turn: 0 }), b = M.stomaTop(p, 2.5, 0, { open: false, W: 4.5, D: 4.6, sd: 8 }); const o = {}; for (const [k, v] of Object.entries(a)) o[k + 'O'] = v; for (const [k, v] of Object.entries(b)) o[k + 'C'] = v; return o; }, { ...stomaView, view: [11.2, 6], px: 190 }),
+  'cellLeaf': one(p => M.leafCell(p), { elev: 1.02, turn: -0.12, view: [6, 6.4], look: [0, 0, 0], px: 210 }),
+  'cellChl': one(p => { const a = grp(p, -3.0, 0, 0), b = grp(p, 2.55, 0.0, -0.1); const o = M.leafCell(a); const q = M.chloroBig(b); b.scale.setScalar(1.12); const out = {}; for (const [k, v] of Object.entries(o)) out[k] = [v[0] - 3.0, v[1], v[2]]; for (const [k, v] of Object.entries(q)) out['b_' + k] = [v[0] * 1.12 + 2.55, v[1] * 1.12, v[2] * 1.12 - 0.1]; return out; }, { elev: 0.98, turn: 0, view: [12.2, 7], look: [0, 0, 0], px: 180 }),
+  'tubesBtb': one(p => M.tubeSet(p, [{ c: 'blue' }, { c: 'green' }, { c: 'yellow' }]), { elev: 0.22, turn: 0, view: [6, 5], look: [0, 1.6, 0], px: 220 }),
+  'tubesLight': one(p => { const o = M.tubeSet(p, [{}, { plant: true }, { plant: true, foil: true }], { x: 1.0 }); const l = M.ledLamp(p, -2.2, 1.7, 0, { s: 0.95 }); return { ...o, lamp: l.face }; }, { elev: 0.2, turn: -0.08, view: [9, 5.6], look: [-0.3, 1.7, 0], px: 210 }),
+  'tubesFour': one(p => { const o = M.tubeSet(p, [{}, { plant: true }, { snail: true }, { plant: true, foil: true }], { x: 1.2 }); const l = M.ledLamp(p, -2.6, 1.7, 0, { s: 0.95 }); return { ...o, lamp: l.face }; }, { elev: 0.2, turn: -0.08, view: [10.6, 5.6], look: [-0.1, 1.7, 0], px: 200 }),
+  'tubeBlue': one(p => { M.sun(p, -1.5, 3.4, -0.6, 0.38); return M.tubeSet(p, [{ c: 'blue', plant: true }]); }, { elev: 0.2, turn: -0.1, view: [4.8, 5.2], look: [-0.6, 1.8, 0], px: 260 }),
+  'tubeYellowLamp': one(p => { const o = M.tubeSet(p, [{ plant: true }], { x: 1.4 }); const l = M.ledLamp(p, -0.8, 1.6, 0); return { ...o, lamp: l.face }; }, { elev: 0.2, turn: -0.1, view: [7, 5.2], look: [-0.3, 1.6, 0], px: 230 }),
+  'foilLeaf': one(p => M.foilPlant(p, -0.6, 0), { elev: 0.24, turn: -0.08, view: [8, 6.6], look: [0.5, 2.0, 0], px: 210 }),
+  'foilLamp': one(p => { const o = M.foilPlant(p, 0.6, 0); const l = M.ledLamp(p, -2.5, 3.2, 0.3, { s: 1.1 }); return { ...o, lamp: l.face }; }, { elev: 0.22, turn: -0.08, view: [10.6, 6.8], look: [0, 2.1, 0], px: 200 }),
+  'bathLeaf': one(p => M.bath(p), { elev: 0.3, turn: -0.22, view: [6, 6], look: [0, 1.9, 0], px: 230 }),
+  'rinseLeaf': one(p => { const o = M.dishLeaf(p, 0, 0, M.PALE, { water: true }); M.tweezers(p, -1.02, 0.27, 0.7, { rz: 1.05 }); return o; }, { elev: 0.75, turn: -0.1, view: [6.4, 4.6], look: [0, 0.2, 0], px: 230 }),
+  'iodLeaf': one(p => M.dishLeaf(p, 0, 0, M.IOD), { elev: 0.85, turn: 0, view: [5, 4.4], look: [0, 0.1, 0], px: 260 }),
+  'foilKit': one(p => { M.foilPlant(p, -3.4, -0.2); M.foil(p, 2.0, 0.5, 0.04, 0.2, 0.04, 1.4, { sd: 5 }).rotation.set(-H, 0, 0.12); M.beakerG(p, 0.3, 0, -0.2, { r: 0.85, h: 2.0, level: 1.2, color: 0xe4eef4, o: 0.2 }); M.dropper(p, 2.6, 0.3, { s: 1.1 }); return { plant: [-3.4, 3.4, 0], foil: [0.2, 0.1, 1.4], ethanol: [0.3, 1.2, 0.65], iodine: [2.6, 1.4, 0.9] }; }, { elev: 0.3, turn: -0.08, view: [11.6, 6.4], look: [-0.5, 1.8, 0], px: 180 }),
+  'branches': one(p => { const o = {}; ['leaf', 'bare', 'bag'].forEach((k, i) => { const x = (i - 1) * 3.5; const c = M.cylinder(p, x, 0), b = M.branch(p, x, 0, { kind: k }); o['base' + 'abc'[i]] = [x, 0, 1.0]; o['level' + 'abc'[i]] = c.level; o['oil' + 'abc'[i]] = c.oil; o['top' + 'abc'[i]] = b.top; if (i === 2) o.bag = b.bag; if (!i) o.leaf = b.leaf; if (i === 1) o.stem = b.stem; }); return o; }, { elev: 0.14, turn: 0, view: [15.4, 12], look: [0, 3.6, 0], px: 180 }),
+  'stemCut': one(p => M.stemCut(p), { elev: 0.5, turn: -0.2, view: [6, 6], look: [0, 1.5, 0], px: 240 }),
+  'stemPlain': one(p => M.stemCut(p, { plain: true }), { elev: 0.5, turn: -0.2, view: [6, 6], look: [0, 1.5, 0], px: 240 }),
+  'storePotato': one(p => { P0.potato(p, -0.3, 0.73, -0.2, 1, true); const b = P0.potato(p, 0.85, 0.45, 0.85, 0.62, true); b.rotation.y = -0.6; return { eye: [-0.8, 1.2, 0.35], skin: [0.3, 1.0, 0.4] }; }, { elev: 0.4, turn: -0.2, view: [3.8, 2.9], look: [0.1, 0.7, 0.1], px: 300 }),
+  'storeSweetpotato': one(p => { P0.sweetpotato(p, -0.1, 0.46, -0.25, 1, [0, 0.25, -1.45]); P0.sweetpotato(p, 0.2, 0.37, 0.65, 0.8, [0, -0.3, -1.68]); return { root: [-0.3, 0.9, -0.2] }; }, { elev: 0.5, turn: -0.15, view: [3.4, 2.5], look: [0, 0.35, 0.15], px: 320 }),
+  'storeOnion': one(p => { P0.onion(p, -0.75, 0.72, -0.1, 1.05); M.onionHalf(p, 0.95, 0.72, 0.35, 1.05); return { skin: [-1.2, 1.1, 0.4], scale: [0.95, 0.8, 0.45] }; }, { elev: 0.2, turn: -0.1, view: [4.2, 3.1], look: [0.05, 0.95, 0], px: 280 }),
+  'storeGrape': one(p => { M.grapes(p); return { berry: [0.3, 1.3, 0.7] }; }, { elev: 0.15, turn: 0, view: [3.4, 4.0], look: [0, 1.8, 0], px: 260 }),
+  'storeSugarcane': one(p => { M.sugarcane(p); return { stem: [-0.2, 1.4, 0.2], cut: [0.55, 0.3, 1.1] }; }, { elev: 0.22, turn: -0.15, view: [4.4, 4.6], look: [0, 1.95, 0.2], px: 240 }),
+  'storeSoybean': one(p => { M.soybean(p); return { seed: [1.3, 0.4, 0.55], pod: [-0.5, 0.45, 0.55] }; }, { elev: 0.72, turn: 0, view: [4.4, 3.0], look: [0.1, 0.1, 0.25], px: 280 }),
+  'storePeanut': one(p => { M.peanut(p); return { shell: [-0.55, 0.7, -0.35], seed: [1.3, 0.38, -0.1] }; }, { elev: 0.68, turn: 0, view: [3.9, 2.8], look: [0.1, 0.1, 0.2], px: 300 }),
+  'storeRice': one(p => { M.rice(p); return { grain: [0.6, 2.2, 0.2] }; }, { elev: 0.12, turn: 0, view: [4.8, 4.4], look: [-0.4, 1.6, 0], px: 250 }),
+  'storeSugarbeet': one(p => { M.sugarbeet(p); return { root: [0.4, 1.4, 0.7], leaf: [0.7, 3.6, 0.3] }; }, { elev: 0.2, turn: 0, view: [6.16, 6.84], look: [0, 2.2, 0], px: 230 }),
+  'thermos': one(p => { const a = M.thermos(p, -1.7, 0, { temp: 0.72 }), b = M.thermos(p, 1.7, 0, { boiled: true, temp: 0.36 }); const o = {}; for (const [k, v] of Object.entries(a)) o[k + 'a'] = v; for (const [k, v] of Object.entries(b)) o[k + 'b'] = v; return o; }, { elev: 0.2, turn: 0, view: [8, 6], look: [0, 2.7, 0], px: 210 }),
+  'jarsPriestley': one(p => { const o = {}; [['a', -3.9, true, false], ['b', 0, true, true], ['c', 3.9, false, true]].forEach(([t, x, m, pl]) => { const j = M.bellJar(p, x, 0, { r: 1.7, h: 3.4 }); if (m) { M.mouse(p, x + (pl ? -0.5 : 0), 0.2, 0.45, pl ? 0.72 : 0.85, { turn: -0.35 }); o['mouse' + t] = [x - 0.3, 0.8, 0.8]; } if (pl) { M.mint(p, x + (m ? 0.6 : 0), -0.3, { y: 0.2, s: 0.95 }); o['plant' + t] = [x + (m ? 0.6 : 0), 2.2, 0]; } o['jar' + t] = j.top; }); M.sun(p, -6.0, 4.7, -1.2, 0.42); return o; }, { elev: 0.22, turn: 0, view: [13.68, 6.16], look: [0, 2.0, 0], px: 180 }),
+  'jarsMouse': one(p => { const o = {}; [['a', -2.1, false], ['b', 2.1, true]].forEach(([t, x, pl]) => { const j = M.bellJar(p, x, 0, { r: 1.7, h: 3.4 }); M.mouse(p, x + (pl ? -0.5 : 0), 0.2, 0.45, pl ? 0.72 : 0.85, { turn: -0.35 }); o['mouse' + t] = [x - 0.3, 0.8, 0.8]; if (pl) { M.mint(p, x + 0.6, -0.3, { y: 0.2, s: 0.95 }); o['plant' + t] = [x + 0.6, 2.2, 0]; } o['jar' + t] = j.top; }); M.sun(p, -4.2, 4.7, -1.2, 0.42); return o; }, { elev: 0.22, turn: 0, view: [9.8, 6.16], look: [0, 2.0, 0], px: 200 }),
+  'limeRig': one(p => { const a = M.limeRig(p, -2.9, 0), b = M.limeRig(p, 2.9, 0, { leaves: false }); const o = {}; for (const [k, v] of Object.entries(a)) o[k + 'a'] = v; for (const [k, v] of Object.entries(b)) o[k + 'b'] = v; return o; }, { elev: 0.28, turn: -0.2, view: [12.4, 5.6], look: [0.3, 1.6, 0.2], px: 180 }),
+  'limeRigAfter': one(p => M.limeRig(p, -0.4, 0, { milky: true }), { elev: 0.28, turn: -0.2, view: [6.4, 5.4], look: [0.4, 1.6, 0.2], px: 220 }),
+  'limeOne': one(p => M.limeOne(p, 0, 0), { elev: 0.22, turn: -0.1, view: [3.2, 4.8], look: [0, 1.9, 0], px: 250 }),
+  'limeTubes': one(p => { const xs = M.rack(p, 2, { gap: 1.4 }); M.limeTube(p, xs[0], 0.22, 0); M.limeTube(p, xs[1], 0.22, 0, { milky: true }); return { clear: [xs[0], 1.2, 0.5], milky: [xs[1], 1.2, 0.5] }; }, { elev: 0.22, turn: 0, view: [5, 4], look: [0, 1.3, 0], px: 260 }),
+  'bottlesBean': one(p => { const o = {}; [false, true].forEach((boiled, i) => { const x = i ? 2.0 : -2.0, t = i ? 'b' : 'a'; const j = M.jarBottle(p, x, 0, { r: 1.6, h: 3.0 }); M.beanPile(p, x - 0.35, 0.22, -0.1, 0.95, 36, { root: !boiled, sd: i * 5 + 1, s: 0.66 }); M.beakerG(p, x + 0.82, 0.06, 0.45, { r: 0.5, h: 1.05, level: 0.72, color: 0xd4ecf4, o: 0.34, marks: false }); o['beans' + t] = [x - 0.6, 0.8, 0.5]; o['lime' + t] = [x + 1.3, 0.8, 0.45]; o['jar' + t] = j.top; }); return o; }, { elev: 0.28, turn: 0, view: [8.8, 5.6], look: [0, 1.7, 0], px: 220 }),
+  'plantParts': one(p => { const r = L.wholePlant(p); M.sun(p, -2.6, 4.2, -0.6, 0.45); return r; }, { elev: 0.1, turn: 0, view: [7.8, 7.8], look: [0, 1.45, 0], px: 180 }),
+  'plantPath': one(p => M.cutPot(p), { elev: 0.2, turn: 0, view: [6.84, 9.12], look: [0, 3.2, 0], px: 180 }),
+  'plantSun': one(p => { const o = M.cutPot(p); M.sun(p, -3.6, 5.6, -0.5, 0.6); return o; }, { elev: 0.14, turn: 0, view: [10, 7.2], look: [-0.6, 3.3, 0], px: 180 }),
+  'potatoPlant': one(p => M.potatoPlant(p), { elev: 0.14, turn: 0, view: [6.8, 7], look: [0, 0.25, 0], px: 200 }),
+  'airBoxes': one(p => { const a = M.airBox(p, -2.2, 0), b = M.airBox(p, 2.9, 0, { covered: true }); const l = M.ledLamp(p, -4.9, 2.6, 0.2, { s: 1.1 }); return { boxa: a.box, planta: a.plant, boxb: b.box, plantb: b.plant, lamp: l.face, cloth: [4.7, 3.4, 1.2] }; }, { elev: 0.25, turn: -0.1, view: [14, 7], look: [-0.5, 2.2, 0], px: 180 }),
+  'vaseline': one(p => M.hungLeaves(p), { elev: 0.1, turn: 0, view: [14.82, 7.3], look: [0, 2.4, 0], px: 190 }),
+  'breathSteps': one(p => { const a = M.btbBlow(p, -3.0, 0, { straw: true }), b = M.btbBlow(p, 0.4, 0, { c: 'yellow' }); const c = M.tubeSet(p, [{ plant: true }], { x: 3.2 }); return { blue: a.tube, straw: a.straw, yellow: b.tube, plant: c.liqa, stopper: c.topa }; }, { elev: 0.18, turn: 0, view: [9.8, 5.6], look: [0.1, 2.0, 0], px: 210 }),
+  'darkPot': one(p => M.darkPot(p, 0, 0), { elev: 0.22, turn: -0.12, view: [8.44, 7.75], look: [0, 2.3, 0], px: 200 }),
+  'iodDrop': one(p => M.iodineDrop(p), { elev: 0.5, turn: -0.1, view: [4.8, 4.6], look: [-0.2, 0.9, 0], px: 250 }),
+  'funnel': one(p => { const o = M.funnelRig(p, 0.8, 0); const l = M.ledLamp(p, -2.6, 2.0, 0, { s: 1.15 }); return { ...o, lamp: l.face }; }, { elev: 0.24, turn: -0.08, view: [8.6, 6.6], look: [-0.7, 2.4, 0], px: 210 }),
+  'splintGlow': one(p => { const t = M.splint(p, 0, 0.2, 0); return { tip: t }; }, { elev: 0.1, turn: 0, view: [2.8, 4], look: [0.6, 1.7, 0], px: 180, ground: 0 }),
+  'splintFire': one(p => { const t = M.splint(p, 0, 0.2, 0); M.flame(p, t[0], t[1] + 0.2, 0.1, 0.95); return { tip: t }; }, { elev: 0.1, turn: 0, view: [2.8, 4], look: [0.6, 1.7, 0], px: 180, ground: 0 }),
+  'lampNear': one(p => { const o = M.funnelRig(p, 0, 0); const l = M.ledLamp(p, -2.0, 2.0, 0, { s: 1.15, yaw: 0 }); M.ruler(p, 0, 2.15, { cm: 40, u: 0.2 }); const r = {}; for (let i = 0; i <= 4; i++) r['cm' + i * 10] = [-i * 2, 0.1, 2.4]; return { ...o, ...r, lamp: l.face }; }, { elev: 0.3, turn: 0, view: [12.6, 7], look: [-3.0, 2.2, 0], px: 180 }),
+  'lampMid': one(p => { const o = M.funnelRig(p, 0, 0); const l = M.ledLamp(p, -4.0, 2.0, 0, { s: 1.15, yaw: 0 }); M.ruler(p, 0, 2.15, { cm: 40, u: 0.2 }); const r = {}; for (let i = 0; i <= 4; i++) r['cm' + i * 10] = [-i * 2, 0.1, 2.4]; return { ...o, ...r, lamp: l.face }; }, { elev: 0.3, turn: 0, view: [12.6, 7], look: [-3.0, 2.2, 0], px: 180 }),
+  'lampFar': one(p => { const o = M.funnelRig(p, 0, 0); const l = M.ledLamp(p, -6.0, 2.0, 0, { s: 1.15, yaw: 0 }); M.ruler(p, 0, 2.15, { cm: 40, u: 0.2 }); const r = {}; for (let i = 0; i <= 4; i++) r['cm' + i * 10] = [-i * 2, 0.1, 2.4]; return { ...o, ...r, lamp: l.face }; }, { elev: 0.3, turn: 0, view: [12.6, 7], look: [-3.0, 2.2, 0], px: 180 }),
+  'girdle': one(p => M.girdle(p, 0, 0), { elev: 0.1, turn: 0, view: [10.26, 12.54], look: [-0.1, 4.5, 0], px: 170 }),
+  'girdlePair': one(p => { const a = M.girdle(p, -3.6, 0), b = M.girdle(p, 3.6, 0, { ring: false }); const o = {}; for (const [k, v] of Object.entries(a)) o[k + 'a'] = v; for (const [k, v] of Object.entries(b)) o[k + 'b'] = v; return o; }, { elev: 0.1, turn: 0, view: [17.1, 12.54], look: [0, 4.5, 0], px: 140 }),
+  'open': one(p => M.greenhouse(p, { tomato, tree, grass }), { elev: 0.24, turn: 0, view: [15, 8.6], look: [0, 3.15, 0], px: 150, bleed: true, ground: 0.2 }),
+  'willowPair': one(p => { const a = M.willow(p, -3.4, 0), b = M.willow(p, 3.0, 0, { grown: true }); const o = {}; for (const [k, v] of Object.entries(a)) o[k + 'a'] = v; for (const [k, v] of Object.entries(b)) o[k + 'b'] = v; return o; }, { elev: 0.2, turn: 0, view: [15.96, 13.0], look: [0, 4.7, 0], px: 130 }),
+  'stomaTwoV': one(p => { const o = {}; for (const [z, open, t] of [[-1.65, true, 'O'], [1.65, false, 'C']]) { const a = M.stomaTop(p, 0, z, { open, W: 6.0, D: 3.0, sd: open ? 3 : 8 }); for (const [k, v] of Object.entries(a)) o[k + t] = v; } return o; }, { elev: 1.05, turn: 0, view: [7.2, 6.4], look: [0, 0.2, 0], px: 200, ground: 0.14 }),
+  'bottlesPlantV': one(p => { const wood = P.matte(0xd9a766); P.box(p, 3.6, 0.22, 2.9, wood, 0.6, 4.19, 0, 0.05); for (const a of [-1.65, 1.65]) for (const b of [-1.3, 1.3]) P.box(p, 0.16, 4.1, 0.16, P.matte(0xa8723f), 0.6 + a, 2.05, b, 0.03); const a = M.jarBottle(p, 0.6, 0, { r: 1.25, h: 2.7, y: 4.3 }), b = M.jarBottle(p, 0.6, 0, { r: 1.25, h: 2.7 }); M.greenLeaves(p, 0.6, 4.4, 0); M.washedRoots(p, 0.6, 0.1, 0, 0.98); const l1 = M.ledLamp(p, -2.0, 4.6, 0, { s: 1.0 }); return { leaves: [0.6, 5.5, 0.6], roots: [0.6, 0.9, 0.5], jara: a.top, jarb: b.top, lamp: l1.face }; }, { elev: 0.16, turn: 0, view: [9.58, 10.49], look: [-0.6, 3.8, 0], px: 170 }),
+};

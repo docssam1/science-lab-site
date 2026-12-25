@@ -159,27 +159,29 @@ export function answers() {
   const B = T.book, out = [];
   const head = t => `<h3 class="tb-ah">${T.esc(t)}</h3>`;
   const right = it => { const a = it.rubric ? '풀이 참고' : String(T.answerText(it)); return a.length > 12 ? '풀이 참고' : a; };
-  const group = (title, items) => {
-    if (!items.length) return;
+  const want = T.want || (() => true); // 묶음 책에서 고른 차시·꼭지만(그 밖에는 늘 참)
+  const group = (title, items, kind, no) => {
+    if (!items.length || !want(kind, no)) return;
     out.push(head(title) + `<div class="tb-quick">${items.map((it, i) => `<span><i>${T.pad(i + 1)}</i>${T.esc(right(it))}</span>`).join('')}</div>`);
     items.forEach((it, i) => out.push(`<div class="tb-a"><i>${T.pad(i + 1)}</i><div>${it.rubric
       ? `<p class="tb-a-model"><em>모범 답안</em>${T.fmt(it.parts ? it.parts.map(([l, , a]) => `${l}: ${a}`).join('\n') : it.a)}</p><p class="tb-a-rub"><em>채점 요소</em>${it.rubric.map(T.fmt).join(' · ')}</p>${it.why ? `<p>${T.fmt(it.why)}</p>` : ''}`
       : `<p>${T.fmt(it.why)}</p>${it.wrong ? it.wrong.map(w => `<p class="md-wrong">${T.fmt(w)}</p>`).join('') : ''}`}</div></div>`));
   };
-  out.push(`<h2 class="tb-al"><b>+</b>준비 학습</h2><div class="tb-quick">${B.ready.map((it, i) => `<span><i>${i + 1}</i>${T.esc(it.a)}</span>`).join('')}</div>`);
+  if (want('open')) out.push(`<h2 class="tb-al"><b>+</b>준비 학습</h2><div class="tb-quick">${B.ready.map((it, i) => `<span><i>${i + 1}</i>${T.esc(it.a)}</span>`).join('')}</div>`);
   B.lessons.forEach(L => {
+    if (!['concept', 'inq', 'type', 'drill', 'deep'].some(k => want(k, L.no))) return;
     out.push(`<h2 class="tb-al"><b>${L.no}</b>${T.esc(L.title)}</h2>`);
     const quick = L.concept.flatMap(p => p.blocks.filter(b => b.quick).flatMap(b => b.quick));
-    out.push(head('바로 확인') + `<div class="md-line">${quick.map((it, i) => `<span><i>${i + 1}</i>${T.esc([].concat(it.a).join(', '))}</span>`).join('')}</div>`);
-    L.inquiry.forEach(q => group(`탐구 ${q.no} 확인`, q.items));
-    out.push(head('유형 익히기'));
-    L.types.forEach((t, i) => t.tries.forEach((it, k) => out.push(`<div class="tb-a md-a-type"><i>${i + 1}-${k + 1}</i><div><p class="tb-a-model"><em>답</em>${T.fmt(it.a)}</p><p>${T.fmt(it.why)}</p></div></div>`)));
-    group('내신 다지기', L.drill); group('실력 높이기', L.deep);
+    if (want('concept', L.no)) out.push(head('바로 확인') + `<div class="md-line">${quick.map((it, i) => `<span><i>${i + 1}</i>${T.esc([].concat(it.a).join(', '))}</span>`).join('')}</div>`);
+    L.inquiry.forEach(q => group(`탐구 ${q.no} 확인`, q.items, 'inq', L.no));
+    if (want('type', L.no)) out.push(head('유형 익히기'));
+    (want('type', L.no) ? L.types : []).forEach((t, i) => t.tries.forEach((it, k) => out.push(`<div class="tb-a md-a-type"><i>${i + 1}-${k + 1}</i><div><p class="tb-a-model"><em>답</em>${T.fmt(it.a)}</p><p>${T.fmt(it.why)}</p></div></div>`)));
+    group('내신 다지기', L.drill, 'drill', L.no); group('실력 높이기', L.deep, 'deep', L.no);
   });
-  out.push(`<h2 class="tb-al"><b>+</b>단원 마무리</h2>`);
-  if (B.step) group('고등으로 한 걸음', B.step.items);
-  group('융합 읽기', B.steam.items);
-  out.push(head('단원 정리') + `<div class="tb-a"><i>✎</i><div><p class="tb-a-model"><em>개념 지도</em>${T.fmt(B.summary.mapAnswers)}</p>${B.summary.fix.map((f, i) => `<p>${i + 1}. ${T.fmt(f.a)}</p>`).join('')}</div></div>`);
-  group('대단원 평가', B.exam); group('도전 문제', B.top);
+  if (['step', 'steam', 'summary', 'exam', 'top'].some(k => want(k))) out.push(`<h2 class="tb-al"><b>+</b>단원 마무리</h2>`);
+  if (B.step) group('고등으로 한 걸음', B.step.items, 'step');
+  group('융합 읽기', B.steam.items, 'steam');
+  if (want('summary')) out.push(head('단원 정리') + `<div class="tb-a"><i>✎</i><div><p class="tb-a-model"><em>개념 지도</em>${T.fmt(B.summary.mapAnswers)}</p>${B.summary.fix.map((f, i) => `<p>${i + 1}. ${T.fmt(f.a)}</p>`).join('')}</div></div>`);
+  group('대단원 평가', B.exam, 'exam'); group('도전 문제', B.top, 'top');
   return out;
 }

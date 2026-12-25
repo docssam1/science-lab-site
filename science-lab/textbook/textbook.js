@@ -5,6 +5,11 @@ const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') 
 const mode = ['student', 'teacher', 'answers'].includes(params.get('mode')) ? params.get('mode') : 'student';
 const V = '9';
 const teacher = mode === 'teacher';
+// 교재 만들기(path/book.js)가 여러 단원을 한 권으로 묶을 때만 쓰는 값. compose=1이 없으면 아무것도 달라지지 않는다.
+const compose = params.get('compose') === '1';
+const picked = key => (compose && params.has(key) ? params.get(key).split(',') : null);
+const pickL = picked('lessons'), pickK = picked('kinds'); // 정답에 실을 차시 번호와 쪽 종류
+const want = (kind, no) => (!pickK || pickK.includes(kind)) && (!no || !pickL || pickL.includes(no));
 const $root = document.getElementById('tb');
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -155,22 +160,24 @@ function answerBlocks() {
   const out = [];
   const head = t => `<h3 class="tb-ah">${esc(t)}</h3>`;
   book.lessons.forEach(L => {
+    if (!want('check', L.no) && !want('essay', L.no) && !want('steam', L.no)) return;
     out.push(`<h2 class="tb-al"><b>${L.no}</b>${esc(L.title)}</h2>`);
-    const items = L.check.flatMap(p => p.items);
-    out.push(head('개념 다지기') + `<div class="tb-quick">${items.map((it, i) => `<span><i>${pad(i + 1)}</i>${esc(answerText(it).length > 11 ? '풀이 참고' : answerText(it))}</span>`).join('')}</div>`);
+    const items = want('check', L.no) ? L.check.flatMap(p => p.items) : [];
+    if (items.length) out.push(head('개념 다지기') + `<div class="tb-quick">${items.map((it, i) => `<span><i>${pad(i + 1)}</i>${esc(answerText(it).length > 11 ? '풀이 참고' : answerText(it))}</span>`).join('')}</div>`);
     items.forEach((it, i) => out.push(`<div class="tb-a"><i>${pad(i + 1)}</i><p>${fmt(it.why)}</p></div>`));
-    const essays = L.essay.flatMap(p => p.items);
+    const essays = want('essay', L.no) ? L.essay.flatMap(p => p.items) : [];
     essays.forEach((it, i) => out.push(`${i ? '' : head('서술형 잡기')}<div class="tb-a"><i>${pad(i + 1)}</i><div><p class="tb-a-model"><em>모범 답안</em>${fmt(it.parts ? it.parts.map(([l, , a]) => `${l}: ${a}`).join('\n') : it.a)}</p>${it.rubric ? `<p class="tb-a-rub"><em>채점 요소</em>${it.rubric.map(fmt).join(' · ')}</p>` : ''}${it.why ? `<p>${fmt(it.why)}</p>` : ''}</div></div>`));
-    L.steam.items.forEach((it, i) => out.push(`${i ? '' : head('융합 읽기')}<div class="tb-a"><i>${pad(i + 1)}</i><div><p class="tb-a-model"><em>${it.open ? '예시 답안' : '모범 답안'}</em>${fmt(it.a)}</p>${it.rubric ? `<p class="tb-a-rub"><em>채점 요소</em>${it.rubric.map(fmt).join(' · ')}</p>` : ''}${it.why ? `<p>${fmt(it.why)}</p>` : ''}</div></div>`));
+    (want('steam', L.no) ? L.steam.items : []).forEach((it, i) => out.push(`${i ? '' : head('융합 읽기')}<div class="tb-a"><i>${pad(i + 1)}</i><div><p class="tb-a-model"><em>${it.open ? '예시 답안' : '모범 답안'}</em>${fmt(it.a)}</p>${it.rubric ? `<p class="tb-a-rub"><em>채점 요소</em>${it.rubric.map(fmt).join(' · ')}</p>` : ''}${it.why ? `<p>${fmt(it.why)}</p>` : ''}</div></div>`));
   });
-  out.push(`<h2 class="tb-al"><b>+</b>창의 탐구 · 단원 정리</h2>`);
-  (book.make.answers || []).forEach((a, i) => out.push(`${i ? '' : head('창의 탐구')}<div class="tb-a"><i>${pad(i + 1)}</i><div><p class="tb-a-model"><em>예시 답안</em>${fmt(a)}</p></div></div>`));
-  if (book.summary.mapAnswers) out.push(head('단원 정리') + `<div class="tb-a"><i>✎</i><div><p class="tb-a-model"><em>개념 지도</em>${fmt(book.summary.mapAnswers)}</p></div></div>`);
+  if (want('make') || want('summary')) out.push(`<h2 class="tb-al"><b>+</b>창의 탐구 · 단원 정리</h2>`);
+  ((want('make') && book.make.answers) || []).forEach((a, i) => out.push(`${i ? '' : head('창의 탐구')}<div class="tb-a"><i>${pad(i + 1)}</i><div><p class="tb-a-model"><em>예시 답안</em>${fmt(a)}</p></div></div>`));
+  if (want('summary') && book.summary.mapAnswers) out.push(head('단원 정리') + `<div class="tb-a"><i>✎</i><div><p class="tb-a-model"><em>개념 지도</em>${fmt(book.summary.mapAnswers)}</p></div></div>`);
   blanks = [];
   return out;
 }
 async function flowAnswers(blocks) {
   let col = null;
+  if (compose && !blocks.length) return;
   const newPage = () => {
     page('answers', `<div class="tb-acols"><div class="tb-acol"></div><div class="tb-acol"></div></div>`, { strip: false });
     $root.insertAdjacentHTML('beforeend', pages[pages.length - 1]);
@@ -268,7 +275,7 @@ function build() {
   fillPageNumbers();
 }
 function fillPageNumbers() {
-  pages.forEach((h, i) => { pages[i] = h.replace(/\{@([\w.]+)(~)?([\w.]*)\}/g, (_, a, dash, b) => { if (!at[a]) console.warn('쪽 이름 없음', a); return b ? `${at[a]}~${at[b]}` : dash ? `${at[a]}~${ends[a]}` : `${at[a]}`; }); });
+  pages.forEach((h, i) => { pages[i] = h.replace(/\{@([\w.]+)(~)?([\w.]*)\}/g, (_, a, dash, b) => { if (!at[a]) console.warn('쪽 이름 없음', a); const n = b ? `${at[a]}~${at[b]}` : dash ? `${at[a]}~${ends[a]}` : `${at[a]}`; return compose ? `<span data-ref="${n}">${n}</span>` : n; }); }); // 묶음 책은 새 쪽 번호로 바꿔야 해서 표시해 둔다
 }
 
 // 쪽마다 글씨 크기(0.9~1.14배)와 사이 간격을 맞춰, 넘치지도 비지도 않게 한다.
@@ -322,13 +329,13 @@ async function main() {
   if (middle) {
     BOGI = 'ㄱㄴㄷㄹㅁ'; document.body.classList.add('is-middle');
     await document.fonts.ready;
-    middle.use({ book, mode, teacher, esc, pad, fmt, fig, figure, tableHtml, block, page, pages, mark, at, ends, fillPageNumbers, lines, checkItem, answerText, pathHtml, conceptPage, railItem, $root, startLesson() { hNo = 0; quickNo = 0; } });
+    middle.use({ book, mode, teacher, esc, pad, fmt, fig, figure, tableHtml, block, page, pages, mark, at, ends, fillPageNumbers, lines, checkItem, answerText, pathHtml, conceptPage, railItem, $root, startLesson() { hNo = 0; quickNo = 0; }, want });
   }
   if (mode !== 'answers') { if (middle) middle.build(); else build(); }
   $root.innerHTML = pages.join('');
   await document.fonts.ready;
   fitPages();
-  if (mode !== 'student') await flowAnswers(middle ? middle.answers() : answerBlocks());
+  if (mode !== 'student' || (compose && params.get('ans') === '1')) await flowAnswers(middle ? middle.answers() : answerBlocks());
   const over = [...$root.querySelectorAll('.tb-page')].filter(p => { const b = p.querySelector('.tb-body'); return b.scrollHeight > b.clientHeight + 2 || p.querySelector('[data-over]') || [...p.querySelectorAll('.tb-acol')].some(c => c.scrollHeight > c.clientHeight + 2); }).map(p => +p.dataset.no);
   over.forEach(n => $root.querySelector(`.tb-page[data-no="${n}"]`).classList.add('over'));
   if (over.length) console.warn('넘친 쪽', over);

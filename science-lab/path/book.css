@@ -1,0 +1,57 @@
+/* 책 화면의 도구 줄(파란 결)과, 여러 단원을 한 문서에 묶을 때 필요한 지면 규칙 */
+html, body { background: #e8eef8; }
+.bk-tools { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #dbe5f6; padding: 10px 16px; color: #1b2340; }
+.bk-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.bk-row h1 { flex: 1; min-width: 180px; margin: 0; font-size: 18px; font-weight: 700; }
+.bk-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #b9c8e4; border-radius: 10px; background: #fff; color: #1b2340; font: 650 15px var(--sans); text-decoration: none; cursor: pointer; }
+.bk-btn.main { background: #243184; border-color: #243184; color: #fff; }
+.bk-btn:disabled { opacity: .45; cursor: default; }
+.bk-btn:focus-visible { outline: 3px solid #243184; outline-offset: 2px; }
+.bk-tools progress { display: block; width: 100%; height: 6px; margin-top: 8px; accent-color: #243184; }
+.bk-tools p { margin: 4px 0 0; font-size: 14px; color: #55617f; }
+.bk-tools.done progress { display: none; }
+.bk-warn { color: #a3361f !important; font-weight: 650; }
+#bk-frames iframe { position: fixed; left: -12000px; top: 0; width: 1000px; height: 900px; border: 0; }
+#bk-frames svg { position: fixed; left: -12000px; width: 0; height: 0; }
+.bk-unit { display: contents; }
+
+/* 차례 */
+.bk-toc h2, .bk-head { margin: 0 0 5mm; font-size: 22pt; font-weight: 700; letter-spacing: -.035em; line-height: 1.25; }
+.bk-row-t { display: flex; align-items: baseline; gap: 3mm; }
+.bk-row-t span { font-style: normal; }
+.bk-row-t u { flex: 1; text-decoration: none; border-bottom: .3mm dotted var(--faint); transform: translateY(-1mm); min-width: 4mm; }
+.bk-row-t em { font-style: normal; font-weight: 700; min-width: 8mm; text-align: right; font-variant-numeric: tabular-nums; }
+.bk-row-t.unit { padding: 4.2mm 0 1mm; font-size: 12.5pt; font-weight: 700; border-top: .25mm solid var(--line); margin-top: 2.6mm; }
+.bk-row-t.unit b { width: 12mm; flex: none; font-size: 10pt; color: var(--key); }
+.bk-row-t.lesson { padding: .9mm 0 .9mm 15mm; font-size: 10.4pt; font-family: var(--serif); }
+.bk-row-t.lesson b { width: 7mm; flex: none; font-family: var(--sans); color: var(--key); font-size: 9.6pt; }
+
+/* 계통도 한 장 */
+.bk-map p { font-family: var(--serif); margin-bottom: 4mm; }
+.bk-map svg { display: block; width: 180mm; height: auto; font-family: var(--sans); }
+
+/* 수학 징검다리 */
+.bk-math { padding-bottom: 5mm; margin-bottom: 5mm; border-bottom: .3mm solid var(--line); font-family: var(--serif); font-size: 9.6pt; line-height: 1.6; }
+.bk-math:last-child { border-bottom: 0; margin-bottom: 0; }
+.bk-math h3 { margin: 0 0 1.4mm; font: 700 14pt/1.35 var(--sans); letter-spacing: -.02em; }
+.bk-math h3 i { font-style: normal; font-size: 9pt; color: var(--key); margin-right: 2.4mm; }
+.bk-math .bk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 2mm; }
+.bk-math ol { margin: 1mm 0 0; padding-left: 4.6mm; }
+.bk-math .bk-eg { background: var(--tint); border-radius: 2mm; padding: 2.4mm 3.2mm; align-self: start; }
+.bk-math h4 { margin: 0 0 1mm; font: 700 8.8pt var(--sans); color: var(--key-d); }
+.bk-math .bk-sci { margin-top: 2mm; color: var(--soft); }
+.bk-math .bk-check { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; margin-top: 2.4mm; }
+.bk-check > div { position: relative; padding-left: 5.4mm; }
+.bk-check b { position: absolute; left: 0; font-family: var(--sans); color: var(--key); }
+.bk-check span { display: block; height: 13mm; border-bottom: .2mm solid var(--line); }
+.bk-ans { font-family: var(--serif); font-size: 9pt; line-height: 1.55; break-inside: avoid; margin-bottom: 4mm; }
+.bk-ans p b { font-family: var(--sans); color: var(--key); margin-right: 1.4mm; }
+
+@media screen { .tb-page.over { outline: 3px solid #f0f; } }
+@media print {
+  .bk-tools, #bk-frames { display: none; }
+  html, body { background: #fff; }
+  /* 단원 묶음의 마지막 쪽에서도 새 쪽으로 넘긴다. 책의 맨 마지막 쪽만 예외. */
+  .tb-page:last-child { break-after: page; }
+  #tb > .tb-page:last-child, #tb > .bk-unit:last-child > .tb-page:last-child { break-after: auto; }
+}

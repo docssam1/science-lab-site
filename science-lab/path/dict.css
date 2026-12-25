@@ -1,0 +1,108 @@
+/* 독쌤의 과학사전 화면. 색·단추는 path.css 것을 쓴다. */
+.dc-top .pt-lead { margin-bottom: 18px; }
+.dc-find { display: grid; grid-template-columns: minmax(220px, 2fr) minmax(130px, 1fr) minmax(170px, 1.4fr) auto; gap: 12px 16px; align-items: end; margin-bottom: 16px; }
+.dc-find > * { min-width: 0; }
+.dc-find input, .dc-find select { width: 100%; }
+.dc-find .pt-seg { flex-wrap: nowrap; }
+.dc-find .pt-seg button { min-height: 44px; }
+.dc-cho { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--line-d); }
+.dc-cho button { min-width: 44px; min-height: 44px; padding: 0 8px; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 650; cursor: pointer; color: var(--sub); }
+.dc-cho button:hover { color: var(--ink); background: var(--soft); }
+.dc-cho button[aria-pressed="true"] { color: var(--navy); border-bottom-color: var(--navy); }
+
+.dc-split { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+.dc-list { position: sticky; top: 76px; display: flex; flex-direction: column; max-height: calc(100vh - 96px); background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.dc-count { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--line); }
+.dc-count b { font-weight: 650; font-size: 15px; }
+.dc-count a:not([href]) { opacity: .45; }
+#dc-items { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 120px; }
+#dc-items a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+#dc-items a b { font-weight: 600; }
+#dc-items a i { font-style: normal; font-size: 14px; color: var(--sub); }
+#dc-items a span { margin-left: auto; font-size: 14px; color: var(--sub); white-space: nowrap; }
+#dc-items a:hover { background: var(--soft); }
+#dc-items a[aria-current] { background: var(--navy); color: #fff; }
+#dc-items a[aria-current] i, #dc-items a[aria-current] span { color: #fff; }
+.dc-none { padding: 20px 16px; color: var(--sub); }
+
+.dc-entry { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 36px 44px 40px; min-height: 420px; }
+.dc-back { display: none; }
+.dc-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: end; padding-bottom: 20px; border-bottom: 3px solid var(--ink); }
+.dc-head.has-pic { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); }
+.dc-kind { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--sub); }
+.dc-head h2 { margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1.12; font-weight: 750; letter-spacing: -.035em; outline: none; }
+.dc-alt { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 20px; color: var(--sub); }
+.dc-head figure { margin: 0; }
+.dc-head img { display: block; width: 100%; max-height: 230px; object-fit: contain; }
+.dc-easy { margin: 24px 0 22px; font-size: 23px; line-height: 1.6; font-weight: 500; letter-spacing: -.01em; max-width: 34em; }
+.dc-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.dc-row h3 { margin: 0; font-size: 15px; line-height: 1.75; font-weight: 700; color: var(--navy); }
+.dc-row p { margin: 0; }
+.dc-mid { font-size: 18px; }
+.dc-row ul, .dc-row ol { list-style: none; margin: 0; padding: 0; }
+.dc-local li + li { margin-top: 10px; }
+.dc-local span { display: block; font-size: 14px; color: var(--sub); }
+.dc-pair { display: grid; grid-template-columns: 1fr 1fr; }
+.dc-pair > div { min-width: 0; padding-right: 18px; }
+.dc-pair > div + div { padding: 0 0 0 18px; border-left: 1px solid var(--line-d); }
+.dc-pair b { display: block; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.dc-pair b a { display: inline-flex; min-height: 30px; align-items: center; }
+.dc-diff { margin: 12px 0 0 !important; font-weight: 650; }
+.dc-pair ~ .dc-pair { margin-top: 20px; }
+.dc-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+.dc-steps li { display: flex; align-items: center; }
+.dc-steps li + li::before { content: "→"; margin: 0 10px; color: var(--faint); }
+.dc-steps a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-underline-offset: 4px; }
+.dc-note { font-size: 14px; color: var(--sub); }
+.dc-math li { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.dc-math span { color: var(--sub); }
+.dc-near { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.dc-near a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; text-underline-offset: 4px; }
+.dc-say { display: flex; gap: 16px; align-items: center; margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+.dc-say p { margin: 0; }
+.dc-say b { display: block; font-size: 14px; color: var(--navy); }
+.dc-face { flex: none; position: relative; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: var(--soft); }
+.dc-face img { position: absolute; width: 162px; max-width: none; left: -43px; top: -9px; }
+
+@media (max-width: 1100px) {
+  .dc-find { grid-template-columns: 1fr 1fr; }
+  .dc-entry { padding: 28px; }
+  .dc-head.has-pic { grid-template-columns: minmax(0, 1fr) minmax(0, 220px); }
+}
+@media (max-width: 860px) {
+  .dc-split { display: block; }
+  .dc-list { position: static; max-height: none; }
+  #dc-items { overflow: visible; }
+  .dc-entry { display: none; }
+  .dc.has-word .dc-entry { display: block; }
+  .dc.has-word .dc-list, .dc.has-word .dc-find, .dc.has-word .dc-top { display: none; }
+  .dc-back { display: inline-flex; margin-bottom: 20px; }
+}
+@media (max-width: 560px) {
+  .dc-find { grid-template-columns: 1fr 1fr; }
+  .dc-find .dc-q, .dc-find > div.pt-field { grid-column: 1 / -1; }
+  .dc-entry { padding: 18px 16px 28px; }
+  .dc-head.has-pic { grid-template-columns: minmax(0, 1fr); }
+  .dc-easy { font-size: 20px; }
+  .dc-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .dc-pair > div { padding-right: 12px; } .dc-pair > div + div { padding-left: 12px; }
+}
+
+/* ── 인쇄용 사전 쪽(교재 색, A4 두 단) */
+.dk-cols { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 100%; height: 100%; }
+.dk-col { min-width: 0; height: 100%; overflow: hidden; padding-right: 5mm; }
+.dk-col + .dk-col { padding: 0 0 0 5mm; border-left: .25mm solid var(--line); }
+.tb-page .dk-head { margin: 0 0 2mm; font: 700 17pt/1.2 var(--sans); color: var(--key); border-bottom: .7mm solid var(--key); padding-bottom: .5mm; }
+.dk-item { padding-bottom: 2.6mm; margin-bottom: 2.6mm; border-bottom: .2mm solid var(--line); font-family: var(--serif); font-size: 9pt; line-height: 1.55; }
+.dk-item .dk-w { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 2mm; font-family: var(--sans); }
+.dk-w b { font-size: 11.5pt; font-weight: 700; letter-spacing: -.02em; }
+.dk-w span { font-size: 9pt; color: var(--soft); }
+.dk-w i { font-style: normal; font-size: 8pt; color: var(--soft); }
+.tb-page .dk-mid { margin-top: .6mm; color: var(--soft); }
+.dk-mid em { font: 700 7.4pt var(--sans); font-style: normal; color: var(--key); margin-right: 1.6mm; }
+.tb-page .dk-u { margin-top: .6mm; font: 600 7.4pt/1.5 var(--sans); color: var(--faint); }
+.dk-edge { position: absolute; top: 30mm; width: 6mm; margin: 0; padding: 0; list-style: none; font: 700 7.5pt/1 var(--sans); }
+.dk-edge li { height: 8mm; display: grid; place-items: center; color: var(--faint); }
+.dk-edge li.on { background: var(--key); color: #fff; }
+.tb-page.odd .dk-edge { right: 2mm; }
+.tb-page.even .dk-edge { left: 2mm; }
