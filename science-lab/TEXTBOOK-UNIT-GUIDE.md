@@ -47,6 +47,7 @@ python3 tools/textbook-check/photo.py list
 python3 tools/textbook-check/photo.py sheet "Pieris rapae" 후보.png 30      # 여러 장 모아 보기
 python3 tools/textbook-check/photo.py get <사진 번호> <단원> <이름> "배추흰나비" 0.1 0.1 0.9 0.9 1100
 ```
+인터넷에서 사진을 더 찾지 않는다. 위키미디어·GBIF·inaturalist.org·스미스소니언 등은 막혀 있고, 어떤 곳이 되는지 하나씩 두드려 보는 것도 하지 않는다. 쓸 수 있는 곳은 위 도구가 부르는 `inaturalist-open-data.s3.amazonaws.com` 하나다. 목록에 없는 생물과 화석·천체·풍경은 3D로 만든다.
 고른 사진은 크게 열어 눈으로 확인한다(종이 맞는지, 사람 얼굴·손이 없는지, 또렷한지). 이미 있는 사진도 쓴다: `assets/observe/`(잎·물풀·곤충·조개·강낭콩, `provenance.json`), `assets/book/`·`assets/activities/`(폭 1,000px 이상만 크게, 어디서 온 것인지 확인되는 것만).
 **3D 그림**: 실험 도구, 속 모습, 이름표가 필요한 것, 움직임의 앞뒤. 먼저 있는 부품을 찾는다.
 - `parts.js`(자석·클립·스탠드·나침반·컵·캔 …) · `parts-water.js`(물·비커·저울·가열 장치·김 …) · `parts-land.js`(땅덩어리·나무·바위·집·사람 `child` …) · `parts-life.js`(현미경·돋보기 틀 `field`·잎·접시·음식 …) · 다른 단원의 `parts-<단원>.js` · `scenes/_kit.js` 등 실험실 장면. `/home/user/docssam1/anssaem-julgi-science-advisor/js/lab.js`의 3D 모형은 참고해도 되지만, 그 저장소의 사진·교재 쪽 그림은 쓰지 않는다.
