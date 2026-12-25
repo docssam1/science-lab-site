@@ -1,0 +1,624 @@
+{
+ "ph-opener": {
+  "file": "ph-opener.jpg",
+  "name": "왜가리",
+  "taxon": "Ardea cinerea",
+  "grade": "research",
+  "observed_on": "2026-11-07",
+  "photo_id": "761317659",
+  "license": "CC0",
+  "author": "pcaseirito",
+  "observation": "https://www.inaturalist.org/observations/ac091a90-8386-4762-949c-e1b9d705a73d",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/761317659/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1600,
+   1066
+  ],
+  "sha256": "4f067c3f4f6b6f85b7c15f1aba8073b4b11d11685df8470e0232732fa889dc6f"
+ },
+ "ph-clover": {
+  "file": "ph-clover.jpg",
+  "name": "토끼풀",
+  "taxon": "Trifolium repens",
+  "grade": "research",
+  "observed_on": "2026-06-09",
+  "photo_id": "676223154",
+  "license": "CC0",
+  "author": "kallummcdonald",
+  "observation": "https://www.inaturalist.org/observations/9ef8c92d-c80b-414b-aa05-913c86a3f976",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/676223154/original.jpg",
+  "crop": [
+   0.1,
+   0.18,
+   1.0,
+   0.8
+  ],
+  "size": [
+   900,
+   826
+  ],
+  "sha256": "d501ace05fd0545dbb1282b52e3c27fd5ab29c0f6b2a5205572a85d2f24d14bf"
+ },
+ "ph-foxtail": {
+  "file": "ph-foxtail.jpg",
+  "name": "강아지풀",
+  "taxon": "Setaria viridis",
+  "grade": "research",
+  "observed_on": "2021-06-28",
+  "photo_id": "139458689",
+  "license": "CC0",
+  "author": "microvipera",
+  "observation": "https://www.inaturalist.org/observations/3210baa8-8fdc-496e-90be-3dc80896279e",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/139458689/original.jpeg",
+  "crop": [
+   0.0,
+   0.02,
+   0.95,
+   0.78
+  ],
+  "size": [
+   900,
+   960
+  ],
+  "sha256": "5ada04f5c706d0d7ad00354b37ac3d8e9a83c881df37693d10ee64c062dc16ee"
+ },
+ "ph-rice": {
+  "file": "ph-rice.jpg",
+  "name": "벼",
+  "taxon": "Oryza sativa",
+  "grade": "research",
+  "observed_on": "2022-03-02",
+  "photo_id": "187885143",
+  "license": "CC0",
+  "author": "vorontsovams",
+  "observation": "https://www.inaturalist.org/observations/d78c14a8-74e7-434d-9303-49727f926831",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/187885143/original.jpeg",
+  "crop": [
+   0.0,
+   0.1,
+   0.95,
+   0.85
+  ],
+  "size": [
+   900,
+   947
+  ],
+  "sha256": "244393bd2000f9080b0efc56d8299c8b3105b2aab4ca3a6dcf7eaaf7adab0645"
+ },
+ "ph-hopper": {
+  "file": "ph-hopper.jpg",
+  "name": "벼메뚜기",
+  "taxon": "Oxya japonica vitticollis",
+  "grade": "research",
+  "observed_on": "2023-11-02",
+  "photo_id": "338426759",
+  "license": "CC0",
+  "author": "jeanpaulboerekamps",
+  "observation": "https://www.inaturalist.org/observations/3afbd9dc-51a4-4f0e-ad81-6a3b88ccdbf3",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/338426759/original.jpg",
+  "crop": [
+   0.02,
+   0.03,
+   0.95,
+   0.93
+  ],
+  "size": [
+   900,
+   689
+  ],
+  "sha256": "2cbb75073137cccce4a9e7166c66c5c9d2c6cb2a2b91a8cc8aeeb7560388c472"
+ },
+ "ph-sparrow": {
+  "file": "ph-sparrow.jpg",
+  "name": "참새",
+  "taxon": "Passer montanus",
+  "grade": "research",
+  "observed_on": "2025-03-29",
+  "photo_id": "501682643",
+  "license": "CC0",
+  "author": "o11ish",
+  "observation": "https://www.inaturalist.org/observations/1f26ec45-ce84-46f5-a9c8-a371bc6c5ce8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/501682643/original.jpeg",
+  "crop": [
+   0.46,
+   0.27,
+   0.97,
+   0.93
+  ],
+  "size": [
+   900,
+   777
+  ],
+  "sha256": "a37bbbb5c244a08762b694dcb2f95cf66f0fe0e8784a45cbc1c90ec119dc71b6"
+ },
+ "ph-frog": {
+  "file": "ph-frog.jpg",
+  "name": "참개구리",
+  "taxon": "Pelophylax nigromaculatus",
+  "grade": "research",
+  "observed_on": "2021-10-08",
+  "photo_id": "162220970",
+  "license": "CC0",
+  "author": "konoda",
+  "observation": "https://www.inaturalist.org/observations/09464c11-e10a-43c4-9045-18ea78a36d59",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/162220970/original.jpg",
+  "crop": [
+   0.14,
+   0.2,
+   0.98,
+   0.98
+  ],
+  "size": [
+   900,
+   626
+  ],
+  "sha256": "572b7112ecd69bc53d86a6000c330f487a834a8cac7f575dea80d1820bd0d290"
+ },
+ "ph-snake": {
+  "file": "ph-snake.jpg",
+  "name": "구렁이",
+  "taxon": "Elaphe schrenckii",
+  "grade": "research",
+  "observed_on": "2014-05-31",
+  "photo_id": "40857064",
+  "license": "CC0",
+  "author": "tprozorova",
+  "observation": "https://www.inaturalist.org/observations/edba5b5b-eb53-495d-8fc5-99f4f566aaa0",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/40857064/original.jpeg",
+  "crop": [
+   0.2,
+   0.05,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   709
+  ],
+  "sha256": "be00f973f5ad5418d2efa31a1b9426f4165cebf38b9af2954ba235aa3b20f50a"
+ },
+ "ph-kestrel": {
+  "file": "ph-kestrel.jpg",
+  "name": "황조롱이",
+  "taxon": "Falco tinnunculus",
+  "grade": "research",
+  "observed_on": "2015-01-06",
+  "photo_id": "688582501",
+  "license": "CC0",
+  "author": "sushantmore",
+  "observation": "https://www.inaturalist.org/observations/aa3f51c4-309e-4b58-b66f-ee7b43b93b98",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/688582501/original.jpg",
+  "crop": [
+   0.12,
+   0.0,
+   0.88,
+   0.82
+  ],
+  "size": [
+   900,
+   932
+  ],
+  "sha256": "851d7e39b74d54effda66651c8129cce011d3b3a1f79358e53402772bcfc67dc"
+ },
+ "ph-chipmunk": {
+  "file": "ph-chipmunk.jpg",
+  "name": "다람쥐",
+  "taxon": "Eutamias sibiricus",
+  "grade": "research",
+  "observed_on": "2016-05-16",
+  "photo_id": "459260517",
+  "license": "CC0",
+  "author": "khopkins63",
+  "observation": "https://www.inaturalist.org/observations/c3120a4a-3d73-48c1-ad58-5f9a76210b4e",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/459260517/original.jpeg",
+  "crop": [
+   0.25,
+   0.05,
+   0.95,
+   0.98
+  ],
+  "size": [
+   900,
+   897
+  ],
+  "sha256": "4fb3f4aa0cf5da56ac645125c8ff40d4bb616de97da02424462a16ecf6ac7e4a"
+ },
+ "ph-larva": {
+  "file": "ph-larva.jpg",
+  "name": "매미나방_애벌레",
+  "taxon": "Lymantria dispar",
+  "grade": "research",
+  "observed_on": "2025-05-29",
+  "photo_id": "512743731",
+  "license": "CC0",
+  "author": "jeanpaulboerekamps",
+  "observation": "https://www.inaturalist.org/observations/71da5817-9067-4b39-baa4-10e24d1a5709",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/512743731/original.jpg",
+  "crop": [
+   0.0,
+   0.1,
+   0.9,
+   0.9
+  ],
+  "size": [
+   900,
+   469
+  ],
+  "sha256": "6be7be95edf7bdc018226f29c7a6528f5d977b9b08b2860a52a3438ed36d0691"
+ },
+ "ph-tit": {
+  "file": "ph-tit.jpg",
+  "name": "박새",
+  "taxon": "Parus cinereus",
+  "grade": "research",
+  "observed_on": "2024-02-13",
+  "photo_id": "753698082",
+  "license": "CC0",
+  "author": "admire-lsong",
+  "observation": "https://www.inaturalist.org/observations/c16419ba-4e87-4f69-9f81-f4d87bf686a8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/753698082/original.jpg",
+  "crop": [
+   0.0,
+   0.08,
+   0.9,
+   0.9
+  ],
+  "size": [
+   900,
+   820
+  ],
+  "sha256": "806a043778501bfe404ad826150cda3edd9e2a8c7d084b80aa0838fb935ac9dd"
+ },
+ "ph-owl": {
+  "file": "ph-owl.jpg",
+  "name": "올빼미",
+  "taxon": "Strix aluco",
+  "grade": "research",
+  "observed_on": "2020-05-08",
+  "photo_id": "126706400",
+  "license": "CC0",
+  "author": "linda_glennie",
+  "observation": "https://www.inaturalist.org/observations/e03c2dce-798c-498f-ac80-65dbdd52ce17",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/126706400/original.jpeg",
+  "crop": [
+   0.18,
+   0.15,
+   0.82,
+   0.98
+  ],
+  "size": [
+   900,
+   875
+  ],
+  "sha256": "01029e8653c11ca51c5a6588d6221924710dde38fbff2b89edd360b98631f4dc"
+ },
+ "ph-spider": {
+  "file": "ph-spider.jpg",
+  "name": "무당거미",
+  "taxon": "Trichonephila clavata",
+  "grade": "research",
+  "observed_on": "2023-09-16",
+  "photo_id": "320556281",
+  "license": "CC0",
+  "author": "j_jenkins53",
+  "observation": "https://www.inaturalist.org/observations/6aebe8d7-d30c-469a-a9b5-a2156f61414b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/320556281/original.jpeg",
+  "crop": [
+   0.12,
+   0.02,
+   0.92,
+   0.96
+  ],
+  "size": [
+   900,
+   793
+  ],
+  "sha256": "1c82c07f1e403b640293eddddfec97330f04f91fd76e35dd35036f4800eecd80"
+ },
+ "ph-worm": {
+  "file": "ph-worm.jpg",
+  "name": "지렁이",
+  "taxon": "Lumbricus terrestris",
+  "grade": "research",
+  "observed_on": "2026-08-28",
+  "photo_id": "725465506",
+  "license": "CC0",
+  "author": "pleasenotanothereust",
+  "observation": "https://www.inaturalist.org/observations/3a9e4c03-9f9b-46a4-80ae-4bcb1b686743",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/725465506/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   0.86
+  ],
+  "size": [
+   900,
+   891
+  ],
+  "sha256": "4adb9284153af7265a3882b6d0c24e605788f962c2666d663b7abbd285dedd0e"
+ },
+ "ph-flytrap": {
+  "file": "ph-flytrap.jpg",
+  "name": "파리지옥",
+  "taxon": "Dionaea muscipula",
+  "grade": "research",
+  "observed_on": "2024-10-04",
+  "photo_id": "438810828",
+  "license": "CC0",
+  "author": "whiteoak",
+  "observation": "https://www.inaturalist.org/observations/4a0dbf9f-b64c-44f5-8f05-7c1127181e75",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/438810828/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   0.82,
+   0.9
+  ],
+  "size": [
+   900,
+   741
+  ],
+  "sha256": "df422b92319bf35a27a5177e30c9c57fd9a2c785b66958998d4f151f2aebf9ac"
+ },
+ "ph-fox": {
+  "file": "ph-fox.jpg",
+  "name": "여우",
+  "taxon": "Vulpes vulpes",
+  "grade": "research",
+  "observed_on": "2025-06-13",
+  "photo_id": "520536588",
+  "license": "CC0",
+  "author": "mr_satterly",
+  "observation": "https://www.inaturalist.org/observations/9a30a492-2878-44cd-95d9-c217f0222423",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/520536588/original.jpg",
+  "crop": [
+   0.25,
+   0.12,
+   0.78,
+   0.86
+  ],
+  "size": [
+   900,
+   839
+  ],
+  "sha256": "e3f2ff9b65c7dc736d871570498b8304837fa40e747c600eb3773e8a44cbdc2c"
+ },
+ "ph-hare": {
+  "file": "ph-hare.jpg",
+  "name": "토끼",
+  "taxon": "Lepus americanus",
+  "grade": "research",
+  "observed_on": "2024-07-19",
+  "photo_id": "409015405",
+  "license": "CC0",
+  "author": "carterdorscht",
+  "observation": "https://www.inaturalist.org/observations/0f4f1070-ccb1-4306-a9d0-ab26897d02c5",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/409015405/original.jpeg",
+  "crop": [
+   0.25,
+   0.1,
+   0.75,
+   0.85
+  ],
+  "size": [
+   900,
+   1012
+  ],
+  "sha256": "b8c6404e5fc9a00349b7f1e3c26238178d2ffebc22495d3f73d96f27e8bb259b"
+ },
+ "ph-vole": {
+  "file": "ph-vole.jpg",
+  "name": "들쥐",
+  "taxon": "Microtus drummondii",
+  "grade": "research",
+  "observed_on": "2022-09-16",
+  "photo_id": "239374528",
+  "license": "CC0",
+  "author": "dghjertaas",
+  "observation": "https://www.inaturalist.org/observations/acd40658-e038-405e-b509-39d728583319",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/239374528/original.jpeg",
+  "crop": [
+   0.3,
+   0.22,
+   0.85,
+   0.92
+  ],
+  "size": [
+   900,
+   860
+  ],
+  "sha256": "e65932a2e2d76e442dc6984a94fbe19b59a69083a7f59a3e83ced47eae43507b"
+ },
+ "ph-wolf": {
+  "file": "ph-wolf.jpg",
+  "name": "늑대",
+  "taxon": "Canis lupus",
+  "grade": "research",
+  "observed_on": "2019-05-04",
+  "photo_id": "48164716",
+  "license": "CC0",
+  "author": "santillanaale",
+  "observation": "https://www.inaturalist.org/observations/5ffbf731-1d42-421f-878c-7450925db3a1",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/48164716/original.jpg",
+  "crop": [
+   0.2,
+   0.0,
+   0.92,
+   1.0
+  ],
+  "size": [
+   900,
+   833
+  ],
+  "sha256": "dca1575f82e23dd9cd6d2481c2d049c4c474f3691dca467b732ba342e17d3397"
+ },
+ "ph-elk": {
+  "file": "ph-elk.jpg",
+  "name": "엘크",
+  "taxon": "Cervus canadensis",
+  "grade": "research",
+  "observed_on": "2020-12-31",
+  "photo_id": "108855989",
+  "license": "CC0",
+  "author": "radrat",
+  "observation": "https://www.inaturalist.org/observations/936e9521-a4d6-472c-8bb6-24fa31ef2459",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/108855989/original.jpeg",
+  "crop": [
+   0.1,
+   0.0,
+   0.78,
+   1.0
+  ],
+  "size": [
+   900,
+   882
+  ],
+  "sha256": "800c6f57d3f3d677df6a3d90e09535d27ea77438c76f31ac5ed143b5e83c63f2"
+ },
+ "ph-beaver": {
+  "file": "ph-beaver.jpg",
+  "name": "비버",
+  "taxon": "Castor canadensis",
+  "grade": "research",
+  "observed_on": "2025-06-03",
+  "photo_id": "515408956",
+  "license": "CC0",
+  "author": "drew_baxter",
+  "observation": "https://www.inaturalist.org/observations/27b5fd49-5920-48a6-8bb4-96b29340e54f",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/515408956/original.jpg",
+  "crop": [
+   0.15,
+   0.12,
+   0.87,
+   0.92
+  ],
+  "size": [
+   900,
+   698
+  ],
+  "sha256": "94dac401d3920623122c120a4648d2a2a89c91705b7b3072945d9371f52135d7"
+ },
+ "ph-willow": {
+  "file": "ph-willow.jpg",
+  "name": "버드나무",
+  "taxon": "Salix alba",
+  "grade": "research",
+  "observed_on": "2023-09-15",
+  "photo_id": "319960785",
+  "license": "CC0",
+  "author": "steve_mcwilliam",
+  "observation": "https://www.inaturalist.org/observations/05321199-cd04-4523-9de7-5b7ba5fde89a",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/319960785/original.jpeg",
+  "crop": [
+   0.0,
+   0.05,
+   1.0,
+   0.75
+  ],
+  "size": [
+   900,
+   945
+  ],
+  "sha256": "0fea92723bd1b4429eb2742fd473e325059b6e456d998b6de7b22417f3bfd554"
+ },
+ "ph-turtle": {
+  "file": "ph-turtle.jpg",
+  "name": "바다거북",
+  "taxon": "Chelonia mydas",
+  "grade": "research",
+  "observed_on": "2022-10-15",
+  "photo_id": "241573800",
+  "license": "CC0",
+  "author": "jeanpaulboerekamps",
+  "observation": "https://www.inaturalist.org/observations/71328748-18f6-4692-b549-a91bae8fe997",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/241573800/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1100,
+   774
+  ],
+  "sha256": "f5a0267f1568284c3aff5b9014ceaf14d36617553fbc9507c89e9b0cda23877f"
+ },
+ "ph-oak": {
+  "file": "ph-oak.jpg",
+  "name": "참나무(졸참나무)",
+  "taxon": "Quercus serrata",
+  "grade": "research",
+  "observed_on": "2019-10-01",
+  "photo_id": "52942046",
+  "license": "CC0",
+  "author": "tk01k",
+  "observation": "https://www.inaturalist.org/observations/f368bc55-b1a5-4370-bf8c-8555c51f62c3",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/52942046/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   0.75
+  ],
+  "size": [
+   900,
+   1126
+  ],
+  "sha256": "dc655edcd477d2327582cad7b7107aa474b9305c954140e7677ca33abedab862"
+ },
+ "ph-maple": {
+  "file": "ph-maple.jpg",
+  "name": "단풍나무",
+  "taxon": "Acer palmatum",
+  "grade": "research",
+  "observed_on": "2024-07-02",
+  "photo_id": "402351738",
+  "license": "CC0",
+  "author": "manis1",
+  "observation": "https://www.inaturalist.org/observations/02b3f9da-a981-40fb-bafb-113065dcd02c",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/402351738/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   1200
+  ],
+  "sha256": "b08202576db95eaf02d9dfb64b0310d121fb722a8bfb1c47a63f6b20217c7519"
+ },
+ "ph-mushroom": {
+  "file": "ph-mushroom.jpg",
+  "name": "느타리",
+  "visible": "나무줄기에 모여난 버섯",
+  "taxon": "Pleurotus ostreatus",
+  "grade": "research",
+  "observed_on": "2018-12-14",
+  "photo_id": "29183639",
+  "license": "CC0",
+  "author": "truthseqr",
+  "observation": "https://www.inaturalist.org/observations/ea3568c8-0ed5-4e50-bfca-0093f3fb6b02",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/29183639/original.jpeg",
+  "crop": [
+   0.12,
+   0.24,
+   0.92,
+   0.92
+  ],
+  "size": [
+   1200,
+   765
+  ],
+  "sha256": "e0dad0e53b32731976f49f372a3db0ffd0d0faa626af0551c65fe19268649cbd"
+ }
+}
