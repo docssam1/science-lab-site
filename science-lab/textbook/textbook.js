@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const mode = ['student', 'teacher', 'answers'].includes(params.get('mode')) ? params.get('mode') : 'student';
-const V = '5';
+const V = '6';
 const teacher = mode === 'teacher';
 const $root = document.getElementById('tb');
 
@@ -240,7 +240,7 @@ function build() {
   const S = B.summary;
   page('summary', `<div class="tb-sum">${S.sections.map((s, i) => `<section class="tb-sum-sec"><h3><i>${i + 1}</i>${esc(s.h)}</h3><div class="${s.fig ? 'has-fig' : ''}"><ul class="tb-ul">${s.ul.map(t => `<li>${fmt(t)}</li>`).join('')}</ul>${s.fig ? figure(s.fig, s.cap, s.w) : ''}</div>${s.figBelow ? figure(s.figBelow, '', s.w) : ''}</section>`).join('')}</div>`);
   page('summary', `<div class="tb-sum2">
-    <h3 class="tb-h plain">개념 지도 완성하기</h3><p class="tb-p">${fmt(S.mapLead)}</p>${figure(['map', { blank: true }], '')}
+    <h3 class="tb-h plain">개념 지도 완성하기</h3><p class="tb-p">${fmt(S.mapLead)}</p>${figure(['map', { blank: true, answer: teacher }], '')}
     <h3 class="tb-h plain">스스로 확인하기</h3>
     <table class="tb-table tb-self"><thead><tr><th>할 수 있나요?</th><th>잘해요</th><th>보통</th><th>더 연습</th><th>다시 볼 쪽</th></tr></thead><tbody>${S.self.map(r => `<tr><td>${fmt(r[0])}</td><td><span class="tb-check"></span></td><td><span class="tb-check"></span></td><td><span class="tb-check"></span></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
     <div class="tb-oneline"><b>이 단원을 한 문장으로</b><p>${fmt(S.oneLead)}</p>${lines(2, S.one)}</div>

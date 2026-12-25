@@ -1,0 +1,105 @@
+// 교재 그림용 3D 부품: 땅 단원(땅 덩어리, 강물, 나무, 집, 화산, 암석, 사람).
+// 땅 높이판과 화산 모양의 비율은 안쌤 줄기과학 앱(docssam1/anssaem-julgi-science-advisor, js/lab.js)과 우리 흙 언덕(v2/hill-sim.js)을 참고해 새로 짰다.
+import { THREE } from './rig.js';
+import { grp, mesh, box, cyl, lathe, tube, line, paint, matte, metal, glass } from './parts.js';
+import { seed, cloud, ball } from './parts-water.js';
+const PI = Math.PI, H = PI / 2;
+export const N = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+export const cl = v => Math.max(0, Math.min(1, v)), ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
+const hash = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
+export function noise(x, z) { const xi = Math.floor(x), zi = Math.floor(z), u = ss(0, 1, x - xi), v = ss(0, 1, z - zi); return mix(mix(hash(xi, zi), hash(xi + 1, zi), u), mix(hash(xi, zi + 1), hash(xi + 1, zi + 1), u), v); }
+export const fbm = (x, z) => (noise(x, z) * 4 + noise(x * 2.1 + 7, z * 2.1) * 2 + noise(x * 4.3, z * 4.3 + 3) + noise(x * 9.1, z * 9.1) * 0.6) / 7.6 - 0.5;
+const C = c => new THREE.Color(c), tmp = new THREE.Color();
+export const L = { grass: 0x86ad58, grassD: 0x5f8d42, soil: 0xb98553, soilD: 0x8a5a35, sand: 0xe6cb97, rock: 0x8d877f, rockD: 0x5f5a55, water: 0x4fa9d8, deep: 0x3a8cc4, foam: 0xf2fbff };
+
+// 높이판. h(x,z) 높이, color(x,z,h,경사) 색. 옆면은 땅속 층으로 막는다. water가 있으면 물 표면도 함께 만든다.
+export function land(p, { w = 9, d = 6, n = 180, h, color, base = -0.9, layers = [0xb98553, 0x9b6a40, 0xc79a66, 0x86603f], water = null, wcolor = null } = {}) {
+  const m = Math.round(n * d / w), X = i => (i / n - 0.5) * w, Z = j => (j / m - 0.5) * d, K = (i, j) => j * (n + 1) + i;
+  const pos = [], col = [], ix = [], hs = new Float32Array((n + 1) * (m + 1));
+  for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) hs[K(i, j)] = h(X(i), Z(j));
+  const at = (i, j) => hs[K(Math.max(0, Math.min(n, i)), Math.max(0, Math.min(m, j)))];
+  for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) {
+    const x = X(i), z = Z(j), y = at(i, j), sl = Math.hypot(at(i + 1, j) - at(i - 1, j), at(i, j + 1) - at(i, j - 1)) / (2 * w / n), c = C(color(x, z, y, sl)); c.multiplyScalar(0.93 + 0.14 * noise(x * 11, z * 11));
+    pos.push(x, y, z); col.push(c.r, c.g, c.b); if (i < n && j < m) ix.push(K(i, j), K(i, j + 1), K(i + 1, j), K(i + 1, j), K(i, j + 1), K(i + 1, j + 1));
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(ix); geo.computeVertexNormals();
+  mesh(p, geo, matte(0xffffff, { vertexColors: true, roughness: 0.9 }));
+  // 테두리 한 바퀴
+  const rim = [...N(n + 1, i => [i, m]), ...N(m, j => [n, m - 1 - j]), ...N(n, i => [n - 1 - i, 0]), ...N(m, j => [0, j + 1])];
+  const wall = (lo, hi, cols, mat, rows = 14) => { const P = [], Q = [], I = [], W = rim.length; for (let r = 0; r <= rows; r++) rim.forEach(([i, j], k) => { const x = X(i), z = Z(j), a = lo(x, z), b = Math.max(a, hi(x, z)), y = mix(a, b, r / rows), c = cols(x, y, z); P.push(x, y, z); Q.push(c.r, c.g, c.b); if (r < rows && k < W - 1) { const o = r * W + k; I.push(o, o + 1, o + W, o + 1, o + W + 1, o + W); } }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(Q, 3)); g.setIndex(I); g.computeVertexNormals(); return mesh(p, g, mat); };
+  wall(() => base, h, (x, y, z) => { const t = (y - base) * 2.3 + 0.35 * fbm(x * 0.8, z * 0.8 + 5), k = Math.floor(t); return tmp.set(layers[((k % layers.length) + layers.length) % layers.length]).multiplyScalar(0.92 + 0.16 * noise(x * 9 + z * 9, y * 22)); }, matte(0xffffff, { vertexColors: true, side: THREE.DoubleSide }), 26);
+  mesh(p, new THREE.PlaneGeometry(w, d), matte(0x7a5636), 0, base, 0).rotation.x = H;
+  if (water) {
+    const P = [], Q = [], I = []; for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const x = X(i), z = Z(j), y = water(x, z), dep = y - at(i, j), c = C(wcolor ? wcolor(x, z, dep) : L.water); if (!wcolor) c.lerp(C(L.deep), cl(dep * 1.6) * 0.8).lerp(C(0xa9def2), cl(1 - dep * 9) * 0.55).lerp(C(0xbfe8f7), 0.3 * ss(0.62, 0.8, noise(x * 2.2 + z, z * 9))); P.push(x, y, z); Q.push(c.r, c.g, c.b); if (i < n && j < m) { const o = K(i, j); const q4 = [[i, j], [i + 1, j], [i, j + 1], [i + 1, j + 1]], any = q4.every(([a, b]) => water(X(a), Z(b)) > -5) && q4.some(([a, b]) => water(X(a), Z(b)) > at(a, b) - 0.02); if (any) I.push(o, o + n + 1, o + 1, o + 1, o + n + 1, o + n + 2); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(Q, 3)); g.setIndex(I); g.computeVertexNormals(); mesh(p, g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.12 })).userData.noShadow = true;
+    wall(h, water, (x, y, z) => tmp.set(L.deep).lerp(C(0x7cc4e6), cl(1 - (water(x, z) - y) * 1.5) * 0.7), new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.15, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1 }), 5);
+  }
+  return h;
+}
+// 나무: 둥근 나무와 뾰족한 나무
+export function tree(p, x, y, z, s = 1, kind = 0) {
+  const g = grp(p, x, y, z); g.scale.setScalar(s); g.rotation.y = x * 7; cyl(g, 0.05, 0.08, 0.5, matte(0x7b5535), 0, 0.22, 0, 10);
+  if (kind) N(3, i => mesh(g, new THREE.ConeGeometry(0.36 - i * 0.08, 0.5, 14), matte([0x3f6f3d, 0x4b7f45, 0x5a9050][i]), 0, 0.55 + i * 0.27, 0));
+  else N(6, i => { const a = i * 2.4, m = mesh(g, new THREE.IcosahedronGeometry(0.24 + 0.05 * seed(i + x), 2), matte([0x5b8f42, 0x6da24e, 0x4c7f3a][i % 3]), 0.17 * Math.cos(a) * (i < 5), 0.62 + 0.09 * (i % 3) + (i === 5 ? 0.14 : 0), 0.17 * Math.sin(a) * (i < 5)); m.scale.y = 0.9; }); return g;
+}
+export const reeds = (p, x, y, z, s = 1, c = 0x7aa24b) => N(7, i => line(p, [x + (seed(i + x) - 0.5) * 0.18 * s, y, z + (seed(i + z) - 0.5) * 0.18 * s], [x + (seed(i + x + 3) - 0.5) * 0.42 * s, y + (0.18 + 0.14 * seed(i)) * s, z + (seed(i + 9) - 0.5) * 0.3 * s], matte(c), 0.012 * s));
+// 바위와 자갈
+const lump = (sd, q = 3) => { const g = new THREE.IcosahedronGeometry(1, q), a = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).normalize(); const k = 1 + 0.42 * fbm(v.x * 1.7 + sd, v.y * 1.7 + v.z * 1.3 + sd) + 0.16 * fbm(v.z * 4 + sd, v.x * 4 - v.y * 3); a.setXYZ(i, v.x * k, v.y * k, v.z * k); } return g; };
+export function boulder(p, x, y, z, s, c = 0x958f86, sharp = true) { const g = sharp ? lump(x * 3 + z, 1).toNonIndexed() : lump(x * 3 + z, 3); g.computeVertexNormals(); const m = mesh(p, g, matte(c, { flatShading: sharp }), x, y, z); m.scale.set(s * 1.15, s * 0.8, s); m.rotation.y = x * 5; return m; }
+export const pebble = (p, x, y, z, s, c = 0xb5aa98) => { const m = ball(p, x, y, z, s * 1.2, s * 0.62, s, matte(c)); m.rotation.y = x * 9; return m; };
+// 집. style: 'tile' 기와집, 'thatch' 초가집, 'flat' 양옥
+export function house(p, x, y, z, s = 1, { turn = 0, style = 'house', roof = 0xb4512e } = {}) {
+  const g = grp(p, x, y, z); g.scale.setScalar(s); g.rotation.y = turn; const han = style === 'tile' || style === 'thatch', w = han ? 1.3 : 1.05;
+  box(g, w, 0.62, 0.8, matte(han ? 0xf3ead8 : 0xf4e3c6), 0, 0.31, 0, 0.02);
+  if (style === 'thatch') { const r = ball(g, 0, 0.6, 0, 0.86, 0.36, 0.62, matte(0xcfa65b)); r.userData.k = 1; }
+  else { const sh = new THREE.Shape(), a = 0.6, b = han ? 0.42 : 0.5; sh.moveTo(-a, 0); han ? sh.quadraticCurveTo(-0.2, 0.1, 0, b) : sh.lineTo(0, b); han ? sh.quadraticCurveTo(0.2, 0.1, a, 0) : sh.lineTo(a, 0); sh.lineTo(-a, 0); const e = new THREE.ExtrudeGeometry(sh, { depth: w + 0.24, bevelEnabled: false }); const r = mesh(g, e, matte(han ? 0x4a4f55 : roof), -(w + 0.24) / 2, 0.6, 0); r.rotation.y = H; }
+  if (han) for (const k of [-0.62, -0.2, 0.2, 0.62]) box(g, 0.06, 0.6, 0.05, matte(0x7b5535), k * w / 1.3, 0.31, 0.41, 0.01); else { box(g, 0.24, 0.42, 0.03, matte(0x7b5535), -0.24, 0.21, 0.41, 0.01); }
+  box(g, 0.26, 0.24, 0.03, matte(han ? 0xe2d3b2 : 0x8fc3dc), han ? 0 : 0.24, 0.36, 0.41, 0.01); return g;
+}
+// 화산. cut이면 앞쪽을 잘라 속(마그마가 올라오는 길)이 보인다.
+export function volcano(p, { R = 3.2, top = 2.7, vent = 0.42, green = false, cut = false, lava = [], lake = false, soft = 1.35 } = {}) {
+  const side = r => r < vent ? top - 0.42 * (1 - (r / vent) ** 3) : top * Math.pow(Math.max(0, (R - r) / (R - vent)), soft);
+  const A = 160, B = 70, pos = [], col = [], ix = [], a0 = cut ? PI : 0, span = cut ? PI : 2 * PI, yy = (r, a) => side(r) + (r < vent * 0.8 ? 0 : 0.2 * fbm(Math.cos(a) * 3 + 5, Math.sin(a) * 3 + r * 1.3) * ss(vent, vent + 0.6, r) * ss(R, R - 0.6, r) + 0.07 * Math.sin(a * 17 + 3 * fbm(r, a)) * ss(vent, vent + 0.5, r) * ss(R, R - 1, r));
+  for (let j = 0; j <= B; j++) for (let i = 0; i <= A; i++) { const a = a0 + span * i / A, r = R * j / B, y = yy(r, a), k = fbm(Math.cos(a) * r * 2.2, Math.sin(a) * r * 2.2); const c = green ? C(0x6f9c4c).lerp(C(0x4c7738), cl(0.5 + k * 2)).lerp(C(0x9a8a72), ss(vent + 0.7, vent, r)) : C(0x6e625c).lerp(C(0x4b4442), cl(0.5 + k * 2.2)).lerp(C(0x86a65b), ss(R * 0.62, R * 0.95, r)); pos.push(r * Math.cos(a), Math.max(0, y), r * Math.sin(a)); col.push(c.r, c.g, c.b); if (i < A && j < B) { const o = j * (A + 1) + i; ix.push(o, o + 1, o + A + 1, o + 1, o + A + 2, o + A + 1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(ix); g.computeVertexNormals(); mesh(p, g, matte(0xffffff, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.92 }));
+  const on = (r, a) => [r * Math.cos(a), Math.max(0, yy(r, a)), r * Math.sin(a)];
+  const hot = () => new THREE.MeshStandardMaterial({ color: 0xf26a1b, emissive: 0xe2430c, emissiveIntensity: 0.75, roughness: 0.45 }), core = () => new THREE.MeshBasicMaterial({ color: 0xffc446, toneMapped: false });
+  for (const [a, len, w] of lava) { const q = N(26, i => { const t = i / 25, r = mix(vent * 0.5, len, t), v = on(r, a + 0.09 * Math.sin(t * 9)); v[1] += r < vent ? 0.06 : 0.035; return v; }); tube(p, q, w, hot(), { n: 90 }); tube(p, q.slice(0, 20).map(v => [v[0], v[1] + w * 0.55, v[2] + w * 0.4]), w * 0.42, core(), { n: 80 }); }
+  if (lava.length || cut) mesh(p, new THREE.CircleGeometry(vent * 0.86, 40, 0, 2 * PI), hot(), 0, top - 0.17, 0).rotation.x = -H;
+  if (lake) { const m = mesh(p, new THREE.CircleGeometry(vent * 0.8, 60), new THREE.MeshPhysicalMaterial({ color: 0x3a9ccc, roughness: 0.12, clearcoat: 1 }), 0, top - 0.2, 0); m.rotation.x = -H; }
+  if (cut) { // 잘린 면
+    const face = (pts, c, z) => { const s = new THREE.Shape(pts.map(q => new THREE.Vector2(...q))); return mesh(p, new THREE.ShapeGeometry(s, 24), c.isMaterial ? c : matte(c), 0, 0, z); };
+    const prof = k => N(61, i => { const x = -R + 2 * R * i / 60; return [x * (1), Math.max(0, side(Math.abs(x)) * k)]; });
+    [[1, 0x8a7a70], [0.8, 0xa6927f], [0.6, 0x7d6c62], [0.4, 0xb39c84], [0.2, 0x8a7668]].forEach(([k, c], i) => face(prof(k), c, 0.004 * (i + 1)));
+    box(p, 2 * R, 2.1, 0.02, matte(0x9c8069), 0, -1.05, 0, 0.005); box(p, 2 * R, 0.09, 0.03, matte(0xc4a684), 0, -0.55, 0.004, 0.005); box(p, 2 * R, 2.1, R, matte(0x8a6d55), 0, -1.05, -R / 2 - 0.02, 0.01);
+    const mg = face([[-0.13, top - 0.3], [0.13, top - 0.3], [0.17, 0.4], [0.24, -0.6], [0.5, -1.0], [1.25, -1.25], [1.45, -1.6], [0.9, -1.92], [-0.8, -1.94], [-1.4, -1.65], [-1.2, -1.24], [-0.5, -1.0], [-0.24, -0.6], [-0.17, 0.4]], hot(), 0.035); mg.userData.noShadow = true;
+    const c2 = face([[-0.05, top - 0.4], [0.05, top - 0.4], [0.07, 0.4], [0.1, -0.7], [0.3, -1.15], [0.95, -1.4], [1.05, -1.6], [0.6, -1.78], [-0.6, -1.78], [-1.0, -1.6], [-0.9, -1.4], [-0.3, -1.15], [-0.1, -0.7], [-0.07, 0.4]], core(), 0.05); c2.userData.noShadow = true; }
+  return { on, top, side };
+}
+// 솟아오르는 화산재 구름
+export function plume(p, x, y, z, s = 1, { lean = 0.5, n = 46, dark = 0x6f6a68 } = {}) { for (let i = 0; i < n; i++) { const f = i / (n - 1), a = i * 2.4, r = (0.12 + 0.95 * f ** 1.3) * s; const c = C(dark).lerp(C(0xc9c5c0), cl(f * 0.6 + 0.4 * seed(i))); cloud(p, x + lean * f * f * 1.6 * s + Math.cos(a) * r * 0.55, y + f * 2.5 * s, z + Math.sin(a) * r * 0.3 + 0.01 * i, (0.7 + 1.35 * f) * s, 0.62, c.getHex()); } }
+export const bombs = (p, x, y, z, n = 16, s = 1) => N(n, i => { const a = PI * (0.08 + 0.84 * seed(i + 5)), r = (0.7 + 1.4 * seed(i + 21)) * s; const m = boulder(p, x + Math.cos(a) * r, y + Math.sin(a) * r * 0.95, z + 0.5 + (seed(i) - 0.5), 0.05 + 0.06 * seed(i + 2), i % 3 ? 0x4a403c : 0xd9551c); return m; });
+// 암석 표본. 무늬는 캔버스에 그려 입힌다.
+const texCache = {};
+export function rockTex(kind) {
+  if (texCache[kind]) return texCache[kind]; const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); let s = 3; const R = () => hash(s++, 1.7);
+  const poly = (x, y, r) => { const n = 5 + Math.floor(R() * 3); g.beginPath(); for (let i = 0; i < n; i++) { const a = i / n * 2 * PI + R() * 0.5, q = r * (0.6 + R() * 0.5); g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); };
+  if (kind === 'granite') { g.fillStyle = '#d9d3ca'; g.fillRect(0, 0, 1024, 512); for (let i = 0; i < 9000; i++) { const k = R(); g.fillStyle = k < 0.45 ? (R() < 0.6 ? '#ece6dc' : '#e2cfc3') : k < 0.85 ? '#bab7b1' : '#6b6762'; poly(R() * 1024, R() * 512, 3 + R() * 5); } }
+  else if (kind === 'basaltL') { g.fillStyle = '#8b8783'; g.fillRect(0, 0, 1024, 512); for (let i = 0; i < 9000; i++) { g.fillStyle = R() < 0.6 ? 'rgba(50,48,48,.35)' : 'rgba(205,200,195,.3)'; poly(R() * 1024, R() * 512, 1 + R() * 3); } }
+  else { g.fillStyle = '#4b494a'; g.fillRect(0, 0, 1024, 512); for (let i = 0; i < 26000; i++) { g.fillStyle = R() < 0.5 ? 'rgba(20,20,22,.28)' : 'rgba(150,147,145,.2)'; g.fillRect(R() * 1024, R() * 512, 2, 2); } }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return texCache[kind] = t;
+}
+export const rockMat = (kind, rep = 1) => { const t = rockTex(kind).clone(); t.repeat.set(rep, rep); t.needsUpdate = true; return new THREE.MeshStandardMaterial({ map: t, roughness: kind === 'granite' ? 0.62 : 0.92 }); };
+export function specimen(p, kind, x, y, z, s = 1, sd = 3) {
+  const gr = kind === 'granite', geo = new THREE.SphereGeometry(1, gr ? 820 : 200, gr ? 520 : 120), a = geo.attributes.position, col = [], v = new THREE.Vector3(), holes = kind === 'basalt' ? N(210, i => { const yy = seed(i * 5 + 1) * 2 - 1, r = Math.sqrt(1 - yy * yy); return [r * Math.cos(i * 2.399), yy, r * Math.sin(i * 2.399), 0.03 + 0.075 * seed(i + 0.4) ** 1.8]; }) : [];
+  for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); const l = 1 / (Math.abs(v.x) ** 3.6 + Math.abs(v.y) ** 3.6 + Math.abs(v.z) ** 3.6) ** (1 / 3.6); let pit = 0; for (const [q, w, e, r] of holes) { const d2 = (v.x - q) ** 2 + (v.y - w) ** 2 + (v.z - e) ** 2; if (d2 < r * r) pit = Math.max(pit, Math.sqrt(1 - d2 / (r * r)) * r); } const k = 0.93 * l + 0.34 * fbm(v.x * 1.5 + sd, v.y * 1.5 + v.z * 1.1) + 0.12 * fbm(v.z * 4 + sd, v.x * 4 + v.y * 3) - 1.3 * pit, b = cl(1.02 - 8 * pit); a.setXYZ(i, v.x * k * 1.2, Math.max(-0.72, v.y * k * 0.86), v.z * k); if (!gr) col.push(b, b, b); else { const q = 11, X = v.x * 1.2 * q, Y = v.y * 0.86 * q, Z = v.z * q; let best = 9, id = 0; for (let e = -1; e <= 1; e++) for (let f = -1; f <= 1; f++) for (let m = -1; m <= 1; m++) { const a1 = Math.floor(X) + e, b1 = Math.floor(Y) + f, c1 = Math.floor(Z) + m, k1 = hash(a1 + b1 * 17, c1 + b1 * 31), k2 = hash(a1 * 3 + 5, c1 + b1 * 13), k3 = hash(a1 + 9 * c1, b1 * 5 + 2), d2 = (a1 + k1 - X) ** 2 + (b1 + k2 - Y) ** 2 + (c1 + k3 - Z) ** 2; if (d2 < best) { best = d2; id = hash(a1 + 3 * b1, c1 * 7 + b1); } } const c = C(id < 0.34 ? 0xf3ede3 : id < 0.52 ? 0xe9cdbd : id < 0.88 ? 0xb3b0aa : 0x35322f).multiplyScalar(0.93 + 0.14 * hash(i, 3)); col.push(c.r, c.g, c.b); } }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals(); const mt = gr ? matte(0xffffff, { roughness: 0.55 }) : rockMat(kind); mt.vertexColors = true; const m = mesh(p, geo, mt, x, y + 0.72 * s, z); m.scale.setScalar(s); return m;
+}
+// 어린이. 관절 자리로 자세를 만든다. j: 손·발·무릎 자리
+export function child(p, x, z, { turn = 0, shirt = 0x2f6b4a, hair = 0x3a2b22, hip = [0, 0.95, 0], chest = [0, 1.62, 0], head = [0, 2.2, 0.05], hands = [[-0.5, 1.0, 0.1], [0.5, 1.0, 0.1]], elbows, feet = [[-0.2, 0.08, 0.05], [0.2, 0.08, 0.05]], knees, bag = false, tilt = 0 } = {}) {
+  const g = grp(p, x, 0, z); g.rotation.y = turn; const skin = matte(0xf3cda6), top = matte(shirt), pants = matte(0x4b5568), v = (a, b, t, o = [0, 0, 0]) => a.map((q, i) => q + (b[i] - q) * t + o[i]);
+  tube(g, [hip, v(hip, chest, 0.5), chest], 0.29, top); ball(g, ...chest, 0.31, 0.27, 0.28, top); ball(g, ...hip, 0.29, 0.24, 0.28, pants);
+  [-1, 1].forEach((s, i) => { const sh = [chest[0] + 0.27 * s, chest[1] + 0.06, chest[2]], hp = [hip[0] + 0.14 * s, hip[1] - 0.05, hip[2]], e = elbows?.[i] || v(sh, hands[i], 0.5, [0.08 * s, -0.04, 0]), k = knees?.[i] || v(hp, feet[i], 0.5, [0, 0, 0.05]); tube(g, [sh, e, hands[i]], 0.095, top, { n: 40 }); ball(g, ...hands[i], 0.12, 0.12, 0.12, skin); tube(g, [hp, k, feet[i]], 0.13, pants, { n: 40 }); const f = ball(g, feet[i][0], feet[i][1], feet[i][2] + 0.09, 0.13, 0.09, 0.23, paint(0xf4f1ea)); f.userData.k = 1; });
+  const hd = grp(g, ...head); hd.rotation.x = tilt; ball(hd, 0, 0, 0, 0.4, 0.42, 0.39, skin); const hr = mesh(hd, new THREE.SphereGeometry(0.44, 40, 24, 0, 2 * PI, 0, PI * 0.56), matte(hair), 0, 0.04, -0.05); hr.rotation.x = -0.34; for (const s of [-1, 1]) { ball(hd, 0.14 * s, -0.02, 0.37, 0.036, 0.05, 0.02, matte(0x2a2320)); ball(hd, 0.23 * s, -0.12, 0.32, 0.06, 0.035, 0.02, matte(0xf0a58c)); } tube(hd, [[-0.06, -0.17, 0.365], [0, -0.185, 0.375], [0.06, -0.17, 0.365]], 0.012, matte(0x8a4a3a));
+  if (bag) { const b = grp(g, head[0], head[1] + 0.5, head[2]); box(b, 0.95, 0.28, 0.72, paint(0xd9a441), 0, 0, 0, 0.12); box(b, 0.5, 0.05, 0.4, paint(0xb98330), 0, 0.15, 0, 0.02); } return g;
+}

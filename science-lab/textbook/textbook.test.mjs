@@ -30,5 +30,6 @@ for (const id of units) {
   test(`${id} 사진 파일이 있고 다른 책 이름이 없다`, () => {
     assert.ok(fs.existsSync(new URL('../v2/' + book.photo.src, import.meta.url)));
     assert.doesNotMatch(text, /안쌤|줄기과학|오투|한끝|우공비/);
+    assert.doesNotMatch(text + Object.values(FIG).map(f => f()).join(''), /모형 값|모형 그림|가상|나만의|실제와 다를 수/, '만든 사람의 말이 교재에 들어 있다');
   });
 }

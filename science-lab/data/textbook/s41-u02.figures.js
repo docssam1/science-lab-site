@@ -88,8 +88,8 @@ export const FIG = {
   make4: () => svg(150, 104, `${put.fit('col-4', 4, 14, 128, 88).g}<g transform="translate(130 18)"><circle r="8" fill="#e6a63c"/>${Array.from({ length: 8 }, (_, i) => `<path d="M0 -11V-15" stroke="#e6a63c" stroke-width="2" stroke-linecap="round" transform="rotate(${i * 45})"/>`).join('')}</g>`),
 
   // 개념 지도. blank가 true면 가운데 낱말 몇 개를 빈칸으로 둔다.
-  map: ({ blank = false } = {}) => {
-    const node = (x, y, w, t, fill, color, hide = false) => `<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="13" fill="${hide ? '#fff' : fill}" stroke="${hide ? C.ink : 'none'}" stroke-width="1" stroke-dasharray="${hide ? '3 2' : ''}"/>${hide ? '' : txt(x, y + 4, t, { size: 10.5, w: 700, fill: color })}`;
+  map: ({ blank = false, answer = false } = {}) => {
+    const node = (x, y, w, t, fill, color, hide = false) => `<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="13" fill="${hide ? '#fff' : fill}" stroke="${hide ? C.ink : 'none'}" stroke-width="1" stroke-dasharray="${hide ? '3 2' : ''}"/>${hide && !answer ? '' : txt(x, y + 4, t, { size: 10.5, w: 700, fill: hide ? '#c8322b' : color })}`;
     const link = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}" fill="none" stroke="${C.line}" stroke-width="1.6"/>`;
     const Y = ['#f7f0dc', '#6d4d08'], E = ['#e9f0e7', GD];
     return svg(480, 190, `${link(240, 95, 110, 40)}${link(240, 95, 110, 95)}${link(240, 95, 110, 150)}${link(240, 95, 370, 40)}${link(240, 95, 370, 95)}${link(240, 95, 370, 150)}

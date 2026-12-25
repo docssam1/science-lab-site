@@ -193,7 +193,7 @@ body[data-mode="teacher"] .tb-blank b { color: var(--red); font-family: var(--ha
 .tb-part { display: grid; grid-template-columns: 13mm minmax(0, 1fr); gap: 2mm; align-items: start; }
 .tb-part > span { margin-top: 3.6mm; font-size: 8.6pt; font-weight: 700; color: var(--sec-d); }
 .tb-rubric { margin-top: 1.6mm; font-size: 8pt; color: var(--red); display: flex; flex-wrap: wrap; gap: 1mm 2mm; align-items: baseline; }
-.tb-rubric b { font-weight: 700; } .tb-rubric span::before { content: "✓ "; }
+.tb-rubric b { font-weight: 700; } .tb-rubric > span::before { content: "✓ "; }
 .tb-draw { height: var(--h); border: .3mm dashed var(--soft); border-radius: 2.4mm; position: relative; margin: 1mm 0 2mm; background: #fff; }
 .tb-draw span { position: absolute; left: 3mm; top: 2mm; font-size: 8pt; color: var(--faint); font-weight: 700; }
 
