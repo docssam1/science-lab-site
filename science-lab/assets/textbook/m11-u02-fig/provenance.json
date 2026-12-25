@@ -1,0 +1,94 @@
+{
+ "ph-rice": {
+  "file": "ph-rice.jpg",
+  "name": "벼",
+  "taxon": "Oryza sativa",
+  "grade": "research",
+  "observed_on": "2022-03-02",
+  "photo_id": "187885143",
+  "license": "CC0",
+  "author": "vorontsovams",
+  "observation": "https://www.inaturalist.org/observations/d78c14a8-74e7-434d-9303-49727f926831",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/187885143/original.jpeg",
+  "crop": [
+   0.0,
+   0.1,
+   0.95,
+   0.85
+  ],
+  "size": [
+   900,
+   947
+  ],
+  "sha256": "244393bd2000f9080b0efc56d8299c8b3105b2aab4ca3a6dcf7eaaf7adab0645"
+ },
+ "ph-willow": {
+  "file": "ph-willow.jpg",
+  "name": "버드나무",
+  "taxon": "Salix alba",
+  "grade": "research",
+  "observed_on": "2023-09-15",
+  "photo_id": "319960785",
+  "license": "CC0",
+  "author": "steve_mcwilliam",
+  "observation": "https://www.inaturalist.org/observations/05321199-cd04-4523-9de7-5b7ba5fde89a",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/319960785/original.jpeg",
+  "crop": [
+   0.0,
+   0.05,
+   1.0,
+   0.75
+  ],
+  "size": [
+   900,
+   945
+  ],
+  "sha256": "0fea92723bd1b4429eb2742fd473e325059b6e456d998b6de7b22417f3bfd554"
+ },
+ "ph-sparrow": {
+  "file": "ph-sparrow.jpg",
+  "name": "참새",
+  "taxon": "Passer montanus",
+  "grade": "research",
+  "observed_on": "2025-03-29",
+  "photo_id": "501682643",
+  "license": "CC0",
+  "author": "o11ish",
+  "observation": "https://www.inaturalist.org/observations/1f26ec45-ce84-46f5-a9c8-a371bc6c5ce8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/501682643/original.jpeg",
+  "crop": [
+   0.46,
+   0.27,
+   0.97,
+   0.93
+  ],
+  "size": [
+   900,
+   777
+  ],
+  "sha256": "a37bbbb5c244a08762b694dcb2f95cf66f0fe0e8784a45cbc1c90ec119dc71b6"
+ },
+ "ph-kaki": {
+  "file": "ph-kaki.jpg",
+  "name": "감나무",
+  "taxon": "Diospyros kaki",
+  "grade": "research",
+  "observed_on": "2018-06-02",
+  "photo_id": "391082300",
+  "license": "CC0",
+  "author": "renshuchu",
+  "observation": "https://www.inaturalist.org/observations/3d2c63b7-ca97-4911-a609-8b5c11a8bddf",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/391082300/original.jpeg",
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "size": [
+   1200,
+   900
+  ],
+  "sha256": "15e38bd7cf78050dfa2406a5b54f528e7a0dc56481552e7c4c057485345cb5be"
+ }
+}

@@ -1,0 +1,533 @@
+{
+ "ph-spiro": {
+  "file": "ph-spiro.jpg",
+  "name": "해캄",
+  "visible": "마디로 이어진 실 모양과 나선 모양의 초록색 띠",
+  "taxon": "Spirogyra",
+  "grade": "research",
+  "observed_on": "2024-08-21",
+  "photo_id": "424086684",
+  "license": "CC0",
+  "author": "joluca",
+  "observation": "https://www.inaturalist.org/observations/f740c9e6-95f9-494c-b9bc-c1fe3f104548",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/424086684/original.jpg",
+  "crop": [
+   0,
+   0.05,
+   1,
+   1
+  ],
+  "size": [
+   1248,
+   819
+  ],
+  "sha256": "e908f62573c7b6327688c18e6dc365e47823958d96032c2fd6adbbb9ff748e41",
+  "edit": "왼쪽 아래 검은 가장자리를 자름",
+  "copied_from": "s41-u04/ph-spiro.jpg"
+ },
+ "ph-shoe": {
+  "file": "ph-shoe.jpg",
+  "name": "짚신벌레",
+  "visible": "길쭉한 몸",
+  "taxon": "Paramecium caudatum",
+  "grade": "research",
+  "observed_on": "2026-05-22",
+  "photo_id": "665845532",
+  "license": "CC0",
+  "author": "someplant",
+  "observation": "https://www.inaturalist.org/observations/85b18a7b-8812-41e8-8928-f360127841a5",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/665845532/original.jpg",
+  "crop": [
+   0.12,
+   0.24,
+   0.88,
+   0.8
+  ],
+  "size": [
+   1056,
+   884
+  ],
+  "sha256": "c979f7ade03e2d2ed84661a85336efa08df2c40de8cc4a5d268a9d7fd818e788",
+  "edit": "오른쪽 가장자리의 다른 물체를 자름",
+  "copied_from": "s41-u04/ph-shoe.jpg"
+ },
+ "ph-mushroom": {
+  "file": "ph-mushroom.jpg",
+  "name": "느타리",
+  "visible": "나무줄기에 모여난 버섯",
+  "taxon": "Pleurotus ostreatus",
+  "grade": "research",
+  "observed_on": "2018-12-14",
+  "photo_id": "29183639",
+  "license": "CC0",
+  "author": "truthseqr",
+  "observation": "https://www.inaturalist.org/observations/ea3568c8-0ed5-4e50-bfca-0093f3fb6b02",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/29183639/original.jpeg",
+  "crop": [
+   0.12,
+   0.24,
+   0.92,
+   0.92
+  ],
+  "size": [
+   1200,
+   765
+  ],
+  "sha256": "e0dad0e53b32731976f49f372a3db0ffd0d0faa626af0551c65fe19268649cbd",
+  "copied_from": "s41-u04/ph-mushroom.jpg"
+ },
+ "ph-fly": {
+  "file": "ph-fly.jpg",
+  "name": "광대버섯",
+  "visible": "독버섯",
+  "taxon": "Amanita muscaria",
+  "grade": "research",
+  "observed_on": "2021-10-06",
+  "photo_id": "161856644",
+  "license": "CC0",
+  "author": "sigridjakob",
+  "observation": "https://www.inaturalist.org/observations/634dbc97-da18-4f3d-b592-f386c5c80273",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/161856644/original.jpeg",
+  "crop": [
+   0.05,
+   0.1,
+   0.95,
+   0.76
+  ],
+  "size": [
+   1100,
+   1075
+  ],
+  "sha256": "a1241d8128a1266833dff394840bfcde97472ff470d9befccd52a8c8afcf9e0d",
+  "copied_from": "s41-u04/ph-fly.jpg"
+ },
+ "ph-pine": {
+  "file": "ph-pine.jpg",
+  "name": "소나무",
+  "taxon": "Pinus densiflora",
+  "grade": "research",
+  "observed_on": "2026-06-04",
+  "photo_id": "672697834",
+  "license": "CC0",
+  "author": "elacroix-carignan",
+  "observation": "https://www.inaturalist.org/observations/9fd70c48-39b4-4925-a146-88a12e6b9b69",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/672697834/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   1200
+  ],
+  "sha256": "356b1a2a21e9a5b8b63233b1a5d5041a6244557ec71caa0bdcb0054c7cc35428",
+  "copied_from": "s31-u03/ph-pinetree.jpg"
+ },
+ "ph-dandelion": {
+  "file": "ph-dandelion.jpg",
+  "name": "민들레",
+  "taxon": "Taraxacum officinale",
+  "grade": "research",
+  "observed_on": "2019-03-05",
+  "photo_id": "32446140",
+  "license": "CC0",
+  "author": "damiano_oldoni",
+  "observation": "https://www.inaturalist.org/observations/bdcc4705-336c-4bc6-9e69-e7133a15420f",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/32446140/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   900
+  ],
+  "sha256": "e6efd6f2900adf785812a7edd15c8edb9f46bce4a941aa65b4dd56e605aff89f",
+  "copied_from": "s31-u03/ph-dandelion.jpg"
+ },
+ "ph-worm": {
+  "file": "ph-worm.jpg",
+  "name": "지렁이",
+  "taxon": "Lumbricus terrestris",
+  "grade": "research",
+  "observed_on": "2026-08-28",
+  "photo_id": "725465506",
+  "license": "CC0",
+  "author": "pleasenotanothereust",
+  "observation": "https://www.inaturalist.org/observations/3a9e4c03-9f9b-46a4-80ae-4bcb1b686743",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/725465506/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   0.86
+  ],
+  "size": [
+   900,
+   891
+  ],
+  "sha256": "4adb9284153af7265a3882b6d0c24e605788f962c2666d663b7abbd285dedd0e",
+  "copied_from": "s42-u02/ph-worm.jpg"
+ },
+ "ph-octopus": {
+  "file": "ph-octopus.jpg",
+  "name": "문어",
+  "taxon": "Octopus vulgaris",
+  "grade": "research",
+  "observed_on": "2021-08-14",
+  "photo_id": "150621894",
+  "license": "CC0",
+  "author": "mirela88",
+  "observation": "https://www.inaturalist.org/observations/24744a08-2c86-49e7-8d3c-d17f74443986",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/150621894/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   788
+  ],
+  "sha256": "5093b95cf403d8038eb9b86526b4e825b840acc7d42ba63ea3e1917c094fd7ad",
+  "copied_from": "s31-u02/ph-octopus.jpg"
+ },
+ "ph-dragonfly": {
+  "file": "ph-dragonfly.jpg",
+  "name": "잠자리",
+  "taxon": "Sympetrum flaveolum",
+  "grade": "research",
+  "observed_on": "2022-08-30",
+  "photo_id": "228597695",
+  "license": "CC0",
+  "author": "bulatik",
+  "observation": "https://www.inaturalist.org/observations/c1c9cde3-d8be-4121-897c-8238239a825d",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/228597695/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1238,
+   773
+  ],
+  "sha256": "c57f7d46503fb3c8baee136ff1850264d124c52b04a2edf5e842b9fef14a47b4",
+  "copied_from": "s31-u02/ph-dragonfly.jpg"
+ },
+ "ph-crucian": {
+  "file": "ph-crucian.jpg",
+  "name": "붕어",
+  "taxon": "Carassius gibelio",
+  "grade": "research",
+  "observed_on": "2020-06-09",
+  "photo_id": "77847489",
+  "license": "CC0",
+  "author": "elimadmartigan",
+  "observation": "https://www.inaturalist.org/observations/2739bec8-874b-406e-aa06-921d70ff2fe5",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/77847489/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1000,
+   648
+  ],
+  "sha256": "0d6279fd6ca0cc47bdfc745ade2fd7367228c6ebe3d1b3466b4de0138cbf1614",
+  "copied_from": "s31-u02/ph-crucian.jpg"
+ },
+ "ph-frog": {
+  "file": "ph-frog.jpg",
+  "name": "참개구리",
+  "taxon": "Pelophylax nigromaculatus",
+  "grade": "research",
+  "observed_on": "2021-10-08",
+  "photo_id": "162220970",
+  "license": "CC0",
+  "author": "konoda",
+  "observation": "https://www.inaturalist.org/observations/09464c11-e10a-43c4-9045-18ea78a36d59",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/162220970/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   1049
+  ],
+  "sha256": "9c38cbf91f0e1f4ff6405c3e8fce894bf279ad2bc3fb2b9e8cfc746bedd69cda",
+  "copied_from": "s31-u02/ph-pondfrog.jpg"
+ },
+ "ph-treefrog": {
+  "file": "ph-treefrog.jpg",
+  "name": "청개구리",
+  "taxon": "Dryophytes japonicus",
+  "grade": "research",
+  "observed_on": "2015-04-17",
+  "photo_id": "120571129",
+  "license": "CC0",
+  "author": "heikindai_87",
+  "observation": "https://www.inaturalist.org/observations/079e9a59-2dac-4505-95aa-cb6346295053",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/120571129/original.jpeg",
+  "crop": [
+   0.28,
+   0.25,
+   0.88,
+   0.85
+  ],
+  "size": [
+   1200,
+   800
+  ],
+  "sha256": "58358c9bc0925d64b042437bc1dcfd2a0b0d87e3d45461b743d7b34d2b448e21",
+  "copied_from": "s31-u02/ph-treefrog.jpg"
+ },
+ "ph-ladybug1": {
+  "file": "ph-ladybug1.jpg",
+  "name": "무당벌레",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2023-08-13",
+  "photo_id": "313207733",
+  "license": "CC0",
+  "author": "jeanpaulboerekamps",
+  "observation": "https://www.inaturalist.org/observations/d8e2a23c-2dc0-41d9-87ed-0bbe5b88b01b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/313207733/original.jpg",
+  "crop": [
+   0.05,
+   0.05,
+   0.95,
+   0.95
+  ],
+  "size": [
+   700,
+   643
+  ],
+  "sha256": "d5f16e99b79204d6322feb8a1034e13d716757ffac6a93b3bad038f9a11f844d"
+ },
+ "ph-ladybug2": {
+  "file": "ph-ladybug2.jpg",
+  "name": "무당벌레",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2016-11-12",
+  "photo_id": "5511698",
+  "license": "CC0",
+  "author": "schoenitz",
+  "observation": "https://www.inaturalist.org/observations/f4a4b029-358d-47fd-8cd1-2bc70a545c2e",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/5511698/original.jpg",
+  "crop": [
+   0.15,
+   0.05,
+   0.95,
+   0.9
+  ],
+  "size": [
+   700,
+   558
+  ],
+  "sha256": "e8e91a0210e706402b12206363692c9921d303f02c1741885ff423bdbf3a3ce8"
+ },
+ "ph-ladybug3": {
+  "file": "ph-ladybug3.jpg",
+  "name": "무당벌레",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2022-07-12",
+  "photo_id": "213714840",
+  "license": "CC0",
+  "author": "calinsdad",
+  "observation": "https://www.inaturalist.org/observations/058fc8ec-c45c-4803-a9b1-423247197521",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/213714840/original.jpg",
+  "crop": [
+   0.2,
+   0.25,
+   0.8,
+   0.75
+  ],
+  "size": [
+   700,
+   778
+  ],
+  "sha256": "8934d8268214ad4669eaadecd55e555e1edb968f8a122eb8f3f7c27824b2538f"
+ },
+ "ph-ladybug4": {
+  "file": "ph-ladybug4.jpg",
+  "name": "무당벌레",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2025-06-16",
+  "photo_id": "521803835",
+  "license": "CC0",
+  "author": "rawdon",
+  "observation": "https://www.inaturalist.org/observations/d3a1bb5f-1d30-4380-a78c-574047ad453e",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/521803835/original.jpg",
+  "crop": [
+   0.2,
+   0.3,
+   0.8,
+   0.7
+  ],
+  "size": [
+   700,
+   622
+  ],
+  "sha256": "63c34a8da6c00cf78fc6d3cd20c09b0aa5e296e2c65bc300ab914ae63defe333"
+ },
+ "ph-ladybug5": {
+  "file": "ph-ladybug5.jpg",
+  "name": "무당벌레",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2018-09-07",
+  "photo_id": "24526751",
+  "license": "CC0",
+  "author": "pajeu",
+  "observation": "https://www.inaturalist.org/observations/56e65cc0-937d-4b36-9481-99c1bbc17996",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/24526751/original.jpeg",
+  "crop": [
+   0.2,
+   0.2,
+   0.8,
+   0.75
+  ],
+  "size": [
+   541,
+   424
+  ],
+  "sha256": "557e4d1182542b9330d4b401571a83cb3cba9127becfac1388d83c61f144b253"
+ },
+ "ph-ladybug6": {
+  "file": "ph-ladybug6.jpg",
+  "name": "무당벌레",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2026-10-18",
+  "photo_id": "752690031",
+  "license": "CC0",
+  "author": "patricklm35",
+  "observation": "https://www.inaturalist.org/observations/293f4559-dd55-476f-b378-4a14c0d89ae8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/752690031/original.jpg",
+  "crop": [
+   0.2,
+   0.1,
+   0.8,
+   0.9
+  ],
+  "size": [
+   700,
+   526
+  ],
+  "sha256": "d41fdf4bd01f78a20142ee068f495825d75c8145f547e9784676a7c6b584d329"
+ },
+ "ph-clam1": {
+  "file": "ph-clam1.jpg",
+  "name": "바지락",
+  "taxon": "Ruditapes philippinarum",
+  "grade": "research",
+  "observed_on": "2025-12-27",
+  "photo_id": "603033516",
+  "license": "CC0",
+  "author": "patricklm35",
+  "observation": "https://www.inaturalist.org/observations/7aae423c-90fd-4619-b455-5b189ec640b8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/603033516/original.jpg",
+  "crop": [
+   0.15,
+   0.05,
+   0.85,
+   0.95
+  ],
+  "size": [
+   900,
+   653
+  ],
+  "sha256": "d337209a265bd2b0fc7e18c5758fa038dea87dbb0e344b5bc56a240d768a886e"
+ },
+ "ph-clam2": {
+  "file": "ph-clam2.jpg",
+  "name": "바지락",
+  "taxon": "Ruditapes philippinarum",
+  "grade": "research",
+  "observed_on": "2024-07-13",
+  "photo_id": "406567100",
+  "license": "CC0",
+  "author": "patricklm35",
+  "observation": "https://www.inaturalist.org/observations/35330aaa-6064-4000-bb02-cd5d6a98ffaf",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/406567100/original.jpeg",
+  "crop": [
+   0.25,
+   0.1,
+   0.75,
+   0.6
+  ],
+  "size": [
+   700,
+   394
+  ],
+  "sha256": "a5ef87b382e0853b339d727284703f2c566735a11fdcd14eb04241b005a6fc03"
+ },
+ "ph-fern": {
+  "file": "ph-fern.jpg",
+  "name": "고사리",
+  "taxon": "Pteridium aquilinum",
+  "grade": "research",
+  "observed_on": "2024-05-11",
+  "photo_id": "380191664",
+  "license": "CC0",
+  "author": "courtneyalley",
+  "observation": "https://www.inaturalist.org/observations/088b3859-62d6-4ae4-87ba-7e6378a6631e",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/380191664/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   1200
+  ],
+  "sha256": "a1ab413cf540faf7633390c2c81a1f4420c47279f60297f48460925c8fde8a4b"
+ },
+ "ph-ragweed": {
+  "file": "ph-ragweed.jpg",
+  "name": "돼지풀",
+  "taxon": "Ambrosia artemisiifolia",
+  "grade": "research",
+  "observed_on": "2025-09-01",
+  "photo_id": "561178424",
+  "license": "CC0",
+  "author": "underscore1234",
+  "observation": "https://www.inaturalist.org/observations/d279043b-5635-40ff-a8f3-089adc9ac180",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/561178424/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1100,
+   825
+  ],
+  "sha256": "6631da380eeccba55ee305713c52fdc6fcf7f6add7e899aa25a922ece41e46dd"
+ },
+ "ph-mold": {
+  "file": "ph-mold.jpg",
+  "name": "귤에 핀 곰팡이",
+  "copied_from": "s41-u04/ph-orange.jpg",
+  "license": "CC0",
+  "note": "출처는 assets/observe/provenance.json"
+ }
+}
