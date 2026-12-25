@@ -1,0 +1,324 @@
+{
+ "ph-opener": {
+  "file": "ph-opener.jpg",
+  "name": "해바라기",
+  "taxon": "Helianthus annuus",
+  "grade": "research",
+  "observed_on": "2020-08-10",
+  "photo_id": "89508234",
+  "license": "CC0",
+  "author": "cathartes",
+  "observation": "https://www.inaturalist.org/observations/7500cd61-e1cc-4c63-baf0-dd6a77530fd0",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/89508234/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1200,
+   800
+  ],
+  "sha256": "4bdcf9ac1fc3697f7b9304bd623dd12feb5391c8ce785254288bfa3ade72eafe"
+ },
+ "ph-sunflower": {
+  "file": "ph-sunflower.jpg",
+  "name": "해바라기의 곧은줄기",
+  "taxon": "Helianthus annuus",
+  "grade": "research",
+  "observed_on": "2025-04-25",
+  "photo_id": "496077238",
+  "license": "CC0",
+  "author": "david_hurtado",
+  "observation": "https://www.inaturalist.org/observations/198e26c6-e430-4003-9bb8-55cbbf49d830",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/496077238/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   800,
+   1777
+  ],
+  "sha256": "74d2cbc58cee4a53b6b2c5078e58f88379808fc30a218279e7b6c5081ff1692f"
+ },
+ "ph-creep": {
+  "file": "ph-creep.jpg",
+  "name": "갯메꽃의 기는줄기",
+  "taxon": "Calystegia soldanella",
+  "grade": "research",
+  "observed_on": "2022-08-30",
+  "photo_id": "229095516",
+  "license": "CC0",
+  "author": "jfgaskin",
+  "observation": "https://www.inaturalist.org/observations/14b80f91-1276-40a8-8364-244dea72e6a4",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/229095516/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   1200
+  ],
+  "sha256": "8d57607e90496239d5056d4ef2a22f5d23eafcf65f7a12b92eae6d19da4af7d0"
+ },
+ "ph-bee": {
+  "file": "ph-bee.jpg",
+  "name": "꽃에 온 꿀벌",
+  "taxon": "Apis mellifera",
+  "grade": "research",
+  "observed_on": "2020-02-08",
+  "photo_id": "61122471",
+  "license": "CC0",
+  "author": "janabuggs",
+  "observation": "https://www.inaturalist.org/observations/88a62512-d79e-409b-a49d-48789560b741",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/61122471/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1000,
+   1333
+  ],
+  "sha256": "5e176cb106e06967115606c4c0fc589d929601e38e2b7d0a4732f98a96a374c4"
+ },
+ "ph-swallowtail": {
+  "file": "ph-swallowtail.jpg",
+  "name": "나리꽃에 온 호랑나비",
+  "taxon": "Lilium pardalinum",
+  "grade": "research",
+  "observed_on": "2025-07-21",
+  "photo_id": "540534019",
+  "license": "CC0",
+  "author": "aparrot1",
+  "observation": "https://www.inaturalist.org/observations/d999bfd5-f4ad-4da5-9e42-d856b6c828a9",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/540534019/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   1200
+  ],
+  "sha256": "2629df9e2c787e1a58418057ce89023a3c2348d3de0c81bbfe3161a6eeccf436"
+ },
+ "ph-dandelion": {
+  "file": "ph-dandelion.jpg",
+  "name": "민들레 씨",
+  "taxon": "Taraxacum officinale",
+  "grade": "research",
+  "observed_on": "2019-05-01",
+  "photo_id": "37579476",
+  "license": "CC0",
+  "author": "andrawaag",
+  "observation": "https://www.inaturalist.org/observations/24e928f8-9a77-4a35-95b7-1bd402809a87",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/37579476/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   507
+  ],
+  "sha256": "c60aef66e7c1eab9b9a26dfb67aac772c5115b70ff5495ab0af3bdcc2da57564"
+ },
+ "ph-cocklebur": {
+  "file": "ph-cocklebur.jpg",
+  "name": "도꼬마리 열매",
+  "taxon": "Xanthium orientale",
+  "grade": "research",
+  "observed_on": "2023-11-01",
+  "photo_id": "332615010",
+  "license": "CC0",
+  "author": "aparrot1",
+  "observation": "https://www.inaturalist.org/observations/cff8a731-9387-4a95-a6a1-a0b88f2e4580",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/332615010/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   842
+  ],
+  "sha256": "e4b30c0c24ec178b48518c9ada430acc7a6731c4de0925c59e3f1fc6e375d57f"
+ },
+ "ph-acorn": {
+  "file": "ph-acorn.jpg",
+  "name": "도토리",
+  "taxon": "Quercus lobata",
+  "grade": "research",
+  "observed_on": "2018-08-25",
+  "photo_id": "23789845",
+  "license": "CC0",
+  "author": "truthseqr",
+  "observation": "https://www.inaturalist.org/observations/cc94fc60-6d4e-42ba-a550-a8ff9b04112e",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/23789845/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   900
+  ],
+  "sha256": "9f2cb976be9f8ed87b98db3e3d92df0199658743650cf02cd7cc07218ba2dc98"
+ },
+ "ph-apple": {
+  "file": "ph-apple.jpg",
+  "name": "사과",
+  "taxon": "Malus domestica",
+  "grade": "research",
+  "observed_on": "2020-07-20",
+  "photo_id": "85663099",
+  "license": "CC0",
+  "author": "bobwardell",
+  "observation": "https://www.inaturalist.org/observations/dd02511b-49cb-41b8-a7e3-b5dc80c5c88c",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/85663099/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   675
+  ],
+  "sha256": "639e0f4125ec5ca2f20eb16fcf067b79510c7eb15d5b6cf46687b14b5f43a372"
+ },
+ "ph-appleflower": {
+  "file": "ph-appleflower.jpg",
+  "name": "사과꽃",
+  "taxon": "Malus domestica",
+  "grade": "research",
+  "observed_on": "2024-05-04",
+  "photo_id": "480571560",
+  "license": "CC0",
+  "author": "santillanaale",
+  "observation": "https://www.inaturalist.org/observations/0a845e62-7cf7-4403-be2b-a337236a9318",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/480571560/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   1200
+  ],
+  "sha256": "dbbc659b333d3d11f27cb5feaf2f04b49ee687851f7c14d20e2860d6a9c09a64"
+ },
+ "ph-rosehip": {
+  "file": "ph-rosehip.jpg",
+  "name": "해당화 열매",
+  "taxon": "Rosa rugosa",
+  "grade": "research",
+  "observed_on": "2025-07-19",
+  "photo_id": "539008109",
+  "license": "CC0",
+  "author": "lvdt",
+  "observation": "https://www.inaturalist.org/observations/121df3fd-d240-4a52-83fe-9d6d29d422f1",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/539008109/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   1200
+  ],
+  "sha256": "df3e9e0099680ad2daeda53d21bf3a42066bb3e8f8d54dac4842b0fed38fde88"
+ },
+ "ph-rose": {
+  "file": "ph-rose.jpg",
+  "name": "해당화꽃",
+  "taxon": "Rosa rugosa",
+  "grade": "research",
+  "observed_on": "2024-10-13",
+  "photo_id": "441412224",
+  "license": "CC0",
+  "author": "tzfitch",
+  "observation": "https://www.inaturalist.org/observations/c1dda883-b1e6-4055-b117-e0696c3b377a",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/441412224/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   675
+  ],
+  "sha256": "2f3f90dd08344a2bebd7bf43ffb83d89c13be51d0c82dbfcff3edc63d8be09ad"
+ },
+ "ph-tomato": {
+  "file": "ph-tomato.jpg",
+  "name": "방울토마토",
+  "taxon": "Solanum lycopersicum cerasiforme",
+  "grade": "research",
+  "observed_on": "2020-03-16",
+  "photo_id": "64415938",
+  "license": "CC0",
+  "author": "leaf0605",
+  "observation": "https://www.inaturalist.org/observations/853b4ba3-2358-4e12-8cea-79f2b84d21cb",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/64415938/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   675
+  ],
+  "sha256": "a6485cdebe2b2d1295bf51b14767f431d2246fdcafb04375609245233fe7d2d6"
+ },
+ "ph-cucumber": {
+  "file": "ph-cucumber.jpg",
+  "name": "오이",
+  "taxon": "Cucumis sativus",
+  "grade": "research",
+  "observed_on": "2025-08-04",
+  "photo_id": "547687248",
+  "license": "CC0",
+  "author": "magicmjk",
+  "observation": "https://www.inaturalist.org/observations/4acf7c81-8827-47a1-a2a0-7e8c9b0eb3b0",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/547687248/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   506
+  ],
+  "sha256": "02a500bdab82e8f4ca41f14c19cb02ca320c77c0bb0b220204e5d863f34bb5ab"
+ }
+}
