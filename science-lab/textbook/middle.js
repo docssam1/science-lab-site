@@ -7,7 +7,6 @@ const LEVEL = ['', '확인', '기본', '실력', '심화', '도전'];
 
 // 교사용에만 보이는 색인 표시(유형 · 난이도)
 const ixTag = it => T.teacher && it.ix ? `<span class="md-ix">${it.ix[0]} · ${LEVEL[it.ix[2]]}</span>` : '';
-const blockOf = b => b.quick ? T.block(b) : T.block(b);
 
 // ── 두 단으로 흘려 담기: 문항 높이를 미리 재어 단을 채운다.
 function measure(htmls) {
@@ -32,6 +31,11 @@ function flowPages(kind, htmls, opt = {}) {
     if (columns.at(-1).length && used + need > room(columns.length - 1)) { columns.push([]); used = 0; }
     columns.at(-1).push(i); used += hs[i] + (columns.at(-1).length > 1 ? GAP : 0);
   });
+  // 마지막 쪽은 두 단의 높이가 비슷하게 다시 나눈다.
+  const c0 = columns.length - (columns.length % 2 || 2), tail = columns.slice(c0).flat(), sumOf = l => l.reduce((s, i) => s + hs[i] + GAP, 0);
+  let best = null;
+  for (let k = 1; k < tail.length; k++) { const a = sumOf(tail.slice(0, k)), b = sumOf(tail.slice(k)); if (Math.max(a, b) - GAP <= room(c0) && (!best || Math.max(a, b) < best.m)) best = { k, m: Math.max(a, b) }; }
+  if (best) columns.splice(c0, 2, tail.slice(0, best.k), tail.slice(best.k));
   for (let c = 0; c < columns.length; c += 2) {
     const col = j => {
       const list = columns[j] || [], sum = list.reduce((s, i) => s + hs[i], 0);
@@ -106,7 +110,7 @@ export function build() {
   // 고등으로 한 걸음(학교 시험 범위가 아닌 선택 쪽)
   if (B.step) {
     T.mark('step'); const S = B.step;
-    T.page('step', `<div class="tb-main md-step"><p class="md-note">고등학교 ${T.esc(S.course)}에서 배우는 내용이다. 중학교 시험 범위에는 들어가지 않는다.</p><div class="tb-steam-head"><h2>${T.fmt(S.title)}</h2></div>${S.blocks.map(blockOf).join('')}
+    T.page('step', `<div class="tb-main md-step"><p class="md-note">고등학교 ${T.esc(S.course)}에서 배우는 내용이다. 중학교 시험 범위에는 들어가지 않는다.</p><div class="tb-steam-head"><h2>${T.fmt(S.title)}</h2></div>${S.blocks.map(T.block).join('')}
       <section class="md-inq-q"><h4>한 걸음 더</h4>${S.items.map((it, i) => any(it, i + 1)).join('')}</section></div>`, { strip: false });
     T.ends.step = T.pages.length;
   }

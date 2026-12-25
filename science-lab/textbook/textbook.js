@@ -296,7 +296,7 @@ function fitPages() {
     for (; z >= 0.86; z -= 0.02) { el.style.zoom = z; if (tall() <= H) break; }
     el.dataset.z = z.toFixed(2);
     // 쓰는 줄이 있는 쪽은 남는 자리만큼 줄을 더 준다(칸마다 두 줄까지).
-    const wr = [...el.querySelectorAll('.tb-lines')];
+    const wr = [...el.querySelectorAll('.tb-lines')].filter(w => !w.closest('.md-fix'));
     if (wr.length) for (let r = 0; r < 2; r++) for (const w of wr) { w.insertAdjacentHTML('afterbegin', '<i></i>'); if (tall() > H - 12 * mm) { w.firstElementChild.remove(); } }
     let kids = [...el.children].slice(1);
     if (el.classList.contains('tb-main')) kids = kids.filter(k => k.matches('.tb-h,.tb-lab,.tb-box,.tb-essays') && !(k.previousElementSibling?.matches('.tb-h') && !k.matches('.tb-h')));

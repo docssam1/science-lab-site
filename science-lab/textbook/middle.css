@@ -74,3 +74,5 @@
 .md-line { display: flex; flex-wrap: wrap; gap: .6mm 3.4mm; margin-bottom: 2.4mm; font-family: var(--serif); font-weight: 600; }
 .md-line i { font-style: normal; font-family: var(--sans); font-weight: 700; color: var(--key-d); margin-right: 1mm; }
 .md-wrong { color: var(--soft); }
+.md-fix strong { font-weight: inherit; text-decoration: underline; text-decoration-thickness: .35mm; text-underline-offset: .8mm; }
+.is-middle .tb-rail-tip b { margin-left: 12mm; white-space: nowrap; font-size: 8pt; }
