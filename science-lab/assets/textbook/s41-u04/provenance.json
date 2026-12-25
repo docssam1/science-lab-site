@@ -1,0 +1,331 @@
+{
+ "ph-opener": {
+  "file": "ph-opener.jpg",
+  "name": "느타리",
+  "visible": "이끼 낀 나무줄기에 돋은 버섯",
+  "taxon": "Pleurotus ostreatus",
+  "grade": "research",
+  "observed_on": "2021-12-03",
+  "photo_id": "171188832",
+  "license": "CC0",
+  "author": "mangoblatt",
+  "observation": "https://www.inaturalist.org/observations/8c6069bf-9c39-4560-8ae7-9cde9a4efcc9",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/171188832/original.jpeg",
+  "crop": [
+   0,
+   0.04,
+   0.8,
+   0.98
+  ],
+  "size": [
+   1638,
+   1444
+  ],
+  "sha256": "bbcde189e88f5eab1a3e3fb73f0e24974d9ac9471f9bdef74f8a5cd2eb13f65e"
+ },
+ "ph-mushroom": {
+  "file": "ph-mushroom.jpg",
+  "name": "느타리",
+  "visible": "나무줄기에 모여난 버섯",
+  "taxon": "Pleurotus ostreatus",
+  "grade": "research",
+  "observed_on": "2018-12-14",
+  "photo_id": "29183639",
+  "license": "CC0",
+  "author": "truthseqr",
+  "observation": "https://www.inaturalist.org/observations/ea3568c8-0ed5-4e50-bfca-0093f3fb6b02",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/29183639/original.jpeg",
+  "crop": [
+   0.12,
+   0.24,
+   0.92,
+   0.92
+  ],
+  "size": [
+   1200,
+   765
+  ],
+  "sha256": "e0dad0e53b32731976f49f372a3db0ffd0d0faa626af0551c65fe19268649cbd"
+ },
+ "ph-enoki": {
+  "file": "ph-enoki.jpg",
+  "name": "팽이버섯(야생)",
+  "visible": "나무줄기에 모여난 버섯",
+  "taxon": "Flammulina velutipes",
+  "grade": "research",
+  "observed_on": "2025-09-19",
+  "photo_id": "650231495",
+  "license": "CC0",
+  "author": "abieticola",
+  "observation": "https://www.inaturalist.org/observations/2e12256b-e4c2-4451-a92d-ccd859712d11",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/650231495/original.jpg",
+  "crop": [
+   0.2,
+   0.05,
+   0.86,
+   1
+  ],
+  "size": [
+   1200,
+   1296
+  ],
+  "sha256": "e40078510739eed3f4b002cab271cf8ba4d32afc4432a51f4cfa2420007a51d5"
+ },
+ "ph-cap": {
+  "file": "ph-cap.jpg",
+  "name": "표고",
+  "visible": "버섯 갓의 윗면",
+  "taxon": "Lentinula edodes",
+  "grade": "needs_id",
+  "observed_on": "2023-05-06",
+  "photo_id": "276555705",
+  "license": "CC0",
+  "author": "jtdavis05",
+  "observation": "https://www.inaturalist.org/observations/74bd5019-8914-44ac-91fe-9cda47880094",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/276555705/original.jpeg",
+  "crop": [
+   0.12,
+   0.0,
+   0.92,
+   0.43
+  ],
+  "size": [
+   1000,
+   717
+  ],
+  "sha256": "8e85849a37bda23222f0883d945986d04555579186c357e942f80f1d15d97571"
+ },
+ "ph-gill": {
+  "file": "ph-gill.jpg",
+  "name": "표고",
+  "visible": "버섯 갓의 아랫면, 주름",
+  "taxon": "Lentinula edodes",
+  "grade": "needs_id",
+  "observed_on": "2023-05-06",
+  "photo_id": "276555705",
+  "license": "CC0",
+  "author": "jtdavis05",
+  "observation": "https://www.inaturalist.org/observations/74bd5019-8914-44ac-91fe-9cda47880094",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/276555705/original.jpeg",
+  "crop": [
+   0.04,
+   0.42,
+   0.86,
+   1
+  ],
+  "size": [
+   1000,
+   943
+  ],
+  "sha256": "f6fe292c3627f19bb71c9761fe1c03913f70e6a790b2e8292bd32ee365cd629a"
+ },
+ "ph-fly": {
+  "file": "ph-fly.jpg",
+  "name": "광대버섯",
+  "visible": "독버섯",
+  "taxon": "Amanita muscaria",
+  "grade": "research",
+  "observed_on": "2021-10-06",
+  "photo_id": "161856644",
+  "license": "CC0",
+  "author": "sigridjakob",
+  "observation": "https://www.inaturalist.org/observations/634dbc97-da18-4f3d-b592-f386c5c80273",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/161856644/original.jpeg",
+  "crop": [
+   0.05,
+   0.1,
+   0.95,
+   0.76
+  ],
+  "size": [
+   1100,
+   1075
+  ],
+  "sha256": "a1241d8128a1266833dff394840bfcde97472ff470d9befccd52a8c8afcf9e0d"
+ },
+ "ph-spiro": {
+  "file": "ph-spiro.jpg",
+  "name": "해캄",
+  "visible": "마디로 이어진 실 모양과 나선 모양의 초록색 띠",
+  "taxon": "Spirogyra",
+  "grade": "research",
+  "observed_on": "2024-08-21",
+  "photo_id": "424086684",
+  "license": "CC0",
+  "author": "joluca",
+  "observation": "https://www.inaturalist.org/observations/f740c9e6-95f9-494c-b9bc-c1fe3f104548",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/424086684/original.jpg",
+  "crop": [
+   0,
+   0.05,
+   1,
+   1
+  ],
+  "size": [
+   1248,
+   819
+  ],
+  "sha256": "e908f62573c7b6327688c18e6dc365e47823958d96032c2fd6adbbb9ff748e41",
+  "edit": "왼쪽 아래 검은 가장자리를 자름"
+ },
+ "ph-shoe": {
+  "file": "ph-shoe.jpg",
+  "name": "짚신벌레",
+  "visible": "길쭉한 몸",
+  "taxon": "Paramecium caudatum",
+  "grade": "research",
+  "observed_on": "2026-05-22",
+  "photo_id": "665845532",
+  "license": "CC0",
+  "author": "someplant",
+  "observation": "https://www.inaturalist.org/observations/85b18a7b-8812-41e8-8928-f360127841a5",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/665845532/original.jpg",
+  "crop": [
+   0.12,
+   0.24,
+   0.88,
+   0.8
+  ],
+  "size": [
+   1056,
+   884
+  ],
+  "sha256": "c979f7ade03e2d2ed84661a85336efa08df2c40de8cc4a5d268a9d7fd818e788",
+  "edit": "오른쪽 가장자리의 다른 물체를 자름"
+ },
+ "ph-euglena": {
+  "file": "ph-euglena.jpg",
+  "name": "유글레나",
+  "visible": "초록색을 띤 길쭉한 몸",
+  "taxon": "Euglena sociabilis",
+  "grade": "research",
+  "observed_on": "2025-10-09",
+  "photo_id": "579074794",
+  "license": "CC0",
+  "author": "davidfbird",
+  "observation": "https://www.inaturalist.org/observations/0707ec0f-a314-427d-b6de-55a21b5c5844",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/579074794/original.jpg",
+  "crop": [
+   0.04,
+   0.03,
+   0.96,
+   0.93
+  ],
+  "size": [
+   1116,
+   774
+  ],
+  "sha256": "a45040830f6f3e43af778ebb2305fed4b1e3a759c477260a87e483863da141a6",
+  "edit": "오른쪽으로 90° 돌리고 가장자리를 자름"
+ },
+ "ph-volvox": {
+  "file": "ph-volvox.jpg",
+  "name": "볼복스",
+  "visible": "공 모양",
+  "taxon": "Volvox aureus",
+  "grade": "research",
+  "observed_on": "2021-02-27",
+  "photo_id": "114639062",
+  "license": "CC0",
+  "author": "kenkneidel",
+  "observation": "https://www.inaturalist.org/observations/7fa2e8c2-b346-4554-8a3e-1022b799c1ea",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/114639062/original.jpg",
+  "crop": [
+   0.02,
+   0.12,
+   1,
+   0.88
+  ],
+  "size": [
+   1200,
+   745
+  ],
+  "sha256": "1e409eb5e138b6268835f23cf4097690750342912a0d110962654f551d83817a"
+ },
+ "ph-bell": {
+  "file": "ph-bell.jpg",
+  "name": "종벌레",
+  "visible": "종 모양의 몸과 긴 자루",
+  "taxon": "Vorticella campanula",
+  "grade": "research",
+  "observed_on": "2021-02-20",
+  "photo_id": "114318749",
+  "license": "CC0",
+  "author": "kenkneidel",
+  "observation": "https://www.inaturalist.org/observations/07777adb-b046-453d-9704-1b1f86ddb5ea",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/114318749/original.jpg",
+  "crop": [
+   0.12,
+   0.03,
+   0.95,
+   0.93
+  ],
+  "size": [
+   762,
+   739
+  ],
+  "sha256": "57d9fc6153787afa55d4134a9403db943460865c4d4ffe8e867e8959ef34b6da"
+ },
+ "ph-mildew": {
+  "file": "ph-mildew.jpg",
+  "name": "흰가룻병에 걸린 잎",
+  "visible": "잎을 하얗게 덮은 균류",
+  "taxon": "Erysiphe euonymicola",
+  "grade": "research",
+  "observed_on": "2025-04-30",
+  "photo_id": "497739489",
+  "license": "CC0",
+  "author": "andrew2285",
+  "observation": "https://www.inaturalist.org/observations/53f6bead-b2fe-4a4e-81e1-1705955db7c9",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/497739489/original.jpeg",
+  "crop": [
+   0.12,
+   0.18,
+   0.98,
+   0.82
+  ],
+  "size": [
+   1000,
+   992
+  ],
+  "sha256": "2936f65cc8b93cb158588fd8d6d4f791a052120c2d4822c39cc826e70dcbea36"
+ },
+ "ph-green": {
+  "file": "ph-green.jpg",
+  "name": "녹조가 생긴 물",
+  "visible": "초록색으로 변한 물",
+  "taxon": "Microcystis",
+  "grade": "research",
+  "observed_on": "2023-07-15",
+  "photo_id": "301283710",
+  "license": "CC0",
+  "author": "egor_filippov",
+  "observation": "https://www.inaturalist.org/observations/eabc2102-c2ef-472b-9f36-359b29c63b3a",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/301283710/original.jpg",
+  "crop": [
+   0,
+   0.0,
+   1,
+   1
+  ],
+  "size": [
+   1200,
+   900
+  ],
+  "sha256": "ee9182619f825a7f3614383681f721dabb2e9510afd2e47e3ab54e5d0621a8b7"
+ },
+ "ph-bread": {
+  "file": "ph-bread.jpg",
+  "name": "빵에 핀 곰팡이",
+  "copied_from": "assets/observe/mold-bread-1.jpg",
+  "license": "CC0",
+  "note": "출처는 assets/observe/provenance.json"
+ },
+ "ph-orange": {
+  "file": "ph-orange.jpg",
+  "name": "귤에 핀 곰팡이",
+  "copied_from": "assets/observe/mold-orange-1.jpg",
+  "license": "CC0",
+  "note": "출처는 assets/observe/provenance.json"
+ }
+}

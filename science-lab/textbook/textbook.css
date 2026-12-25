@@ -98,7 +98,7 @@ body[data-mode="teacher"] .tb-blank b { color: var(--red); font-family: var(--ha
 .tb-table { width: 100%; border-collapse: collapse; font-size: 9.4pt; margin: 1mm 0 2.4mm; }
 .tb-table th, .tb-table td { border: .25mm solid var(--line); padding: 1.3mm 2mm; text-align: center; vertical-align: middle; line-height: 1.45; }
 .tb-table thead th { background: var(--sec-t); color: var(--sec-d); font-weight: 700; border-top: .5mm solid var(--sec); }
-.tb-table tbody th { background: var(--tint); font-weight: 700; }
+.tb-table tbody th { background: var(--tint); font-weight: 700; word-break: keep-all; overflow-wrap: normal; }
 .tb-cols { display: grid; grid-template-columns: var(--g); gap: 5mm; align-items: start; }
 
 /* 개념 쪽: 본문 + 바깥쪽 옆단 */
