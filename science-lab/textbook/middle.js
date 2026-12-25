@@ -24,7 +24,7 @@ const GAP = 7 * mm;
 function flowPages(kind, htmls, opt = {}) {
   if (!htmls.length) return;
   const all = measure(opt.extra ? [...htmls, opt.extra] : htmls), { H } = all, hs = all.hs.slice(0, htmls.length), extraH = all.hs[htmls.length] || 0;
-  const top = opt.top ? 12 * mm : 0; // 첫 쪽 머리 줄(평가 점수 칸 등)
+  const top = opt.top ? 13 * mm : 0; // 첫 쪽 머리 줄(평가 점수 칸 등)
   const room = c => H - (c < 2 ? top : 0);
   // 차례를 지키면서 쪽수는 가장 적게, 단마다 찬 정도는 고르게 나눈다(빈 자리는 문항 사이의 풀이 자리가 된다).
   const split = (h, pages) => {
@@ -95,7 +95,7 @@ function typeCard(t, n) {
     ${t.key ? `<div class="tb-keybox">${[].concat(t.key).map(k => `<p>${T.fmt(k)}</p>`).join('')}</div>` : ''}
     <div class="md-type-grid"><section class="md-ex"><b class="md-lab">예제</b><p class="tb-qt">${T.fmt(E.q)}</p>${E.fig ? T.figure(E.fig, E.cap, E.w) : ''}${E.table ? T.tableHtml(E.table) : ''}
       <div class="md-sol"><b>풀이</b><ol class="tb-ol">${E.sol.map(s => `<li>${T.fmt(s)}</li>`).join('')}</ol><p class="md-ans">답 ${T.fmt(E.a)}</p></div></section>
-    <section class="md-try">${t.tries.map((it, i) => `<div><b class="md-lab">${i + 1}</b>${ixTag(it)}<p class="tb-qt">${T.fmt(it.q)}</p>${it.fig ? T.figure(it.fig, it.cap, it.w) : ''}${it.table ? T.tableHtml(it.table) : ''}<div class="md-work">${T.teacher ? `<p>${T.fmt(it.why)}</p>` : ''}</div><p class="md-out">답 <b>${T.teacher ? T.esc(it.a) : ''}</b></p></div>`).join('')}</section></div></article>`;
+    <section class="md-try">${t.tries.map((it, i) => `<div><b class="md-lab">${i + 1}</b>${ixTag(it)}<p class="tb-qt">${T.fmt(it.q)}</p>${it.fig ? T.figure(it.fig, it.cap, it.w) : ''}${it.table ? T.tableHtml(it.table) : ''}<div class="md-work">${T.teacher ? `<p>${T.fmt(it.why)}</p>` : ''}</div><p class="md-out">답 <b>${T.teacher ? T.fmt(it.a) : ''}</b></p></div>`).join('')}</section></div></article>`;
 }
 
 export function build() {
