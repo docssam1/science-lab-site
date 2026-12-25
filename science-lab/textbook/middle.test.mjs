@@ -1,11 +1,12 @@
-// 중등 교재 자료 검사: node --test science-lab/textbook/middle.test.mjs
+// 중등 교재 자료 검사: node --test science-lab/textbook/middle.test.mjs   (한 단원만: UNIT=m12-u01 node --test …)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { indexOf, SKILLS, SCOPES } from './ix.mjs';
 const dir = new URL('../data/textbook/', import.meta.url);
-const units = fs.readdirSync(dir).filter(f => /^m\d\d-u\d\d\.js$/.test(f)).map(f => f.slice(0, -3));
+const units = fs.readdirSync(dir).filter(f => /^m\d\d-u\d\d\.js$/.test(f)).map(f => f.slice(0, -3)).filter(id => !process.env.UNIT || process.env.UNIT.split(',').includes(id));
 for (const id of units) {
+  if (!fs.existsSync(new URL(id + '.figures.js', dir))) { test(`${id} 그림 파일이 있다`, () => assert.fail(id + '.figures.js 없음')); continue; }
   const { book } = await import(new URL(id + '.js', dir));
   const { FIG } = await import(new URL(id + '.figures.js', dir));
   const rows = indexOf(id, book), text = JSON.stringify(book);
