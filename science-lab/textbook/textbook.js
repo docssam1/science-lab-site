@@ -291,7 +291,7 @@ function fitPages() {
     const el = body.querySelector('.tb-main') || body.firstElementChild;
     if (!el || el.classList.contains('tb-open')) return;
     el.style.height = 'auto'; el.style.alignSelf = 'start';
-    let z = 1.14;
+    let z = book.stage === 'middle' ? 1.06 : 1.14; // 중등은 글씨를 키워 채우지 않는다
     const tall = () => el.getBoundingClientRect().height / (parseFloat(getComputedStyle($root).zoom) || 1);
     for (; z >= 0.86; z -= 0.02) { el.style.zoom = z; if (tall() <= H) break; }
     el.dataset.z = z.toFixed(2);
