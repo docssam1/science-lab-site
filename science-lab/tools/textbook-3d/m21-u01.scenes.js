@@ -42,9 +42,9 @@ const opener = p => {
   const pan = (x, z, w, d) => { box(p, w, 0.12, d, matte(0x8f7a5c), x, -0.04, z, 0.02); const q = mesh(p, new THREE.PlaneGeometry(w - 0.2, d - 0.2), new THREE.MeshPhysicalMaterial({ color: 0xa9d6e0, roughness: 0.05, metalness: 0.2, clearcoat: 1 }), x, 0.028, z); q.rotation.x = -H; for (const [u, v] of [[[x - w / 2, z - d / 2], [x + w / 2, z - d / 2]], [[x - w / 2, z + d / 2], [x + w / 2, z + d / 2]], [[x - w / 2, z - d / 2], [x - w / 2, z + d / 2]], [[x + w / 2, z - d / 2], [x + w / 2, z + d / 2]]]) line(p, [u[0], 0.07, u[1]], [v[0], 0.07, v[1]], matte(0xb89a6d), 0.1); };
   for (const x of [-10.2, -5.1, 0, 5.1, 10.2]) { pan(x, -8.2, 4.7, 3.0); pan(x, -4.7, 4.7, 3.0); }
   for (const [x, z, r] of [[-10.8, -8.0, 0.6], [-6.2, -4.6, 0.8], [-4.0, -8.3, 0.66], [-1.2, -4.9, 0.72], [1.1, -4.3, 0.9], [2.4, -8.0, 0.6], [5.8, -4.9, 0.78], [9.4, -8.4, 0.7], [-10.4, -4.4, 0.62], [3.6, -4.6, 0.55]]) M.saltPile(p, x, 0.02, z, r, r * 0.95, 240, 0.06);
-  const hut = grp(p, -6.4, 0, -10.6); box(hut, 3.4, 2.2, 2.0, matte(0xb58552), 0, 1.1, 0, 0.04); for (let i = 0; i < 9; i++) box(hut, 0.045, 2.15, 0.03, matte(0x8a5f38), -1.55 + i * 0.39, 1.1, 1.02, 0.005); box(hut, 0.75, 1.45, 0.06, matte(0x5c3f27), 0.6, 0.73, 1.04, 0.02); for (const s of [-1, 1]) { const rf = grp(hut, s * 0.86, 2.62, 0); rf.rotation.z = -s * 0.44; box(rf, 2.05, 0.1, 2.5, matte(0x5e4f3e), 0, 0, 0, 0.02); for (let j = 0; j < 6; j++) for (let k = 0; k < 9; k++) box(rf, 0.36, 0.05, 0.27, matte([0x7a6a55, 0x86745c, 0x6e604c][(j + k) % 3]), s * (0.85 - j * 0.33), 0.07 + j * 0.008, -1.1 + k * 0.275, 0.012); } line(hut, [0, 3.08, -1.3], [0, 3.08, 1.3], matte(0x5e4f3e), 0.1); cyl(hut, 0.05, 0.05, 0.05, metal(), 0.85, 0.75, 1.09);
-  M.rock(p, 8.6, 0.35, -10.6, 1.4, 0x8d8a80); M.rock(p, 7.0, 0.15, -10.3, 0.75, 0x9b968b); A.reeds(p, -8.3, 0, -2.0, 2.6); A.reeds(p, 8.4, 0, -2.4, 2.4);
-  const t = grp(p, 0, 0, 0.6), wood = matte(0xb9854f, { roughness: 0.6 });
+  const hut = grp(p, -3.4, 0, -10.6); box(hut, 3.4, 2.2, 2.0, matte(0xb58552), 0, 1.1, 0, 0.04); for (let i = 0; i < 9; i++) box(hut, 0.045, 2.15, 0.03, matte(0x8a5f38), -1.55 + i * 0.39, 1.1, 1.02, 0.005); box(hut, 0.75, 1.45, 0.06, matte(0x5c3f27), 0.6, 0.73, 1.04, 0.02); for (const s of [-1, 1]) { const rf = grp(hut, s * 0.86, 2.62, 0); rf.rotation.z = -s * 0.44; box(rf, 2.05, 0.1, 2.5, matte(0x5e4f3e), 0, 0, 0, 0.02); for (let j = 0; j < 6; j++) for (let k = 0; k < 9; k++) box(rf, 0.36, 0.05, 0.27, matte([0x7a6a55, 0x86745c, 0x6e604c][(j + k) % 3]), s * (0.85 - j * 0.33), 0.07 + j * 0.008, -1.1 + k * 0.275, 0.012); } line(hut, [0, 3.08, -1.3], [0, 3.08, 1.3], matte(0x5e4f3e), 0.1); cyl(hut, 0.05, 0.05, 0.05, metal(), 0.85, 0.75, 1.09);
+  M.rock(p, 8.6, 0.35, -10.6, 1.4, 0x8d8a80); M.rock(p, 7.0, 0.15, -10.3, 0.75, 0x9b968b); A.reeds(p, -5.0, 0, -2.0, 2.4); A.reeds(p, 5.0, 0, -2.4, 2.2);
+  const t = grp(p, -0.1, 0, -0.5), wood = matte(0xb9854f, { roughness: 0.6 });
   box(t, 8.4, 0.28, 2.8, wood, 0, 1.3, 0, 0.07); for (const x of [-3.85, 3.85]) for (const z of [-1.05, 1.05]) box(t, 0.3, 1.2, 0.3, matte(0x8a5f38), x, 0.6, z, 0.05); box(t, 7.7, 0.22, 0.12, matte(0x8a5f38), 0, 0.55, 1.05, 0.03);
   for (let i = 0; i < 5; i++) tube(t, N(20, k => [-4.1 + k * 0.43, 1.445, -1.1 + i * 0.55 + 0.035 * sin(k + i * 2)]), 0.008, matte(0x8a5f38));
   const top = 1.45, still = small(t, -2.55, top, 0, 0.68);
@@ -57,14 +57,15 @@ const opener = p => {
   balance(small(t, 2.95, top, 0.1, 0.72)); M.lumpy(t, 1.95, top + 0.22, 0.95, 0.24, new THREE.MeshStandardMaterial({ color: 0x8a929b, metalness: 0.8, roughness: 0.45, flatShading: true }), { k: 7 }); M.lumpy(t, 3.3, top + 0.22, 1.0, 0.22, new THREE.MeshStandardMaterial({ color: 0xa8432c, metalness: 0.75, roughness: 0.4, flatShading: true }), { k: 2 }); M.lumpy(t, 2.55, top + 0.2, 1.05, 0.2, new THREE.MeshStandardMaterial({ color: 0xd5dae0, metalness: 0.85, roughness: 0.28, flatShading: true }), { k: 5 });
   M.slug(t, -3.95, top, 0.85, 0x9aa3ad, { r: 0.24, h: 0.6 }); M.slug(t, 4.0, top, 0.9, 0x767e88, { r: 0.22, h: 0.52 });
   M.saltPile(t, -0.5, top, 0.85, 0.42, 0.32, 140, 0.045);
-  const so = small(p, -6.9, 0, 0.5, 0.66); sojutOut(so);
-  const tk = small(p, 5.65, 0, 1.0, 0.86); box(tk, 3.2, 0.16, 2.0, matte(0x2b313a), 0, 0.08, 0, 0.03); od(box(tk, 3.0, 1.75, 1.8, tr(0x6fc3ea, 0.34), 0, 1.04, 0, 0.02), 1);
+  t.scale.setScalar(0.94);
+  const so = small(p, -3.0, 0, 5.3, 0.6); sojutOut(so);
+  const tk = small(p, 2.7, 0, 4.6, 0.82); box(tk, 3.2, 0.16, 2.0, matte(0x2b313a), 0, 0.08, 0, 0.03); od(box(tk, 3.0, 1.75, 1.8, tr(0x6fc3ea, 0.34), 0, 1.04, 0, 0.02), 1);
   for (const x of [-1.52, 1.52]) for (const z of [-0.92, 0.92]) od(line(tk, [x, 0.1, z], [x, 2.3, z], tr(0x6c9fb8, 0.95), 0.035), 9); for (const z of [-0.92, 0.92]) od(line(tk, [-1.52, 2.3, z], [1.52, 2.3, z], tr(0x6c9fb8, 0.95), 0.045), 9); for (const x of [-1.52, 1.52]) od(line(tk, [x, 2.3, -0.92], [x, 2.3, 0.92], tr(0x6c9fb8, 0.95), 0.045), 9);
   const wd = box(tk, 0.95, 0.46, 0.7, matte(0xc7955c), -0.55, 1.9, 0.2, 0.06); wd.rotation.z = 0.06; M.rock(tk, 0.75, 0.42, 0.3, 0.36, 0x6f6a62); const nl = grp(tk, -0.3, 0.27, 0.6); nl.rotation.z = H - 0.12; cyl(nl, 0.07, 0.07, 0.9, metal(0x7d868f), 0, 0, 0); cyl(nl, 0.18, 0.18, 0.09, metal(0x7d868f), 0, 0.48, 0);
-  const cart = small(p, 7.0, 0, -6.2, 0.95); box(cart, 2.2, 0.9, 1.3, paint(0x2f6b4a), 0, 0.95, 0, 0.14); box(cart, 2.3, 0.12, 1.4, matte(0xf1e3c2), 0, 1.45, 0, 0.04); for (const x of [-0.75, 0.75]) M.wheel(cart, x, 0.45, 0.74, 0.45, 0.2);
+  const cart = small(p, 2.8, 0, -5.6, 0.95); box(cart, 2.2, 0.9, 1.3, paint(0x2f6b4a), 0, 0.95, 0, 0.14); box(cart, 2.3, 0.12, 1.4, matte(0xf1e3c2), 0, 1.45, 0, 0.04); for (const x of [-0.75, 0.75]) M.wheel(cart, x, 0.45, 0.74, 0.45, 0.2);
   [[-0.8, 3.9, 0xe4572e], [0.15, 4.45, 0xf3bd3a], [0.95, 3.75, 0x2f9e6e], [-0.15, 3.3, 0xd85a8a]].forEach(([x, y, c], i) => { M.balloon(cart, x, y, 0.2 * i, 0.56, c); line(cart, [x, y - 0.72, 0.2 * i], [0.1, 1.5, 0], matte(0x6b5a38), 0.014); });
   line(cart, [1.1, 1.0, 0], [2.0, 1.45, 0], metal(), 0.045); line(cart, [2.0, 1.45, -0.3], [2.0, 1.45, 0.3], matte(0x3a2b22), 0.07); for (let i = 0; i < 6; i++) box(cart, 0.03, 0.7, 0.03, matte(0xf1e3c2), -0.85 + i * 0.34, 0.95, 0.66, 0.006);
-  return { salt: [1.1, 0.7, -4.3], pan: [-5.1, 0.1, -4.7], sea: [4, 0, -13], sojut: [-6.9, 3.2, 1.0], still: [-2.9, 3.4, 0.6], tower: [0.95, 3.0, 1.1], scale: [2.9, 2.3, 1.2], metal: [3.3, 2.5, 0.8], tank: [5.65, 1.0, 1.8], wood: [5.18, 1.65, 1.2], sink: [6.3, 0.4, 1.3], balloon: [7.0, 4.2, -6.2] };
+  return { salt: [1.1, 0.7, -4.3], pan: [-5.1, 0.1, -4.7], sea: [4, 0, -13], sojut: [-3.0, 3.0, 5.8], still: [-2.9, 3.4, 0.6], tower: [0.95, 3.0, 1.1], scale: [2.9, 2.3, 1.2], metal: [3.3, 2.5, 0.8], tank: [2.7, 1.0, 5.4], wood: [2.3, 1.65, 4.8], sink: [3.3, 0.4, 4.9], balloon: [2.8, 4.2, -5.6] };
 };
 
 // ── 순물질과 혼합물
@@ -280,6 +281,7 @@ const cylShot = (p, v, rock) => {
 };
 const cylBefore = p => cylShot(p, 30, false);
 const cylAfter = p => cylShot(p, 38, true);
+const cylAt = (v, rock) => p => cylShot(p, v, rock);
 const cylView = { elev: 0.04, turn: 0, view: [4, 8], look: [0, 2.8, 0], px: 190, ground: 0.2 };
 const sameVol = p => {
   slab(p, 8.4, 2.4, 0xd9b47e);
@@ -648,6 +650,34 @@ const chrom = after => p => {
   return out;
 };
 const chromView = { elev: 0.05, turn: 0, view: [6, 7], look: [0, 2.6, 0], px: 190, ground: 0.2 };
+const chromLanes = lanes => p => {
+  const b = beaker(p, 0, 0, 0, { r: 1.75, h: 4.7, marks: false, spout: false });
+  pool(b, 1.69, 0.07, 0.62, { color: 0x8fd0ea, top: 0xcdeefa, opacity: 0.3 });
+  const n = lanes.length, u = lanes.map((_, i) => (i + 1) / (n + 1)), base = 0.16;
+  const spots = lanes.flatMap((list, i) => list.map(([v, c]) => [u[i], v, c, 0.11]));
+  const s = M.strip(p, 0, 0.3, 0.1, { w: 2.2, h: 4.5, spots, line: base, front: 0.87 });
+  od(cyl(p, 1.86, 1.86, 0.1, tr(0xbfdfee, 0.45), 0, 4.98, 0), 7); hoop(p, 0, 4.98, 0, 1.86, 0.04, tr(0x7fb0c5, 0.95)); cyl(p, 0.2, 0.26, 0.3, tr(0x9fc8da, 0.8), 0, 5.18, 0);
+  S.rodStick(p, [-1.6, 4.84, 0.1], [1.6, 4.84, 0.1], 0.07); box(p, 2.3, 0.18, 0.18, paint(0x2f6b4a), 0, 4.82, 0.1, 0.05);
+  const out = { line: s.at(0, base), lineR: s.at(1, base), paper: s.at(1, 0.6), level: [1.75, 0.62, 0], bottom: [0, 0, 1.75] };
+  u.forEach((v, i) => { out['l' + i] = s.at(v, base); });
+  return out;
+};
+const DK = '#233f8f', PK = '#c22b48', YL = '#b87f00';
+const sepX = p => {
+  stand(p, -2.1, 0, { h: 7.6, ringY: 5.15, rx: 2.1, rr: 0.98 });
+  const g = K.sepFunnel(p, 0, 2.2, 0, { water: 2.25, oil: 3.3 });
+  g.traverse(o => { const m = o.material; if (!m || !m.color) return; const h = m.color.getHex(); if (h !== 0x55b4e6 && h !== 0xf0b417) return; o.material = m.clone(); o.material.color.setHex(h === 0x55b4e6 ? 0xc9466b : 0x8fd0ee); });
+  const b = beaker(p, 0, 0, 0, { r: 0.95, h: 1.9, marks: true });
+  return { top: [0.75, 5.0, 0.5], bottom: [0.55, 3.9, 0.6], tap: [0.3, 2.72, 0.45] };
+};
+const layersXY = p => {
+  const b = beaker(p, 0, 0, 0, { r: 1.7, h: 4.3, marks: false });
+  M.layer(b, 1.64, 0.09, 1.7, 0x2f8fd0, 0.62, 0x9fd6ee);
+  M.layer(b, 1.64, 1.7, 3.3, 0xf0c030, 0.45, 0xfbe58a);
+  box(b, 0.95, 0.75, 0.9, matte(0xb9854f), -0.45, 3.38, 0.35, 0.08);
+  box(b, 0.95, 0.75, 0.9, matte(0x8d5aa8), 0.4, 1.7, 0.45, 0.08);
+  return { x: [-0.45, 3.5, 0.85], y: [0.4, 1.7, 0.95], p: [1.2, 2.6, 1.1], q: [1.2, 0.8, 1.1] };
+};
 // ── 잉크 색소 띠
 const inkRing = p => {
   lathe(p, [[0, 0.03], [2.5, 0.03], [2.6, 0.1], [2.62, 0.42], [2.68, 0.43], [2.66, 0.05], [2.5, 0]], tr(0xb9dcea, 0.5, { side: THREE.DoubleSide }), 0, 0, 0);
@@ -741,6 +771,17 @@ const boilBeakers = p => {
   }
   return out;
 };
+const boilAmount = p => {
+  const out = {};
+  for (const [x, s, lv] of [[-2.7, 'A', 0.86], [2.7, 'B', 1.66]]) {
+    const top = hotplate(grp(p, x, 0, 0)); const b = beaker(p, x, top, 0, { r: 1.2, h: 2.6, marks: true }); pool(b, 1.14, 0.07, lv, { color: 0x6fbfe8, top: 0xcdeefa, opacity: 0.4 });
+    M.bubblesIn(p, x, top + 0.2, top + lv - 0.1, 0.1, 0.85, lv > 1 ? 34 : 18, 0.075); steam(p, x - 0.1, top + lv + 0.4, 0, 9, 0.8, 0xb7c4cc); M.iceBits; N(7, i => { const m = mesh(p, new THREE.DodecahedronGeometry(0.075, 0), matte(0xf4efe2, { flatShading: true }), x + 0.7 * cos(i * 2.4) * seed(i + 1), top + 0.14, 0.7 * sin(i * 2.4)); m.rotation.set(i, i * 2, 0); });
+    lStand(p, x - 1.6, -0.8); line(p, [x - 2.05, top + 3.3, -0.8], [x, top + 3.3, 0], metal(), 0.05); box(p, 0.3, 0.3, 0.3, paint(0x2f6b4a), x - 2.05, top + 3.3, -0.8, 0.06); box(p, 0.26, 0.2, 0.26, matte(0x8a3f2c), x + 0.05, top + 3.3, 0, 0.05);
+    const th = M.glassThermo(p, x + 0.05, top + 0.45, 0.05, { len: 3.4, val: 0.68 });
+    Object.assign(out, { ['thermo' + s]: [x + 0.05, th.top[1] - 0.3, 0], ['beaker' + s]: [x + 1.2, top + 1.0, 0], ['liquid' + s]: [x - 0.4, top + lv * 0.5, 1.1], ['level' + s]: [x - 1.2, top + lv, 0], ['heat' + s]: [x - 1.0, 0.3, 1.3] });
+  }
+  return out;
+};
 const sodaBlank = p => {
   const out = {};
   [[-4.05, false, true], [-1.35, false, false], [1.35, true, true], [4.05, true, false]].forEach(([x, warm, shut], i) => { sodaOne(p, x, warm, shut, 0); out['t' + i] = [x, 3.75, 0.3]; out['b' + i] = [x, 0.1, 1.0]; out['s' + i] = [x + 0.42, 1.5, 0.3]; });
@@ -748,7 +789,7 @@ const sodaBlank = p => {
 };
 
 export const SCENES = {
-  'open': one(opener, { view: [17.6, 9.6], look: [0, 2.4, 0], elev: 0.33, turn: 0, px: 130, bleed: true, ground: 0.18 }),
+  'open': one(opener, { view: [10.4, 10.2], look: [0, 2.1, 0.4], elev: 0.42, turn: 0, px: 180, bleed: true, ground: 0.18 }),
   'pure-ring': front(ring, { view: [5, 4.4], look: [0, 1.1, 0], elev: 0.28, px: 150 }),
   'pure-salt': front(salt, { view: [6.4, 4], look: [-0.4, 0.4, 0], elev: 0.5, px: 150 }),
   'pure-water': front(water, { view: [4, 4], look: [0, 1.2, 0], px: 160 }),
@@ -771,6 +812,10 @@ export const SCENES = {
   'weigh': front(weigh, { view: [6, 4.6], look: [0, 1.1, 0], elev: 0.3, turn: -0.18, px: 170 }),
   'cyl-before': one(cylBefore, cylView),
   'cyl-after': one(cylAfter, cylView),
+  'cyl-q30': one(cylAt(30, false), cylView),
+  'cyl-q45': one(cylAt(45, true), cylView),
+  'cyl-ex40': one(cylAt(40, false), cylView),
+  'cyl-ex50': one(cylAt(50, true), cylView),
   'same-volume': front(sameVol, { view: [10, 4.4], look: [0, 0.9, 0], elev: 0.2, px: 140 }),
   'same-mass': front(sameMass, { view: [9.4, 4.4], look: [0, 0.8, 0], elev: 0.2, px: 140 }),
   'hang': front(hang, { view: [11.4, 7], look: [0, 2.3, 0], elev: 0.12, px: 130, ground: 0 }),
@@ -809,6 +854,13 @@ export const SCENES = {
   'tube-set': front(tubeSet, { view: [7.6, 7], look: [0.5, 2.7, 0], elev: 0.16, turn: -0.14, px: 160 }),
   'lamp-set': front(lampSet, { view: [7.4, 7.6], look: [-0.5, 3.0, 0], elev: 0.2, turn: -0.12, px: 160 }),
   'boil-beakers': front(boilBeakers, { view: [12.4, 7.4], look: [-0.4, 2.8, 0], elev: 0.18, turn: -0.08, px: 140 }),
+  'boil-amount': front(boilAmount, { view: [12.4, 7.4], look: [-0.4, 2.8, 0], elev: 0.18, turn: -0.08, px: 140 }),
+  'chrom-x3': one(chromLanes([[[0.7, DK], [0.52, DK], [0.33, DK]]]), chromView),
+  'chrom-match': one(chromLanes([[[0.7, PK]], [[0.52, YL]], [[0.33, DK]], [[0.7, PK], [0.33, DK]]]), chromView),
+  'chrom-d3': one(chromLanes([[[0.36, DK]], [[0.66, PK]], [[0.66, PK], [0.36, DK]]]), chromView),
+  'chrom-ex': one(chromLanes([[[0.6, DK]], [[0.72, PK], [0.36, YL]], [[0.44, PK]], [[0.68, DK], [0.5, YL], [0.3, PK]]]), chromView),
+  'sep-x': one(sepX, { view: [6.4, 9], look: [-0.5, 3.8, 0], elev: 0.1, turn: 0, px: 160 }),
+  'layers-xy': front(layersXY, { view: [5.6, 6], look: [0, 2.1, 0], elev: 0.14, px: 160 }),
   'soda-blank': front(sodaBlank, { view: [12.4, 5.6], look: [0, 1.9, 0], elev: 0.14, px: 140 }),
   'doping': front(doping, { view: [11.4, 4.8], look: [1.4, 1.5, 0], elev: 0.2, turn: -0.08, px: 130 }),
   'salt-sand': front(saltSand, { view: [10, 5.8], look: [0.6, 0.4, 0], elev: 0.55, px: 160 }),

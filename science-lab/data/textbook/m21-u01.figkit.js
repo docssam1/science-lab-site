@@ -36,11 +36,12 @@ export const graph = ({ x = 0, y = 0, w, h, l = 36, r = 12, t = 24, b = 32, x0 =
     for (let v = y0; v <= ym + 1e-9; v += ys) o += line(X(x0), Y(v), X(xm), Y(v), { c: GRID, w: 0.8 });
   }
   if (nums) {
+    const num = v => String(v).replace('-', '−');
     const xs_ = xv || Array.from({ length: Math.floor((xm - x0) / xl) }, (_, i) => x0 + (i + 1) * xl);
     for (const v of xs_) o += txt(r1(X(v)), r1(Y(y0) + 14), v, { size: 12, w: 600 });
     const ys_ = yv || Array.from({ length: Math.floor((ym - y0) / yl) }, (_, i) => y0 + (i + 1) * yl);
-    for (const v of ys_) o += txt(r1(X(x0) - 5), r1(Y(v) + 4), v, { size: 12, w: 600, anchor: 'end' });
-    o += txt(r1(X(x0) - 5), r1(Y(y0) + 13), x0 === 0 && y0 === 0 ? '0' : y0, { size: 12, w: 600, anchor: 'end' });
+    for (const v of ys_) o += txt(r1(X(x0) - 5), r1(Y(v) + 4), num(v), { size: 12, w: 600, anchor: 'end' });
+    o += txt(r1(X(x0) - 5), r1(Y(y0) + 13), x0 === 0 && y0 === 0 ? '0' : num(y0), { size: 12, w: 600, anchor: 'end' });
   }
   o += arrow(X(x0), Y(y0), X(xm) + 9, Y(y0), { w: 1.3 }) + arrow(X(x0), Y(y0), X(x0), Y(ym) - 9, { w: 1.3 });
   o += txt(r1(x + w - 2), r1(y + h - 4), xname, { size: 12.5, w: 700, anchor: 'end' }) + txt(r1(x + 2), r1(y + 11), yname, { size: 11.5, w: 700, anchor: 'start' });

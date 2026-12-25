@@ -30,14 +30,14 @@ const p3Melt = () => {
   return svg(480, 172, A.g + B.g + dash(A, 3) + dash(A, 7.5) + dash(B, 5)
     + path(up, { c: RED, w: 2.8 }) + path(down, { c: BLU, w: 2.8 })
     + TS(A.X(0.3), A.Y(3) - 6, '녹는점') + TS(A.X(0.3), A.Y(7.5) - 6, '끓는점')
-    + T(A.X(1.2), A.Y(0.8) - 2, '고체', { fill: C.soft, anchor: 'start' }) + T(A.X(3.3), A.Y(3) + 16, '녹는 중', { fill: RED }) + T(A.X(5.4), A.Y(5.2), '액체', { fill: C.soft, anchor: 'start' }) + T(A.X(8.5), A.Y(7.5) + 16, '끓는 중', { fill: RED })
+    + T(A.X(0.9), A.Y(0.3), '고체', { fill: C.soft, anchor: 'start' }) + T(A.X(3.9), A.Y(3) + 17, '녹는 중', { fill: RED }) + T(A.X(6.3), A.Y(4.8), '액체', { fill: C.soft, anchor: 'start' }) + T(A.X(8.5), A.Y(7.5) + 16, '끓는 중', { fill: RED })
     + TS(B.X(7.4), B.Y(5) - 6, '어는점') + T(B.X(4.6), B.Y(5) + 16, '어는 중', { fill: BLU }) + T(B.X(2.4), B.Y(8.2), '액체', { fill: C.soft, anchor: 'start' }) + T(B.X(9.6), B.Y(2.8), '고체', { fill: C.soft, anchor: 'start' }));
 };
 const lineKey = (x, y, a, b) => line(x, y, x + 22, y, { c: BLU, w: 2.6 }) + TS(x + 27, y + 4, a) + line(x + 84, y, x + 106, y, { c: RED, w: 2.6, dash: '6 3' }) + TS(x + 111, y + 4, b);
 const p4Boil = () => {
   const G = graph({ w: 240, h: 196, l: 36, t: 24, b: 50, xm: 12, ym: 120, xs: 2, ys: 20, xv: [], yv: [20, 60, 100], xname: '가열 시간', yname: '온도(°C)' });
   return svg(240, 196, G.g + path(G.pts([[0, 20], [5, 100], [11.5, 100]]), { c: BLU, w: 2.6 })
-    + path(G.pts([[0, 20], [5, 97], [5.8, 103], [11.5, 113]]), { c: RED, w: 2.6, dash: '6 3' }) + lineKey(32, 184, '물', '소금물'));
+    + path(G.pts([[0, 20], [5.3, 103], [11.5, 113]]), { c: RED, w: 2.6, dash: '6 3' }) + lineKey(32, 184, '물', '소금물'));
 };
 const p4Cool = () => {
   const G = graph({ w: 240, h: 196, l: 36, t: 24, b: 50, xm: 12, y0: -10, ym: 30, xs: 2, ys: 10, xv: [], yv: [0, 10, 20], xname: '식힌 시간', yname: '온도(°C)' });
@@ -56,7 +56,7 @@ const l1Cylinder = () => {
   return svg(300, 222, a.g + b.g + scale(a, [10, 20, 30, 40, 50], a.at('zero')[0] + 1) + scale(b, [10, 20, 30, 40, 50], b.at('zero')[0] + 1)
     + T(a.at('level')[0] + 18, 213, '넣기 전 30.0 mL', { size: 12 }) + T(b.at('level')[0] + 24, 213, '넣은 뒤 38.0 mL', { size: 12 })
     + arrow(a.at('level')[0] - 34, a.at('level')[1], a.at('level')[0] - 3, a.at('level')[1], { c: GRN, w: 2 }) + T(a.at('level')[0] - 22, a.at('level')[1] - 8, '눈높이', { fill: GRN, size: 11 })
-    + lead(b.at('rock')[0] + 42, b.at('rock')[1] - 6, b.at('rock')) + TS(b.at('rock')[0] + 44, b.at('rock')[1] - 3, '돌'));
+    + lead(b.at('rock')[0] - 34, b.at('rock')[1] - 6, b.at('rock')) + TE(b.at('rock')[0] - 36, b.at('rock')[1] - 2, '돌'));
 };
 const l2Graph = () => {
   const G = graph({ w: 300, h: 210, l: 36, xm: 20, ym: 160, xs: 5, ys: 20, xl: 5, yl: 40, xname: '부피(cm³)', yname: '질량(g)' });
@@ -66,7 +66,7 @@ const l2Graph = () => {
 };
 const l2Layer = () => {
   const a = fit('ice-water', 2, 4, 92, 108), b = fit('ice-ethanol', 104, 4, 92, 108), c = fit('dropper-oil', 204, 0, 92, 116);
-  return svg(300, 160, a.g + b.g + c.g + lead(214, 62, c.at('oil'))
+  return svg(300, 160, a.g + b.g + c.g
     + T(48, 128, '물 (1.00)') + T(150, 128, '에탄올 (0.79)') + T(250, 128, '식용유 (0.92)')
     + T(48, 145, '얼음이 뜬다', { fill: GRN }) + T(150, 145, '가라앉는다', { fill: RED }) + T(250, 145, '물 위에 뜬다', { fill: GRN })
     + T(150, 158, '얼음의 밀도 0.92 g/cm³', { size: 11, fill: C.soft }));
@@ -101,7 +101,7 @@ const s1Curve = () => {
 const s1Tower = () => {
   const a = fit('oil-tower', 20, 8, 160, 236);
   const N = ['석유 가스', '휘발유', '등유', '경유', '중유', '아스팔트'];
-  return svg(240, 252, a.g + N.map((n, i) => { const [x, y] = a.at('o' + i), yy = Math.max(12, y + 4); return line(x - 10, y, 173, yy - 4, { w: 0.8 }) + TS(175, yy, n, { size: 12 }); }).join('')
+  return svg(264, 252, a.g + N.map((n, i) => { const [x, y] = a.at('o' + i), yy = Math.max(12, y + 4); return lead(198, yy - 4, [x - 3, y]) + TS(201, yy, n, { size: 12 }); }).join('')
     + arrow(14, 214, 14, 36, { c: GRN, w: 2 }) + `<g transform="translate(9 130) rotate(-90)">${T(0, 0, '끓는점이 낮다', { size: 11.5, fill: GRN })}</g>`
     + T(a.at('crude')[0] + 18, a.at('crude')[1] - 14, '원유', { size: 12 }));
 };
@@ -120,15 +120,14 @@ const s3Filter = () => {
   return svg(400, 264, a.g + filterLabels(a, [[300, 24, '유리 막대', 'rod', 'start'], [300, 66, '모래+소금물', 'mixture', 'start'], [86, 96, '거름종이', 'paper', 'end'], [86, 140, '깔때기', 'funnel', 'end'], [300, 132, '남은 것: 모래', 'residue', 'start'], [300, 236, '거른 액: 소금물', 'filtrate', 'start']]));
 };
 const s4Chrom = () => {
-  const a = fit('chrom-before', 20, 4, 140, 168), b = fit('chrom-after', 232, 4, 140, 168);
+  const a = fit('chrom-before', 6, 2, 170, 204), b = fit('chrom-after', 286, 2, 170, 204);
   const m = (p, k) => p.at(k);
-  return svg(400, 204, a.g + b.g
-    + lead(166, 30, m(a, 'paper')) + TS(168, 30, '거름종이', { size: 12 })
-    + lead(166, 140, m(a, 'lineR')) + TS(168, 138, '연필 선과', { size: 12 }) + TS(168, 152, '점', { size: 12 })
-    + lead(166, 166, m(a, 'level')) + TS(168, 171, '물(용매)', { size: 12 })
-    + lead(378, 56, m(b, 'blueA')) + TS(380, 60, '색소', { size: 12 })
-    + T(a.at('line')[0] + 34, 192, '처음', { size: 12.5 }) + T(b.at('line')[0] + 34, 192, '물이 올라간 뒤', { size: 12.5 })
-    + arrow(194, 100, 224, 100, { c: GRN, w: 2.4 }));
+  const tag = (p, k, y, t) => lead(179, y - 4, m(p, k)) + TS(182, y, t, { size: 13 });
+  return svg(480, 234, a.g + b.g
+    + tag(a, 'paper', 40, '거름종이') + tag(a, 'lineR', 160, '연필 선과 점') + tag(a, 'level', 196, '물(용매)')
+    + lead(452, 70, m(b, 'blueA')) + TS(454, 74, '색소', { size: 13 })
+    + T(a.at('line')[0] + 40, 226, '처음', { size: 13 }) + T(b.at('line')[0] + 40, 226, '물이 올라간 뒤', { size: 13 })
+    + arrow(228, 100, 274, 100, { c: GRN, w: 2.4 }));
 };
 const stepBox = (x, y, w, h, t1, t2, fill = C.tint) => rect(x, y, w, h, fill, `rx="8" stroke="${INK}" stroke-width="1.2"`) + txt(x + w / 2, y + (t2 ? h / 2 - 3 : h / 2 + 4), t1, { size: 13, w: 800 }) + (t2 ? txt(x + w / 2, y + h / 2 + 14, t2, { size: 11.5, fill: C.soft }) : '');
 const s4Plan = () => svg(400, 116,
@@ -146,8 +145,8 @@ const i1Set = () => {
 const i1Graph = () => {
   const G = graph({ w: 300, h: 200, l: 36, t: 24, xm: 12, y0: -10, ym: 30, xs: 2, ys: 10, xl: 2, yv: [0, 10, 20], xname: '시간(분)', yname: '온도(°C)' });
   return svg(300, 200, G.g + line(G.X(0), G.Y(0), G.X(12), G.Y(0), { c: INK, w: 0.9, dash: '3 3' })
-    + path(G.pts([[0, 22], [4, 0], [11.4, 0]]), { c: BLU, w: 2.8 }) + path(G.pts([[0, 22], [4.8, -3.5], [11.4, -8]]), { c: RED, w: 2.8, dash: '7 3' })
-    + T(G.X(10), G.Y(0) - 7, '㉠', { size: 13, fill: BLU }) + T(G.X(10), G.Y(-7) - 8, '㉡', { size: 13, fill: RED }));
+    + path(G.pts([[0, 22], [4, 0], [11.4, 0]]), { c: INK, w: 2.6 }) + path(G.pts([[0, 22], [4.8, -3.5], [11.4, -8]]), { c: INK, w: 2.6 })
+    + T(G.X(10), G.Y(0) - 7, '㉠', { size: 13 }) + T(G.X(10), G.Y(-7) - 8, '㉡', { size: 13 }));
 };
 const i2Set = () => {
   const a = fit('weigh', 0, 46, 190, 110), b = fit('cyl-before', 214, 0, 80, 160), c = fit('cyl-after', 344, 0, 80, 160);

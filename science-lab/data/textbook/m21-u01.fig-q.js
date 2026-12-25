@@ -27,12 +27,12 @@ const t3Three = () => { const G = mv({ h: 152, xm: 10, ym: 50, xs: 2, ys: 10 });
 const solub = (o = {}) => graph({ w: 300, h: 210, l: 36, t: 24, xm: 90, xs: 10, ys: 20, xv: [20, 40, 60, 80], xname: '온도(°C)', yname: '용해도(g/물 100 g)', ...o });
 const t3Curve = () => { const G = solub({ h: 156, ym: 140, yl: 40, yv: [40, 80, 120] }); const c = [[0, 18], [20, 30], [40, 47], [60, 75], [80, 118]];
   const P = (x, y, k) => dot(G.X(x), G.Y(y), 3.8) + TS(G.X(x) + 6, G.Y(y) + 4, k, { size: 13 });
-  return svg(300, 156, G.g + curve(G.pts(c), { c: RED, w: 2.8 }) + P(62, 40, '㉠') + P(40, 47, '㉡') + P(34, 95, '㉢')); };
+  return svg(300, 156, G.g + curve(G.pts(c), { c: RED, w: 2.8 }) + P(62, 40, '㉠') + dot(G.X(40), G.Y(47), 3.8) + TE(G.X(40) - 5, G.Y(47) - 5, '㉡', { size: 13 }) + P(34, 95, '㉢')); };
 const t5Funnel = () => { const a = fit('sep-funnel', 70, 0, 160, 212);
   return svg(300, 214, a.g + lead(214, 74, a.at('oil')) + TS(217, 78, 'X', { size: 14 }) + lead(214, 110, a.at('water')) + TS(217, 114, 'Y', { size: 14 }) + lead(214, 143, a.at('tap')) + TS(217, 147, '꼭지', { size: 12.5 })); };
 // ── 내신
 const q1Heat = () => { const G = heat({ yv: [20, 40, 60, 80, 100] }); return svg(300, 190, G.g + L(G, [[0, 20], [4, 80], [12.5, 80]], 0) + L(G, [[0, 20], [4.4, 88], [12.5, 104]], 1) + T(G.X(11), G.Y(80) + 16, '(가)', { fill: RED }) + T(G.X(9), G.Y(99) - 9, '(나)', { fill: BLU })); };
-const q1Melt = () => { const G = heat({ ym: 110, ys: 10, yv: [20, 30, 50, 80, 100] }); return svg(300, 190, G.g + guide(G, 2, 30) + guide(G, 7.5, 80) + L(G, [[0, 10], [2, 30], [5, 30], [7.5, 80], [10.5, 80], [12.5, 102]], 0) + T(G.X(11), G.Y(97), 'Y', { size: 13, fill: RED, anchor: 'end' })); };
+const q1Melt = () => { const G = heat({ ym: 110, ys: 10, yv: [30, 50, 80, 100] }); return svg(300, 190, G.g + guide(G, 2, 30) + guide(G, 7.5, 80) + L(G, [[0, 10], [2, 30], [5, 30], [7.5, 80], [10.5, 80], [12.5, 102]], 0) + T(G.X(11), G.Y(97), 'Y', { size: 13, fill: RED, anchor: 'end' })); };
 const d1Boil = () => { const G = heat({ yv: [20, 78, 100] }); return svg(300, 190, G.g + guide(G, 13, 78) + L(G, [[0, 20], [3, 78], [12.8, 78]], 0) + L(G, [[0, 20], [6.5, 78], [12.8, 78]], 1) + L(G, [[0, 20], [4, 85], [8, 92], [12.8, 101]], 2)
     + T(G.X(2), G.Y(62), 'A', { size: 13, fill: RED, anchor: 'end' }) + T(G.X(4.9), G.Y(58), 'B', { size: 13, fill: BLU, anchor: 'start' }) + T(G.X(12), G.Y(101) - 8, 'C', { size: 13, fill: PUR })); };
 const cool0 = (body, o = {}) => { const G = graph({ w: 300, h: 190, l: 36, t: 24, xm: 14, y0: -10, ym: 30, xs: 2, ys: 5, xv: [], grid: false, yv: [0, 10, 20], xname: '식힌 시간', yname: '온도(°C)', ...o }); return svg(300, 190, G.g + line(G.X(0), G.Y(0), G.X(13), G.Y(0), { c: C.soft, w: 0.9, dash: '3 3' }) + body(G)); };
@@ -96,7 +96,7 @@ const d3Chrom = () => wide('chrom-d3', ['(가)', '(나)', '(다)']);
 const exChrom = () => wide('chrom-ex', ['(가)', '(나)', '(다)', '(라)']);
 const d3Curve = () => { const G = heat({ ym: 140, ys: 20, yv: [20, 65, 100, 120] }); return svg(300, 190, G.g + guide(G, 13, 65) + guide(G, 13, 120) + [3, 6.5, 10, 13].map(x => line(G.X(x), G.Y(0), G.X(x), G.Y(128), { c: C.soft, w: 0.9, dash: '3 3' })).join('')
   + L(G, [[0, 20], [3, 66], [6.5, 76], [8.5, 108], [10, 118], [13, 120]], 0) + T(G.X(4.7), G.Y(40), 'A 구간', { size: 12.5 }) + T(G.X(11.5), G.Y(40), 'B 구간', { size: 12.5 })); };
-const d3Sol = () => { const G = solub({ ym: 140, yl: 20, yv: [30, 40, 80, 130] }); return svg(300, 210, G.g + [30, 40, 130].map(y => guide(G, 80, y)).join('') + line(G.X(20), G.Y(0), G.X(20), G.Y(36), { c: C.soft, w: 0.9, dash: '3 3' }) + line(G.X(80), G.Y(0), G.X(80), G.Y(130), { c: C.soft, w: 0.9, dash: '3 3' })
+const d3Sol = () => { const G = solub({ h: 236, ym: 140, yl: 20, yv: [30, 40, 80, 130] }); return svg(300, 236, G.g + [30, 40, 130].map(y => guide(G, 80, y)).join('') + line(G.X(20), G.Y(0), G.X(20), G.Y(36), { c: C.soft, w: 0.9, dash: '3 3' }) + line(G.X(80), G.Y(0), G.X(80), G.Y(130), { c: C.soft, w: 0.9, dash: '3 3' })
   + three(G, [[[[0, 14], [20, 30], [40, 55], [60, 88], [80, 130]], 0, 'A', 70, 122], [[[0, 35], [20, 36], [40, 37], [60, 38.5], [80, 40]], 1, 'B', 86, 46]]) + dot(G.X(20), G.Y(30), 3.2, RED) + dot(G.X(80), G.Y(130), 3.2, RED) + dot(G.X(20), G.Y(36), 3.2, BLU) + dot(G.X(80), G.Y(40), 3.2, BLU)); };
 const exPoints = () => { const G = mv({ xm: 40, ym: 50, xs: 5, ys: 5, xl: 10, yl: 10 }); const P = [['A', 10, 20], ['B', 10, 35], ['C', 20, 40], ['D', 20, 15], ['E', 30, 35]];
   return svg(300, 210, G.g + P.map(([k, x, y]) => dot(G.X(x), G.Y(y), 4) + TS(G.X(x) + 6, G.Y(y) + 4, k, { size: 13 })).join('')); };
@@ -105,6 +105,14 @@ const exCurve = () => { const G = solub({ ym: 140, yl: 20 }); const P = [['㉠',
 const exTower = () => { const a = fit('oil-tower', 40, 6, 190, 222);
   return svg(300, 232, a.g + [['㉠', 'o0'], ['㉡', 'o2'], ['㉢', 'o3'], ['㉣', 'o5']].map(([n, k]) => { const [x, y] = a.at(k), yy = Math.max(12, y); return line(x - 8, y, 244, yy, { w: 0.9 }) + TS(248, yy + 4.5, n, { size: 14 }); }).join('')
     + T(a.at('crude')[0] + 20, a.at('crude')[1] - 14, '원유', { size: 12.5 })); };
+const x2Sol = () => { const G = solub({ h: 200, ym: 180, yl: 40, yv: [32, 170] });
+  return svg(300, 200, G.g + guide(G, 20, 32) + guide(G, 80, 170) + curve(G.pts([[0, 13], [20, 32], [40, 63], [60, 109], [80, 170]]), { c: RED, w: 2.8 }) + dot(G.X(20), G.Y(32), 3.4, RED) + dot(G.X(80), G.Y(170), 3.4, RED)); };
+const exFlow = () => {
+  const B = (x, y, w, t, fill = '#fff') => rect(x, y, w, 24, fill, `rx="6" stroke="${INK}" stroke-width="1.1"`) + txt(x + w / 2, y + 16.5, t, { size: 12, w: 700 });
+  const go = (x1, x2) => arrow(x1, 15, x2, 15, { c: GRN, w: 2 });
+  return svg(300, 66, B(0, 3, 86, '모래·에탄올·물', C.tint) + go(87, 101) + B(102, 3, 38, '(가)') + go(141, 186) + TS(143, 11, '남은 것', { size: 11 }) + B(187, 3, 38, '(나)') + go(226, 232) + B(233, 3, 67, '에탄올, 물', '#e6efe6')
+    + arrow(121, 28, 121, 39, { c: GRN, w: 2 }) + B(98, 40, 46, '모래', '#e6efe6'));
+};
 const x3Flow = () => {
   const B = (x, y, w, t, fill = '#fff', s = 12.5) => rect(x, y, w, 26, fill, `rx="7" stroke="${INK}" stroke-width="1.1"`) + txt(x + w / 2, y + 17.5, t, { size: s, w: 700 });
   const down = (x, y1, y2) => arrow(x, y1, x, y2, { c: GRN, w: 2 });
@@ -114,4 +122,4 @@ const x3Flow = () => {
     + down(95, 129, 156) + TS(101, 147, '남은 것', { size: 11 }) + B(62, 158, 66, '(다)') + out(171, '물') + line(95, 184, 95, 214, { c: GRN, w: 2 }) + arrow(95, 214, 204, 214, { c: GRN, w: 2 }) + B(208, 201, 88, '소금', '#e6efe6'));
 };
 export const FIGQ = { q1Models, exKinds, t2Curve, t2Melt, t2Cool, t3Line, t3Three, t3Curve, t5Funnel, q1Heat, q1Melt, d1Boil, d1Cool, exCool, exHeat, q2Cylinder, exCylinder, q2Graph, q2Lines, q2Curves, q2Curves2, q2Tubes, d2Layer, d2Curve,
-  q3Dist, q3Curve, q3Funnel, q3Filter, q3Sol, q3Chrom, q3Match, d3Curve, d3Sol, d3Chrom, exPoints, exCurve, exTower, exChrom, x3Flow };
+  q3Dist, q3Curve, q3Funnel, q3Filter, q3Sol, q3Chrom, q3Match, d3Curve, d3Sol, d3Chrom, exPoints, exCurve, exTower, exChrom, exFlow, x2Sol, x3Flow };
