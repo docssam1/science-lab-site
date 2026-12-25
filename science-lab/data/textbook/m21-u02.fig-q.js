@@ -166,7 +166,7 @@ const d4Fossil = () => {
 };
 const blobA = (dx, dy) => d(`M${dx + 40} ${dy + 20}C${dx + 70} ${dy + 4} ${dx + 112} ${dy + 10} ${dx + 128} ${dy + 34}L${dx + 112} ${dy + 52}L${dx + 126} ${dy + 76}L${dx + 100} ${dy + 98}L${dx + 106} ${dy + 122}C${dx + 74} ${dy + 140} ${dx + 44} ${dy + 116} ${dx + 30} ${dy + 92}C${dx + 8} ${dy + 72} ${dx + 16} ${dy + 34} ${dx + 40} ${dy + 20}Z`, { fill: '#ead9a8', c: '#6b5530' });
 const blobB = (dx, dy) => d(`M${dx + 128} ${dy + 34}C${dx + 160} ${dy + 14} ${dx + 210} ${dy + 18} ${dx + 222} ${dy + 46}C${dx + 240} ${dy + 76} ${dx + 214} ${dy + 100} ${dx + 190} ${dy + 104}C${dx + 172} ${dy + 130} ${dx + 130} ${dy + 138} ${dx + 106} ${dy + 122}L${dx + 100} ${dy + 98}L${dx + 126} ${dy + 76}L${dx + 112} ${dy + 52}Z`, { fill: '#ead9a8', c: '#6b5530' });
-const e3Fossil = () => svg(188, 104, rect(0, 0, 188, 104, '#cfe6f6', 'rx="6"') + `<g transform="translate(2 0) scale(.66)">` + blobA(4, 8) + blobB(62, 8) + fossil(86, 58, 1.5) + fossil(92, 106, 1.5) + fossil(204, 62, 1.5) + fossil(192, 104, 1.5) + '</g>' + T(36, 58, 'A', { size: 19 }) + T(160, 57, 'B', { size: 19 }));
+const e3Fossil = () => svg(196, 104, rect(0, 0, 196, 104, '#cfe6f6', 'rx="6"') + `<g transform="translate(2 0) scale(.66)">` + blobA(4, 8) + blobB(62, 8) + fossil(86, 58, 1.5) + fossil(92, 106, 1.5) + fossil(204, 62, 1.5) + fossil(192, 104, 1.5) + '</g>' + T(36, 58, 'A', { size: 19 }) + T(160, 57, 'B', { size: 19 }));
 const range = (pts) => path(pts, { c: '#6e4a24', w: 1.4 }) + pts.slice(0, -1).map(([x, y], i) => { const [u, v] = pts[i + 1]; return [0.2, 0.7].map(t => volcanoShape(x + (u - x) * t, y + (v - y) * t)).join(''); }).join('');
 const volcanoShape = (x, y) => d(`M${r1(x - 7)} ${r1(y + 3)}L${r1(x)} ${r1(y - 8)}L${r1(x + 7)} ${r1(y + 3)}Z`, { fill: '#a5774a', c: '#4d3014', w: 1 });
 const n4Ranges = () => svg(300, 150, rect(0, 0, 300, 150, '#cfe6f6', 'rx="6"') + blobA(2, 4) + blobB(64, 4) + range([[52, 62], [78, 74], [104, 82], [122, 86]]) + range([[172, 92], [200, 98], [222, 92], [246, 82]]) + T(76, 58, 'P', { size: 16 }) + T(214, 78, 'Q', { size: 16 }));
@@ -207,6 +207,11 @@ const e4Cycle = () => {
 };
 const e5Plate = () => svg(240, 130, rect(0, 0, 240, 130, '#cfe6f6') + d('M0 48H50L86 26L112 44L136 24L170 48H240V130H0Z', { fill: '#b98f62', c: '#4a2f16' }) + rect(0, 62, 240, 42, '#8d7a68', `stroke="#4a2f16"`) + rect(0, 104, 240, 26, '#d9702f') + line(0, 104, 240, 104, { c: '#3b1606', w: 2.6 })
   + d('M192 30h10v72h-10', { w: 1.8 }) + TS(208, 70, '판', { size: 15 }) + mark(100, 52, '가', { r: 10 }) + mark(100, 84, '나', { r: 10 }));
+const e9Bed = () => svg(240, 160, fit('sandstone-bed', 0, 0, 240, 160).g);
+const e10Split = () => svg(250, 100, cubes(14, 28, 62, 1) + arrow(116, 56, 144, 56, { c: GRN, w: 3 }) + cubes(158, 28, 62, 2));
+const e11Streak = () => { const p = fit('streak-dark', 0, 0, 220, 130); return svg(220, 150, p.g + ['A', 'B'].map((s, i) => mark(p.at('min' + (i + 1))[0], 139, s, { r: 10 })).join('')); };
+const e7Cube = () => svg(190, 144, cubes(30, 34, 84, 3) + txt(72, 138, '3 cm', { size: 15, w: 800 }));
+const e8Ring = () => { const m = map('world-base', 0, 0, 300), b = [0, 0, 300, m.h]; return svg(300, m.h, m.g + quakes(m, b, { r: 1.5, step: 3.4 }) + volcanoes(m, b, { r: 3 })); };
 const x1Section = () => {
   const id = 'm21u2x';
   const defs = `<defs><pattern id="${id}s" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#eed9a2"/><circle cx="2" cy="2" r="1.1" fill="#8a6a2c"/><circle cx="5.5" cy="5" r="0.9" fill="#8a6a2c"/></pattern>
@@ -215,13 +220,15 @@ const x1Section = () => {
 <pattern id="${id}c" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#fbf3dc"/><path d="M0 3L3 0L6 3L3 6ZM5 7L7 5L9 7L7 9Z" fill="none" stroke="#9a7a3a" stroke-width=".9"/></pattern></defs>`;
   const layer = (y, h, f) => rect(6, y, 248, h, f, `stroke="#5a4426"`);
   const shell = (x, y) => `<path d="M${x} ${y + 6}c-10 -3 -9 -12 0 -12s10 9 0 12zM${x} ${y + 6}l-4 -10M${x} ${y + 6}v-11M${x} ${y + 6}l4 -10" fill="#fff" stroke="#3c3020" stroke-width="1"/>`;
+  const B = 'M150 161C146 120 156 96 172 80C186 64 210 60 226 76C242 94 236 130 246 161Z';
   let o = defs + layer(24, 26, '#b7a58e') + layer(50, 30, `url(#${id}s)`) + layer(80, 28, `url(#${id}l)`) + layer(108, 26, '#a98a68') + layer(134, 27, '#8a7f74');
   o += shell(40, 37) + shell(72, 94) + shell(36, 121) + shell(100, 37);
-  const B = 'M150 161C146 120 156 96 172 80C186 64 210 60 226 76C242 94 236 130 246 161Z';
   o += `<path d="M126 50H158C154 60 154 70 160 80H126ZM254 50H218C226 58 232 68 234 80H254Z" fill="url(#${id}c)" stroke="#5a4426"/>`;
+  o += `<path d="${B}" fill="none" stroke="#fbf3dc" stroke-width="15" opacity=".75"/>`; // 마그마에 닿아 변한 띠
   o += d(B, { fill: `url(#${id}b)`, c: '#7a3b30', w: 1.8 });
-  o += mark(24, 68, 'A', { r: 11 }) + mark(198, 124, 'B', { r: 11 }) + lead(276, 40, [140, 66]) + mark(284, 36, 'C', { r: 11 });
-  return svg(300, 165, o);
+  o += mark(198, 124, 'B', { r: 11 }) + lead(276, 40, [140, 66]) + mark(284, 36, 'C', { r: 11 });
+  // A는 지층 전체를 묶어 가리킨다
+  return svg(322, 165, defs + `<g transform="translate(22 0)">${o.slice(defs.length)}</g>` + d('M24 24h-6v137h6', { c: INK, w: 1.8 }) + mark(10, 92, 'A', { r: 10 }));
 };
 
 const x3Strata = () => {
@@ -241,4 +248,4 @@ const post = (x, y, s) => d(`M${x - 9} ${y}L${x} ${y - 34}L${x + 9} ${y}Z`, { fi
 const x4Station = () => svg(300, 140, rect(0, 0, 300, 140, '#dcecf7', 'rx="6"') + d('M0 96L60 88L138 96L150 108L162 96L232 86L300 94V140H0Z', { fill: '#b98f62', c: '#4a2f16' }) + line(150, 108, 150, 140, { c: RED, w: 2.4, dash: '6 3' }) + T(150, 80, '판의 경계', { size: 12.5, fill: RED }) + post(64, 89, 'A') + post(236, 87, 'B') + arrow(120, 124, 40, 124, { c: INK, w: 3, halo: true }) + arrow(180, 124, 260, 124, { c: INK, w: 3, halo: true }));
 const cubes = (x, y, s, n) => { const u = s / n, k = 0.45, q = 0.3; let o = d(`M${x} ${y}h${s}v${s}h${-s}Z`, { fill: '#cdbfa8' }) + d(`M${x} ${y}l${s * k} ${-s * q}h${s}l${-s * k} ${s * q}Z`, { fill: '#e7dcc8' }) + d(`M${x + s} ${y}l${s * k} ${-s * q}v${s}l${-s * k} ${s * q}Z`, { fill: '#ab9b84' }); for (let i = 1; i < n; i++) o += line(x + i * u, y, x + i * u, y + s) + line(x, y + i * u, x + s, y + i * u) + line(x + i * u, y, x + i * u + s * k, y - s * q) + line(x + s, y + i * u, x + s + s * k, y + i * u - s * q) + line(x + s + i * u * k, y - i * u * q, x + s + i * u * k, y - i * u * q + s) + line(x + i * u * k, y - i * u * q, x + s + i * u * k, y - i * u * q); return o; };
 const x5Cube = () => svg(300, 110, cubes(14, 32, 54, 1) + cubes(116, 32, 54, 4) + cubes(218, 32, 54, 2) + [[41, '(가)·(라)'], [143, '(나)'], [245, '(다)']].map(([x, s]) => txt(x, 104, s, { size: 13, w: 800 })).join(''));
-export const FIGQ = { x4Station, x5Cube, x3Strata, t1Ruler, n1Rock, n1Arrows, n1Section, n1Wedge, d1State, d1Crust, i3Samples, t2Flow, t2Pie, t3Rocks, t4Cycle, n2Pie, n2Streak, n2Magma, n2Meta, n2Cycle, d2Grain, d2Path, t5Cube, t6Soil: soilLetters, n3Soil: soilLetters, n3Freeze, n3Dome, n3Bars, d3Temp, d3Stages, d3Stone, d3Scree, t7Fossil, t8Map, n4Order, n4Ranges, n4Plates, n4Zones, d4Fossil, d4Two, d4Himal, e1Section, e2Magma, e3Fossil, e4Cycle, e5Plate, e6Quake, x1Section, x2Quake };
+export const FIGQ = { x4Station, x5Cube, x3Strata, t1Ruler, n1Rock, n1Arrows, n1Section, n1Wedge, d1State, d1Crust, i3Samples, t2Flow, t2Pie, t3Rocks, t4Cycle, n2Pie, n2Streak, n2Magma, n2Meta, n2Cycle, d2Grain, d2Path, t5Cube, t6Soil: soilLetters, n3Soil: soilLetters, n3Freeze, n3Dome, n3Bars, d3Temp, d3Stages, d3Stone, d3Scree, t7Fossil, t8Map, n4Order, n4Ranges, n4Plates, n4Zones, d4Fossil, d4Two, d4Himal, e1Section, e2Magma, e3Fossil, e4Cycle, e5Plate, e6Quake, e7Cube, e8Ring, e9Bed, e10Split, e11Streak, x1Section, x2Quake };

@@ -42,12 +42,22 @@ const l2Minerals = () => {
   return svg(480, 130, o + txt(80, 123, '밝은색 광물', { size: 11.5, w: 700, fill: C.soft }) + txt(321, 123, '어두운색 광물', { size: 11.5, w: 700, fill: C.soft }));
 };
 const l2Streak = () => {
-  const a = fit('streak-yellow', 0, 0, 260, 106), b = fit('streak-dark', 40, 126, 180, 112);
+  const a = fit('streak-yellow', 0, 0, 260, 102), b = fit('streak-dark', 40, 144, 180, 94);
   const L = [['금', '노란색'], ['황동석', '녹흑색'], ['황철석', '검은색']], M = [['자철석', '검은색'], ['적철석', '적갈색']];
   let o = a.g + b.g;
-  L.forEach(([n, s], i) => { const x = a.at('min' + (i + 1))[0]; o += txt(x, 119, `${n} · ${s}`, { size: 11.5, w: 700 }); });
-  M.forEach(([n, s], i) => { const x = b.at('min' + (i + 1))[0]; o += txt(x, 251, `${n} · ${s}`, { size: 11.5, w: 700 }); });
-  return svg(260, 256, o);
+  const two = (x, y, n, s) => txt(x, y, n, { size: 16, w: 800 }) + txt(x, y + 17, s, { size: 15, w: 600 });
+  L.forEach(([n, s], i) => { o += two(a.at('min' + (i + 1))[0], 118, n, s); });
+  M.forEach(([n, s], i) => { o += two(b.at('min' + (i + 1))[0], 254, n, s); });
+  return svg(260, 276, o);
+};
+// 변성암: 변하기 전 암석 → 변한 뒤 암석
+const l2Meta = () => {
+  const one = (x, y, shot, name) => fit(shot, x, y, 70, 50).g + txt(x + 35, y + 65, name, { size: 13.5, w: 800 });
+  const to = (x, y) => arrow(x, y, x + 24, y, { c: RED, w: 2.8 });
+  const o = one(4, 0, 'shale', '이암') + to(84, 26) + one(118, 0, 'schist', '편암') + to(198, 26) + one(232, 0, 'gneiss', '편마암')
+    + one(328, 0, 'granite', '화강암') + arrow(324, 26, 308, 26, { c: RED, w: 2.8 })
+    + one(4, 80, 'limestone', '석회암') + to(84, 106) + one(118, 80, 'marble', '대리암') + one(232, 80, 'sandstone', '사암') + to(312, 106) + one(346, 80, 'quartzite', '규암');
+  return svg(420, 150, o);
 };
 const l2Hard = () => {
   const p = fit('scratch', 6, 0, 188, 170);
@@ -87,8 +97,8 @@ const l2Cycle = () => {
   const arr = (x1, y1, x2, y2) => arrow(x1, y1, x2, y2, { c: GRN, w: 2.6 });
   let o = node(8, 6, 'granite', '화성암') + node(350, 6, 'sandstone-bed', '퇴적암') + node(350, 184, 'gneiss', '변성암') + node(8, 184, 'volcano', '마그마');
   o += box(188, 14, 104, 44, C.tint) + txt(240, 41, '퇴적물', { size: 13.5, w: 800 });
-  o += arr(132, 36, 186, 36) + T(160, 12, '풍화·침식·운반', { size: 11 });
-  o += arr(294, 36, 348, 36) + T(321, 12, '다져지고 굳음', { size: 11 });
+  o += arr(132, 36, 186, 36) + T(159, 13, '풍화·침식', { size: 11 }) + T(159, 28, '운반', { size: 11 });
+  o += arr(294, 36, 348, 36) + T(321, 13, '다져지고', { size: 11 }) + T(321, 28, '굳음', { size: 11 });
   o += arr(396, 76, 396, 182) + T(400, 134, '열·압력', { size: 12, anchor: 'start' });
   o += arr(348, 218, 132, 218) + T(240, 237, '녹음', { size: 12 });
   o += arr(70, 182, 70, 76) + T(74, 134, '식음', { size: 12, anchor: 'start' });
@@ -157,12 +167,13 @@ const i5Layers = () => {
 };
 const i5Result = () => {
   const m = map('world-base', 0, 0, 300, { lon: [95, 195], lat: [50, 22] });
-  const P = [[124, 22], [130, 28], [132, 32], [138, 35], [143, 39], [146, 44], [152, 47], [159, 52]];
+  const P = [[124, 22.5], [129, 27], [133, 31.5], [138.5, 34], [142.5, 36.5], [144, 40], [146, 43], [152, 46.5], [159, 51]];
   let o = '';
   const seg = (i, t) => [P[i][0] + (P[i + 1][0] - P[i][0]) * t, P[i][1] + (P[i + 1][1] - P[i][1]) * t];
   for (let i = 0; i < P.length - 1; i++) for (let j = 0; j < 9; j++) { const [a, b] = seg(i, j / 9), [x, y] = m.P(a + (rnd(i * 20 + j) - 0.5) * 2.6, b + (rnd(i * 20 + j + 7) - 0.5) * 2); if (x > 3 && x < 297 && y > 3 && y < m.h - 3) o += quake(x, y); }
   o += path(P.map(p => m.P(...p)).filter(([x, y]) => y > 0 && y < m.h), { c: INK, w: 1.3, dash: '6 3' });
-  for (let i = 0; i < 6; i++) { const [a, b] = seg(i, 0.55), [x, y] = m.P(a - 2.6, b + 1.4); if (y > 7 && y < m.h - 7) o += volcano(x, y, 5); }
+  // 화산은 판의 경계에서 대륙 쪽으로 떨어진 땅 위(일본·쿠릴의 실제 화산 위치)
+  [[130.66, 31.6], [131.1, 32.9], [138.73, 35.4], [138.5, 36.4], [140.1, 37.6], [141, 39.85], [142.7, 43.4], [147.9, 45.1]].forEach(([a, b]) => { const [x, y] = m.P(a, b); if (y > 7 && y < m.h - 7) o += volcano(x, y, 4.2); });
   return svg(300, m.h, m.g + o);
 };
 // ── 마무리
@@ -174,6 +185,8 @@ const sumLayers = () => {
   const p = fit('earth-cut', 0, 4, 160, 172);
   return svg(220, 180, p.g + [['crust', '지각', 34], ['mantle', '맨틀', 66], ['outer', '외핵', 118], ['inner', '내핵', 150]].map(([k, s, y]) => lead(180, y - 4, p.at(k)) + TS(183, y, s, { size: 13.5 })).join(''));
 };
+const sumPlate = () => svg(220, 150, rect(0, 0, 220, 150, '#cfe6f6', 'rx="6"') + d('M0 44H40L76 22L100 40L124 20L156 44H220V150H0Z', { fill: '#b98f62', c: '#5f4327' }) + rect(0, 64, 220, 44, '#8d7a68') + rect(0, 108, 220, 42, '#d9702f') + line(0, 108, 220, 108, { c: '#3b1606', w: 2.6 })
+  + T(62, 59, '지각', { size: 14 }) + T(80, 92, '맨틀의 윗부분', { size: 14 }) + T(100, 135, '그 아래 맨틀', { size: 14 }) + d('M172 30h10v76h-10', { c: INK, w: 1.8 }) + TS(190, 74, '판', { size: 18 }));
 const mapFig = (o = {}) => {
   const blank = o.blank, ans = o.answer;
   const node = (x, y, w, s, fill = '#fff', col = INK) => box(x, y, w, 26, fill, GRN) + txt(x + w / 2, y + 17.5, s, { size: 12.5, w: 700, fill: col });
@@ -189,4 +202,4 @@ const mapFig = (o = {}) => {
     + node(6, 144, 52, '풍화', C.tint) + arrow(60, 157, 90, 157, { c: GRN }) + node(92, 144, 52, '토양')
     + node(6, 174, 100, '대륙 이동', C.tint) + arrow(108, 187, 150, 187, { c: GRN }) + B(152, 174, 60, '㉢', '판') + arrow(214, 187, 268, 187, { c: GRN }) + node(270, 174, 140, '화산대·지진대'));
 };
-export const FIGC = { l1System, l1Inter, l1Layers, i1Model, l2Minerals, l2Streak, l2Hard, l2Igneous, l2Sediment, l2Cycle, i2Tools, l3Freeze, l3Cave, l3Cube, l3Soil, i4Egg, l4Pangaea, l4Plate, l4Map, l4Quake, i5Layers, i5Result, steamWeg, sumLayers, map: mapFig };
+export const FIGC = { l1System, l1Inter, l1Layers, i1Model, l2Minerals, l2Streak, l2Meta, l2Hard, l2Igneous, l2Sediment, l2Cycle, i2Tools, l3Freeze, l3Cave, l3Cube, l3Soil, i4Egg, l4Pangaea, l4Plate, l4Map, l4Quake, i5Layers, i5Result, steamWeg, sumLayers, sumPlate, map: mapFig };
