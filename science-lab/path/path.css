@@ -1,0 +1,47 @@
+/* 「계통으로 공부하기」 화면 공통. 화면은 지필드의 파란 결, 종이(인쇄 쪽)는 교재와 같은 색을 따로 쓴다. */
+:root {
+  --bg: #f2f6fd; --card: #fff; --line: #dbe5f6; --line-d: #b9c8e4; --ink: #1b2340; --sub: #55617f; --faint: #8490ad;
+  --navy: #243184; --navy-d: #141b5d; --soft: #e8effb; --shadow: 0 6px 22px rgba(36, 49, 132, .08);
+  --ready: #1f7a4d; --ready-t: #e5f4ec; --soon: #a86400; --soon-t: #fdf1dc; --first: #b83a24; --first-t: #fdeae6;
+  --phy: #2456c4; --chem: #8a3fb0; --bio: #2c8a57; --earth: #b5651d; --soc: #5b6577;
+  --sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-synthesis: none; }
+body { font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--navy); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+.pt-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 0 28px; min-height: 60px; background: #fff; border-bottom: 1px solid var(--line); }
+.pt-home { font-weight: 700; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.pt-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.pt-nav a { flex: none; display: inline-flex; align-items: center; min-height: 60px; padding: 0 14px; text-decoration: none; color: var(--sub); font-weight: 600; border-bottom: 3px solid transparent; }
+.pt-nav a:hover { color: var(--ink); }
+.pt-nav a.on { color: var(--navy); border-bottom-color: var(--navy); }
+.pt-main { max-width: 1320px; margin: 0 auto; padding: 32px 28px 80px; outline: none; }
+.pt-main h1 { font-size: 30px; line-height: 1.3; font-weight: 750; letter-spacing: -.02em; margin: 0 0 6px; text-wrap: balance; }
+.pt-lead { color: var(--sub); margin: 0 0 24px; max-width: 62ch; }
+.pt-empty { padding: 80px 20px; text-align: center; color: var(--sub); }
+
+/* 여러 화면이 함께 쓰는 단추·칩·고르기 */
+.pt-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line-d); background: #fff; font-weight: 650; text-decoration: none; color: var(--ink); cursor: pointer; }
+.pt-btn:hover { border-color: var(--navy); }
+.pt-btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pt-btn.primary:hover { background: var(--navy-d); }
+.pt-btn:disabled { opacity: .45; cursor: default; }
+.pt-seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.pt-seg button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-d); background: #fff; font-weight: 600; cursor: pointer; }
+.pt-seg button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pt-field { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.pt-field select, .pt-field input { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-d); background: #fff; font-weight: 500; font-size: 16px; }
+
+@media (max-width: 700px) {
+  .pt-top { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+  .pt-home { padding: 10px 16px 0; font-size: 14px; }
+  .pt-nav { padding: 0 8px; }
+  .pt-nav a { min-height: 46px; padding: 0 10px; font-size: 15px; }
+  .pt-main { padding: 22px 16px 64px; }
+  .pt-main h1 { font-size: 24px; }
+}

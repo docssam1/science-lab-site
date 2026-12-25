@@ -1,0 +1,32 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import { STRANDS, PLACE, PLANNED, HIGH, EDGES, MATH, NEEDS, CONTESTS } from './strands.js';
+const files = fs.readdirSync(new URL('../textbook/', import.meta.url)).map(f => f.match(/^([sm]\d\d-u\d\d)\.js$/)?.[1]).filter(Boolean);
+const high = new Map(HIGH.map(h => [h.id, h])), math = new Map(MATH.map(m => [m.id, m]));
+const all = new Set([...files, ...Object.keys(PLANNED).filter(k => k[0] !== 'h')]);
+const at = id => high.has(id) ? 100 : +id.slice(1, 3) + (id[0] === 'm' ? 60 : 0) + (+id.slice(5)) / 10;
+test('모든 단원이 계통의 한 줄에 놓인다', () => {
+  for (const u of all) assert.ok(PLACE[u], u);
+  for (const [u, [s, l]] of Object.entries(PLACE)) { assert.ok(all.has(u), u); assert.ok(STRANDS.find(x => x.id === s)?.lanes[l], u); }
+  for (const h of HIGH) assert.ok(PLANNED[h.unit] && STRANDS.find(x => x.id === h.strand)?.lanes[h.lane], h.id);
+});
+test('이어짐은 앞에서 뒤로 가고 겹치지 않는다', () => {
+  const seen = new Set();
+  for (const [a, b, why, kind] of EDGES) {
+    for (const x of [a, b]) assert.ok(all.has(x) || high.has(x), x);
+    assert.ok(['main', 'cross', 'back'].includes(kind) && why.length > 5, a + b);
+    assert.ok(kind === 'back' ? at(a) > at(b) : at(a) < at(b), `${a}→${b}`);
+    assert.ok(!seen.has(a + b), a + b); seen.add(a + b);
+  }
+});
+test('중등·고1 단원은 모두 앞 단원에서 이어진다', () => {
+  for (const u of [...all].filter(u => u[0] === 'm').concat([...high.keys()])) assert.ok(EDGES.some(e => e[1] === u), u);
+});
+test('수학은 차례표에 있고, 꼭 필요한 수학은 그 단원의 학년을 넘지 않는다', () => {
+  const g = u => u[0] === 'h' ? 10 : +u[1] + (u[0] === 'm' ? 6 : 0);
+  for (const [u, n] of Object.entries(NEEDS)) {
+    assert.ok(all.has(u) || high.has(u), u);
+    for (const k of [...(n.must || []), ...(n.help || [])]) assert.ok(math.has(k), `${u} ${k}`);
+    for (const k of n.must || []) assert.ok(Math.floor(math.get(k).order) <= g(u), `${u} ${k}`);
+  }
+});
+test('대회 영역은 있는 단원을 가리킨다', () => { for (const c of CONTESTS) { for (const [, us] of c.areas) for (const u of us) assert.ok(all.has(u) || high.has(u), u); for (const k of [...c.must, ...c.help]) assert.ok(math.has(k)); } });

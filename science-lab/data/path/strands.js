@@ -1,0 +1,231 @@
+// 계통 연계도의 뼈대. 단원 제목·차시·낱말은 data/path/index.gen.js(교재 원고에서 자동으로 뽑음)를 따른다. 여기에는 「무엇이 무엇으로 이어지는가」와 「그 단원에 들어갈 때 필요한 수학」만 적는다.
+// 규칙: 학기가 아니라 학년만 쓴다(수학 교과서마다 단원 차례가 다르다). 확인하지 못한 대회 정보(지원 학년·일정·배점)는 적지 않는다.
+
+export const STRANDS = [
+  { id: 'phy', name: '물리', full: '운동과 에너지', color: '#2456c4', lanes: ['힘과 운동', '열', '전기와 자기', '빛과 소리'] },
+  { id: 'chem', name: '화학', full: '물질', color: '#8a3fb0', lanes: ['상태와 기체', '섞임과 특성', '구성과 반응'] },
+  { id: 'bio', name: '생명과학', full: '생명', color: '#2c8a57', lanes: ['다양성과 환경', '식물', '몸', '한살이와 유전'] },
+  { id: 'earth', name: '지구과학', full: '지구와 우주', color: '#b5651d', lanes: ['땅', '날씨와 바다', '하늘과 우주'] },
+  { id: 'soc', name: '과학과 사회', full: '과학과 사회', color: '#5b6577', lanes: ['생활과 안전'] },
+];
+
+// 단원 → [계통, 줄(lanes 번호)]
+export const PLACE = {
+  's31-u01': ['phy', 0], 's61-u02': ['phy', 0], 'm12-u01': ['phy', 0], 'm31-u04': ['phy', 0],
+  's52-u02': ['phy', 1], 'm11-u03': ['phy', 1],
+  's41-u01': ['phy', 2], 's62-u03': ['phy', 2], 'm22-u03': ['phy', 2],
+  's32-u03': ['phy', 3], 's51-u02': ['phy', 3], 'm21-u03': ['phy', 3],
+  's32-u01': ['chem', 0], 's41-u02': ['chem', 0], 's42-u03': ['chem', 0], 'm11-u04': ['chem', 0], 'm12-u02': ['chem', 0],
+  's51-u03': ['chem', 1], 's52-u01': ['chem', 1], 'm21-u01': ['chem', 1],
+  's61-u01': ['chem', 2], 's62-u02': ['chem', 2], 'm21-u04': ['chem', 2], 'm31-u01': ['chem', 2],
+  's31-u02': ['bio', 0], 's41-u04': ['bio', 0], 's42-u02': ['bio', 0], 'm11-u02': ['bio', 0],
+  's31-u03': ['bio', 1], 's61-u03': ['bio', 1], 'm22-u01': ['bio', 1],
+  's51-u04': ['bio', 2], 'm22-u02': ['bio', 2], 'm32-u01': ['bio', 2],
+  's31-u04': ['bio', 3], 'm32-u02': ['bio', 3],
+  's41-u03': ['earth', 0], 's51-u01': ['earth', 0], 'm21-u02': ['earth', 0],
+  's32-u02': ['earth', 1], 's52-u03': ['earth', 1], 'm31-u02': ['earth', 1], 'm31-u03': ['earth', 1],
+  's42-u01': ['earth', 2], 's61-u04': ['earth', 2], 's62-u01': ['earth', 2], 'm12-u03': ['earth', 2], 'm22-u04': ['earth', 2],
+  's32-u04': ['soc', 0], 's42-u04': ['soc', 0], 's52-u04': ['soc', 0], 's62-u04': ['soc', 0], 'm11-u01': ['soc', 0], 'm32-u03': ['soc', 0], 'm32-u04': ['soc', 0],
+};
+
+// 아직 원고가 없는 단원(준비 중으로 보인다). 원고가 생기면 index.gen.js의 것이 먼저다.
+export const PLANNED = {
+  'm31-u01': { sem: '3-1', no: 1, title: '화학 반응의 규칙성', domain: '물질' },
+  'm31-u02': { sem: '3-1', no: 2, title: '날씨와 기후변화', domain: '지구와 우주' },
+  'm31-u03': { sem: '3-1', no: 3, title: '수권과 해수의 순환', domain: '지구와 우주' },
+  'm31-u04': { sem: '3-1', no: 4, title: '운동과 에너지', domain: '운동과 에너지' },
+  'm32-u01': { sem: '3-2', no: 1, title: '자극과 반응', domain: '생명' },
+  'm32-u02': { sem: '3-2', no: 2, title: '생식과 유전', domain: '생명' },
+  'm32-u03': { sem: '3-2', no: 3, title: '재해·재난과 안전', domain: '과학과 사회' },
+  'm32-u04': { sem: '3-2', no: 4, title: '과학과 나의 미래', domain: '과학과 사회' },
+  'm22-u04': { sem: '2-2', no: 4, title: '별과 우주', domain: '지구와 우주' },
+  // 고1은 한 단원 안에 네 계통이 함께 들어 있어 단원마다 갈래를 나누어 적는다.
+  'h1-u01': { sem: '통합과학1', no: 1, title: '과학의 기초', domain: '통합' },
+  'h1-u02': { sem: '통합과학1', no: 2, title: '물질과 규칙성', domain: '통합' },
+  'h1-u03': { sem: '통합과학1', no: 3, title: '시스템과 상호작용', domain: '통합' },
+  'h2-u01': { sem: '통합과학2', no: 1, title: '변화와 다양성', domain: '통합' },
+  'h2-u02': { sem: '통합과학2', no: 2, title: '환경과 에너지', domain: '통합' },
+  'h2-u03': { sem: '통합과학2', no: 3, title: '과학과 미래 사회', domain: '통합' },
+};
+
+// 고1 갈래(계통도 고1 칸에 놓는 마디). unit은 PLANNED의 단원.
+export const HIGH = [
+  { id: 'h-force', unit: 'h1-u03', strand: 'phy', lane: 0, title: '역학 시스템', what: '중력을 받는 물체의 운동, 운동량과 충격량' },
+  { id: 'h-energy', unit: 'h2-u02', strand: 'phy', lane: 2, title: '전기 에너지와 발전', what: '전자기 유도, 에너지 전환과 효율' },
+  { id: 'h-bond', unit: 'h1-u02', strand: 'chem', lane: 2, title: '원소의 규칙성과 결합', what: '주기율, 이온 결합과 공유 결합' },
+  { id: 'h-react', unit: 'h2-u01', strand: 'chem', lane: 1, title: '산화·환원과 산·염기', what: '전자의 이동, 중화 반응' },
+  { id: 'h-life', unit: 'h1-u03', strand: 'bio', lane: 2, title: '생명 시스템', what: '세포막, 효소, 유전 정보의 흐름' },
+  { id: 'h-evo', unit: 'h2-u01', strand: 'bio', lane: 3, title: '진화와 생물다양성', what: '변이와 자연 선택' },
+  { id: 'h-eco', unit: 'h2-u02', strand: 'bio', lane: 0, title: '생태계와 환경', what: '생태계 평형과 환경 변화' },
+  { id: 'h-earth', unit: 'h1-u03', strand: 'earth', lane: 0, title: '지구시스템', what: '지구시스템의 상호작용과 판의 경계' },
+  { id: 'h-climate', unit: 'h2-u02', strand: 'earth', lane: 1, title: '지구 환경 변화', what: '온난화, 엘니뇨와 사막화' },
+  { id: 'h-origin', unit: 'h1-u02', strand: 'earth', lane: 2, title: '우주 초기와 원소', what: '빅뱅과 별에서 만들어진 원소' },
+];
+
+// 이어짐: [앞, 뒤, 무엇이 이어지는지, 갈래] — 갈래: 'main' 같은 줄기, 'cross' 다른 줄기의 내용이 꼭 쓰임
+export const EDGES = [
+  // 물리: 힘과 운동
+  ['s31-u01', 's61-u02', '힘을 주면 물체가 움직이거나 멈춘다', 'main'],
+  ['s31-u01', 'm12-u01', '밀고 당기기, 저울에서 힘의 크기와 방향으로', 'main'],
+  ['s61-u02', 'm12-u01', '빠르기가 달라지는 까닭이 힘이다', 'main'],
+  ['s61-u02', 'm31-u04', '속력을 구하던 것에서 시간–속력 그래프로', 'main'],
+  ['m12-u01', 'm31-u04', '중력과 힘의 방향으로 낙하와 일을 설명한다', 'main'],
+  ['m31-u04', 'h-force', '낙하 운동에서 던진 물체와 충격량으로', 'main'],
+  // 물리: 열
+  ['s52-u02', 'm11-u03', '열의 이동에서 입자의 움직임과 비열로', 'main'],
+  ['m11-u03', 'm11-u04', '열을 얻으면 입자의 움직임이 활발해진다', 'cross'],
+  ['m11-u03', 'h-energy', '열로 나가는 에너지와 효율', 'main'],
+  // 물리: 전기와 자기
+  ['s41-u01', 's62-u03', '자석의 극에서 전자석으로', 'main'],
+  ['s62-u03', 'm22-u03', '전구의 밝기에서 전류·전압·저항으로', 'main'],
+  ['m22-u03', 'h-energy', '전류가 받는 힘에서 전자기 유도로', 'main'],
+  ['m31-u04', 'h-energy', '역학적 에너지가 전기 에너지로 바뀐다', 'cross'],
+  // 물리: 빛과 소리
+  ['s32-u03', 'm21-u03', '떨림에서 파동의 진폭과 진동수로', 'main'],
+  ['s51-u02', 'm21-u03', '거울과 렌즈에서 상이 생기는 까닭으로', 'main'],
+  // 화학: 상태와 기체
+  ['s32-u01', 's41-u02', '고체·액체·기체에서 물의 변화로', 'main'],
+  ['s32-u01', 's42-u03', '기체도 부피와 무게가 있다', 'main'],
+  ['s41-u02', 'm11-u04', '얼음·물·수증기를 입자의 배열로 설명한다', 'main'],
+  ['s42-u03', 'm12-u02', '누르면 줄어드는 공기에서 압력과 부피의 관계로', 'main'],
+  ['m11-u04', 'm12-u02', '기체 입자의 운동이 압력을 만든다', 'main'],
+  // 화학: 섞임과 특성
+  ['s41-u02', 's52-u01', '증발을 이용해 녹은 물질을 얻는다', 'cross'],
+  ['s51-u03', 's52-u01', '녹는 물질과 녹지 않는 물질을 나눈다', 'main'],
+  ['s51-u03', 'm21-u01', '녹는 양에서 용해도 곡선으로', 'main'],
+  ['s52-u01', 'm21-u01', '나누는 방법에서 물질의 특성으로', 'main'],
+  ['m11-u04', 'm21-u01', '상태가 변하는 온도가 물질의 특성이 된다', 'cross'],
+  // 화학: 구성과 반응
+  ['s51-u03', 's61-u01', '용액을 성질에 따라 나눈다', 'cross'],
+  ['m21-u01', 'm21-u04', '순물질에서 원소와 화합물로', 'main'],
+  ['m11-u04', 'm21-u04', '입자에서 원자와 분자로', 'cross'],
+  ['s62-u02', 'm31-u01', '타고 난 뒤의 새 물질에서 화학 반응식으로', 'main'],
+  ['m21-u04', 'm31-u01', '화학식을 알아야 반응식을 쓴다', 'main'],
+  ['m12-u02', 'm31-u01', '기체의 부피로 입자 수를 견준다', 'cross'],
+  ['m21-u04', 'h-bond', '주기율표에서 화학 결합으로', 'main'],
+  ['s61-u01', 'h-react', '지시약에서 이온의 중화 반응으로', 'main'],
+  ['m31-u01', 'h-react', '반응식에서 전자의 이동으로', 'main'],
+  // 생명과학
+  ['s31-u02', 's41-u04', '눈에 보이는 동물에서 작은 생물로', 'main'],
+  ['s31-u02', 's42-u02', '사는 곳에서 먹고 먹히는 관계로', 'main'],
+  ['s31-u03', 's42-u02', '스스로 양분을 만드는 식물이 생산자가 된다', 'cross'],
+  ['s41-u04', 'm11-u02', '균류·원생생물·세균에서 생물의 분류로', 'main'],
+  ['s42-u02', 'm11-u02', '생태계 보전에서 생물다양성으로', 'main'],
+  ['m11-u02', 'h-eco', '생물다양성에서 생태계 평형으로', 'main'],
+  ['m11-u02', 'h-evo', '변이에서 자연 선택으로', 'main'],
+  ['s31-u03', 's61-u03', '잎의 생김새에서 잎이 하는 일로', 'main'],
+  ['s61-u03', 'm11-u02', '세포를 처음 보고, 세포의 구조를 배운다', 'cross'],
+  ['s61-u03', 'm22-u01', '양분 만들기에서 광합성의 조건으로', 'main'],
+  ['m11-u02', 'm22-u01', '엽록체와 세포에서 광합성으로', 'cross'],
+  ['s51-u04', 'm22-u02', '기관의 이름에서 하는 일과 원리로', 'main'],
+  ['m11-u02', 'm22-u02', '세포·조직·기관이 모여 기관계를 이룬다', 'cross'],
+  ['m22-u01', 'm22-u02', '식물의 호흡에서 세포호흡으로', 'cross'],
+  ['s51-u04', 'm32-u01', '감각 기관에서 신경과 호르몬으로', 'main'],
+  ['m22-u02', 'm32-u01', '피가 호르몬을 나르고, 포도당의 양을 맞춘다', 'main'],
+  ['m32-u01', 'h-life', '몸의 조절에서 세포의 물질대사로', 'main'],
+  ['s31-u04', 'm32-u02', '한살이에서 생식과 유전으로', 'main'],
+  ['m11-u02', 'm32-u02', '세포가 나뉘어 늘어난다', 'cross'],
+  ['m32-u02', 'h-life', '유전자에서 유전 정보의 흐름으로', 'main'],
+  ['m32-u02', 'h-evo', '유전되는 변이가 진화의 바탕이 된다', 'main'],
+  // 지구과학
+  ['s32-u02', 's41-u03', '지구의 겉모습에서 땅을 바꾸는 물로', 'main'],
+  ['s41-u03', 's51-u01', '물이 나른 흙이 쌓여 지층이 된다', 'main'],
+  ['s41-u03', 'm21-u02', '화산과 지진에서 판의 움직임으로', 'main'],
+  ['s51-u01', 'm21-u02', '퇴적암에서 암석의 순환과 대륙 이동의 증거로', 'main'],
+  ['m21-u02', 'h-earth', '판의 경계와 지구시스템', 'main'],
+  ['s41-u02', 's52-u03', '증발과 응결로 이슬·안개·구름을 설명한다', 'cross'],
+  ['s52-u03', 'm31-u02', '기압과 바람에서 전선과 일기도로', 'main'],
+  ['s42-u04', 'm31-u02', '기후변화의 영향에서 온실 효과의 원리로', 'cross'],
+  ['m12-u02', 'm31-u02', '공기가 부풀면 온도가 내려가 구름이 생긴다', 'cross'],
+  ['m11-u03', 'm31-u02', '복사와 대류가 대기를 움직인다', 'cross'],
+  ['s32-u02', 'm31-u03', '바닷물에서 염분과 해류로', 'main'],
+  ['m31-u02', 'm31-u03', '바람이 바닷물의 흐름을 만든다', 'main'],
+  ['m21-u01', 'm31-u03', '밀도와 녹아 있는 양으로 바닷물을 설명한다', 'cross'],
+  ['m31-u02', 'h-climate', '온실 효과에서 지구 환경 변화로', 'main'],
+  ['m31-u03', 'h-climate', '해류와 기후에서 엘니뇨로', 'main'],
+  ['s42-u01', 's61-u04', '달과 별의 움직임에서 자전과 공전으로', 'main'],
+  ['s61-u04', 's62-u01', '공전과 기울어진 자전축이 계절을 만든다', 'main'],
+  ['s61-u04', 'm12-u03', '자전과 공전에서 달의 모양과 일식·월식으로', 'main'],
+  ['s42-u01', 'm12-u03', '태양계의 식구에서 행성의 분류로', 'main'],
+  ['m12-u03', 'm22-u04', '태양에서 다른 별까지의 거리와 밝기로', 'main'],
+  ['m22-u04', 'h-origin', '팽창하는 우주에서 원소의 탄생으로', 'main'],
+  ['m21-u04', 'h-origin', '원자의 구조를 알아야 원소의 탄생을 읽는다', 'cross'],
+  // 과학과 사회
+  ['s32-u04', 'm32-u03', '감염병 예방에서 재해·재난의 대비로', 'main'],
+  ['s41-u04', 's32-u04', '세균과 바이러스가 병을 옮기는 길', 'back'],
+  ['s42-u04', 's52-u04', '기후변화에서 재생에너지로', 'main'],
+  ['s52-u04', 'm11-u01', '자원 아끼기에서 지속가능한 삶으로', 'main'],
+  ['s62-u04', 'm32-u04', '진로 탐색에서 직업 속 과학으로', 'main'],
+  ['m11-u01', 'm32-u03', '과학 원리로 문제를 푼다', 'main'],
+  ['s41-u03', 'm32-u03', '지진과 화산이 났을 때의 대처', 'cross'],
+  // 다른 계통에서 꼭 가져다 쓰는 것
+  ['m21-u04', 'm22-u03', '전자를 알아야 전류를 설명한다', 'cross'],
+  ['m21-u03', 'm32-u01', '빛과 소리에서 눈과 귀로', 'cross'],
+  ['m12-u02', 'm22-u02', '가슴 속 압력이 달라져 숨이 드나든다', 'cross'],
+];
+
+// 필요한 수학. grade는 배우는 학년. 차례(order)가 곧 진도 차례다.
+export const MATH = [
+  { id: 'weight', grade: '초3', order: 3.5, name: '들이와 무게', use: 'mL와 g을 읽고 더하고 뺀다' },
+  { id: 'angle', grade: '초4', order: 4.2, name: '각도', use: '빛이 꺾이는 각, 태양의 높이를 잰다' },
+  { id: 'line-graph', grade: '초4', order: 4.8, name: '꺾은선그래프', use: '시간에 따른 온도의 변화를 읽는다' },
+  { id: 'mean', grade: '초5', order: 5.8, name: '평균', use: '여러 번 잰 값을 대표하는 값을 구한다' },
+  { id: 'area', grade: '초5', order: 5.4, name: '넓이와 단위', use: 'cm²와 m²로 닿은 넓이를 구한다' },
+  { id: 'lcm', grade: '초5', order: 5.2, name: '최소공배수', use: '이온의 개수비를 맞춘다' },
+  { id: 'ratio', grade: '초6', order: 6.3, name: '비와 비율', use: '속력처럼 「1에 얼마」를 구한다' },
+  { id: 'percent', grade: '초6', order: 6.4, name: '백분율', use: '전체를 100으로 보고 견준다' },
+  { id: 'pie', grade: '초6', order: 6.5, name: '띠그래프와 원그래프', use: '차지하는 비율을 읽는다' },
+  { id: 'volume', grade: '초6', order: 6.6, name: '직육면체의 부피', use: 'cm³로 부피를 구한다' },
+  { id: 'decimal-div', grade: '초6', order: 6.2, name: '소수의 나눗셈', use: '잰 값을 나누어 비율을 구한다' },
+  { id: 'proportion', grade: '초6', order: 6.8, name: '비례식', use: '늘어난 만큼 함께 늘어나는 값을 구한다' },
+  { id: 'power', grade: '중1', order: 7.1, name: '거듭제곱', use: '아주 큰 수와 아주 작은 수를 짧게 쓴다' },
+  { id: 'integer', grade: '중1', order: 7.2, name: '정수와 유리수', use: '영하의 온도, 힘의 방향, 이온의 전하를 +와 −로 나타낸다' },
+  { id: 'expression', grade: '중1', order: 7.3, name: '문자를 쓴 식과 일차방정식', use: '식에 값을 넣고 모르는 값을 구한다' },
+  { id: 'inverse', grade: '중1', order: 7.5, name: '정비례와 반비례, 좌표평면', use: '두 양의 관계를 그래프로 나타낸다' },
+  { id: 'geometry', grade: '중1', order: 7.7, name: '기본 도형', use: '맞꼭지각과 평행선으로 빛의 길을 따진다' },
+  { id: 'linear', grade: '중2', order: 8.5, name: '일차함수와 기울기', use: '그래프의 기울기가 뜻하는 양을 읽는다' },
+  { id: 'similar', grade: '중2', order: 8.7, name: '도형의 닮음', use: '그림자와 상의 크기를 비로 구한다' },
+  { id: 'chance', grade: '중2', order: 8.9, name: '경우의 수와 확률', use: '자손에게 나타날 형질의 비를 구한다' },
+  { id: 'root', grade: '중3', order: 9.1, name: '제곱근과 무리수', use: '에너지에서 속력을 거꾸로 구한다' },
+  { id: 'quadratic', grade: '중3', order: 9.5, name: '이차방정식과 이차함수', use: '낙하 거리와 시간의 관계를 다룬다' },
+  { id: 'trig', grade: '중3', order: 9.8, name: '삼각비', use: '비스듬한 힘을 두 방향으로 나눈다' },
+  { id: 'log', grade: '고등', order: 11, name: '지수와 로그', use: 'pH처럼 자릿수로 나타낸 값을 구한다' },
+];
+
+// 단원에 들어갈 때 필요한 수학: must = 모르면 그 단원의 셈이나 그래프를 할 수 없음, help = 알면 쉬움
+export const NEEDS = {
+  's31-u01': { must: ['weight'] }, 's61-u02': { must: ['ratio'], help: ['line-graph'] },
+  'm12-u01': { must: ['proportion'], help: ['integer', 'inverse'] }, 'm31-u04': { must: ['inverse', 'expression', 'linear'], help: ['power', 'root'] },
+  's52-u02': { help: ['line-graph'] }, 'm11-u03': { must: ['line-graph', 'decimal-div', 'ratio'], help: ['expression'] },
+  'm22-u03': { must: ['inverse', 'expression'], help: ['decimal-div'] },
+  's51-u02': { help: ['angle'] }, 'm21-u03': { must: ['angle'], help: ['geometry'] },
+  's32-u01': { help: ['weight'] }, 's41-u02': { must: ['weight'] }, 's42-u03': { must: ['weight'] },
+  'm11-u04': { must: ['line-graph'] }, 'm12-u02': { must: ['area', 'ratio', 'inverse'] },
+  's51-u03': { must: ['weight'] }, 's52-u01': { help: ['weight'] }, 'm21-u01': { must: ['decimal-div', 'ratio', 'volume'], help: ['linear'] },
+  's62-u02': { help: ['percent'] }, 'm21-u04': { must: ['integer'], help: ['lcm'] }, 'm31-u01': { must: ['proportion', 'expression'], help: ['lcm'] },
+  'm11-u02': { help: ['ratio'] }, 'm22-u01': { must: ['line-graph'], help: ['integer'] },
+  'm22-u02': { help: ['percent', 'line-graph'] }, 'm32-u01': { must: ['line-graph'], help: ['mean'] }, 'm32-u02': { must: ['ratio', 'chance'], help: ['power'] },
+  'm21-u02': { must: ['percent'], help: ['pie'] },
+  's52-u03': { help: ['line-graph'] }, 'm31-u02': { must: ['percent', 'inverse'] }, 'm31-u03': { must: ['ratio', 'proportion'] },
+  's61-u04': { help: ['angle'] }, 's62-u01': { must: ['angle', 'line-graph'] }, 'm12-u03': { must: ['ratio'], help: ['angle'] }, 'm22-u04': { must: ['integer', 'inverse'], help: ['power'] },
+  's42-u04': { help: ['line-graph'] }, 's52-u04': { help: ['line-graph'] }, 's62-u04': { help: ['percent'] }, 'm11-u01': { must: ['line-graph', 'mean'] }, 'm32-u03': { help: ['line-graph'] },
+  'h-force': { must: ['linear', 'expression', 'quadratic'], help: ['root'] }, 'h-energy': { must: ['percent', 'expression'] },
+  'h-bond': { must: ['integer', 'lcm'] }, 'h-react': { must: ['proportion', 'integer'] }, 'h-life': { must: ['chance'] }, 'h-evo': { must: ['percent'] },
+  'h-eco': { must: ['percent'] }, 'h-earth': { must: ['ratio'] }, 'h-climate': { must: ['linear'] }, 'h-origin': { must: ['power', 'ratio'] },
+};
+
+// 대회: 우리 대회 교실의 영역과 이어지는 단원. 영역 이름은 각 교실의 분류 그대로.
+export const CONTESTS = [
+  { id: 'phy-basic', strand: 'phy', title: '물리대회 초급', url: 'https://docssam1.github.io/anssaem-physics-beginner/',
+    areas: [['역학', ['m12-u01', 'm12-u02', 'm31-u04']], ['열물리', ['m11-u03', 'm11-u04', 'm12-u02']], ['전자기', ['m22-u03', 's62-u03']], ['파동·빛', ['m21-u03']], ['현대물리', ['m21-u04', 'h-bond', 'h-origin']], ['측정·기타', ['s61-u02', 'm21-u01']]],
+    must: ['expression', 'inverse', 'linear'], help: ['root'] },
+  { id: 'phy-mid', strand: 'phy', title: '물리대회 중급', url: 'https://docssam1.github.io/anssaem-physics-intermediate/', after: 'phy-basic',
+    areas: [['역학', ['m31-u04', 'h-force']], ['열물리', ['m11-u03', 'm11-u04', 'm12-u02']], ['전자기', ['m22-u03', 'h-energy']], ['파동·빛', ['m21-u03']], ['현대물리', ['h-origin']], ['측정·기타', ['h-force']]],
+    must: ['linear', 'root', 'quadratic', 'trig'], help: ['power'] },
+  { id: 'chem-general', strand: 'chem', title: '화학대회 일반', url: 'https://docssam1.github.io/anssaem-chemistry/',
+    areas: [['원자 구조·주기성', ['m21-u04', 'h-bond']], ['화학 결합·분자 구조', ['m21-u04', 'h-bond']], ['몰·화학량론', ['m31-u01']], ['기체', ['m12-u02', 'm31-u01']], ['상태 변화·고체·분자 간 힘', ['m11-u04', 'm21-u01']], ['용액·농도·총괄성', ['s51-u03', 'm21-u01']], ['열화학·열역학', ['m31-u01', 'm11-u03']], ['산과 염기', ['s61-u01', 'h-react']], ['산화·환원과 전기 화학', ['h-react', 'm22-u03']], ['실험·측정 등', ['m21-u01', 's52-u01']]],
+    must: ['proportion', 'expression', 'power'], help: ['root', 'log'] },
+  { id: 'chem-deep', strand: 'chem', title: '화학대회 심화', url: 'https://docssam1.github.io/anssaem-chemistry/', after: 'chem-general',
+    areas: [['반응 속도', ['m31-u01']], ['화학 평형·용해 평형', ['m21-u01', 'h-react']], ['산과 염기', ['h-react']], ['산화·환원과 전기 화학', ['h-react']], ['열화학·열역학', ['m31-u01']], ['탄소 화합물·고분자', ['h-bond']]],
+    must: ['expression', 'power', 'linear', 'log'], help: ['quadratic'] },
+];
