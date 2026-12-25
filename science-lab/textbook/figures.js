@@ -107,3 +107,18 @@ export function stand(x, y, h = 120, arm = 70) {
     <rect x="${x - 5}" y="${y - h - 2}" width="10" height="9" rx="2" fill="#6F7B8C" stroke="${C.ink}" stroke-width="1.1"/>`;
 }
 export const table = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="8" rx="2" fill="${C.wood}" stroke="${C.ink}" stroke-width="1.2"/>`;
+
+// 3D로 찍은 그림을 놓는 도구. put(이름, x, y, k): 장면의 바닥 가운데가 (x, y)에 오도록, 3D 1단위를 k로 줄여 놓는다.
+// g는 그림, at(자리 이름)은 이름표가 가리킬 좌표.
+// put.fit(이름, x, y, w, h): 그 네모 안에 꽉 차게, 가운데에 놓는다.
+export const shots = (unit, S) => {
+  const get = name => { const s = S[name]; if (!s) throw new Error('3D 그림이 없어요: ' + name); return s; };
+  const put = (name, x, y, k) => {
+  const s = get(name);
+  const w = s.w * k, h = s.h * k, x0 = x - s.at.c[0] * w, y0 = y - s.at.c[1] * h, r = v => +v.toFixed(1);
+  return { g: `<image href="../assets/textbook/${unit}/${name}.webp" x="${r(x0)}" y="${r(y0)}" width="${r(w)}" height="${r(h)}"/>`,
+    has: a => !!s.at[a], at: a => { if (!s.at[a]) throw new Error(name + '에 자리가 없어요: ' + a); return [r(x0 + s.at[a][0] * w), r(y0 + s.at[a][1] * h)]; } };
+  };
+  put.fit = (name, x, y, w, h) => { const s = get(name), k = Math.min(w / s.w, h / s.h); return put(name, x + (w - s.w * k) / 2 + s.at.c[0] * s.w * k, y + (h - s.h * k) / 2 + s.at.c[1] * s.h * k, k); };
+  return put;
+};

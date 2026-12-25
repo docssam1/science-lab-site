@@ -39,9 +39,16 @@
 원장 지시: 「이미 그린 그림이 많잖아」. 시범 단원의 평면 그림(SVG)은 시중 교재 수준에 못 미친다. 아래에서 먼저 찾고, 없을 때만 새로 만든다.
 | 어디 | 무엇 | 인쇄에 쓰는 법 |
 |---|---|---|
-| `scenes/*.js` | 3D 장면·실험 도구 | `engine.js Stage`로 흰 바탕에 2배로 찍고 `assets/textbook/`에 둔다. 바닥 그늘(`ground.ao`)은 끈다. 본보기 `ring-tower-2·3.webp` |
+| `scenes/*.js` | 3D 장면·실험 도구 | `tools/textbook-3d/`로 찍는다(아래) |
 | `assets/book/` · `assets/activities/` · `assets/photos/` | 단원별 사진과 3D 그림 | 폭 1,000px 이상만 크게. 500px 아래는 작은 칸에만 |
 | `../popcorn/charles-01/` · `fabre-09/` | 자석, 전기 회로 실물 사진 | 파일마다 출처를 확인한 뒤 |
-| 저장소 `anssaem-julgi-science-advisor` | 4-1 네 단원 전체의 3D 모형(코드 있음) | **쓰기 전에 원장 확인.** 그 저장소의 교재 쪽 그림과 교재 사진은 출판물이라 쓰지 않는다 |
+| 저장소 `anssaem-julgi-science-advisor` | 4-1 네 단원 전체의 3D 모형(코드 있음) | 원장 허락 2026-12-25(「안쌤 3D도 쓰기」). 모형 코드(`js/lab.js`)를 `tools/textbook-3d/parts.js`로 옮겨 우리 문제에 맞게 다시 찍는다. 그 저장소의 교재 쪽 그림과 교재 사진은 출판물이라 쓰지 않는다 |
 | `assets/bank/` | 단원평가 시험지에서 잘라 낸 그림 | 폭이 200~600px이고 시험지 그림이라 교재에는 쓰지 않는다 |
 - 물어보는 극이나 답이 색, 번호 방향으로 드러나지 않는지 찍기 전에 확인한다.
+
+### 교재 3D 그림 찍기 (`tools/textbook-3d/`)
+- `node science-lab/tools/textbook-3d/render.mjs s41-u01 [그림 이름,…]` → `assets/textbook/<단원>/*.webp`(투명 바탕) + `data/textbook/<단원>.shots.js`(크기, 이름표 자리). 한 단원 약 45초.
+- `rig.js` 촬영대(원근 없음, 조명, 가장자리 자르기) · `parts.js` 부품(자석, 클립, 스탠드, 나침반, 캔 …) · `<단원>.scenes.js` 장면(한 줄 = 그림 하나, 돌려주는 값 = 이름표 자리).
+- 글자와 화살표는 그림에 굽지 않고 `<단원>.figures.js`에서 `put(이름, x, y, 배율)`·`put.fit(…)` 위에 얹는다.
+- 인쇄 글자 크기: 반쪽 폭이나 상자 안에 들어가는 그림(viewBox 폭 230쯤)은 이름표를 12~13 이상으로 쓴다. 9.5로 두면 종이에서 5pt쯤이 되어 읽기 어렵다.
+- 극을 물어보는 그림은 회색 자석(`plain`)으로 찍는다.
