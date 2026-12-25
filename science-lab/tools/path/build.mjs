@@ -3,6 +3,8 @@
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 const root = path.resolve(import.meta.dirname, '../..'), dir = path.join(root, 'data/textbook'), out = path.join(root, 'data/path/index.gen.js');
 const plain = s => String(s ?? '').replace(/\{\{(.+?)\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1').replace(/==(.+?)==/g, '$1').replace(/\[\[(.+?)\/(.+?)\]\]/g, '$1/$2').replace(/_\{(.+?)\}/g, '$1').replace(/\^\{(.+?)\}/g, '$1').replace(/\s+/g, ' ').trim();
+// 중학교·고등학교 단원은 그림과 문항 검토까지 끝난 것만 연다(나머지는 화면에 「준비 중」으로 나온다). 단원을 마치면 여기에 더하고 다시 돌린다.
+const DONE = new Set(['m11-u01', 'm11-u02', 'm11-u03', 'm11-u04', 'm12-u01', 'm12-u02', 'm12-u03', 'm21-u01', 'm21-u03', 'm21-u04']);
 const units = [], words = [], skipped = [];
 for (const f of fs.readdirSync(dir).filter(f => /^[smh]\d\d?-u\d\d\.js$/.test(f)).sort()) {
   const id = f.slice(0, -3); let b;
@@ -11,7 +13,7 @@ for (const f of fs.readdirSync(dir).filter(f => /^[smh]\d\d?-u\d\d\.js$/.test(f)
   const lessons = b.lessons.map(l => ({ no: l.no, title: plain(l.title), heads: (l.concept || []).flatMap(c => (c.blocks || []).filter(x => x.h).map(x => plain(x.h))), inquiry: [].concat(l.inquiry || []).map(q => plain(q.title)).filter(Boolean) }));
   const cover = b.photo?.src?.replace(/^(\.\.\/)+/, '') || '';
   const art = path.join(root, 'assets/textbook', id), pics = fs.existsSync(art) ? fs.readdirSync(art).filter(x => /\.(webp|jpg)$/.test(x)).length : 0;
-  units.push({ id, sem: b.sem, no: b.no, title: plain(b.title), domain: b.domain, stage: b.stage || 'elementary', question: plain(b.question), cover, ready: pics > 0, topics: (b.topics || []).map(t => t.name), before: (b.links?.before || []).map(plain), after: (b.links?.after || []).map(plain), lessons });
+  units.push({ id, sem: b.sem, no: b.no, title: plain(b.title), domain: b.domain, stage: b.stage || 'elementary', question: plain(b.question), cover, ready: pics > 0 && (/^s/.test(id) || DONE.has(id)), topics: (b.topics || []).map(t => t.name), before: (b.links?.before || []).map(plain), after: (b.links?.after || []).map(plain), lessons });
   const push = (r, lesson) => { if (r?.word && r.mean) words.push({ w: plain(r.word), h: r.hanja ? plain(r.hanja) : '', m: plain(r.mean), u: id, l: lesson }); };
   for (const l of b.lessons) for (const c of l.concept || []) (c.rail || []).forEach(r => push(r, l.no));
   const reads = [b.steam, ...b.lessons.map(l => l.steam)].filter(Boolean);

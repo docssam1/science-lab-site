@@ -27,7 +27,7 @@ export function unitInfo(id) {
   return {
     id, sem: src.sem, no: src.no, title: src.title, domain: src.domain, stage,
     question: u?.question || '', cover: u?.cover || '', lessons: u?.lessons || [],
-    written: !!u?.lessons?.length, ready: !!u?.ready,
+    written: !!u?.ready, ready: !!u?.ready,
   };
 }
 

@@ -59,6 +59,9 @@ const ICO = {
   book: '<svg viewBox="0 0 24 24"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>',
   print: '<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>',
   flag: '<svg viewBox="0 0 24 24"><path d="M6 21V4h10l-2 3.5L16 11H8v10z"/></svg>',
+  path: '<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6.6 16.6 11M7.5 17.4 16.6 13"/></svg>',
+  dict: '<svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v18H6.5A1.5 1.5 0 0 1 5 19.5z"/><path d="M5 18.5A1.5 1.5 0 0 1 6.5 17H19M9 7.5h6M9 11h4"/></svg>',
+  plan: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 15l2.5 2.3L16 13"/></svg>',
   arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
 };
 
@@ -114,7 +117,7 @@ export function pageHome($app, store, teacher) {
   $app.innerHTML = `<div class="h">
     <header class="h-top"><div class="h-wrap">
       <a class="h-brand" href="#/"><img src="${A}docssam-A1-mouth-closed.webp" alt="" width="28" height="42"><span>docssam <b>과학 탐구 랩</b></span></a>
-      <nav class="h-nav" aria-label="바로 가기"><a href="#h-labs">실험 수업</a><a href="#h-map">로드맵</a><a href="#h-modes">수업 방식</a><a href="#/bank">문제은행</a><a class="h-intro" href="../intro/">교재 소개</a></nav>
+      <nav class="h-nav" aria-label="바로 가기"><a href="#h-labs">실험 수업</a><a href="#h-map">로드맵</a><a href="#h-path">계통 공부</a><a href="#h-modes">수업 방식</a><a href="#/bank">문제은행</a><a class="h-intro" href="../intro/">교재 소개</a></nav>
     </div></header>
 
     <section class="h-hero"><div class="h-wrap h-hero-in">
@@ -152,8 +155,18 @@ export function pageHome($app, store, teacher) {
         <div class="h-map">${roadmap(store, nx)}</div>
       </div></section>
 
-      <section class="h-sec" id="h-modes"><div class="h-wrap">
-        <header class="h-sec-head"><p class="h-num">03</p><div><h2>한 교재, 네 가지 수업</h2><p>같은 실험 한 장을 집에서도, 교실에서도, 종이로도 써요.</p></div></header>
+      <section class="h-sec" id="h-path"><div class="h-wrap">
+        <header class="h-sec-head"><p class="h-num">03</p><div><h2>계통으로 공부하기</h2><p>물리·화학·생명과학·지구과학을 초등 3학년부터 중학교까지 이어지는 차례로 공부해요.</p></div></header>
+        <div class="h-modes">
+          <a class="h-mode" href="../path/#/map"><span class="h-mode-ico">${ICO.path}</span><b>계통 연계도</b><p>어느 단원이 어디로 이어지는지, 먼저 알아야 할 수학은 무엇인지 한눈에 봐요.</p><span class="h-more">연계도 보기${ICO.arrow}</span></a>
+          <a class="h-mode" href="../path/#/dict"><span class="h-mode-ico">${ICO.dict}</span><b>독쌤의 과학사전</b><p>과학 낱말의 뜻을 찾고, 그 낱말을 배우는 단원으로 바로 가요.</p><span class="h-more">낱말 찾기${ICO.arrow}</span></a>
+          <a class="h-mode" href="../path/#/plan"><span class="h-mode-ico">${ICO.plan}</span><b>학습 설계</b><p>목표 단원과 공부하는 요일을 고르면 날짜가 적힌 차례표가 나와요.</p><span class="h-more">차례표 만들기${ICO.arrow}</span></a>
+          <a class="h-mode" href="../path/#/bind"><span class="h-mode-ico">${ICO.book}</span><b>나만의 교재 만들기</b><p>필요한 단원과 차시만 골라 표지까지 붙은 한 권으로 인쇄해요.</p><span class="h-more">교재 묶기${ICO.arrow}</span></a>
+        </div>
+      </div></section>
+
+      <section class="h-sec alt" id="h-modes"><div class="h-wrap">
+        <header class="h-sec-head"><p class="h-num">04</p><div><h2>한 교재, 네 가지 수업</h2><p>같은 실험 한 장을 집에서도, 교실에서도, 종이로도 써요.</p></div></header>
         <div class="h-modes">
           <a class="h-mode" href="#/${go.id}/lab-class/self/1"><span class="h-mode-ico">${ICO.self}</span><b>스스로 공부하기</b><p>독쌤이 한 단계씩 안내해요. 하나를 마치면 다음으로 저절로 넘어가요.</p><span class="h-more">해 보기${ICO.arrow}</span></a>
           <a class="h-mode" href="#/${go.id}/lab-class/teach/1"><span class="h-mode-ico">${ICO.teach}</span><b>가르치기</b><p>전자칠판 수업 화면. 영상·3D 실험·문제, 답은 선생님이 차례로 열어요. 두 팀 배틀까지.</p><span class="h-more">수업 화면${ICO.arrow}</span></a>
