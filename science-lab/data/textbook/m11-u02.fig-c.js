@@ -56,8 +56,8 @@ const l1Cells = () => {
   const a = fit('cell-animal', 18, 34, 200, 130), p = fit('cell-plant', 254, 34, 212, 130);
   return svg(480, 190, a.g + p.g + line(240, 8, 240, 182, { c: C.line, dash: '3 3' })
     + T(62, 15, '동물 세포', { size: 13, w: 800 }) + T(294, 15, '식물 세포', { size: 13, w: 800 })
-    + lab(a.at('nucleus'), 52, 36, '핵') + lab(a.at('mito'), 190, 30, '미토콘드리아') + lab(a.at('cytoplasm'), 74, 184, '세포질') + lab(a.at('membrane'), 184, 180, '세포막')
-    + lab(p.at('nucleus'), 268, 34, '핵') + lab(p.at('mito'), 388, 24, '미토콘드리아') + lab(p.at('membrane'), 454, 40, '세포막') + lab(p.at('wall'), 450, 184, '세포벽') + lab(p.at('chloro'), 340, 184, '엽록체'));
+    + lab(a.at('nucleus'), 52, 36, '핵') + lab(a.at('mito'), 190, 30, '마이토콘드리아') + lab(a.at('cytoplasm'), 74, 184, '세포질') + lab(a.at('membrane'), 184, 180, '세포막')
+    + lab(p.at('nucleus'), 268, 34, '핵') + lab(p.at('mito'), 388, 24, '마이토콘드리아') + lab(p.at('membrane'), 454, 40, '세포막') + lab(p.at('wall'), 450, 184, '세포벽') + lab(p.at('chloro'), 340, 184, '엽록체'));
 };
 // 뿌리털 세포 단면 모식도
 const rootHair = (x, y) => `<g transform="translate(${x} ${y})">
@@ -89,22 +89,12 @@ const l2Animal = () => {
     + names.map(([x, n, s]) => T(x, 101, n) + card(x - 27, 105, 54, 15, '#e3efe7') + txt(x, 116.5, s, { size: 11.5, w: 800, fill: GRN })).join(''));
 };
 const l2Stomach = () => {
-  const s = fit('stomach', 6, 26, 62, 130);
-  const fold = (y, a) => `M86 ${y}C100 ${y - a} 112 ${y + a} 126 ${y}S152 ${y - a} 166 ${y}S194 ${y + a} 208 ${y}`;
-  const band = (top, bot, ta, ba, f) => `<path d="${fold(top, ta)}L208 ${bot}C194 ${bot + ba} 180 ${bot - ba} 166 ${bot}S140 ${bot + ba} 126 ${bot}S100 ${bot - ba} 86 ${bot}Z" fill="${f}" stroke="#6b3a33" stroke-width="1.1"/>`;
-  let cells = '';
-  for (let i = 0; i < 17; i++) { const x = 89.5 + i * 7, y = 44 - 8 * Math.sin((x - 86) / 80 * 2 * Math.PI) ; cells += line(x + 3.5, y - 1, x + 3.5, y + 13, { c: '#c0766a', w: .8 }) + `<circle cx="${r1(x)}" cy="${r1(y + 9)}" r="1.9" fill="#8a5a9c"/>`; }
-  let fibres = '';
-  for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const x = 92 + i * 29 + (j % 2) * 12, y = 98 + j * 10; if (x < 200) fibres += `<path d="M${x} ${y}q11 -5 22 0q-11 5 -22 0z" fill="#d96a60" stroke="#9c3d36" stroke-width=".8"/><ellipse cx="${x + 11}" cy="${y}" rx="3" ry="1.2" fill="#6d2a4c"/>`; }
-  const nerve = `<path d="M90 76c14 6 22-6 36 0s24 10 38 2s26 0 42-4M126 76c4 8 12 8 16 12M164 78c6-6 14-4 18-9" fill="none" stroke="#e0a91e" stroke-width="2.4" stroke-linecap="round"/><circle cx="126" cy="76" r="3.6" fill="#f3c53a" stroke="#a87a0c"/>`;
-  const q = s.at('wall');
-  return svg(300, 180, T(147, 14, '위의 벽을 잘라 크게 본 모습', { size: 12 }) + s.g
-    + band(58, 68, 8, 3, '#f6d9c4') + band(68, 90, 3, 2, '#f3e3c4') + band(90, 140, 2, 1, '#eda49a') + band(140, 148, 1, 1, '#f6d9c4')
-    + `<path d="${fold(44, 8)}L208 58C194 66 180 50 166 58S140 66 126 58S100 50 86 58Z" fill="#f4b9ae" stroke="#6b3a33" stroke-width="1.1"/>` + cells + nerve + fibres
-    + T(147, 30, '음식물이 닿는 안쪽', { size: 11, w: 600, fill: C.soft })
-    + `<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="5" fill="none" stroke="${INK}" stroke-width="1.2"/>` + line(q[0] + 4, q[1] - 4, 86, 46, { dash: '3 2' }) + line(q[0] + 4, q[1] + 4, 86, 146, { dash: '3 2' })
-    + lab([204, 50], 224, 46, '상피 조직', { anchor: 'start', size: 11 }) + lab([196, 82], 224, 78, '결합 조직', { anchor: 'start', size: 11 }) + lab([178, 75], 224, 106, '신경 조직', { anchor: 'start', size: 11 }) + lab([190, 128], 224, 138, '근육 조직', { anchor: 'start', size: 11 })
-    + T(37, 172, '위') );
+  const s = fit('stomach-cut', 80, 4, 160, 192), L = (p, y, t) => lab(p, 260, y, t, { anchor: 'start' });
+  // 상피는 잘린 테두리보다 안쪽 겉면(주름)이 뚜렷해 그 자리를 가리킨다.
+  const fold = s.at('fold'), skin = [fold[0] + 8, fold[1] - 12];
+  return svg(340, 200, s.g
+    + L(s.at('connective'), 66, '결합 조직') + L(skin, 100, '상피 조직') + L(s.at('nerve'), 132, '신경 조직') + L(s.at('muscle'), 166, '근육 조직')
+    + lab(s.at('eso'), 80, 26, '식도 쪽', { anchor: 'end', size: 11 }) + lab(s.at('duo'), 76, 186, '작은창자 쪽', { anchor: 'end', size: 11 }));
 };
 const l2Leaf = () => {
   const s = fit('leaf-section', 8, 14, 196, 136);
@@ -133,9 +123,9 @@ const l3Fox = () => {
     + lab(a.at('ear'), 210, 28, '큰 귀') + lab(b.at('ear'), 452, 28, '작은 귀')
     + T(119, 121, '사막여우: 더운 곳, 몸의 열을 잘 내보냄', { size: 11.5 }) + T(361, 121, '북극여우: 추운 곳, 몸의 열을 덜 잃음', { size: 11.5 }));
 };
-const l3Mule = () => svg(200, 140, fit('horse', 6, 2, 78, 56).g + fit('donkey', 124, 10, 66, 48).g + fit('mule', 62, 66, 80, 58).g
-  + T(100, 40, '×', { size: 18, w: 800 }) + A(46, 72, 66, 90) + A(156, 72, 136, 90)
-  + T(44, 68, '말(암)', { size: 12 }) + T(157, 68, '당나귀(수)', { size: 12 }) + T(102, 136, '노새', { size: 12, w: 800 }));
+const l3Mule = () => svg(220, 184, fit('horse', 4, 2, 92, 66).g + fit('donkey', 132, 10, 82, 58).g + fit('mule', 62, 90, 96, 72).g
+  + T(110, 44, '×', { size: 18, w: 800 }) + A(52, 92, 72, 108) + A(168, 92, 148, 108)
+  + T(50, 85, '말(암)', { size: 12 }) + T(173, 85, '당나귀(수)', { size: 12 }) + T(110, 178, '노새', { size: 12, w: 800 }));
 const l3Five = () => {
   const col = (i, name, color) => card(2 + i * 96, 2, 92, 156, '#f7f2e7') + card(2 + i * 96, 2, 92, 17, color) + txt(48 + i * 96, 14.5, name, { size: 11.5, w: 800 });
   const nm = (i, y, s) => T(48 + i * 96, y, s, { size: 11 });
@@ -169,7 +159,7 @@ const l4Web = () => {
 const l4Threat = () => {
   const cell = (x, y, name, fx, s, t) => card(x, y, 156, 76, '#f7f2e7') + fx(name, x + 6, y + 3, 144, 54).g + T(x + 78, y + 72, t ? `${s} · ${t}` : s, { size: 11.5 });
   return svg(480, 160, cell(2, 2, 'cut-forest', fitX, '서식지 파괴', '베어 낸 숲') + cell(162, 2, 'trawl-net', fit, '남획', '바닥 그물') + cell(322, 2, 'nutria', fitX, '외래 생물', '뉴트리아')
-    + cell(82, 82, 'plastic', fitX, '환경 오염', '갯벌의 쓰레기') + cell(242, 82, 'bleach', fitX, '기후 변화', '하얗게 된 산호'));
+    + cell(82, 82, 'plastic', fitX, '환경 오염', '갯벌의 쓰레기') + cell(242, 82, 'bleach', fitX, '기후변화', '하얗게 된 산호'));
 };
 const l4Corridor = () => {
   const s = fit('eco-bridge', 2, 2, 296, 146);

@@ -1,7 +1,7 @@
 // 중등 1-1 2단원 생물 그림(동물·나무·잎·해바라기·미역). 하나로 이어진 겉면에 털·잎맥·잎 뭉치를 얹는다.
 import { THREE } from './rig.js';
 import { grp, box, cyl, torus, lathe, paint, matte, metal, mesh, line } from './parts.js';
-import { N, fbm, noise } from './parts-land.js';
+import { N, fbm, noise, grass as landGrass } from './parts-land.js';
 import { blob, pipe, cap, ell, join, chain, flesh } from './parts-s51-u04.js';
 const PI = Math.PI, H = PI / 2, T2 = PI * 2, { sin, cos, sqrt, abs, max, min, hypot, floor, atan2 } = Math;
 const V = a => new THREE.Vector3(...a), C = c => new THREE.Color(c), UP = new THREE.Vector3(0, 1, 0);
@@ -135,67 +135,98 @@ export function equine(p, kind) {
   return { ear: tip, tail: [-1.8 * K.s, 1.7 * K.s, 0.2], body: [0, 2.5 * K.s, 0.55 * K.s], head: [2.3 * K.s, 3.6 * K.s, 0.25] };
 }
 
-// ── 여우(앉은 모습, 앞을 봄)
+// ── 여우(네 발로 선 옆모습, 머리는 +x이고 보는 사람 쪽으로 조금 돌림)
+const taper = pts => chain(pts, 0.012);
 export function fox(p, kind) {
-  const A = kind === 'arctic', base = A ? 0xeeeae2 : 0xd6a666, pale = A ? 0xfdfcf9 : 0xf5e4c0, deep = A ? 0xd9d6d0 : 0xbf8a4c;
-  const hy = 2.46, nz = A ? 0.86 : 0.93;
-  const body = join(0.28, ell([0, 0.92, -0.2], [0.7, 0.92, 0.66]), ell([0, 1.5, 0.04], [0.48, 0.66, 0.44]), ...[-1, 1].flatMap(k => [ell([k * 0.56, 0.52, -0.06], [0.36, 0.5, 0.56]), ell([k * 0.7, 0.12, 0.36], [0.18, 0.13, 0.3])]));
-  const legs = [-1, 1].map(k => chain([[k * 0.24, 1.36, 0.28, 0.21], [k * 0.27, 0.86, 0.48, 0.14], [k * 0.29, 0.34, 0.55, 0.1], [k * 0.29, 0.17, 0.62, 0.115]], 0.08));
-  const paws = [-1, 1].map(k => ell([k * 0.29, 0.11, 0.7], [0.17, 0.12, 0.22]));
-  const toes = [-1, 1].flatMap(k => [-0.055, 0.055].map(d => cap([k * 0.29 + d, 0.19, 0.93], [k * 0.29 + d, 0.02, 0.9], 0.012)));
-  const skull = join(0.16, ell([0, hy, 0.14], [A ? 0.62 : 0.55, 0.52, 0.48]), ell([-0.34, hy - 0.17, 0.22], [0.3, 0.23, 0.26]), ell([0.34, hy - 0.17, 0.22], [0.3, 0.23, 0.26]));
-  const muzzle = cap([0, hy - 0.16, 0.44], [0, hy - 0.23, nz], 0.22, 0.095);
-  const head = join(0.1, skull, muzzle);
-  const eyes = [-1, 1].map(k => [k * 0.235, hy + 0.04]);
-  const sockets = eyes.map(([x, y]) => ell([x, y, 0.64], [0.095, 0.085, 0.07]));
-  const core = join(0.16, join(0.12, body, ...legs, ...paws), head);
-  const f = (x, y, z) => { let d = core(x, y, z) + 0.016 * fbm(x * 6 + z * 4, y * 6 - z * 2); for (const t of toes) d = max(d, -t(x, y, z)); for (const s of sockets) d = max(d, -s(x, y, z)); return d; };
+  const A = kind === 'arctic';
+  const base = A ? 0xeeece6 : 0xd7a768, back = A ? 0xcfcdca : 0xbd8c50, pale = A ? 0xfbfaf7 : 0xf4e6c8;
+  const dy = A ? -0.26 : 0, up = y => y > 0.55 ? y + dy : y * (0.55 + dy) / 0.55;
+  const fat = A ? 1.16 : 0.9;
+  const trunk = join(0.26, ell([0.55, 1.38 + dy, 0], [0.5, 0.54 * fat, 0.34 * fat]), taper([[0.45, 1.44 + dy, 0, 0.4 * fat], [-0.05, 1.45 + dy, 0, 0.34 * fat], [-0.55, 1.47 + dy, 0, 0.38 * fat]]), ell([-0.64, 1.42 + dy, 0], [0.4, 0.44 * fat, 0.33 * fat]));
+  const neck = taper([[0.68, 1.56 + dy, 0, 0.34 * fat], [0.95, 1.86 + dy, 0.03, 0.25 * fat], [1.16, 2.12 + dy, 0.08, 0.22 * fat]]);
+  const legs = [], paws = [], toes = [];
+  for (const k of [-1, 1]) {
+    const z = k * 0.22, sh = k < 0 ? -0.26 : 0.1, t = A ? 1.15 : 0.9;
+    const F = [[0.66, 1.28, 0.19], [0.68 + sh * 0.4, 0.86, 0.1], [0.67 + sh * 0.7, 0.55, 0.076], [0.7 + sh, 0.2, 0.07], [0.76 + sh, 0.1, 0.075]];
+    const B = [[-0.6, 1.36, 0.27], [-0.4 + sh * 0.4, 0.96, 0.15], [-0.68 + sh * 0.7, 0.66, 0.095], [-0.8 + sh, 0.5, 0.078], [-0.72 + sh, 0.18, 0.064], [-0.66 + sh, 0.1, 0.072]];
+    for (const L of [F, B]) { legs.push(taper(L.map(([x, y, r], i) => [x, up(y), z * (i ? 1 : 0.6), r * (i ? t : 1)]))); const e = L[L.length - 1]; paws.push(ell([e[0] + 0.07, 0.085, z], [0.15, 0.085, 0.105])); for (const d of [-0.035, 0.035]) toes.push(cap([e[0] + 0.14, 0.14, z + d], [e[0] + 0.25, 0.03, z + d], 0.008)); }
+  }
+  const core = join(0.13, join(0.16, trunk, neck), join(0.015, ...legs, ...paws));
+  const f = (x, y, z) => { let d = core(x, y, z) + 0.012 * fbm(x * 6 + z * 5, y * 6 - z * 2); for (const t of toes) d = max(d, -t(x, y, z)); return d; };
   const col = (x, y, z) => {
     let c = C(base);
-    const chest = sm(0.55, 0.3, abs(x)) * sm(0.0, 0.3, z) * sm(1.95, 1.6, y) * sm(0.5, 0.95, y);
-    const muz = sm(0.5, 0.35, hypot(x * 1.0, (y - (hy - 0.3)) * 1.5)) * sm(0.3, 0.55, z);
-    c.lerp(C(pale), max(chest, muz));
-    if (!A) c.lerp(C(pale), sm(0.13, 0.05, hypot(abs(x) - 0.23, (y - hy - 0.04) * 1.1)) * 0.85);
-    c.lerp(C(deep), sm(0.3, 0.05, abs(x)) * sm(hy + 0.1, hy + 0.4, y) * 0.8 + sm(0.4, 0.0, y) * (A ? 0.2 : 0));
-    return c.multiplyScalar(1 + 0.2 * fbm(x * 5, y * 5 + z * 3));
+    c.lerp(C(back), sm(1.55 + dy, 1.85 + dy, y) * sm(0.95, 0.5, x));
+    c.lerp(C(pale), max(sm(1.35 + dy, 1.05 + dy, y) * sm(0.45, 0.7, y), sm(0.75, 1.05, x) * sm(1.9 + dy, 1.55 + dy, y) * sm(0.8, 1.1, y)));
+    return c.multiplyScalar(1 + 0.2 * fbm(x * 5 + z * 3, y * 5) + 0.14 * (noise(x * 30 + z * 36, y * 30) - 0.5));
   };
-  const m = skin(p, f, [-1.15, -0.02, -1.05], [1.15, hy + 0.7, 1.15], 0.022, col);
-  coat(p, m, { n: 30000, w: 0.011, len: (x, y, z) => { if (y > hy - 0.55 && z > 0.55) return 0.035; if (y < 0.45) return 0.055; if (abs(x) > 0.36 && y > hy - 0.45 && y < hy) return A ? 0.19 : 0.13; return A ? 0.13 : 0.085; }, flow: (x, y) => y > hy - 0.5 ? [x, y - (hy - 0.2), -0.35] : [x * 0.35, -1, -0.25], lift: A ? 0.35 : 0.26, keep: (x, y, z) => !eyes.some(([a, b]) => hypot(x - a, y - b) < 0.11 && z > 0.4) });
-  // 꼬리
-  const T = [[0.5, 0.42, -0.66], [1.08, 0.33, -0.42], [1.34, 0.3, 0.14], [1.08, 0.27, 0.68], [0.6, 0.23, 0.97], [0.2, 0.19, 1.04]], R = A ? [0.2, 0.33, 0.36, 0.3, 0.21, 0.07] : [0.14, 0.24, 0.27, 0.23, 0.15, 0.05];
+  const m = skin(p, f, [-1.4, -0.02, -0.75], [1.6, 2.5 + dy, 0.75], 0.02, col);
+  coat(p, m, { n: 34000, w: 0.0085, len: (x, y) => y < 0.3 ? 0.035 : y < 0.95 + dy ? 0.05 : x > 0.6 && y < 1.85 + dy ? (A ? 0.17 : 0.11) : (A ? 0.14 : 0.075), flow: (x, y) => y < 0.95 + dy ? [0, -1, 0] : x > 0.75 ? [-0.5, -1, 0] : [-1, -0.45, 0], lift: A ? 0.24 : 0.14 });
+  // 꼬리: 엉덩이에서 뒤로 내려뜨린 모양
+  const T = A ? [[-0.85, 1.5 + dy, 0], [-1.3, 1.34 + dy, 0.05], [-1.66, 1.04 + dy, 0.1], [-1.9, 0.72 + dy, 0.14], [-2.1, 0.55 + dy, 0.16]] : [[-0.9, 1.52, 0], [-1.3, 1.34, 0.04], [-1.56, 1.0, 0.08], [-1.7, 0.66, 0.1], [-1.82, 0.42, 0.12]];
+  const R = A ? [0.16, 0.31, 0.34, 0.27, 0.09] : [0.09, 0.17, 0.2, 0.17, 0.05];
   const curve = new THREE.CatmullRomCurve3(T.map(V));
-  const tchain = chain(N(17, i => { const t = i / 16, q = curve.getPoint(t), j = t * 5, a = floor(j), b = min(5, a + 1); return [q.x, q.y, q.z, lerp(R[a], R[b], j - a)]; }), 0.06);
-  const tail = (x, y, z) => tchain(x, y, z) + 0.035 * fbm(x * 7 + y * 4, z * 7);
-  const tm = skin(p, tail, [-0.1, -0.15, -1.1], [1.85, 0.8, 1.4], 0.024, (x, y, z) => !A && x < 0.55 && z > 0.6 ? tone(0x54402f, x, y, z) : tone(A ? 0xece8e0 : 0xd2a060, x, y, z));
-  coat(p, tm, { n: 9000, w: 0.012, len: A ? 0.19 : 0.15, flow: (x, y, z) => { let best = 0, d = 9; for (let i = 0; i <= 20; i++) { const q = curve.getPoint(i / 20), v = hypot(q.x - x, q.y - y, q.z - z); if (v < d) { d = v; best = i / 20; } } const t = curve.getTangent(best); return [t.x, t.y - 0.1, t.z]; }, lift: 0.3, sd: 19 });
-  // 눈·코·입·수염
-  for (const [x, y] of eyes) {
-    const z = surfZ((a, b, c) => head(a, b, c), x, y) - 0.052, k = Math.sign(x);
-    mesh(p, new THREE.SphereGeometry(0.066, 24, 16), flesh(A ? 0x2a1a10 : 0x3a2010, { clearcoat: 1, roughness: 0.12 }), x, y, z).scale.set(1.1, 0.95, 0.8);
-    mesh(p, new THREE.SphereGeometry(0.017, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), x - 0.02, y + 0.025, z + 0.062);
-    pipe(p, [[x - k * 0.085, y - 0.02, z + 0.04], [x, y + 0.066, z + 0.05], [x + k * 0.095, y + 0.03, z + 0.02]], t => 0.01 + 0.012 * sin(PI * t), matte(0x3a2a20), { n: 16, m: 8 });
-    pipe(p, [[x - k * 0.075, y - 0.025, z + 0.045], [x, y - 0.062, z + 0.048], [x + k * 0.085, y + 0.01, z + 0.022]], 0.009, matte(0x5a4234), { n: 14, m: 6 });
+  const tc = taper(N(17, i => { const t = i / 16, q = curve.getPoint(t), j = t * 4, a = floor(j), b = min(4, a + 1); return [q.x, q.y, q.z, lerp(R[a], R[b], j - a)]; }));
+  const tail = (x, y, z) => tc(x, y, z) + 0.03 * fbm(x * 8 + y * 5, z * 8);
+  const black = x => !A && x < -1.62;
+  const tm = skin(p, tail, [-2.5, 0.0, -0.45], [-0.65, 2.0, 0.6], 0.022, (x, y, z) => black(x) ? tone(0x3f3026, x, y, z) : tone(A ? 0xe6e4df : 0xcf9e5e, x, y, z));
+  const along = (x, y, z) => { let best = 0, d = 9; for (let i = 0; i <= 20; i++) { const q = curve.getPoint(i / 20), v = hypot(q.x - x, q.y - y, q.z - z); if (v < d) { d = v; best = i / 20; } } const t = curve.getTangent(best); return [t.x, t.y, t.z]; };
+  coat(p, tm, { n: 11000, w: 0.0095, len: A ? 0.2 : 0.13, flow: along, lift: 0.26, sd: 19 });
+  // 머리: 따로 만들어 보는 쪽으로 돌린다. 머리 안 좌표는 +x가 주둥이
+  const head = grp(p, 1.26, 2.3 + dy, 0.1); head.rotation.y = -0.62; head.rotation.z = -0.05;
+  const nx = A ? 0.56 : 0.64;
+  const hf = join(0.09, join(0.13, ell([0, 0.02, 0], [A ? 0.4 : 0.36, A ? 0.34 : 0.31, A ? 0.36 : 0.31]), ell([0.02, -0.11, -0.17], [0.23, 0.18, A ? 0.2 : 0.15]), ell([0.02, -0.11, 0.17], [0.23, 0.18, A ? 0.2 : 0.15]), ell([-0.22, -0.1, 0], [0.26, 0.26, 0.24])),
+    taper([[0.18, -0.07, 0, 0.17], [0.4, -0.12, 0, 0.105], [nx, -0.155, 0, 0.062]]));
+  const eyeXY = [0.29, 0.045];
+  const eyes = [1, -1].map(k => { let z = 0.6; while (z > 0 && hf(eyeXY[0], eyeXY[1], z * k) > 0) z -= 0.003; return [eyeXY[0], eyeXY[1], z * k]; });
+  const sockets = eyes.map(([x, y, z]) => ell([x + 0.012, y, z], [0.062, 0.048, 0.05]));
+  const hf2 = (x, y, z) => { let d = hf(x, y, z); for (const s of sockets) d = max(d, -s(x, y, z)); return d; };
+  const hcol = (x, y, z) => {
+    let c = C(base);
+    c.lerp(C(back), sm(0.12, 0.28, y) * sm(0.14, 0.02, abs(z)));
+    c.lerp(C(pale), max(sm(-0.08, -0.18, y), sm(0.3, 0.42, x) * sm(-0.06, -0.14, y)));
+    if (!A) c.lerp(C(pale), sm(0.13, 0.07, hypot(x - eyeXY[0] + 0.01, (y - eyeXY[1] - 0.02) * 1.2)) * 0.9);
+    if (!A) c.lerp(C(0x8a5c38), sm(0.035, 0.008, abs(y - (eyeXY[1] - (x - eyeXY[0]) * 0.55))) * sm(eyeXY[0] + 0.03, eyeXY[0] + 0.1, x) * sm(0.5, 0.42, x));
+    return c.multiplyScalar(1 + 0.16 * fbm(x * 8 + z * 5, y * 8));
+  };
+  const hm = skin(head, hf2, [-0.55, -0.45, -0.5], [nx + 0.12, 0.45, 0.5], 0.012, hcol);
+  coat(head, hm, { n: 15000, w: 0.0055, len: (x, y, z) => x > 0.28 ? 0.028 : x < -0.05 && y < 0 ? (A ? 0.15 : 0.085) : (A ? 0.08 : 0.048), flow: (x, y, z) => [x - nx - 0.2, y + 0.12, z * 0.8], lift: A ? 0.2 : 0.12, keep: (x, y, z) => !eyes.some(([a, b, c]) => hypot(x - a, y - b, z - c) < 0.082), sd: 23 });
+  for (const [x, y, z] of eyes) {
+    const k = Math.sign(z), eye = grp(head, x - 0.004, y, z - 0.034 * k);
+    mesh(eye, new THREE.SphereGeometry(0.047, 24, 16), flesh(A ? 0x3a2410 : 0x24140a, { clearcoat: 1, roughness: 0.1 }), 0, 0, 0).scale.set(1.15, 0.82, 0.85);
+    mesh(eye, new THREE.SphereGeometry(0.0095, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), 0.008, 0.015, 0.042 * k);
+    const lid = matte(0x241812);
+    pipe(eye, [[-0.07, -0.012, 0.018 * k], [-0.008, 0.038, 0.04 * k], [0.055, 0.004, 0.022 * k]], 0.0085, lid, { n: 16, m: 8 });
+    pipe(eye, [[-0.07, -0.012, 0.018 * k], [0.0, -0.038, 0.035 * k], [0.055, 0.004, 0.022 * k], [0.095, -0.028, 0.0]], t => 0.0075 * (1 - 0.4 * t), lid, { n: 18, m: 8 });
   }
-  const nose = blob(p, join(0.04, ell([0, hy - 0.2, nz + 0.085], [0.088, 0.062, 0.062]), ell([0, hy - 0.25, nz + 0.08], [0.045, 0.045, 0.045])), [-0.13, hy - 0.34, nz - 0.02], [0.13, hy - 0.1, nz + 0.19], 0.007, flesh(0x241a18, { roughness: 0.5 }));
-  for (const k of [-1, 1]) mesh(p, new THREE.SphereGeometry(0.017, 10, 8), matte(0x050303), k * 0.045, hy - 0.205, nz + 0.137).scale.set(1.2, 0.8, 0.6);
-  const lip = matte(0x4a352c);
-  pipe(p, [[0, hy - 0.27, nz + 0.11], [0, hy - 0.335, nz + 0.085]], 0.008, lip, { n: 6, m: 6 });
-  for (const k of [-1, 1]) pipe(p, [[0, hy - 0.335, nz + 0.085], [k * 0.07, hy - 0.355, nz + 0.05], [k * 0.14, hy - 0.325, nz - 0.03]], 0.008, lip, { n: 10, m: 6 });
+  mesh(head, new THREE.SphereGeometry(0.062, 24, 18), flesh(0x1c1412, { roughness: 0.45 }), nx + 0.05, -0.14, 0).scale.set(0.9, 0.82, 1);
+  for (const k of [-1, 1]) { mesh(head, new THREE.SphereGeometry(0.014, 10, 8), matte(0x000000), nx + 0.1, -0.14, k * 0.032); const lip = [[nx + 0.055, -0.205, k * 0.012], [nx - 0.08, -0.222, k * 0.07], [nx - 0.24, -0.215, k * 0.12], [nx - 0.31, -0.19, k * 0.145]]; pipe(head, lip, 0.0065, matte(0x3a2620), { n: 16, m: 6 }); }
   const r = rng(3);
-  for (const k of [-1, 1]) for (let i = 0; i < 9; i++) { const a = [k * (0.07 + 0.05 * r()), hy - 0.25 - 0.05 * r(), nz - 0.01 - 0.04 * r()], L = 0.3 + 0.3 * r(); lock(p, [a, [a[0] + k * L * 0.6, a[1] + 0.05 * (r() - 0.3), a[2] + 0.06], [a[0] + k * L, a[1] - 0.09 * r(), a[2] - 0.02]], 0.005, matte(A ? 0xb9b4ac : 0x7a5a3a)); }
-  // 귀
+  for (const k of [-1, 1]) for (let i = 0; i < 11; i++) { const a = [nx - 0.02 - 0.12 * r(), -0.15 - 0.05 * r(), k * (0.055 + 0.04 * r())], L = 0.2 + 0.24 * r(); lock(head, [a, [a[0] - L * 0.2, a[1] + 0.03 * (r() - 0.6), a[2] + k * L * 0.6], [a[0] - L * 0.55, a[1] - 0.11 * r(), a[2] + k * L * 0.9]], 0.0036, matte(A ? 0x9a948c : 0x5a4232)); }
+  // 귀: 앞(+x)이 오목한 귓바퀴
+  const L = A ? 0.27 : 0.9, W = A ? 0.15 : 0.27, lean = A ? 0.42 : 0.5;
   let tip;
   for (const k of [-1, 1]) {
-    const L = A ? 0.4 : 1.3, W = A ? 0.23 : 0.4, a = A ? 0.55 : 0.55, ex = k * (A ? 0.38 : 0.34), ey = hy + (A ? 0.34 : 0.28);
-    const loc = (x, y) => { const dx = x - ex, dy = y - ey; return [dx * cos(a) - k * dy * sin(a), k * dx * sin(a) + dy * cos(a)]; };
-    const half = v => W * (A ? sqrt(max(0, 1 - (max(0, v) / L) ** 2.4)) : (1 - cl(v / L) ** 1.7) * (0.75 + 0.5 * sin(PI * cl(v / L * 0.9))));
-    const f2 = (x, y, z) => { const [u, v] = loc(x, y), zz = z - 0.04 - 0.12 * (u / W) ** 2 * 0.6; const outline = max(abs(u) - half(v), v - L, -v - 0.1) * 0.7; const slab2 = abs(zz) - 0.065; const cup = ell([0, L * 0.45, 0.1], [W * 0.58, L * 0.42, 0.11])(u, v, zz); return max(max(outline, slab2) - 0.02, -cup); };
-    const em = skin(p, f2, [ex - 1.1, ey - 0.35, -0.3], [ex + 1.1, ey + L + 0.15, 0.35], 0.018, (x, y, z) => { const [u, v] = loc(x, y), in2 = z > 0.02 && abs(u) < half(v) * 0.68 && v > 0.04 && v < L * 0.82; return in2 ? tone(A ? 0xc9aca0 : 0xe6a894, x, y, z) : tone(base, x, y, z); });
-    coat(p, em, { n: A ? 1800 : 3000, w: 0.008, len: A ? 0.085 : 0.05, flow: () => [-k * sin(a) * -1, cos(a), 0], keep: (x, y, z) => { const [u, v] = loc(x, y); return !(z > 0.0 && abs(u) < half(v) * 0.6 && v > 0.1); }, sd: 41 + k });
-    for (let i = 0; i < 46; i++) { const u = (r() - 0.5) * W * 1.0, v = 0.04 + 0.16 * r() * (A ? 1 : 2.4), x = ex + u * cos(a) + k * v * sin(a), y = ey - k * u * sin(a) + v * cos(a); lock(p, [[x, y, 0.06], [x + k * 0.02 + 0.06 * (r() - 0.5), y + 0.06, 0.15], [x + k * 0.04, y + (A ? 0.1 : 0.2), 0.14]], 0.007, matte(A ? 0xfbf8f2 : 0xfbf0da)); }
-    tip = [ex + k * L * 0.75 * sin(a), ey + L * 0.75 * cos(a), 0.12];
+    const O = [-0.1, A ? 0.24 : 0.2, k * (A ? 0.22 : 0.17)];
+    const loc = (x, y, z) => { const a = x - O[0], b = y - O[1], c = z - O[2], u = c * cos(lean) - k * b * sin(lean), v = k * c * sin(lean) + b * cos(lean); return [u, v, a + 0.08 * v]; };
+    const half = v => A ? W * sqrt(max(0, 1 - (max(0, v) / L) ** 2.6)) : W * (1 - cl(v / L) ** 1.8) * (0.74 + 0.55 * sin(PI * cl(v / L * 0.88)));
+    const fe = (x, y, z) => { const [u, v, w] = loc(x, y, z), ww = w + 0.1 * (u / W) ** 2 * -0.9 + 0.03; const outline = max(abs(u) - half(v), v - L, -v - 0.09) * 0.7; const cup = ell([0.075, L * 0.45, 0], [0.075, L * 0.4, W * 0.62]); return max(max(outline, abs(ww) - 0.045) - 0.018, -cup(ww, v, u)); };
+    const inner = (x, y, z) => { const [u, v, w] = loc(x, y, z); return w > -0.02 && abs(u) < half(v) * 0.68 && v > 0.03 && v < L * 0.84; };
+    const em = skin(head, fe, [O[0] - 0.35, O[1] - 0.15, O[2] - (L * 0.6 + 0.3)], [O[0] + 0.3, O[1] + L + 0.1, O[2] + (L * 0.6 + 0.3)], 0.011, (x, y, z) => { const [u, v] = loc(x, y, z); return inner(x, y, z) ? tone(A ? 0xbfa396 : 0xdca48e, x, y, z, 0.3) : !A && v > L * 0.86 ? tone(0x9a7248, x, y, z) : tone(base, x, y, z); });
+    coat(head, em, { n: A ? 1800 : 3600, w: 0.0055, len: A ? 0.06 : 0.035, flow: () => [-0.1, cos(lean), k * sin(lean)], keep: (x, y, z) => !inner(x, y, z), sd: 41 + k });
+    const at = (u, v, w) => [O[0] + w - 0.08 * v, O[1] + v * cos(lean) - k * u * sin(lean), O[2] + u * cos(lean) + k * v * sin(lean)];
+    for (let i = 0; i < 60; i++) { const s = r() < 0.5 ? -1 : 1, v = 0.02 + r() * L * (A ? 0.5 : 0.55), u = s * half(v) * (0.5 + 0.3 * r()); lock(head, [at(u, v, 0.0), at(u * 0.5, v + 0.06 + 0.05 * r(), 0.05), at(u * 0.15, v + 0.1 + (A ? 0.03 : 0.12) * r(), 0.045)], 0.0045, matte(A ? 0xfbf8f2 : 0xfaf0da)); }
+    if (k > 0) tip = at(0, L * 0.66, 0.05);
   }
-  return { ear: tip, nose: [0, hy - 0.2, nz + 0.16], tail: [0.85, 0.5, 0.95] };
+  p.updateMatrixWorld(true);
+  const w = q => { const v = head.localToWorld(V(q)); return [v.x, v.y, v.z]; };
+  return { ear: w(tip), nose: w([nx + 0.08, -0.14, 0]), tail: [T[2][0], T[2][1], 0.4] };
+}
+// 여우 발밑의 눈·모래
+export function foxGround(p, kind) {
+  const A = kind === 'arctic';
+  const f = (x, y, z) => max((hypot((x + 0.25) / 2.0, y / 0.13, z / 0.85) - 1) * 0.12 + 0.012 * fbm(x * 3, z * 3), -y - 0.02);
+  const g = grp(p, 0, -0.11, 0);
+  skin(g, f, [-2.4, -0.04, -1.0], [1.9, 0.18, 1.0], 0.03, (x, y, z) => A ? C(0xf4f8fc).lerp(C(0xccdcec), cl(0.4 + 2.4 * fbm(x * 2.5, z * 2.5))) : C(0xe8cb92).lerp(C(0xcfa86a), cl(0.5 + 1.8 * fbm(x * 2, z * 5) + 1.2 * (noise(x * 40, z * 40) - 0.5))), { roughness: 0.95 });
 }
 
 // ── 잎 한 장: 길이 +y, 너비 x, 앞면 +z. 두께가 있고 가장자리에서 얇아진다
@@ -349,8 +380,7 @@ export function forestFloor(p) {
   for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), c = C(0x8fb45c).lerp(C(0x6e9444), cl(0.5 + 2.4 * fbm(x * 1.4, z * 1.4))).lerp(C(0xa4885a), sm(0.56, 0.8, noise(x * 1.9 + 4, z * 1.9)) * 0.55); c.multiplyScalar(0.9 + 0.2 * noise(x * 17, z * 17)); col.push(c.r, c.g, c.b); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); mesh(p, g, vmat({ roughness: 1 }), 0, 0.005, 0);
   const inside = () => [-4.15 + 8.3 * r(), 0.01, -3.35 + 6.7 * r()];
-  const grass = []; for (let i = 0; i < 700; i++) { const q = inside(), c = C([0x5f8c34, 0x76a640, 0x8cb84c][floor(r() * 3)]); for (let j = 0; j < 5; j++) grass.push({ p: q, dir: [(r() - 0.5) * 1.1, 1, (r() - 0.5) * 1.1], s: [1, 0.07 + 0.1 * r(), 1], c }); }
-  many(p, hairGeo(0.012), grass);
+  landGrass(p, [-4.15, 4.15, -3.35, 3.35], { n: 1700, size: 0.13, cols: [0x5f8c34, 0x76a640, 0x8cb84c, 0x6b9e43] });
   const fallen = flatLeaf(N(14, i => { const t = T2 * i / 14; return [0.035 * cos(t), 0.065 * sin(t)]; }));
   many(p, fallen, N(650, () => ({ p: [...inside().slice(0, 1), 0.02 + 0.012 * r(), -3.3 + 6.6 * r()], dir: [(r() - 0.5) * 0.3, (r() - 0.5) * 0.3, 1], roll: 0, c: C([0xb4823c, 0x9a6a30, 0xc9a04a, 0x8a5c2c][floor(r() * 4)]) })).map(it => ({ ...it, dir: [r() - 0.5, 0.08, r() - 0.5] })));
   many(p, new THREE.DodecahedronGeometry(0.06), N(90, () => ({ p: inside(), dir: [r() - 0.5, 1, r() - 0.5], s: [0.6 + r(), 0.4 + 0.4 * r(), 0.6 + r()], c: C(0xa39a88).multiplyScalar(0.7 + 0.5 * r()) })), { roughness: 0.95 });

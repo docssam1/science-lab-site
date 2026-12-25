@@ -64,6 +64,7 @@ const t1Cell = () => {
 };
 const t2View = () => svg(180, 180, view(90, 90, 78, wallCell(30, 36, 50, 40, PINK, false)));
 const t3Animal = () => svg(300, 130, cells(300, 130, [['stomach', '(가)'], ['muscle-cell', '(나)'], ['horse', '(다)'], ['muscle-tissue', '(라)'], ['digestive', '(마)']].map(([n, s]) => [in3d(n, fit, 3)(130), s]), { fill: '#f7f2e7' }));
+const t3Plant = () => svg(300, 130, cells(300, 130, [['leaf', '(가)'], ['epidermis', '(나)'], ['whole-plant', '(다)'], ['epidermal-cell', '(라)']].map(([n, s]) => [in3d(n, fit, 3)(130), s]), { fill: '#f7f2e7' }));
 const t4Finch = () => svg(300, 130, cells(300, 130, [['finch-thick', '(가)'], ['finch-thin', '(나)']].map(([n, s]) => [in3d(n, fitX, 8)(130), s]), { gap: 12 }));
 const t5Four = () => svg(300, 130, cells(300, 130, [
   [(x, w) => photo('pine', x + 2, 4, w - 4, 104), '(가)'], [(x, w) => photo('shoe', x + 2, 4, w - 4, 104), '(나)'],
@@ -182,7 +183,7 @@ const d2Systems = () => {
 const d2Plant = () => {
   const item = (x, y, s, draw) => card(x, y, 88, 70, '#f7f2e7') + draw(x + 4, y + 3, 80, 50) + sym(x + 44, y + 66, s, 12);
   const f = n => (x, y, w, h) => fit(n, x, y, w, h).g;
-  return svg(300, 180, item(2, 8, '세포', f('epidermal-cell')) + item(106, 8, 'A', f('epidermis')) + item(210, 8, 'B', f('leaf-section'))
+  return svg(300, 180, item(2, 8, '세포', f('epidermal-cell')) + item(106, 8, 'A', f('epidermis')) + item(210, 8, 'B', f('leaf-vein'))
     + item(158, 100, 'C', f('leaf')) + item(54, 100, '개체(감나무)', (x, y, w, h) => photoX('kaki', x, y, w, h))
     + arrow(91, 43, 105, 43) + arrow(195, 43, 209, 43) + `<path d="M262 79Q268 128 250 134" fill="none" stroke="#4b4335" stroke-width="1.4"/>` + arrow(256, 132, 248, 135) + arrow(156, 135, 144, 135));
 };
@@ -228,4 +229,4 @@ const exGraph = () => {
 };
 const exTwo = () => svg(300, 160, fit('cell-animal', 4, 12, 140, 122).g + fit('cell-plant', 156, 12, 140, 122).g + sym(74, 154, '(가)') + sym(226, 154, '(나)'));
 
-export const FIGQ = { i1Slide, i1View, i2Cards, i3Cards, i3Key, i4Web, t1Cell, t2View, t3Animal, t4Finch, t5Four, t6Road, n1Plant, n1Shapes, n1Scope, n1Letter, n1Two, n2Heart, n2Leaf, n2Steps, n3Finch, n3Ladder, n3Key, n3Photos, n4Web, n4Graph, n4Corridor, d1Three, d1Villi, d1Graph, d2Wall, d2Systems, d2Plant, d2Dye, d3Graph, d3Kingdom, d4Graph, d4Frag, steamPotato, exCell, exLevels, exFox, exKey, exGraph, exTwo };
+export const FIGQ = { i1Slide, i1View, i2Cards, i3Cards, i3Key, i4Web, t1Cell, t2View, t3Animal, t3Plant, t4Finch, t5Four, t6Road, n1Plant, n1Shapes, n1Scope, n1Letter, n1Two, n2Heart, n2Leaf, n2Steps, n3Finch, n3Ladder, n3Key, n3Photos, n4Web, n4Graph, n4Corridor, d1Three, d1Villi, d1Graph, d2Wall, d2Systems, d2Plant, d2Dye, d3Graph, d3Kingdom, d4Graph, d4Frag, steamPotato, exCell, exLevels, exFox, exKey, exGraph, exTwo };

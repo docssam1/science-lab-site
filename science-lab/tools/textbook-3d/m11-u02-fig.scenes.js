@@ -205,7 +205,7 @@ export const SCENES = {
   'nutria': one(nutria, { elev: 0.2, turn: -0.42, view: [8, 5], look: [-0.2, 0.9, 0], px: 210 }),
   'slide-stain-blue': one(p => { M.slideGlass(p); M.film(p, -0.2, 0, 1.1); M.cover(p, -0.85, 0.2, 0, 0); M.pipette(p, -1.02, 0.55, 0.0, { fill: 0x1f4fbf, o: 0.95 }); M.puddle(p, -0.95, 0, 0.3, 0x2f62cc, 0.8); ball(p, -0.97, 0.36, 0, 0.055, 0.07, 0.055, M.soft(0x1f4fbf, 0.95)); return { dropper: [-1.7, 1.8, 0] }; }, { elev: 0.55, turn: -0.18, view: [8, 6], look: [-0.1, 0.7, 0], px: 180 }),
   'eco-bridge-front': { bleed: true, elev: 0.3, turn: 0.42, px: 170, view: [11.6, 7], look: [0, 1.4, 0], ground: 0, build: p => { p.parent.background = new THREE.Color(0xd4e8f2); return M.ecoBridge(p); } },
-  'penicillium': one(penicillium, { elev: 0.12, turn: -0.12, view: [7, 7], look: [0, 2.2, 0], px: 180 }),
+  'penicillium': one(penicillium, { elev: 0.12, turn: -0.12, view: [8.4, 8.6], look: [0, 2.6, 0], px: 180 }),
   'silkworm': one(silkworm, { elev: 0.72, turn: -0.12, view: [8, 6], look: [0, 0.4, 0], px: 190 }),
   'cut-forest': re(B, 'hu-cut'),
   'plastic': re(A, 'p-trash'),

@@ -2,7 +2,7 @@
 import { THREE } from './rig.js';
 import { grp, box, cyl, lathe, torus, tube, line, paint, matte, metal, glass, mesh } from './parts.js';
 import { seed, ball, drop } from './parts-water.js';
-import { N, fbm, ss, land, pebble, reeds } from './parts-land.js';
+import { N, fbm, ss, land, pebble, reeds, tree, grass } from './parts-land.js';
 import { blob, pipe, cap, ell, join, chain, flesh, vflesh } from './parts-s51-u04.js';
 const PI = Math.PI, H = PI / 2, T2 = PI * 2, { sin, cos, sqrt, abs, max, min, hypot } = Math;
 export const V = a => new THREE.Vector3(...a);
@@ -319,7 +319,7 @@ export function fish(p, x, y, z, s = 1, c = 0x8fa9bd, rot = 0) {
 
 // ── 생태 장면
 const C = c => new THREE.Color(c);
-const roundTree = (p, x, y, z, s, k) => { const g = grp(p, x, y, z); g.scale.setScalar(s); cyl(g, 0.06, 0.09, 0.55, matte(0x7b5535), 0, 0.25, 0, 8); if (k) for (let i = 0; i < 3; i++) mesh(g, new THREE.ConeGeometry(0.42 - i * 0.09, 0.55, 10), matte([0x2f6438, 0x3a7442, 0x47864c][i], { flatShading: true }), 0, 0.6 + i * 0.3, 0); else for (let i = 0; i < 7; i++) { const a = i * 2.4; ball(g, 0.24 * cos(a) * (i < 6), 0.68 + 0.1 * (i % 3) + (i === 6 ? 0.22 : 0), 0.24 * sin(a) * (i < 6), 0.27, 0.25, 0.27, matte([0x5b8f42, 0x6da24e, 0x4c7f3a][i % 3])); } };
+const roundTree = (p, x, y, z, s, k) => tree(p, x, y, z, s * 1.04, k ? 1 : 0);
 export { roundTree };
 export function car(p, x, z, c, turn = 0) { const g = grp(p, x, 0.08, z); g.rotation.y = turn; box(g, 0.72, 0.32, 1.35, paint(c), 0, 0.3, 0, 0.12); box(g, 0.66, 0.3, 0.72, paint(c), 0, 0.57, -0.06, 0.12); box(g, 0.67, 0.2, 0.6, glass(0x3b5566, 0.9), 0, 0.6, -0.06, 0.06); for (const sx of [-1, 1]) { for (const sz of [-0.42, 0.42]) { const w = cyl(g, 0.16, 0.16, 0.12, matte(0x22272c), sx * 0.36, 0.17, sz, 20); w.rotation.z = H; const h = cyl(g, 0.07, 0.07, 0.13, metal(), sx * 0.37, 0.17, sz, 12); h.rotation.z = H; } ball(g, sx * 0.22, 0.34, 0.68, 0.07, 0.05, 0.03, new THREE.MeshBasicMaterial({ color: 0xfff6c8 })); } }
 export function ecoBridge(p) {
@@ -337,6 +337,9 @@ export function ecoBridge(p) {
   for (let i = 0; i < 130; i++) { const k = i % 2 ? 1 : -1, x = k * (3.3 + 6.6 * seed(i + 7)), z = -9 + 12.5 * seed(i + 31); const u = abs(x), y = u < 4 ? T : max(0, T * (7.4 - u) / 3.4); if (abs(z) < 1.15) { roundTree(p, x, y - 0.05, z * 0.9, 0.55 + 0.4 * seed(i), i % 3 === 0); } else roundTree(p, x, 0, z, 0.85 + 0.55 * seed(i), i % 3 === 0); }
   for (let i = 0; i < 40; i++) roundTree(p, -6 + 12 * seed(i + 500), 0, -9.5 - 1.6 * seed(i + 600), 1.3 + 0.5 * seed(i), i % 2);
   car(p, 1.08, 2.7, 0xd2483a); car(p, -1.1, 4.4, 0x3f6f9f, PI); car(p, -1.1, -3.4, 0xf0bc3c, PI);
+  grass(p, [-10.5, -2.4, -9, 6.8], { n: 2600, size: 0.2, h: (x, z) => abs(z) < 1.2 && x > -7.4 ? T * min(1, (x + 7.4) / 3.4) : 0 });
+  grass(p, [2.4, 10.5, -9, 6.8], { n: 2600, size: 0.2, h: (x, z) => abs(z) < 1.2 && x < 7.4 ? T * min(1, (7.4 - x) / 3.4) : 0 });
+  grass(p, [-3.8, 3.8, -0.9, 0.9], { n: 500, size: 0.14, h: () => T + 0.12 });
   return { bridge: [2.9, T + 0.6, 1.15], tunnel: [-1.12, 0.9, 1.2], road: [1.1, 0.05, 4.2], forestL: [-5.2, 1.4, 1.5], forestR: [5.2, 1.4, 1.5], animal: [0.55, T + 1.0, 0.7] };
 }
 function equineLite(g) { const m = matte(0xa56a38); ball(g, 0, 1.3, 0, 0.9, 0.5, 0.36, m); for (const x of [-0.6, 0.55]) for (const z of [-0.2, 0.2]) line(g, [x, 1.2, z], [x, 0, z], m, 0.11); line(g, [0.6, 1.5, 0], [1.05, 2.15, 0], m, 0.2); ball(g, 1.22, 2.22, 0, 0.36, 0.23, 0.2, m); for (const z of [-0.14, 0.14]) line(g, [1.05, 2.35, z], [0.95, 2.8, z * 1.6], m, 0.06); ball(g, -0.9, 1.45, 0, 0.14, 0.18, 0.12, matte(0xf3ead8)); }
@@ -383,6 +386,7 @@ export function invadedRiver(p) {
   for (const [x, z] of [[-4.8, -2.6], [-3.4, -3.2]]) { const V0 = N(60, i => { const t = i / 59, a = t * 14; return [x + 0.15 * cos(a), 1.2 + 1.55 * t, z + 0.15 * sin(a)]; }); tube(p, V0, 0.028, matte(0x4f7a2a), { n: 240 }); scatterLeaves(p, V0.filter((_, i) => i % 3 === 0).map(([a, b, c]) => [a, b, c + 0.03, 0.15]), [0x6fae3c, 0x83bd4a]); }
   for (let i = 0; i < 190; i++) { const z = -3.8 + 7.6 * seed(i + 90), x = river(z) + 1.55 + 4.1 * seed(i + 190); const y = h(x, z); if (i % 5 === 0) roundTree(p, x + 0.6, y - 0.05, z, 0.7 + 0.5 * seed(i), i % 10 === 0); else if (i % 2) { line(p, [x, y, z], [x, y + 0.26, z], matte(0x5f8d42), 0.014); ball(p, x, y + 0.3, z, 0.07, 0.05, 0.07, matte([0xf7f2e4, 0xf2c22e, 0xc77ab4, 0xf4f1ea][i % 4])); } else for (let k = 0; k < 4; k++) line(p, [x, y, z], [x + 0.12 * (k - 1.5), y + 0.2 + 0.12 * seed(i + k), z + 0.05 * k], matte(0x6f9c3c), 0.012); }
   for (let i = 0; i < 34; i++) { const z = -3.8 + 7.6 * seed(i + 300), k = i % 2 ? 1 : -1; if (k > 0) pebble(p, river(z) + 1.45 * k, h(river(z) + 1.45 * k, z) + 0.02, z, 0.09 + 0.08 * seed(i)); }
+  grass(p, [-6, 6, -4, 4], { n: 3400, size: 0.16, h, skip: (x, z) => x - river(z) < 1.75 });
   return { vine: [-4.4, 1.9, 1.0], covered: [-2.6, 1.0, 2.4], dead: [-4.8, 3.1, -2.6], river: [river(2.5), -0.1, 2.5], other: [3.4, 0.6, 1.5] };
 }
 
