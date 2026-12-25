@@ -15,7 +15,7 @@ const tubeView = { elev: 0.16, turn: -0.12, view: [6, 4.4], look: [0, 1.75, 0], 
 const lungView = { elev: 0.14, turn: 0, view: [4.4, 7.2], look: [0, 3.25, 0], px: 210 };
 const lime = (p, milky, color = 0xdff1f6) => {
   M.rack(p, 1, 1.4);
-  M.testTube(p, 0, 0.2, 0, { color: milky ? 0xf1f1ea : color, level: 1.9, opacity: milky ? 0.97 : 0.55, h: 3.1, r: 0.38 });
+  M.testTube(p, 0, 0.2, 0, { color: milky ? 0xf1f1ea : color, level: 1.9, opacity: milky ? 0.97 : color === 0xdff1f6 ? 0.55 : 0.9, h: 3.1, r: 0.38 });
   B.pipe(p, [[-2.5, 4.9, 0], [-1.0, 4.35, 0], [-0.22, 3.6, 0], [-0.04, 2.4, 0], [0, 0.85, 0.02]], 0.085, B.flesh(0xf3bd3a, { roughness: 0.25 }), { n: 200 });
   [[0.05, 0.75, 0.09], [-0.1, 1.05, 0.06], [0.14, 1.25, 0.08], [-0.13, 1.5, 0.1], [0.06, 1.75, 0.07], [0.18, 0.95, 0.05], [-0.05, 1.95, 0.09], [0.12, 2.05, 0.06]].forEach(([x, y, r]) => { const m = M.hush(ball(p, x, y, 0.32, r, r, r * 0.7, M.clear(milky ? 0xffffff : 0xbfe8f6, 0.75))); m.renderOrder = 9; });
   B.hand(p, [-2.6, 4.92, -0.05], [0, 0, -0.27], { curl: 0.85, fingers: [[-0.3, 1.45], [-0.08, 1.35], [0.12, 1.22], [0.3, 1.08]], arm: 1.6 });
@@ -108,9 +108,9 @@ export const SCENES = {
   'lungmodel-down': front(p => M.lungModelG(p, 'down'), lungView),
   'lungmodel-up': front(p => M.lungModelG(p, 'up'), lungView),
   'lungmodel-clamp': front(p => M.lungModelG(p, 'clamp'), lungView),
-  'limewater-0': front(p => lime(p, false), { elev: 0.14, view: [6.6, 5.9], look: [-1.7, 2.7, 0], px: 210 }),
-  'limewater-1': front(p => lime(p, true), { elev: 0.14, view: [6.6, 5.9], look: [-1.7, 2.7, 0], px: 210 }),
-  'btb-blow': front(p => lime(p, false, 0x2b6fd0), { elev: 0.14, view: [6.6, 5.9], look: [-1.7, 2.7, 0], px: 210 }),
+  'limewater-0': front(p => lime(p, false), { elev: 0.14, view: [7.4, 6.2], look: [-2.0, 2.8, 0], px: 210 }),
+  'limewater-1': front(p => lime(p, true), { elev: 0.14, view: [7.4, 6.2], look: [-2.0, 2.8, 0], px: 210 }),
+  'btb-blow': front(p => lime(p, false, 0x1259c8), { elev: 0.14, view: [7.4, 6.2], look: [-2.0, 2.8, 0], px: 210 }),
   'tubes-before': front(p => M.tubeSet(p, [{ color: 0x8a4500, opacity: 1 }, { color: 0x1673d6, opacity: 1 }, { color: 0xb4d6f6, opacity: 0.85 }, { color: 0xbe2a16, opacity: 0.97 }]), tubeView),
   'tubes-after': front(p => M.tubeSet(p, [{ color: 0x141b46, opacity: 1 }, { color: 0xe0560c, sediment: 0x9c2a0c, opacity: 1 }, { color: 0x72289f, opacity: 1 }, { color: 0xf4e6c8, level: 1.55, top: 0xe3150c, topH: 0.5, opacity: 0.7 }]), tubeView),
   'tubes-t1': front(p => M.tubeSet(p, [{ color: 0x8a4500, opacity: 1 }, { color: 0xe0560c, sediment: 0x9c2a0c, opacity: 1 }, { color: 0x72289f, opacity: 1 }, { color: 0xbe2a16, opacity: 0.97 }]), tubeView),
