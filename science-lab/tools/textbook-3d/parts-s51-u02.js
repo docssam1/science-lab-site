@@ -69,7 +69,7 @@ export function sign(p, text, x, y, z, w, h, { color = '#2a241c', bg = null, siz
 export function mirror(p, x, y, z, w, h, { ry = 0, rx = 0, frame = 0x8a5a35, t = 0.1, color = 0xdfecef, stand = false } = {}) {
   const g = grp(p, x, y, z); g.rotation.set(rx, ry, 0, 'YXZ');
   const face = order(quiet(mesh(g, new THREE.PlaneGeometry(w, h), flat(color, { depthWrite: false }), 0, 0, 0.002)), -5); face.userData.glass = true;
-  const back = box(g, w + 2 * t, h + 2 * t, 0.06, matte(0x5b5140), 0, 0, -0.075, 0.02); back.renderOrder = -8;
+  const back = box(g, w + 2 * t, h + 2 * t, 0.06, matte(0x5b5140), 0, 0, -0.075, 0.02); back.renderOrder = -8; back.material = back.material.clone(); back.material.depthWrite = false;
   const f = paint(frame); for (const s of [-1, 1]) { box(g, w + 2 * t, t, 0.14, f, 0, s * (h + t) / 2, 0, 0.03); box(g, t, h, 0.14, f, s * (w + t) / 2, 0, 0, 0.03); }
   if (stand) for (const s of [-1, 1]) box(g, 0.24, 0.3, 0.6, paint(0xe8b33a), s * w * 0.36, -h / 2 - t + 0.15, -0.02, 0.05);
   g.updateMatrix(); return { g, w, h };
@@ -141,7 +141,7 @@ export function camera(p) { const d = paint(0x34403b), g = grp(p); box(g, 2.7, 1
 export function telescope(p) { const g = grp(p, 0, 2.5, 0); g.rotation.z = 0.42; const c = (r1, r2, h, m, x) => { const q = cyl(g, r1, r2, h, m, x, 0, 0); q.rotation.z = -H; return q; }; c(0.42, 0.42, 2.6, paint(0xf4f1ea), 0.35); c(0.5, 0.5, 0.45, paint(0x2f6b4a), 1.75); c(0.44, 0.44, 0.12, paint(0x2f6b4a), -0.9); c(0.2, 0.2, 0.7, metal(), -1.25); c(0.25, 0.22, 0.4, paint(0x2f3a36), -1.7); ball(g, 1.95, 0, 0, 0.1, 0.43, 0.43, new THREE.MeshPhysicalMaterial({ color: 0x9fd0e6, roughness: 0.04, clearcoat: 1 })); cyl(p, 0.16, 0.2, 0.5, paint(0x5b5140), 0, 2.05, 0); for (const [x, z] of [[-0.95, 0.5], [0.95, 0.5], [0, -1]]) line(p, [0, 1.95, 0], [x, 0, z], paint(0xb98b52), 0.075); }
 
 // ── 거울을 쓰는 곳
-export function sideMirror(p, build) { const g = grp(p, 0, 1.5, 0), b = ball(g, 0, 0, -0.35, 1.95, 1.22, 0.62, paint(0x2f6b4a)); box(p, 0.5, 0.35, 0.4, matte(0x2f3a36), -1.75, 0.55, -0.5, 0.1); const M = mirror(g, 0, 0, 0.32, 3.0, 1.75, { frame: 0x24302b, t: 0.09 }); if (build) { const q = grp(g); build(q, M); } return M; }
+export function sideMirror(p, build) { const g = grp(p, 0, 1.5, 0), b = ball(g, 0, 0, -0.35, 1.95, 1.22, 0.62, paint(0x2f6b4a)); b.material = b.material.clone(); b.material.depthWrite = false; b.renderOrder = -9; box(p, 0.5, 0.35, 0.4, matte(0x2f3a36), -1.75, 0.55, -0.5, 0.1); const M = mirror(g, 0, 0, 0.32, 3.0, 1.75, { frame: 0x24302b, t: 0.09 }); if (build) { const q = grp(g); build(q, M); } return M; }
 export function roadMirror(p, { h = 3.2 } = {}) { cyl(p, 0.09, 0.09, h, paint(0xef7d25), 0, h / 2, -0.12); const g = grp(p, 0, h, 0); const d = ball(g, 0, 0, 0, 1.05, 1.05, 0.3, new THREE.MeshPhysicalMaterial({ color: 0xd6e6ec, metalness: 0.85, roughness: 0.06 })); torus(g, 1.05, 0.1, paint(0xef7d25), 0, 0, 0); const v = ball(g, 0, 0.12, -0.05, 1.16, 1.14, 0.2, paint(0xef7d25)); v.scale.z = 0.12; box(p, 0.9, 0.12, 0.9, matte(0xb5aa98), 0, 0.06, -0.12, 0.03); return g; }
 export function ambulance(p, { back = true, text = true, s = 1 } = {}) {
   const g = grp(p); g.scale.setScalar(s); const w = paint(0xfaf9f5), k = paint(0x2a2f33); box(g, 2.7, 1.75, 4.2, w, 0, 1.35, -1.2, 0.18); box(g, 2.6, 0.85, 1.3, w, 0, 0.92, 1.25, 0.2); const ws = box(g, 2.2, 0.78, 0.06, paint(0x5b7f92, { roughness: 0.08 }), 0, 1.75, 0.98, 0.03); ws.rotation.x = -0.22; box(g, 2.72, 0.2, 4.0, paint(0xd8372e), 0, 1.05, -1.2, 0.02);
