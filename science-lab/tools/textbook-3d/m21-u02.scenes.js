@@ -165,7 +165,7 @@ const fan = (p, { R0 = 6.4, half = 0.36, thick = 0.6 } = {}) => {
   const cv = G.driftTex(0, { W: 1024 }), top = new THREE.MeshStandardMaterial({ map: G.texOf(cv), roughness: 0.7 });
   const cap = new THREE.CylinderGeometry(R0 + 0.012, R0 + 0.012, thick, 100, 1, true, Math.PI - half, 2 * half); cap.rotateX(Math.PI / 2); mesh(p, cap, top);
   const at = r => [0, r * R0, thick / 2 + 0.02];
-  return { a: at(0.989), b: at(0.77), c: at(0.37), d: at(0.11), surface: [R0 * Math.sin(half), R0 * Math.cos(half), 0.3], center: [0, 0, thick / 2] };
+  return { crust: at(0.989), mantle: at(0.77), outer: at(0.37), inner: at(0.11), surface: [R0 * Math.sin(half), R0 * Math.cos(half), 0.3], center: [0, 0, thick / 2] };
 };
 const space = (build, o = {}) => ({ elev: 0, turn: 0, view: [5.6, 5.4], look: [0, 0, 0], px: 210, ground: 0, build, ...o });
 Object.assign(SCENES, {
