@@ -5,14 +5,14 @@ import { C, svg, txt, arrow, tag, shots } from '../../textbook/figures.js';
 import { SHOTS } from './s41-u01.shots.js';
 
 const put = shots('s41-u01', SHOTS);
-const panel = (x, y, w, h, fill = '#F6F8FB') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}"/>`;
+const panel = (x, y, w, h, fill = '#f7f2e7') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}"/>`;
 const label = (x, y, t, o = {}) => txt(x, y, t, { size: 10.5, w: 600, fill: C.ink, ...o });
 const left = (x, y, t, o = {}) => label(x, y, t, { anchor: 'start', ...o });
 const mark = (x, y, t) => txt(x, y, t, { size: 11.5, w: 800, fill: C.ink, anchor: 'start' });
 const cap = (x, y, t, o = {}) => txt(x, y, t, { size: 12, w: 600, fill: C.soft, ...o });
 // 이름표 선: 그림 안 자리에서 글자 앞까지
 const lead = ([x, y], tx, ty, color = C.ink) => `<path d="M${x} ${y}L${tx} ${ty}" stroke="${color}" stroke-width=".9" fill="none"/><circle cx="${x}" cy="${y}" r="1.5" fill="${color}"/>`;
-const pull = '#1F7A4F';
+const pull = '#2f6b4a';
 // 막대자석 두 개를 나란히. a·b는 그림 이름, gap은 사이 간격
 const pair = (cx, y, k, gap, a, b) => put(a, cx - gap / 2 - 1.6 * k, y, k).g + put(b, cx + gap / 2 + 1.6 * k, y, k).g;
 
@@ -26,8 +26,8 @@ export const FIG = {
 
   sort: () => {
     const row = (list, x0) => list.map(([n, t, k, dy = 0], i) => put(n, x0 + i * 56, 80 + dy, k).g + label(x0 + i * 56, 104, t, { size: 10 })).join('');
-    return svg(480, 114, `${panel(0, 0, 232, 114, '#FDEDEA')}${panel(248, 0, 232, 114, '#EAF2FB')}
-      ${txt(116, 20, '자석에 붙는 물체', { size: 11.5, w: 800, fill: C.nd })}${txt(364, 20, '자석에 붙지 않는 물체', { size: 11.5, w: 800, fill: C.sd })}
+    return svg(480, 114, `${panel(0, 0, 232, 114, '#f8e9e1')}${panel(248, 0, 232, 114, '#f7f2e7')}
+      ${txt(116, 20, '자석에 붙는 물체', { size: 11.5, w: 800, fill: C.nd })}${txt(364, 20, '자석에 붙지 않는 물체', { size: 11.5, w: 800, fill: C.soft })}
       ${row([['o-clip', '철 클립', 24, -16], ['o-nail', '철 못', 23, -16], ['o-binder', '철 집게', 24, 0], ['o-steel-can', '철 캔', 31, 2]], 32)}
       ${row([['o-glass', '유리컵', 28, 2], ['o-eraser', '지우개', 24, -10], ['o-chopsticks', '나무젓가락', 18, -16], ['o-alu-can', '알루미늄 캔', 30, 2]], 280)}`);
   },
@@ -72,7 +72,7 @@ export const FIG = {
 
   pairs: () => {
     const two = (x, a, b, dir, color) => pair(x, 56, 19, dir > 0 ? 14 : 20, a, b) + arrow(x - (dir > 0 ? 34 : 14), 78, x - (dir > 0 ? 10 : 38), 78, { color, width: 2.6 }) + arrow(x + (dir > 0 ? 34 : 14), 78, x + (dir > 0 ? 10 : 38), 78, { color, width: 2.6 });
-    return svg(480, 116, `${panel(0, 0, 152, 116, '#EEF7F1')}${panel(164, 0, 152, 116, '#FDEDEA')}${panel(328, 0, 152, 116, '#FDEDEA')}
+    return svg(480, 116, `${panel(0, 0, 152, 116, '#e9f0e7')}${panel(164, 0, 152, 116, '#f8e9e1')}${panel(328, 0, 152, 116, '#f8e9e1')}
      ${txt(76, 22, '다른 극끼리', { size: 11.5, w: 800, fill: pull })}${txt(240, 22, '같은 극끼리 (N극과 N극)', { size: 11, w: 800, fill: C.nd })}${txt(404, 22, '같은 극끼리 (S극과 S극)', { size: 11, w: 800, fill: C.nd })}
      ${two(76, 'bar', 'bar', 1, pull)}${two(240, 'bar-flip', 'bar', -1, C.nd)}${two(404, 'bar', 'bar-flip', -1, C.nd)}
      ${label(76, 104, '서로 끌어당겨요', { size: 11, w: 700 })}${label(240, 104, '서로 밀어 내요', { size: 11, w: 700 })}${label(404, 104, '서로 밀어 내요', { size: 11, w: 700 })}`);
@@ -105,7 +105,7 @@ export const FIG = {
   clipHolder: () => { const p = put('clip-jar', 62, 112, 38); return svg(230, 134, `${p.g}${lead(p.at('rim'), 146, 36)}${left(150, 34, '구멍 둘레에', { size: 12.5 })}${left(150, 50, '자석이 있어요', { size: 12.5 })}`); },
 
   recycle: () => { const p = put.fit('recycle', 20, 2, 350, 172), k = p.at('belt'); return svg(480, 196, `${p.g}${lead(p.at('magnet'), 290, 24)}${left(294, 28, '큰 자석', { size: 11.5, w: 800 })}${lead(p.at('steel'), 118, 50)}${label(114, 42, '자석에 붙은 철 캔', { anchor: 'end', w: 700, fill: C.nd })}
-     ${arrow(k[0] - 6, 186, k[0] + 52, 186, { color: C.soft, width: 1.8 })}${left(k[0] + 58, 190, '벨트가 움직이는 방향', { size: 11, fill: C.soft })}${left(382, 128, '벨트 끝에서 떨어진', { size: 11, w: 700, fill: C.sd })}${left(382, 141, '알루미늄 캔', { size: 11, w: 700, fill: C.sd })}`); },
+     ${arrow(k[0] - 6, 186, k[0] + 52, 186, { color: C.soft, width: 1.8 })}${left(k[0] + 58, 190, '벨트가 움직이는 방향', { size: 11, fill: C.soft })}${left(382, 128, '벨트 끝에서 떨어진', { size: 11, w: 700, fill: C.soft })}${left(382, 141, '알루미늄 캔', { size: 11, w: 700, fill: C.soft })}`); },
 
   maglev: () => { const p = put('maglev', 196, 148, 32); return svg(480, 176, `${p.g}${lead(p.at('tmag'), 400, 72)}${left(404, 76, '열차의 자석', { w: 700 })}${lead(p.at('gap'), 34, 58, C.nd)}${left(8, 52, '떠 있는 틈', { w: 700, fill: C.nd })}${left(404, 108, '선로의 자석', { w: 700 })}${lead(p.at('rmag'), 400, 104)}`); },
 
@@ -121,9 +121,9 @@ export const FIG = {
     const link = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}" fill="none" stroke="${C.line}" stroke-width="1.6"/>`;
     return svg(480, 190,
       `${link(240, 95, 110, 40)}${link(240, 95, 110, 95)}${link(240, 95, 110, 150)}${link(240, 95, 370, 40)}${link(240, 95, 370, 95)}${link(240, 95, 370, 150)}
-       <circle cx="240" cy="95" r="34" fill="${C.n}"/>${txt(240, 91, '자석의', { size: 12, w: 800, fill: '#fff' })}${txt(240, 106, '이용', { size: 12, w: 800, fill: '#fff' })}
-       ${node(110, 40, 150, '자석에 붙는 물체 → 철', '#FDEDEA', C.nd, blank)}${node(110, 95, 150, '떨어져 있어도 끌어당겨요', '#FDEDEA', C.nd)}${node(110, 150, 150, '자석의 극 → N극, S극', '#FDEDEA', C.nd, blank)}
-       ${node(370, 40, 170, '같은 극끼리는 밀어 내요', '#EAF2FB', C.sd, blank)}${node(370, 95, 170, '다른 극끼리는 끌어당겨요', '#EAF2FB', C.sd)}${node(370, 150, 170, '나침반 · 생활 속 자석', '#EAF2FB', C.sd)}
+       <circle cx="240" cy="95" r="34" fill="#2f6b4a"/>${txt(240, 91, '자석의', { size: 12, w: 800, fill: '#fff' })}${txt(240, 106, '이용', { size: 12, w: 800, fill: '#fff' })}
+       ${node(110, 40, 150, '자석에 붙는 물체 → 철', '#f7f0dc', '#6d4d08', blank)}${node(110, 95, 150, '떨어져 있어도 끌어당겨요', '#f7f0dc', '#6d4d08')}${node(110, 150, 150, '자석의 극 → N극, S극', '#f7f0dc', '#6d4d08', blank)}
+       ${node(370, 40, 170, '같은 극끼리는 밀어 내요', '#e9f0e7', '#1e4631', blank)}${node(370, 95, 170, '다른 극끼리는 끌어당겨요', '#e9f0e7', '#1e4631')}${node(370, 150, 170, '나침반 · 생활 속 자석', '#e9f0e7', '#1e4631')}
        ${txt(110, 14, '01 자석과 물체', { size: 10, w: 800, fill: C.soft })}${txt(370, 14, '02 자석과 자석', { size: 10, w: 800, fill: C.soft })}`);
   },
 };

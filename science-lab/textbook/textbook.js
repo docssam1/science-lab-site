@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const mode = ['student', 'teacher', 'answers'].includes(params.get('mode')) ? params.get('mode') : 'student';
-const V = '1';
+const V = '2';
 const teacher = mode === 'teacher';
 const $root = document.getElementById('tb');
 
@@ -46,6 +46,9 @@ const tableHtml = t => `<table class="tb-table"><thead><tr>${t.head.map(h => `<t
 
 // ── 쪽 틀
 const pages = [];
+// 쪽 수는 자료에 쓰지 않고 {@이름}으로 적는다. {@1~} 01 꼭지 전체 · {@1.2} 01 꼭지 개념 둘째 쪽 · {@1.1~1.2} · {@make~} · {@summary~}
+const at = {}, ends = {};
+const mark = name => { at[name] ??= pages.length + 1; };
 function page(kind, body, { lesson, cls = '', strip = true } = {}) {
   const [name, color] = SECTIONS[kind];
   const no = pages.length + 1;
@@ -187,11 +190,13 @@ function build() {
     <div class="tb-std"><b>2022 개정 교육과정 성취기준</b>${B.standards.map(s => `<p><i>[${esc(s.code)}]</i>${esc(s.text)}</p>`).join('')}</div>
   </div>`, { strip: false });
 
-  B.lessons.forEach(L => {
-    hNo = 0;
-    L.concept.forEach(p => conceptPage(L, p));
+  B.lessons.forEach((L, li) => {
+    hNo = 0; mark(`${li + 1}`);
+    L.concept.forEach((p, i) => { mark(`${li + 1}.${i + 1}`); conceptPage(L, p); });
     let n = 0;
-    L.check.forEach(p => page('check', `<div class="tb-qcols"><div>${p.items.map(it => checkItem(it, ++n)).join('')}</div><div></div></div>`, { lesson: L }));
+    mark(`${li + 1}.check`);
+    const qs = L.check.flatMap(p => p.items);
+    for (let i = 0; i < qs.length; i += 4) page('check', `<div class="tb-qcols">${qs.slice(i, i + 4).map(it => `<div class="tb-qcell">${checkItem(it, ++n)}</div>`).join('')}</div>`, { lesson: L });
     n = 0;
     L.essay.forEach(p => page('essay', `<div class="tb-essays">${p.items.map(it => essayItem(it, ++n)).join('')}</div>`, { lesson: L }));
     const S = L.steam;
@@ -207,7 +212,9 @@ function build() {
       <div class="tb-wider"><b>생각 넓히기</b><p>${fmt(S.wider)}</p>${lines(3)}</div></div>`, { lesson: L, strip: false });
   });
 
+  B.lessons.forEach((L, i) => { const next = at[`${i + 2}`] || pages.length + 1; ends[`${i + 1}`] = next - 1; });
   // 창의 탐구 2쪽
+  mark('make');
   const M = B.make;
   page('make', `<div class="tb-make">
     <div class="tb-steam-head"><small>${esc(M.kicker)}</small><h2>${fmt(M.title)}</h2></div>
@@ -220,13 +227,15 @@ function build() {
   </div>`, { strip: false });
   page('make', `<div class="tb-make">
     <h3 class="tb-h plain">시험하고 고치기</h3><p class="tb-p">${fmt(M.test.lead)}</p>${tableHtml(M.test.table)}
-    <h3 class="tb-h plain">내가 설계한 자석 도구</h3><p class="tb-p">${fmt(M.design.lead)}</p>
-    <div class="tb-design"><div class="tb-draw" style="--h:62mm"><span>설계도 (자석의 자리를 표시해요)</span></div>
+    <h3 class="tb-h plain">${fmt(M.design.title)}</h3><p class="tb-p">${fmt(M.design.lead)}</p>
+    <div class="tb-design"><div class="tb-draw" style="--h:62mm"><span>${esc(M.design.draw)}</span></div>
       <div class="tb-design-side">${M.design.fields.map(f => `<div><b>${esc(f)}</b>${lines(2)}</div>`).join('')}</div></div>
     <div class="tb-essays">${M.think.map((t, i) => `<article class="tb-e"><div class="tb-eno">${pad(i + 1)}</div><div class="tb-ebody"><p class="tb-qt">${fmt(t)}</p>${lines(2, (M.answers || [])[i])}</div></article>`).join('')}</div>
   </div>`, { strip: false });
 
+  ends.make = pages.length;
   // 단원 정리 2쪽
+  mark('summary');
   const S = B.summary;
   page('summary', `<div class="tb-sum">${S.sections.map((s, i) => `<section class="tb-sum-sec"><h3><i>${i + 1}</i>${esc(s.h)}</h3><div class="${s.fig ? 'has-fig' : ''}"><ul class="tb-ul">${s.ul.map(t => `<li>${fmt(t)}</li>`).join('')}</ul>${s.fig ? figure(s.fig, s.cap, s.w) : ''}</div>${s.figBelow ? figure(s.figBelow, '', s.w) : ''}</section>`).join('')}</div>`);
   page('summary', `<div class="tb-sum2">
@@ -236,6 +245,8 @@ function build() {
     <div class="tb-oneline"><b>이 단원을 한 문장으로</b><p>${fmt(S.oneLead)}</p>${lines(2, S.one)}</div>
     <aside class="tb-box tb-box-lab3d"><h4><span>3D 실험실</span>${fmt(S.lab.title)}</h4><div class="tb-box-in"><div>${S.lab.text.map(t => `<p>${fmt(t)}</p>`).join('')}<p class="tb-url">${esc(S.lab.url)}</p></div></div></aside>
   </div>`, { strip: false });
+  ends.summary = pages.length;
+  pages.forEach((h, i) => { pages[i] = h.replace(/\{@([\w.]+)(~)?([\w.]*)\}/g, (_, a, dash, b) => { if (!at[a]) console.warn('쪽 이름 없음', a); return b ? `${at[a]}~${at[b]}` : dash ? `${at[a]}~${ends[a]}` : `${at[a]}`; }); });
 }
 
 // 쪽마다 글씨 크기(0.9~1.14배)와 사이 간격을 맞춰, 넘치지도 비지도 않게 한다.
@@ -251,17 +262,9 @@ function fitPages() {
     const body = pg.querySelector('.tb-body'), H = body.clientHeight;
     const cols = body.querySelector('.tb-qcols');
     if (cols) {
-      const [a, b] = cols.children, items = [...a.children];
-      for (let z = 1.14; z >= 0.88; z -= 0.02) {
-        cols.style.setProperty('--z', z); b.replaceChildren(); a.replaceChildren(...items);
-        const h = items.map(i => i.offsetHeight), sum = x => x.reduce((p, q) => p + q, 0);
-        let best = 1, low = Infinity;
-        for (let k = 1; k < items.length; k++) { const m = Math.max(sum(h.slice(0, k)), sum(h.slice(k))); if (m < low) { low = m; best = k; } }
-        b.append(...items.slice(best));
-        if (Math.max(a.scrollHeight, b.scrollHeight) * z <= H) break;
-      }
-      const z = +cols.style.getPropertyValue('--z');
-      [a, b].forEach(c => { const used = [...c.children].reduce((p, q) => p + q.offsetHeight, 0); spread([...c.children].slice(1), H / z - used, 20); });
+      const cells = [...cols.children];
+      for (let z = 1.12; z >= 0.86; z -= 0.02) { cols.style.setProperty('--z', z.toFixed(2)); if (cells.every(c => c.scrollHeight <= c.clientHeight + 1)) break; }
+      cells.forEach(c => { if (c.scrollHeight > c.clientHeight + 1) c.dataset.over = '1'; });
       return;
     }
     const el = body.querySelector('.tb-main') || body.firstElementChild;
@@ -290,15 +293,12 @@ async function main() {
   } catch (e) { $root.innerHTML = '<p class="tb-msg">이 단원의 새 교재는 아직 준비 중이에요.</p>'; console.error(e); return; }
   document.title = `${book.sem} ${book.no}단원 ${book.title} · 지필드 과학`;
   document.body.dataset.mode = mode;
-  document.documentElement.style.setProperty('--key', book.color.key);
-  document.documentElement.style.setProperty('--key-d', book.color.dark);
-  document.documentElement.style.setProperty('--key-t', book.color.tint);
   if (mode !== 'answers') build();
   $root.innerHTML = pages.join('');
   await document.fonts.ready;
   fitPages();
   if (mode !== 'student') await flowAnswers(answerBlocks());
-  const over = [...$root.querySelectorAll('.tb-page')].filter(p => { const b = p.querySelector('.tb-body'); return b.scrollHeight > b.clientHeight + 2; }).map(p => +p.dataset.no);
+  const over = [...$root.querySelectorAll('.tb-page')].filter(p => { const b = p.querySelector('.tb-body'); return b.scrollHeight > b.clientHeight + 2 || p.querySelector('[data-over]'); }).map(p => +p.dataset.no);
   over.forEach(n => $root.querySelector(`.tb-page[data-no="${n}"]`).classList.add('over'));
   if (over.length) console.warn('넘친 쪽', over);
   window.__tb = { pages: $root.querySelectorAll('.tb-page').length, over, ready: true };

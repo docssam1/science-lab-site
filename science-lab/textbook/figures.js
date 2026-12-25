@@ -1,9 +1,9 @@
 // 교재 그림 도구. 사진 대신 직접 그린 그림을 쓴다(저작권 걱정 없이 인쇄할 수 있게).
 // 그림은 모두 viewBox 기준 좌표이고, 글자는 지면 글꼴을 물려받는다.
 export const C = {
-  ink: '#2B3441', soft: '#6B7686', line: '#C9D1DC', n: '#E5483F', nd: '#B9352E', s: '#2F7DD1', sd: '#205FA6',
+  ink: '#2a241c', soft: '#6b6150', line: '#c9bda2', n: '#E5483F', nd: '#B9352E', s: '#2F7DD1', sd: '#205FA6',
   steel: '#A4AEBC', steelD: '#6F7B8C', wood: '#E3B983', woodD: '#B98B52', water: '#CFE8F7', waterD: '#8CC3E6',
-  paper: '#FFFFFF', tint: '#F4F6FA', green: '#2E9E6B', yellow: '#F6C445', skin: '#F6D2B8',
+  paper: '#FFFFFF', tint: '#f7f2e7', green: '#2E9E6B', yellow: '#F6C445', skin: '#F6D2B8',
 };
 export const svg = (w, h, body, cls = '') =>
   `<svg class="tb-svg ${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" font-family="inherit">${body}</svg>`;
