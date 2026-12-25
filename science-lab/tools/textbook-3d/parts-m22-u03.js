@@ -24,7 +24,7 @@ export function plasticRod(p, a, b, r = 0.14, color = 0x2f7fc1) {
   const m = paint(color, { roughness: 0.18, clearcoat: 1 }); stick(p, a, b, r, m); ball(p, ...a, r, r, r, m); ball(p, ...b, r, r, r, m);
 }
 export function glassRod(p, a, b, r = 0.14) {
-  const m = new THREE.MeshPhysicalMaterial({ color: 0xbfe6f0, roughness: 0.03, transparent: true, opacity: 0.62, clearcoat: 1, depthWrite: false });
+  const m = new THREE.MeshPhysicalMaterial({ color: 0x6fbfdc, roughness: 0.03, transparent: true, opacity: 0.78, clearcoat: 1, depthWrite: false });
   stick(p, a, b, r, m); ball(p, ...a, r, r, r, m); ball(p, ...b, r, r, r, m);
   stick(p, a, b, r * 0.25, basic(0xf4feff, { transparent: true, opacity: 0.7 }));
 }
@@ -647,16 +647,16 @@ export function crane(p) {
 export function speakerCut(p) {
   const cy = 2.4, g = grp(p, 0, cy, 0); g.rotation.z = -H;
   const half = (pts, mat) => { const m = mesh(g, new THREE.LatheGeometry(pts.map(q => new THREE.Vector2(...q)), 72, H, PI), mat); const sh = new THREE.Shape(pts.map(q => new THREE.Vector2(...q))); for (const k of [1, -1]) { const f = mesh(g, new THREE.ShapeGeometry(sh), mat, 0, 0, 0); f.scale.x = k; } return m; };
-  const steel = metal(0x8d98a5, { roughness: 0.35, side: THREE.DoubleSide }), mag = paint(0x4a515b, { side: THREE.DoubleSide }), cone = paint(0x39424f, { side: THREE.DoubleSide, roughness: 0.6 }), cu = metal(0xc9773f, { roughness: 0.3, side: THREE.DoubleSide });
+  const steel = metal(0x8d98a5, { roughness: 0.35, side: THREE.DoubleSide }), mag = paint(0x6c7686, { side: THREE.DoubleSide }), cone = paint(0xb9c3d1, { side: THREE.DoubleSide, roughness: 0.6 }), cu = metal(0xc9773f, { roughness: 0.3, side: THREE.DoubleSide });
   half([[0, -1.5], [1.5, -1.5], [1.5, -1.2], [0.42, -1.2], [0.42, -0.35], [0, -0.35], [0, -1.5]], steel);
   half([[0.72, -1.2], [1.5, -1.2], [1.5, -0.65], [0.72, -0.65], [0.72, -1.2]], mag);
   half([[0.64, -0.65], [1.5, -0.65], [1.5, -0.4], [0.64, -0.4], [0.64, -0.65]], steel);
   half([[0.46, -0.75], [0.5, -0.75], [0.5, 0.2], [0.46, 0.2], [0.46, -0.75]], paint(0xe7d9b0, { side: THREE.DoubleSide }));
   N(9, i => { const t = torus(g, 0.53, 0.035, cu, 0, -0.66 + i * 0.072, 0); t.geometry.dispose(); t.geometry = new THREE.TorusGeometry(0.53, 0.035, 12, 48, PI); t.rotation.x = H; });
   half([[0.5, 0.15], [1.0, 0.5], [1.7, 1.0], [2.25, 1.55], [2.2, 1.6], [1.62, 1.08], [0.95, 0.6], [0.48, 0.28], [0.5, 0.15]], cone);
-  half([[0, 0.62], [0.2, 0.58], [0.38, 0.46], [0.5, 0.25], [0.46, 0.23], [0.34, 0.4], [0.18, 0.51], [0, 0.55], [0, 0.62]], paint(0x23272d, { side: THREE.DoubleSide }));
-  half([[2.22, 1.52], [2.42, 1.62], [2.56, 1.6], [2.56, 1.74], [2.4, 1.78], [2.2, 1.6], [2.22, 1.52]], matte(0x23272d, { side: THREE.DoubleSide }));
-  const fm = metal(0x39414c, { roughness: 0.45, side: THREE.DoubleSide });
+  half([[0, 0.62], [0.2, 0.58], [0.38, 0.46], [0.5, 0.25], [0.46, 0.23], [0.34, 0.4], [0.18, 0.51], [0, 0.55], [0, 0.62]], paint(0x56606e, { side: THREE.DoubleSide }));
+  half([[2.22, 1.52], [2.42, 1.62], [2.56, 1.6], [2.56, 1.74], [2.4, 1.78], [2.2, 1.6], [2.22, 1.52]], matte(0x49515d, { side: THREE.DoubleSide }));
+  const fm = metal(0x8894a6, { roughness: 0.42, side: THREE.DoubleSide });
   half([[1.5, -0.5], [1.68, -0.4], [2.72, 1.56], [2.72, 1.7], [2.56, 1.7], [2.55, 1.58], [1.55, -0.3], [1.5, -0.5]], fm);
   const sp = []; for (let i = 0; i <= 40; i++) sp.push([0.5 + 1.0 * i / 40, -0.05 + 0.05 * sin(i / 40 * PI * 7)]); const back = sp.slice().reverse().map(([a, b]) => [a, b - 0.035]);
   half([...sp, ...back, sp[0]], matte(0xd99a35, { side: THREE.DoubleSide }));
@@ -783,4 +783,183 @@ export function depot(p) {
   const wm = basic(0x23283a);
   for (const [a, b] of [[-13, -9.4], [-9.4, -3.4], [-3.4, 3.4], [3.4, 9.4], [9.4, 13]]) for (const y of [8.48, 8.03]) for (const k of [-0.55, 0.55]) quiet(tube(p, N(13, i => { const t = i / 12; return [a + (b - a) * t + k, y - 0.55 * 4 * t * (1 - t), -6.4]; }), 0.017, wm));
   return { ...out, lamp: [-4.95, 6.6, 3.0], wire: [0, 7.5, -6.4] };
+}
+
+// ── 손. 사람 몸은 그리지 않고 손목까지만
+const SKIN = 0xf2c3a2, SLEEVE = 0x2f6b4a;
+const capsule = (p, a, b, r, m) => along(mesh(p, new THREE.CapsuleGeometry(r, V(a).distanceTo(V(b)), 10, 28), m, 0, 0, 0), a, b);
+// 가리키는 손: tip 끝이 닿고, dir 쪽(손목 방향)으로 뻗는다
+export function pointHand(p, tip, dir, s = 1) {
+  const m = matte(SKIN, { roughness: 0.66 }), d = V(dir).normalize(), side = new THREE.Vector3(0, 0, 1).cross(d).normalize(), z = d.clone().cross(side);
+  if (side.y > 0) side.negate();
+  const at = (u, v = 0, w = 0) => V(tip).addScaledVector(d, u * s).addScaledVector(side, v * s).addScaledVector(z, w * s).toArray();
+  capsule(p, at(0.2), at(1.35), 0.19 * s, m); capsule(p, at(1.3), at(2.05), 0.34 * s, m);
+  for (const [v, k] of [[0.3, 1], [0.56, 0.9], [0.78, 0.8]]) { capsule(p, at(1.6, v * 0.8), at(1.0 + (1 - k) * 0.5, v), 0.17 * s * k, m); capsule(p, at(1.0 + (1 - k) * 0.5, v), at(1.4, v + 0.08), 0.15 * s * k, m); }
+  capsule(p, at(1.9, 0.15, 0.3), at(1.05, 0.28, 0.42), 0.19 * s, m);
+  capsule(p, at(2.0, 0.2), at(2.9, 0.2), 0.42 * s, m); capsule(p, at(2.95, 0.2), at(3.7, 0.2), 0.5 * s, matte(SLEEVE));
+}
+// 두 손가락으로 집은 손: c를 집고, side +1 오른쪽에서
+export function pinchHand(p, c, side = 1, s = 1) {
+  const m = matte(SKIN, { roughness: 0.66 }), at = (x, y, z) => [c[0] + side * x * s, c[1] + y * s, c[2] + z * s];
+  capsule(p, at(0.05, 0.02, 0.24), at(0.6, -0.25, 0.3), 0.17 * s, m); capsule(p, at(0.05, 0.05, -0.24), at(0.65, 0.2, -0.28), 0.17 * s, m);
+  capsule(p, at(0.6, -0.25, 0.3), at(1.3, -0.3, 0.1), 0.22 * s, m); capsule(p, at(0.65, 0.2, -0.28), at(1.3, 0.0, -0.1), 0.22 * s, m);
+  for (let i = 0; i < 3; i++) capsule(p, at(0.85 + 0.12 * i, -0.55 - 0.22 * i, 0.05), at(1.55, -0.3 - 0.2 * i, 0), 0.16 * s, m);
+  capsule(p, at(1.35, -0.3, 0), at(2.2, -0.5, 0), 0.4 * s, m); capsule(p, at(2.25, -0.52, 0), at(3.0, -0.72, 0), 0.48 * s, matte(SLEEVE));
+}
+// 손바닥을 편 오른손: 손가락은 위(+y), 엄지는 오른쪽(+x), 손바닥은 앞(+z)
+export function openRightHand(p) {
+  const m = matte(SKIN, { roughness: 0.66 });
+  const flat = grp(p, 0, 0, 0); flat.scale.z = 0.42; const q = p; p = flat;
+  rrect(p, 1.9, 1.9, 0.55, 0.3, m, 0, 2.15, 0, 0.14);
+  [[-0.72, 1.35], [-0.24, 1.75], [0.24, 1.9], [0.72, 1.65]].forEach(([x, L]) => capsule(p, [x, 3.0, 0], [x * 1.05, 3.0 + L, 0], 0.22, m));
+  const t = grp(q, 0, 0, 0.18); t.scale.z = 0.7; capsule(t, [0.6, 1.75, 0.12], [1.35, 2.25, 0.15], 0.34, m); capsule(t, [1.35, 2.25, 0.15], [2.25, 2.45, 0.15], 0.25, m);
+  capsule(p, [0, 1.25, 0], [0, 0.7, 0], 0.66, m); capsule(p, [0, 0.55, 0], [0, -0.1, 0], 0.82, matte(SLEEVE));
+  return { thumb: [2.45, 2.47, 0.15], thumbRoot: [0.9, 2.0, 0.3], finger: [0.25, 5.05, 0], palm: [-0.1, 2.3, 0.35], wrist: [0, 0.8, 0.6] };
+}
+// 천장 막대에 매단 작은 공들. list = [{px, ang, color, metal}]
+export function hungBalls(p, list, { w = 6.4, h = 4.4, L = 2.6, r = 0.42 } = {}) {
+  frame(p, w, h);
+  return list.map(({ px, ang = 0, color = 0xf1ece0, shiny = false }) => {
+    const y = h + 0.06, x = px + sin(ang) * L, cy = y - cos(ang) * L;
+    torus(p, 0.075, 0.018, metal(), px, y, 0).rotation.y = H; line(p, [px, y, 0], [x, cy + r - 0.02, 0], matte(0x4a4038), 0.014);
+    ball(p, x, cy, 0, r, r, r, shiny ? metal(0xc3ccd6, { roughness: 0.3 }) : matte(color, { roughness: 0.55 }), 48);
+    return { c: [x, cy, 0], hook: [px, y, 0], rest: [px, y - L, 0] };
+  });
+}
+// 빨대와 휴지를 두 손으로 문지르기
+export function strawRub(p) {
+  const a = [-2.6, 2.0, 0], b = [2.4, 2.9, 0], at = t => a.map((v, i) => v + (b[i] - v) * t);
+  stick(p, a, b, 0.13, paint(0xf2f2ef, { roughness: 0.2 })); for (let i = 0; i < 11; i++) stick(p, at(0.04 + i * 0.09), at(0.075 + i * 0.09), 0.134, paint(0xe0483d, { roughness: 0.2 }));
+  const t = at(0.66); const g = grp(p, t[0], t[1], 0); g.rotation.z = Math.atan2(0.9, 5) - H; lathe(g, [[0.16, -0.8], [0.34, -0.7], [0.46, -0.2], [0.4, 0.2], [0.5, 0.65], [0.2, 0.8]], matte(0xfdfcf8, { roughness: 0.95, side: THREE.DoubleSide }), 0, 0, 0, 14);
+  pinchHand(p, [t[0] + 0.35, t[1] - 0.05, 0], 1, 0.95); pinchHand(p, a, -1, 0.95);
+  return { straw: at(0.3), tissue: [t[0], t[1] + 0.5, 0] };
+}
+// 빨대와 휴지가 서로 달라붙은 모습
+export function strawStick(p) {
+  stick(p, [-0.2, 0.4, 0], [0.5, 4.2, 0], 0.13, paint(0xf2f2ef, { roughness: 0.2 }));
+  for (let i = 0; i < 11; i++) { const t = 0.04 + i * 0.09, q = k => [-0.2 + 0.7 * k, 0.4 + 3.8 * k, 0]; stick(p, q(t), q(t + 0.035), 0.134, paint(0xe0483d, { roughness: 0.2 })); }
+  const s = grp(p, 0.55, 2.6, 0.05); s.rotation.z = -0.18; lathe(s, [[0.04, -1.1], [0.36, -0.9], [0.44, -0.2], [0.3, 0.4], [0.42, 0.8], [0.06, 1.1]], matte(0xfdfcf8, { roughness: 0.95, side: THREE.DoubleSide }), 0, 0, 0, 14);
+  return { straw: [-0.05, 1.2, 0], tissue: [0.75, 2.9, 0] };
+}
+// 플라스틱 자와 매달린 알루미늄 조각
+export function rulerFoil(p) {
+  frame(p, 4.6, 4.2, { z: -0.6 }); stick(p, [-0.2, 4.26, -0.6], [-0.2, 4.26, 0], 0.045, metal());
+  const fx = 0.35, fy = 1.95; line(p, [-0.2, 4.26, 0], [fx, fy + 0.3, 0], matte(0x4a4038), 0.012);
+  const f = box(p, 0.55, 0.6, 0.05, metal(0xd9dfe6, { roughness: 0.34 }), fx, fy, 0, 0.012); f.rotation.z = 0.24; f.rotation.y = -0.4;
+  const g = grp(p, 2.15, 1.95, 0); g.rotation.z = 0.12; box(g, 2.9, 0.62, 0.09, new THREE.MeshPhysicalMaterial({ color: 0x46c2a0, roughness: 0.08, transparent: true, opacity: 0.82, clearcoat: 1 }), 0, 0, 0, 0.03);
+  for (let i = 0; i < 27; i++) box(g, 0.018, i % 5 ? 0.14 : 0.24, 0.012, matte(0x14523f), -1.3 + i * 0.1, 0.31 - (i % 5 ? 0.08 : 0.13), 0.05, 0.002);
+  pinchHand(p, [3.55, 2.12, 0], 1, 0.9);
+  return { foil: [fx, fy, 0], ruler: [2.0, 1.95, 0], hook: [-0.2, 4.26, 0] };
+}
+// 수도꼭지의 가는 물줄기가 대전된 막대 쪽(왼쪽)으로 휜다
+export function tapWater(p) {
+  const chrome = metal(0xd5dce3, { roughness: 0.16 });
+  tube(p, [[2.6, 3.2, 0], [2.55, 4.6, 0], [1.9, 5.15, 0], [0.9, 5.15, 0], [0.55, 4.85, 0], [0.55, 4.45, 0]], 0.22, chrome, { n: 80 });
+  cyl(p, 0.27, 0.27, 0.22, chrome, 0.55, 4.4, 0, 40); cyl(p, 0.4, 0.46, 0.3, chrome, 2.6, 3.15, 0, 40); box(p, 0.95, 0.16, 0.18, chrome, 2.2, 5.45, 0, 0.06); cyl(p, 0.09, 0.09, 0.4, chrome, 2.2, 5.22, 0, 24);
+  const w = new THREE.MeshPhysicalMaterial({ color: 0x4aa7e0, roughness: 0.05, transparent: true, opacity: 0.8, clearcoat: 1 });
+  const path = [[0.55, 4.3, 0], [0.54, 3.7, 0], [0.42, 3.0, 0], [0.12, 2.3, 0], [0.02, 1.7, 0], [0.2, 1.0, 0], [0.34, 0.45, 0]];
+  tube(p, path, 0.085, w, { n: 100 });
+  const basin = metal(0xbcc5cf, { roughness: 0.3, side: THREE.DoubleSide }); lathe(p, [[0.001, 0.02], [1.35, 0.03], [1.75, 0.25], [1.9, 0.75], [1.98, 0.77]], basin, 0.55, 0, 0, 72);
+  plasticRod(p, [-3.3, 1.55, 0.1], [-0.62, 2.45, 0.05], 0.17); pinchHand(p, [-3.0, 1.65, 0.1], -1, 0.85);
+  return { water: [0.12, 2.3, 0], straight: [0.55, 1.3, 0], rod: [-1.5, 2.15, 0.1], rodTip: [-0.62, 2.45, 0.05], nozzle: [0.55, 4.3, 0] };
+}
+// 휴대 전화 화면에 손가락과 마른 나무젓가락
+export function phoneTouch(p) {
+  const dk = shell(0x23272d);
+  for (const [x, k] of [[-2.0, 'f'], [2.0, 's']]) { const g = grp(p, x, 0.12, 0); g.rotation.x = -H; rrect(g, 2.0, 3.4, 0.26, 0.14, dk, 0, 0, 0, 0.04); quiet(mesh(g, new THREE.PlaneGeometry(1.78, 3.1), basic(0x3f7fb5), 0, 0, 0.125));
+    for (let i = 0; i < 9; i++) rrect(g, 0.36, 0.36, 0.09, 0.012, basic([0xffd36b, 0x7ddc8a, 0xf28b7d][i % 3]), -0.55 + 0.55 * (i % 3), 0.95 - 0.62 * Math.floor(i / 3), 0.133, 0.004); }
+  pointHand(p, [-2.0, 0.34, 0.45], [-0.75, 0.6, 0.45], 0.75);
+  const wd = matte(0xd9a766, { roughness: 0.7 }); stick(p, [2.0, 0.26, 0.45], [2.75, 2.4, 1.15], 0.09, wd); pinchHand(p, [2.6, 1.98, 1.01], 1, 0.7);
+  return { finger: [-2.0, 0.34, 0.45], stick: [2.0, 0.26, 0.45], phoneL: [-2.0, 0.3, -1.2], phoneR: [2.0, 0.3, -1.2] };
+}
+// 벽 콘센트에서 마른 손으로 플러그 머리를 잡고 뽑기
+export function unplug(p) {
+  box(p, 3.4, 3.8, 0.3, matte(0xf3ead9, { roughness: 0.9 }), -1.3, 2.0, -0.6, 0.06);
+  rrect(p, 1.5, 1.5, 0.22, 0.14, shell(0xfafaf7), -1.3, 2.3, -0.38, 0.04); cyl(p, 0.46, 0.46, 0.04, shell(0xe2e5ea), -1.3, 2.3, -0.27, 48).rotation.x = H;
+  for (const s of [-1, 1]) cyl(p, 0.09, 0.09, 0.03, matte(0x23272d), -1.3, 2.3 + s * 0.2, -0.245, 24).rotation.x = H;
+  const w = shell(0xf2efe8); for (const s of [-1, 1]) stick(p, [-0.62, 2.3 + s * 0.2, 0.2], [-1.05, 2.3 + s * 0.2, -0.12], 0.065, metal(0xd9b25a));
+  stick(p, [-0.62, 2.3, 0.2], [0.05, 2.3, 0.85], 0.38, w);
+  cord(p, [[0.05, 2.3, 0.85], [0.6, 1.9, 1.3], [0.4, 0.8, 1.4], [-0.6, 0.3, 1.2]], 0xe8e5dc, 0.11);
+  pinchHand(p, [-0.28, 2.3, 0.55], 1, 0.95);
+  return { plug: [-0.28, 2.3, 0.55], outlet: [-1.3, 2.3, -0.3] };
+}
+// 빗과 머리카락 다발
+export function combHair(p) {
+  const hair = matte(0x4a2f22, { roughness: 0.55 });
+  for (let i = 0; i < 60; i++) { const x = -1.3 + 2.6 * rnd(i), z = -0.3 + 0.6 * rnd(i + 9), top = 2.55 + 0.25 * rnd(i + 3); tube(p, [[x * 1.25 - 0.15, 0.2, z], [x, 0.9 + 0.3 * rnd(i + 1), z], [x * 0.8 + 0.1, 1.8, z * 0.6], [x * 0.85, top, z * 0.4]], 0.014, hair, { n: 30 }); }
+  box(p, 3.6, 0.5, 1.0, matte(0xa8723f), 0, 0.12, 0, 0.14);
+  const c = paint(0x2f7fc1, { roughness: 0.2 }); box(p, 3.0, 0.5, 0.16, c, 0.15, 3.65, 0.1, 0.1); for (let i = 0; i < 24; i++) box(p, 0.055, 0.75, 0.11, c, -1.2 + i * 0.118, 3.05, 0.1, 0.022);
+  return { comb: [0.2, 3.65, 0.2], hair: [-0.3, 1.5, 0.3] };
+}
+// 고무장갑, 손잡이에 고무를 씌운 펜치, 피복 전선
+export function tools(p) {
+  box(p, 9.4, 0.2, 3.8, matte(0xd9a766), 0, -0.1, 0, 0.08);
+  const rub = matte(0xf0a52e, { roughness: 0.5 });
+  for (const [x, a] of [[-3.3, 0.2], [-2.2, -0.12]]) { const g = grp(p, x, 0.18, 0.2); g.rotation.y = a; rrect(g, 1.0, 0.24, 0.1, 0.9, rub, 0, 0, 0, 0.06); for (let i = 0; i < 4; i++) capsule(g, [-0.33 + i * 0.22, 0, -0.45], [-0.36 + i * 0.245, 0, -1.25 + 0.1 * Math.abs(i - 1.5)], 0.1, rub); capsule(g, [0.4, 0, 0.0], [0.85, 0, -0.45], 0.12, rub); capsule(g, [0, 0, 0.4], [0, 0, 1.0], 0.33, rub); cyl(g, 0.42, 0.45, 0.2, matte(0xd98d1a), 0, 0, 1.3, 32).rotation.x = H; }
+  const st = metal(0x8d98a5, { roughness: 0.35 }), red = paint(0xd23b35, { roughness: 0.3 });
+  for (const s of [-1, 1]) { tube(p, [[0.2 + s * 0.1, 0.2, -0.35], [0.2 - s * 0.14, 0.2, -0.9], [0.2 - s * 0.1, 0.2, -1.45]], 0.1, st, { n: 30 }); tube(p, [[0.2 - s * 0.05, 0.2, -0.35], [0.2 + s * 0.45, 0.2, 0.3], [0.2 + s * 0.5, 0.2, 1.45]], 0.1, st, { n: 30 }); tube(p, [[0.2 + s * 0.4, 0.2, 0.15], [0.2 + s * 0.52, 0.2, 0.7], [0.2 + s * 0.5, 0.2, 1.5]], 0.17, red, { n: 40 }); }
+  cyl(p, 0.16, 0.16, 0.12, metal(0x5a6473), 0.2, 0.28, -0.4, 32);
+  const cu = metal(0xd1824a, { roughness: 0.3 }), bl = matte(0x2f5d86, { roughness: 0.5 });
+  tube(p, N(121, i => { const t = i / 120, a = t * 3 * 2 * PI; return [3.0 + cos(a) * 0.85, 0.12 + t * 0.2, sin(a) * 0.85]; }), 0.1, bl, { n: 260 });
+  tube(p, [[3.85, 0.34, 0], [4.0, 0.34, 0.6], [3.75, 0.34, 1.25]], 0.1, bl); stick(p, [3.75, 0.34, 1.25], [3.6, 0.34, 1.55], 0.055, cu);
+  return { gloves: [-2.7, 0.35, -0.6], pliers: [0.2, 0.35, 0.8], wire: [3.0, 0.4, -0.85] };
+}
+// 풍선과 머리카락 다발
+export function balloonHair(p) {
+  const hair = matte(0x4a2f22, { roughness: 0.55 });
+  for (let i = 0; i < 90; i++) { const x = -2.0 + 1.5 * rnd(i), z = -0.4 + 0.8 * rnd(i + 9), k = rnd(i + 4); tube(p, [[x, 0.25, z], [x - 0.05, 1.4, z], [x + 0.25 + 0.2 * k, 2.3 + 0.4 * k, z * 0.7], [x + 0.75 + 0.5 * k, 2.7 + 1.1 * k, z * 0.5]], 0.012, hair, { n: 30 }); }
+  box(p, 2.2, 0.5, 1.2, matte(0xa8723f), -1.25, 0.12, 0, 0.16);
+  const b = balloon(p, 1.45, 3.15, 0, 0xe0483d, { s: 1.0, tilt: -0.5 });
+  return { balloon: b.center, hair: [-1.4, 1.3, 0.4] };
+}
+// 장식용 꼬마전구를 한 줄로 이은 것. 전구 하나가 깨졌고 모두 꺼져 있다
+export function decoString(p) {
+  const wire2 = matte(0x2e5b3a, { roughness: 0.5 }), cols = [0xd8584c, 0xe6b23c, 0x4f9e63, 0x4d82c4, 0xd8584c, 0xe6b23c, 0x4f9e63];
+  const pts = x => 3.0 - 0.55 * sin((x + 4.2) / 8.4 * PI);
+  tube(p, [[-4.9, 3.5, 0], ...N(29, i => { const x = -4.2 + i * 0.3; return [x, pts(x), 0]; }), [4.9, 3.5, 0]], 0.055, wire2, { n: 200 });
+  const at = {};
+  cols.forEach((c, i) => { const x = -3.6 + i * 1.2, y = pts(x); cyl(p, 0.17, 0.17, 0.34, wire2, x, y - 0.17, 0, 24);
+    if (i === 4) { cyl(p, 0.12, 0.17, 0.2, new THREE.MeshPhysicalMaterial({ color: c, transparent: true, opacity: 0.75, roughness: 0.1 }), x, y - 0.44, 0, 7); line(p, [x - 0.06, y - 0.34, 0], [x - 0.05, y - 0.68, 0], metal(0x6d7681), 0.012); line(p, [x + 0.06, y - 0.34, 0], [x + 0.08, y - 0.56, 0], metal(0x6d7681), 0.012); at.broken = [x, y - 0.5, 0]; }
+    else { ball(p, x, y - 0.66, 0, 0.27, 0.38, 0.27, new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.06, transparent: true, opacity: 0.82, clearcoat: 1 }), 32); if (i === 1) at.bulb = [x, y - 0.66, 0]; } });
+  return { ...at, left: [-4.9, 3.5, 0], right: [4.9, 3.5, 0] };
+}
+// 전기가 통하는지 알아보는 회로: 전지·전구·집게 사이가 비어 있고 앞에 여섯 물체
+export function tester(p) {
+  wood(p, 11.4, 7.0, 0, 0, 0.3, 0xe2bf8c);
+  const bat = holder(p, -2.6, -2.0, { n: 2, marks: 'none' }), L = lamp(p, 2.6, -2.0, 0);
+  wire(p, [bat.right, [-0.2, 0.2, -2.0], L.left], BLACK, 0.06);
+  const clipAt = (x, s) => { const g = grp(p, x, 0.2, -0.1); box(g, 0.55, 0.2, 0.28, paint(s < 0 ? 0xd23b35 : 0x23272d), s * 0.25, 0, 0, 0.06); box(g, 0.42, 0.06, 0.2, metal(0xc4ccd6), -s * 0.18, 0.08, 0, 0.02); box(g, 0.42, 0.06, 0.2, metal(0xc4ccd6), -s * 0.18, -0.06, 0, 0.02); };
+  clipAt(-1.1, -1); clipAt(1.1, 1);
+  wire(p, [bat.left, [-4.7, 0.2, -1.9], [-4.6, 0.2, -0.3], [-2.6, 0.2, -0.1], [-1.55, 0.2, -0.1]], RED, 0.06);
+  wire(p, [L.right, [4.7, 0.2, -1.9], [4.6, 0.2, -0.3], [2.6, 0.2, -0.1], [1.55, 0.2, -0.1]], BLACK, 0.06);
+  const xs = [-4.5, -2.7, -0.9, 0.9, 2.7, 4.5], z = 2.1, cu = metal(0xc9773f, { roughness: 0.25, metalness: 0.8 });
+  tube(p, [[xs[0] - 0.5, 0.1, z + 0.8], [xs[0] - 0.15, 0.1, z - 0.2], [xs[0] + 0.3, 0.1, z - 0.6], [xs[0] + 0.55, 0.1, z + 0.6]], 0.075, cu, { n: 80 });
+  stick(p, [xs[1] - 0.25, 0.14, z + 0.8], [xs[1] + 0.25, 0.14, z - 0.8], 0.14, metal(0xd5dbe2, { roughness: 0.38 }));
+  stick(p, [xs[2] - 0.25, 0.1, z + 0.8], [xs[2] + 0.25, 0.1, z - 0.8], 0.075, metal(0x4a4f57, { roughness: 0.3 }));
+  torus(p, 0.62, 0.065, matte(0xd8584c, { roughness: 0.6 }), xs[3], 0.08, z).rotation.x = H;
+  glassRod(p, [xs[4] - 0.25, 0.15, z + 0.8], [xs[4] + 0.25, 0.15, z - 0.8], 0.14);
+  const rl = grp(p, xs[5], 0.08, z); rl.rotation.y = -0.3; box(rl, 0.6, 0.09, 1.9, new THREE.MeshPhysicalMaterial({ color: 0x46c2a0, roughness: 0.08, transparent: true, opacity: 0.8, clearcoat: 1 }), 0, 0, 0, 0.03); for (let i = 0; i < 18; i++) box(rl, i % 5 ? 0.12 : 0.2, 0.012, 0.018, matte(0x14523f), -0.3 + (i % 5 ? 0.07 : 0.11), 0.05, -0.85 + i * 0.1, 0.002);
+  return { gapL: [-0.85, 0.2, -0.1], gapR: [0.85, 0.2, -0.1], gap: [0, 0.2, -0.1], copper: [xs[0], 0.15, z + 1.0], aluminium: [xs[1], 0.15, z + 1.0], lead: [xs[2], 0.15, z + 1.0], rubber: [xs[3], 0.15, z + 1.0], glass: [xs[4], 0.15, z + 1.0], plastic: [xs[5], 0.15, z + 1.0], bulb: L.bulb, battery: [-2.6, 0.7, -2.0] };
+}
+// 평행한 두 금속판 사이에 실로 매단 금속 공
+export function platesBall(p) {
+  wood(p, 8.4, 3.6, 0, 0, 0, 0xc99a62);
+  const m = metal(0xc3ccd6, { roughness: 0.32 });
+  for (const s of [-1, 1]) { insulStand(p, s * 2.3, 0, 1.2); box(p, 0.18, 2.8, 2.0, m, s * 2.3, 2.6, 0, 0.06); }
+  frame(p, 7.4, 4.8, { z: -1.5 }); stick(p, [0, 4.86, -1.5], [0, 4.86, 0], 0.045, metal());
+  line(p, [0, 4.86, 0], [0, 2.7, 0], matte(0x4a4038), 0.014); ball(p, 0, 2.45, 0, 0.3, 0.3, 0.3, metal(0xd5dce3, { roughness: 0.22 }), 48);
+  return { ball: [0, 2.45, 0], hook: [0, 4.86, 0], left: [-2.3, 2.6, 0], right: [2.3, 2.6, 0], leftTop: [-2.3, 4.0, 0], rightTop: [2.3, 4.0, 0], standL: [-2.3, 0.6, 0.6], standR: [2.3, 0.6, 0.6] };
+}
+// 패러데이의 회전 장치: 수은 그릇 가운데 세운 자석, 위에 매단 도선이 자석 둘레를 돈다
+export function faraday(p) {
+  wood(p, 6.4, 4.6, 0, 0, 0, 0xc99a62);
+  const gl = new THREE.MeshPhysicalMaterial({ color: 0xbfe6f0, roughness: 0.04, transparent: true, opacity: 0.22, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
+  quiet(lathe(p, [[1.85, 0.05], [1.9, 1.05]], gl, 0, 0, 0, 72)); torus(p, 1.9, 0.035, glass(0x9fd0e0, 0.7), 0, 1.05, 0).rotation.x = H;
+  cyl(p, 1.83, 1.83, 0.5, metal(0xc8ced6, { roughness: 0.12, metalness: 0.9 }), 0, 0.28, 0, 72);
+  cyl(p, 0.3, 0.3, 0.9, paint(COL.s), 0, 0.55, 0, 40); cyl(p, 0.3, 0.3, 0.9, paint(COL.n), 0, 1.45, 0, 40);
+  box(p, 1.0, 0.18, 0.9, paint(COL.dark), -2.7, 0.09, -1.2, 0.07); cyl(p, 0.09, 0.09, 4.8, metal(), -2.7, 2.5, -1.2); stick(p, [-2.7, 4.7, -1.2], [0, 4.7, 0], 0.07, metal());
+  const cu = metal(0xc9773f, { roughness: 0.25, metalness: 0.75 }), end = [1.15, 0.55, 0.35];
+  torus(p, 0.12, 0.03, cu, 0, 4.58, 0); stick(p, [0, 4.5, 0], end, 0.06, cu);
+  const ring = quiet(torus(p, 1.2, 0.012, basic(0x7a4a2a, { transparent: true, opacity: 0.55 }), 0, 0.56, 0)); ring.rotation.x = H;
+  return { pivot: [0, 4.6, 0], tip: end, magnet: [0, 1.9, 0], N: [0, 1.6, 0.3], S: [0, 0.65, 0.3], mercury: [-1.3, 0.55, 0.6], wire: [0.55, 2.6, 0.17], orbitL: [-1.2, 0.56, 0], orbitF: [0, 0.56, 1.2] };
 }
