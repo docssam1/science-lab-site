@@ -1,0 +1,577 @@
+{
+ "ph-mantis": {
+  "file": "ph-mantis.jpg",
+  "name": "사마귀 어른벌레",
+  "taxon": "Tenodera angustipennis",
+  "grade": "research",
+  "observed_on": "2020-08-15",
+  "photo_id": "90174542",
+  "license": "CC0",
+  "author": "schoenitz",
+  "observation": "https://www.inaturalist.org/observations/bdcf259a-fa62-44e4-9019-aa202dbd8bf3",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/90174542/original.jpg",
+  "crop": [
+   0.02,
+   0.0,
+   0.98,
+   1.0
+  ],
+  "size": [
+   1100,
+   797
+  ],
+  "sha256": "f30387d3396e23aea7dcdfc50dddc359c0eee605942dc58697ba984090e30b00"
+ },
+ "ph-mantis-egg": {
+  "file": "ph-mantis-egg.jpg",
+  "name": "사마귀 알집",
+  "taxon": "Tenodera sinensis",
+  "grade": "research",
+  "observed_on": "2021-05-02",
+  "photo_id": "125663345",
+  "license": "CC0",
+  "author": "lynnharper",
+  "observation": "https://www.inaturalist.org/observations/adc995fc-21d4-4bf4-9208-4fdcd394689b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/125663345/original.jpeg",
+  "crop": [
+   0.18,
+   0.1,
+   0.82,
+   0.85
+  ],
+  "size": [
+   800,
+   703
+  ],
+  "sha256": "e2ba24dd6056b150b22b8b18e700afb3b8d1b2c9099197919b0ea0939f54eeee"
+ },
+ "ph-mantis-nymph": {
+  "file": "ph-mantis-nymph.jpg",
+  "name": "어린 사마귀",
+  "taxon": "Tenodera sinensis",
+  "grade": "research",
+  "observed_on": "2023-06-29",
+  "photo_id": "295022696",
+  "license": "CC0",
+  "author": "nekonomix",
+  "observation": "https://www.inaturalist.org/observations/81225a1d-2a31-408a-902f-0ab4a3b9db41",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/295022696/original.jpeg",
+  "crop": [
+   0.3,
+   0.28,
+   0.62,
+   0.66
+  ],
+  "size": [
+   531,
+   631
+  ],
+  "sha256": "06c2837827766edff7db5024ad543026e4f085cf703280de786138d435d0d198"
+ },
+ "ph-adult": {
+  "file": "ph-adult.jpg",
+  "name": "배추흰나비 어른벌레",
+  "taxon": "Pieris rapae",
+  "grade": "research",
+  "observed_on": "2021-01-30",
+  "photo_id": "111478332",
+  "license": "CC0",
+  "author": "petaimmaca68",
+  "observation": "https://www.inaturalist.org/observations/6b311ad5-8891-4b9a-9703-c6bf86dadf9d",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/111478332/original.jpeg",
+  "crop": [
+   0.1,
+   0.02,
+   0.95,
+   0.95
+  ],
+  "size": [
+   956,
+   803
+  ],
+  "sha256": "ad37ac90eb103b3064b987a08d8acdd97af90a69db10461ce91a58cd0176f672"
+ },
+ "ph-eggshell": {
+  "file": "ph-eggshell.jpg",
+  "name": "병아리가 나온 알껍데기",
+  "taxon": "Gallus gallus domesticus",
+  "grade": "research",
+  "observed_on": "2024-07-05",
+  "photo_id": "403468860",
+  "license": "CC0",
+  "author": "qgroom",
+  "observation": "https://www.inaturalist.org/observations/0bb34204-3a67-46f0-893d-a4c5860c692e",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/403468860/original.jpeg",
+  "crop": [
+   0.02,
+   0.1,
+   0.8,
+   0.75
+  ],
+  "size": [
+   800,
+   886
+  ],
+  "sha256": "6bd81eaed0f4649ce89d1bd0d079ccc7f489425d2128df0e459a64de14259776"
+ },
+ "ph-hen-chicks": {
+  "file": "ph-hen-chicks.jpg",
+  "name": "암탉과 병아리",
+  "taxon": "Gallus gallus domesticus",
+  "grade": "research",
+  "observed_on": "2018-11-18",
+  "photo_id": "162751256",
+  "license": "CC0",
+  "author": "aparrot1",
+  "observation": "https://www.inaturalist.org/observations/50cd5d32-e673-432f-aa71-d164b9d543e0",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/162751256/original.jpg",
+  "crop": [
+   0.0,
+   0.2,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1100,
+   770
+  ],
+  "sha256": "40387f548ecb5b24a5448ec118cf20dfda056d1ccd46838c3732755ed94c0335"
+ },
+ "ph-larva": {
+  "file": "ph-larva.jpg",
+  "name": "배추흰나비 애벌레",
+  "taxon": "Pieris rapae",
+  "grade": "research",
+  "observed_on": "2023-11-23",
+  "photo_id": "340165012",
+  "license": "CC0",
+  "author": "deimlingb",
+  "observation": "https://www.inaturalist.org/observations/fd34c483-16c7-48dd-9985-a87bf6ffbd64",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/340165012/original.jpeg",
+  "crop": [
+   0.1,
+   0.02,
+   0.9,
+   0.98
+  ],
+  "size": [
+   1100,
+   764
+  ],
+  "sha256": "eda9003db34be96e69370de641a902c2fbe4210bf3a54e7e3c84d3e57a34bd34"
+ },
+ "ph-chicks": {
+  "file": "ph-chicks.jpg",
+  "name": "병아리",
+  "taxon": "Gallus gallus domesticus",
+  "grade": "research",
+  "observed_on": "2024-12-17",
+  "photo_id": "459689387",
+  "license": "CC0",
+  "author": "rambryum",
+  "observation": "https://www.inaturalist.org/observations/1b964528-cdc1-4c82-8be5-0e498a502f83",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/459689387/original.jpeg",
+  "crop": [
+   0.05,
+   0.05,
+   0.92,
+   1.0
+  ],
+  "size": [
+   1100,
+   901
+  ],
+  "sha256": "c967187f270f6789e5a32e86537b7f06db7fe239c8da2758225b352e87deba1b"
+ },
+ "ph-lb-adult": {
+  "file": "ph-lb-adult.jpg",
+  "name": "무당벌레 어른벌레",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2023-08-13",
+  "photo_id": "313207733",
+  "license": "CC0",
+  "author": "jeanpaulboerekamps",
+  "observation": "https://www.inaturalist.org/observations/d8e2a23c-2dc0-41d9-87ed-0bbe5b88b01b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/313207733/original.jpg",
+  "crop": [
+   0.05,
+   0.05,
+   0.9,
+   0.95
+  ],
+  "size": [
+   900,
+   875
+  ],
+  "sha256": "6511dfa850d1c22cc6c0e7151eb2546c6194e745f483fdd17fa279afe19c1f83"
+ },
+ "ph-dragonfly": {
+  "file": "ph-dragonfly.jpg",
+  "name": "잠자리",
+  "taxon": "Sympetrum striolatum",
+  "grade": "research",
+  "observed_on": "2024-08-28",
+  "photo_id": "424776798",
+  "license": "CC0",
+  "author": "jeanpaulboerekamps",
+  "observation": "https://www.inaturalist.org/observations/e309bae0-fc9b-45a8-8f75-7c85cf7fdeac",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/424776798/original.jpeg",
+  "crop": [
+   0.0,
+   0.05,
+   0.98,
+   0.98
+  ],
+  "size": [
+   1100,
+   714
+  ],
+  "sha256": "00ec7b3fe7366330afe1dbcd42986680efc8f583bf3509b038cd9f861bed613f"
+ },
+ "ph-lb-larva": {
+  "file": "ph-lb-larva.jpg",
+  "name": "무당벌레 애벌레",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2025-06-05",
+  "photo_id": "516194443",
+  "license": "CC0",
+  "author": "cjoynson",
+  "observation": "https://www.inaturalist.org/observations/eb91cafd-0aef-419e-96d1-75d4eb40d55b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/516194443/original.jpg",
+  "crop": [
+   0.2,
+   0.35,
+   0.55,
+   0.75
+  ],
+  "size": [
+   717,
+   615
+  ],
+  "sha256": "8356f9eb2139b6f68f6d2d9ce7f6f373355546dbf59b62af12a1b1f2020b34ab"
+ },
+ "ph-pupa": {
+  "file": "ph-pupa.jpg",
+  "name": "배추흰나비 번데기",
+  "taxon": "Pieris rapae",
+  "grade": "research",
+  "observed_on": "2023-08-02",
+  "photo_id": "306436324",
+  "license": "CC0",
+  "author": "soo_moths",
+  "observation": "https://www.inaturalist.org/observations/c04a73ba-2c96-4bbc-9a0f-f3666dc598be",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/306436324/original.jpg",
+  "crop": [
+   0.2,
+   0.05,
+   0.85,
+   0.92
+  ],
+  "size": [
+   718,
+   961
+  ],
+  "sha256": "9caec2c6add8fbdc1a51ba9afd26f88b35454124edf353f1fc17e74129395abd"
+ },
+ "ph-hen": {
+  "file": "ph-hen.jpg",
+  "name": "다 자란 암탉",
+  "taxon": "Gallus gallus domesticus",
+  "grade": "research",
+  "observed_on": "2025-10-29",
+  "photo_id": "586194736",
+  "license": "CC0",
+  "author": "damienxw",
+  "observation": "https://www.inaturalist.org/observations/a98ec35f-2974-4408-bae8-44dbcb1b3e54",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/586194736/original.jpg",
+  "crop": [
+   0.03,
+   0.05,
+   0.85,
+   1.0
+  ],
+  "size": [
+   1100,
+   850
+  ],
+  "sha256": "f562cdccf4fec1f800ad026ce8dbb9fd537ef43f1e05dace3982dfdec2da2141"
+ },
+ "ph-rb-adult": {
+  "file": "ph-rb-adult.jpg",
+  "name": "장수풍뎅이 어른벌레",
+  "taxon": "Trypoxylus dichotomus septentrionalis",
+  "grade": "research",
+  "observed_on": "2018-07-14",
+  "photo_id": "394723357",
+  "license": "CC0",
+  "author": "renshuchu",
+  "observation": "https://www.inaturalist.org/observations/0c0829c2-ac04-48b0-a050-80ba25fe5500",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/394723357/original.jpeg",
+  "crop": [
+   0.02,
+   0.12,
+   0.9,
+   0.95
+  ],
+  "size": [
+   900,
+   636
+  ],
+  "sha256": "b367f7cbe4e9d34825b546d267f194b5e292f86e47aaf03d71c817a4791a7453"
+ },
+ "ph-rb-larva": {
+  "file": "ph-rb-larva.jpg",
+  "name": "장수풍뎅이 애벌레",
+  "taxon": "Trypoxylus dichotomus septentrionalis",
+  "grade": "research",
+  "observed_on": "2019-03-16",
+  "photo_id": "403163517",
+  "license": "CC0",
+  "author": "renshuchu",
+  "observation": "https://www.inaturalist.org/observations/c357a1a7-7db1-427c-a711-86850b7d39a8",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/403163517/original.jpeg",
+  "crop": [
+   0.3,
+   0.15,
+   0.85,
+   0.75
+  ],
+  "size": [
+   900,
+   737
+  ],
+  "sha256": "6759f76e960d98dfc66dc3b944e322a9a4a285c0323492830ad470bb181b1b11"
+ },
+ "ph-lb-pupa": {
+  "file": "ph-lb-pupa.jpg",
+  "name": "무당벌레 번데기",
+  "taxon": "Harmonia axyridis",
+  "grade": "research",
+  "observed_on": "2026-05-20",
+  "photo_id": "663529690",
+  "license": "CC0",
+  "author": "ddoll02",
+  "observation": "https://www.inaturalist.org/observations/36e5884f-63e8-4fa9-a562-07ad58310169",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/663529690/original.jpg",
+  "crop": [
+   0.12,
+   0.15,
+   0.82,
+   0.75
+  ],
+  "size": [
+   800,
+   915
+  ],
+  "sha256": "98de3fb8550c97100645c10c46c7819815331183b9b67107492dcf9456c982eb"
+ },
+ "ph-sf-flower": {
+  "file": "ph-sf-flower.jpg",
+  "name": "해바라기 꽃",
+  "taxon": "Helianthus annuus",
+  "grade": "research",
+  "observed_on": "2019-07-22",
+  "photo_id": "45751907",
+  "license": "CC0",
+  "author": "pynklynx",
+  "observation": "https://www.inaturalist.org/observations/31853847-00c7-4e34-ba09-9e616b38842c",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/45751907/original.jpg",
+  "crop": [
+   0.0,
+   0.05,
+   1.0,
+   0.9
+  ],
+  "size": [
+   800,
+   907
+  ],
+  "sha256": "04856481a836554e3520723751573cebc42f4df43882f35f63ab1c6236646746"
+ },
+ "ph-forsythia": {
+  "file": "ph-forsythia.jpg",
+  "name": "개나리",
+  "taxon": "Forsythia × intermedia",
+  "grade": "research",
+  "observed_on": "2023-04-04",
+  "photo_id": "265656835",
+  "license": "CC0",
+  "author": "steve_mcwilliam",
+  "observation": "https://www.inaturalist.org/observations/23dd7d6e-c2c9-440d-9338-1923c6b88335",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/265656835/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1100,
+   733
+  ],
+  "sha256": "ea6d7f8089c67e1ee92ccfc83690eca72e1314355f2737109b3dff9445a420a4"
+ },
+ "ph-dandelion": {
+  "file": "ph-dandelion.jpg",
+  "name": "민들레 꽃",
+  "taxon": "Taraxacum officinale",
+  "grade": "research",
+  "observed_on": "2023-04-12",
+  "photo_id": "282760632",
+  "license": "CC0",
+  "author": "leaf0605",
+  "observation": "https://www.inaturalist.org/observations/d9204907-b017-4695-8011-2a8f3408d67f",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/282760632/original.jpeg",
+  "crop": [
+   0.05,
+   0.05,
+   0.85,
+   0.95
+  ],
+  "size": [
+   900,
+   760
+  ],
+  "sha256": "accc6cb23f6cd9bf2ceab366a0b3b4898048421869f2b3d5035060e64c1f8940"
+ },
+ "ph-balsam": {
+  "file": "ph-balsam.jpg",
+  "name": "봉선화",
+  "taxon": "Impatiens balsamina",
+  "grade": "research",
+  "observed_on": "2023-01-25",
+  "photo_id": "253696980",
+  "license": "CC0",
+  "author": "bobhoard",
+  "observation": "https://www.inaturalist.org/observations/4e044bdf-7a49-4931-a054-fd5d3e69472f",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/253696980/original.jpeg",
+  "crop": [
+   0.05,
+   0.1,
+   0.85,
+   0.9
+  ],
+  "size": [
+   900,
+   901
+  ],
+  "sha256": "18a648d7049b6b7192905206eefb60cf8db6390b6564979de79c0628644114bf"
+ },
+ "ph-corn": {
+  "file": "ph-corn.jpg",
+  "name": "옥수수",
+  "taxon": "Zea mays",
+  "grade": "research",
+  "observed_on": "2021-08-28",
+  "photo_id": "153725309",
+  "license": "CC0",
+  "author": "tbsilaeva",
+  "observation": "https://www.inaturalist.org/observations/514bf53d-4952-466a-9e9c-6bde3d96d336",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/153725309/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1100,
+   825
+  ],
+  "sha256": "1bf64432177cb037d5493e78d4c67b50c02ddb0a67fd60691d9f458a4cd25756"
+ },
+ "ph-foxtail": {
+  "file": "ph-foxtail.jpg",
+  "name": "강아지풀",
+  "taxon": "Setaria viridis",
+  "grade": "research",
+  "observed_on": "2022-09-01",
+  "photo_id": "227032578",
+  "license": "CC0",
+  "author": "spottytowhee",
+  "observation": "https://www.inaturalist.org/observations/b06824a6-0b48-4c9c-be47-cf16eebd2061",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/227032578/original.jpeg",
+  "crop": [
+   0.15,
+   0.25,
+   0.85,
+   0.95
+  ],
+  "size": [
+   700,
+   933
+  ],
+  "sha256": "ad9f5cb811f31bc5019244b7eae38a7af7e812665d1a2ce779bf84003e319a0f"
+ },
+ "ph-lotus": {
+  "file": "ph-lotus.jpg",
+  "name": "연꽃",
+  "taxon": "Nelumbo nucifera",
+  "grade": "research",
+  "observed_on": "2026-08-18",
+  "photo_id": "731746740",
+  "license": "CC0",
+  "author": "cuihenggang",
+  "observation": "https://www.inaturalist.org/observations/3877faeb-c884-4102-b1ca-cd0358e05a4d",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/731746740/original.jpg",
+  "crop": [
+   0.2,
+   0.15,
+   0.85,
+   0.95
+  ],
+  "size": [
+   900,
+   738
+  ],
+  "sha256": "c2320430a575d75abe9514e86e79dbb33283a4420d7da51970d204824accfd6d"
+ },
+ "ph-persimmon": {
+  "file": "ph-persimmon.jpg",
+  "name": "감",
+  "taxon": "Diospyros kaki",
+  "grade": "research",
+  "observed_on": "2025-11-19",
+  "photo_id": "592907581",
+  "license": "CC0",
+  "author": "pilmar",
+  "observation": "https://www.inaturalist.org/observations/a0d16efb-6b30-4f1f-9d95-e846a7a9e834",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/592907581/original.jpg",
+  "crop": [
+   0.0,
+   0.1,
+   1.0,
+   0.88
+  ],
+  "size": [
+   800,
+   829
+  ],
+  "sha256": "550002ef531a51ced61e46d7c636d6f2ef8a570d406d17b6ea1a294b39c01a91"
+ },
+ "ph-opener": {
+  "file": "ph-opener.jpg",
+  "name": "배추흰나비",
+  "taxon": "Pieris rapae",
+  "grade": "research",
+  "observed_on": "2021-08-10",
+  "photo_id": "151989403",
+  "license": "CC0",
+  "author": "jeanpaulboerekamps",
+  "observation": "https://www.inaturalist.org/observations/f608a986-0e17-4c4c-8f9a-9c7c7be31849",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/151989403/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1400,
+   947
+  ],
+  "sha256": "629fb115ef7fb23575417655c60fadd8647736c095d3f37b6f189b62550312bf"
+ }
+}
