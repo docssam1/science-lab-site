@@ -53,12 +53,12 @@ const n1Model = () => {
 };
 
 const t2Graph = () => {
-  const G = graph({ w: 270, h: 190, l: 38, t: 24, xm: 10, ym: 2.0, xs: 1, ys: 0.2, xl: 2, yl: 0.4, xname: '시간(분)', yname: '질량(g)' });
+  const G = graph({ w: 232, h: 170, l: 38, t: 24, xm: 10, ym: 2.0, xs: 1, ys: 0.2, xl: 2, yl: 0.4, xname: '시간(분)', yname: '질량(g)' });
   let o = G.g;
   o += path(G, [[0, 2], [2, 1.6], [4, 1.2], [6, 0.8], [8, 0.4], [10, 0]], { c: RED }) + [[0, 2], [2, 1.6], [4, 1.2], [6, 0.8], [8, 0.4], [10, 0]].map(([a, b]) => dot(G.X(a), G.Y(b), 3, RED)).join('');
   o += path(G, [[0, 2], [5, 1.75], [10, 1.5]], { c: C.s }) + [[5, 1.75], [10, 1.5]].map(([a, b]) => rect(G.X(a) - 3, G.Y(b) - 3, 6, 6, C.s)).join('');
   o += H(G.X(6) - 10, G.Y(0.8) + 8, 'A', { size: 14, fill: RED }) + H(G.X(7.5), G.Y(1.625) - 7, 'B', { size: 14, fill: C.s });
-  return svg(270, 190, o);
+  return svg(232, 170, o);
 };
 
 const i2Wax = () => {
@@ -189,16 +189,16 @@ const x1Three = () => {
   return svg(320, 230, o);
 };
 const exHeat = () => {
-  const G = graph({ w: 300, h: 240, t: 24, xm: 12, ym: 100, xs: 1, ys: 10, xl: 1, xname: '가열 시간(분)', yname: '온도(°C)', yticks: [0, 20, 44, 60, 80, 100] });
+  const G = graph({ w: 244, h: 220, t: 24, xm: 12, ym: 100, xs: 1, ys: 10, xl: 1, xname: '가열 시간(분)', yname: '온도(°C)', yticks: [0, 20, 44, 60, 80, 100] });
   let o = G.g + level(G, 44, 3) + path(G, [[0, 20], [3, 44], [8, 44], [12, 80]], { c: RED, w: 3 });
-  return svg(300, 240, o);
+  return svg(244, 220, o);
 };
 const exHeat2 = () => {
-  const G = graph({ w: 300, h: 240, t: 24, xm: 9, ym: 100, xs: 1, ys: 10, xl: 1, xname: '가열 시간(분)', yname: '온도(°C)', yticks: [0, 30, 63, 90] });
+  const G = graph({ w: 244, h: 220, t: 24, xm: 9, ym: 100, xs: 1, ys: 10, xl: 1, xname: '가열 시간(분)', yname: '온도(°C)', yticks: [0, 30, 63, 90] });
   const pts = [[0, 30], [2, 63], [6, 63], [9, 90]];
   let o = G.g + level(G, 63, 2) + path(G, pts, { c: RED, w: 3 });
   for (const [t, v, m] of [[1, 46.5, '㉠'], [4, 63, '㉡'], [8, 81, '㉢']]) o += dot(G.X(t), G.Y(v), 4) + H(G.X(t) - 6, G.Y(v) - 9, m, { size: 14 });
-  return svg(300, 240, o);
+  return svg(244, 220, o);
 };
 const i3Graph = () => {
   const G = graph({ w: 480, h: 174, t: 26, xm: 10, y0: 20, ym: 70, xs: 1, ys: 5, xl: 1, yl: 10, xname: '시간(분)', yname: '온도(°C)' });
@@ -249,10 +249,10 @@ const exPipe = () => {
   const p = img('pot', 64, 4, 216, 164);
   let o = p.g;
   const [cx, cy] = p.at('cloth'), [bx, by] = p.at('big'), [sx, sy] = p.at('sand'), [mx, my] = p.at('small'), [vx, vy] = p.at('veg');
-  o += lead(cx, cy, 60, 14) + LE(56, 19, '젖은 천', { size: 13 }) + lead(bx + 3, by, 60, by) + LE(56, by + 5, '큰 항아리', { size: 13 });
-  o += lead(sx, sy, 284, sy - 16) + LS(288, sy - 11, '젖은 모래', { size: 13 }) + lead(mx, my, 284, my + 2) + LS(288, my + 7, '작은 항아리', { size: 13 });
-  o += lead(vx, vy + 4, 284, 162) + LS(288, 167, '채소', { size: 13 });
-  return svg(366, 174, o);
+  o += lead(cx, cy, 60, 14) + LE(56, 19, '젖은 천', { size: 14.5 }) + lead(bx + 3, by, 60, by) + LE(56, by + 5, '큰 항아리', { size: 14.5 });
+  o += lead(sx, sy, 284, sy - 16) + LS(288, sy - 11, '젖은 모래', { size: 14.5 }) + lead(mx, my, 284, my + 2) + LS(288, my + 7, '작은 항아리', { size: 14.5 });
+  o += lead(vx, vy + 4, 284, 162) + LS(288, 167, '채소', { size: 14.5 });
+  return svg(372, 176, o);
 };
 const exLn2 = () => {
   let o = '';
@@ -268,16 +268,16 @@ const exLn2 = () => {
 const x3Aircon = () => {
   let o = rect(230, 4, 20, 192, '#d9cfb8', `stroke="${C.ink}" stroke-width="1.2"`);
   for (let y = 14; y < 196; y += 16) o += line(230, y, 250, y - 10, { c: C.soft, w: 0.8 });
-  o += LS(8, 20, '실내', { size: 13.5 }) + LE(472, 20, '실외', { size: 13.5 });
+  o += LS(8, 20, '실내', { size: 15.5 }) + LE(472, 20, '실외', { size: 15.5 });
   // 냉매관: 위는 (나)→(가), 아래는 (가)→(나)
   const pipe = d => `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="8"/><path d="${d}" fill="none" stroke="#e8c79a" stroke-width="5"/>`;
   o += pipe('M330 66H160') + pipe('M160 140H330');
   o += arr(284, 66, 262, 66, { w: 2.6 }) + arr(196, 140, 218, 140, { w: 2.6 });
-  o += H(204, 54, '액체 냉매', { size: 12.5 }) + H(204, 162, '기체 냉매', { size: 12.5 });
-  const unit = (x, t) => rect(x, 46, 100, 114, '#fff', `rx="8" stroke="${C.ink}" stroke-width="1.6"`) + `<path d="M${x + 100 * (x < 240 ? 1 : 0)} 66H${x + 30}c-16 0-16 24 0 24H${x + 70}c16 0 16 24 0 24H${x + 30}c-16 0-16 26 0 26H${x + 100 * (x < 240 ? 1 : 0)}" fill="none" stroke="${C.ink}" stroke-width="3"/>` + L(x + 50, 180, t, { size: 13 });
+  o += H(204, 54, '액체 냉매', { size: 15 }) + H(204, 162, '기체 냉매', { size: 15 });
+  const unit = (x, t) => rect(x, 46, 100, 114, '#fff', `rx="8" stroke="${C.ink}" stroke-width="1.6"`) + `<path d="M${x + 100 * (x < 240 ? 1 : 0)} 66H${x + 30}c-16 0-16 24 0 24H${x + 70}c16 0 16 24 0 24H${x + 30}c-16 0-16 26 0 26H${x + 100 * (x < 240 ? 1 : 0)}" fill="none" stroke="${C.ink}" stroke-width="3"/>` + L(x + 50, 180, t, { size: 15 });
   o += unit(60, '실내기 (가)') + unit(330, '실외기 (나)');
   for (const y of [76, 103, 130]) o += arr(52, y, 16, y, { w: 1.6 }) + arr(436, y, 470, y, { w: 1.6 });
-  o += L(32, 154, '바람', { size: 14.5 }) + L(454, 154, '바람', { size: 14.5 });
+  o += L(32, 154, '바람', { size: 16 }) + L(454, 154, '바람', { size: 16 });
   return svg(480, 190, o);
 };
 
@@ -292,5 +292,31 @@ const steamChuno = () => {
   return svg(480, 400, o);
 };
 
-export const FIGQ = { i1Dish, d1Dish, t1Tube, t1Cups, n1Cups, n1Model, t2Graph, i2Wax, exCups, i3Bath, t3Glass, t4Models, n2Models, exModels, d2Boxes, n2Change, d2Particle, n2Cycle, n3Flow, n2Pot, n2Bag,
+// 찍어 둔 3D 한 장을 그대로 쓰는 그림
+const solo = (n, w, h) => () => svg(w, h, img(n, 2, 2, w - 4, h - 4).g);
+const n1Perfume = solo('perfume', 220, 150), d2Moth = solo('mothball', 200, 170), n3Butter = solo('butter', 240, 100), n3HeatIce = solo('heat-ice', 170, 200), n1Ink = solo('cup-s1', 140, 160), d3Igloo = solo('igloo', 300, 165);
+const d3Paraffin = solo('paraffin', 220, 130), exShapes = solo('water-shapes', 240, 170), exRadiator = solo('radiator', 240, 150), exFog = solo('dryice-smoke', 240, 140);
+const pair = (list, w, h) => () => { let o = ''; list.forEach(([n, t], i) => { o += img(n, 4 + i * 158, 2, 150, h).g + L(79 + i * 158, h + 18, t, { size: 13 }); }); return svg(w, h + 24, o); };
+const n2Cast = pair([['furnace', '(가)'], ['glasses', '(나)']], 316, 100);
+const n2Melt = () => svg(320, 140, img('state-ice', 2, 2, 130, 136).g + img('state-water', 188, 2, 130, 136).g + arr(146, 72, 174, 72));
+const d2Acebag = () => {
+  let o = img('acebag-a', 2, 2, 150, 92).g + img('acebag-b', 166, 2, 150, 92).g + arr(148, 74, 170, 74);
+  o += L(77, 112, '뜨거운 물 붓기', { size: 13 }) + L(241, 112, '잠시 뒤', { size: 13 });
+  return svg(320, 118, o);
+};
+const d1Fan = () => {
+  const G = graph({ w: 310, h: 200, l: 46, t: 26, xm: 30, y0: 147.8, ym: 150.2, xs: 5, ys: 0.2, xl: 5, yl: 0.4, xname: '시간(분)', yname: '질량(g)', yticks: [148.4, 148.8, 149.2, 149.6] });
+  const pts = [[0, 150], [10, 149.6], [20, 148.4], [30, 148.4]];
+  let o = G.g + spans(G, [0, 10, 20, 30], ['', '바람', '뚜껑'], 150.1, 147.8) + path(G, pts, { c: RED, w: 3 }) + pts.map(([a, b]) => dot(G.X(a), G.Y(b), 3.2, RED)).join('');
+  for (const v of ['148.0', '150.0']) o += LE(G.X(0) - 6, G.Y(+v) + 4, v, { size: 11.5, w: 600 });
+  return svg(310, 200, o);
+};
+const d3Flame = () => {
+  const G = graph({ w: 310, h: 220, t: 24, xm: 12, ym: 100, xs: 1, ys: 10, xl: 2, xname: '가열 시간(분)', yname: '온도(°C)', yticks: [0, 20, 44, 60, 80, 100] });
+  let o = G.g + level(G, 44, 4) + path(G, [[0, 20], [4, 44], [10, 44], [12, 56]], { c: C.s, w: 2.8, dash: '8 4' }) + path(G, [[0, 20], [2, 44], [5, 44], [8, 80]], { c: RED, w: 2.8 });
+  o += H(G.X(8.6), G.Y(80), 'P', { size: 14, fill: RED }) + H(G.X(11.6), G.Y(64), 'Q', { size: 14, fill: C.s });
+  return svg(310, 220, o);
+};
+
+export const FIGQ = { n1Perfume, d2Moth, n3Butter, d3Paraffin, exShapes, exRadiator, exFog, n3HeatIce, n1Ink, d3Igloo, n2Melt, n2Cast, d2Acebag, d1Fan, d3Flame, i1Dish, d1Dish, t1Tube, t1Cups, n1Cups, n1Model, t2Graph, i2Wax, exCups, i3Bath, t3Glass, t4Models, n2Models, exModels, d2Boxes, n2Change, d2Particle, n2Cycle, n3Flow, n2Pot, n2Bag,
   t5Heat, t5Two, t6Cool, n3Heat, n3Cool, d3Three, x1Three, exHeat, exHeat2, i3Graph, d1Scales, exDrops, d2Tube, n3Ice, d3Jar, exPipe, exLn2, x3Aircon, steamChuno };
