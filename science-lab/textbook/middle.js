@@ -117,7 +117,7 @@ export function build() {
   }
   // 융합 읽기
   T.mark('read');
-  const R = B.steam, rq = (it, i) => essay(it, i + 1).replace('<span class="tb-tag tb-tag-open">서술형</span>', it.open ? '<span class="tb-tag tb-tag-open">논술형</span>' : '');
+  const R = B.steam, rq = (it, i) => (it.rubric ? essay : item)(it, i + 1).replace('<span class="tb-tag tb-tag-open">서술형</span>', it.open ? '<span class="tb-tag tb-tag-open">논술형</span>' : '');
   T.page('steam', `<div class="tb-concept-grid"><div class="tb-main"><div class="tb-steam-head"><small>${T.esc(R.kicker)}</small><h2>${T.fmt(R.title)}</h2></div>
     <div class="tb-passage">${R.paras.map(t => `<p>${T.fmt(t)}</p>`).join('')}</div>${T.figure(R.fig, R.cap)}</div>
     <aside class="tb-rail"><div class="tb-rail-sec"><h5>낱말 풀이</h5>${R.words.map(T.railItem).join('')}</div><div class="tb-rail-memo"><b>읽으면서 메모하기</b></div></aside></div>`, { strip: false });
@@ -156,7 +156,7 @@ export function answers() {
     out.push(head('바로 확인') + `<div class="md-line">${quick.map((it, i) => `<span><i>${i + 1}</i>${T.esc([].concat(it.a).join(', '))}</span>`).join('')}</div>`);
     L.inquiry.forEach(q => group(`탐구 ${q.no} 확인`, q.items));
     out.push(head('유형 익히기'));
-    L.types.forEach((t, i) => t.tries.forEach((it, k) => out.push(`<div class="tb-a"><i>${i + 1}-${k + 1}</i><div><p class="tb-a-model"><em>답</em>${T.fmt(it.a)}</p><p>${T.fmt(it.why)}</p></div></div>`)));
+    L.types.forEach((t, i) => t.tries.forEach((it, k) => out.push(`<div class="tb-a md-a-type"><i>${i + 1}-${k + 1}</i><div><p class="tb-a-model"><em>답</em>${T.fmt(it.a)}</p><p>${T.fmt(it.why)}</p></div></div>`)));
     group('내신 다지기', L.drill); group('실력 높이기', L.deep);
   });
   out.push(`<h2 class="tb-al"><b>+</b>단원 마무리</h2>`);

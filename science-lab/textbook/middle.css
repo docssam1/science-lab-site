@@ -76,3 +76,5 @@
 .md-wrong { color: var(--soft); }
 .md-fix strong { font-weight: inherit; text-decoration: underline; text-decoration-thickness: .35mm; text-underline-offset: .8mm; }
 .is-middle .tb-rail-tip b { margin-left: 12mm; white-space: nowrap; font-size: 8pt; }
+
+.md-a-type { grid-template-columns: 7.4mm minmax(0, 1fr) !important; } .md-a-type > i { white-space: nowrap; }
