@@ -119,12 +119,14 @@ export function stomaTop(p, cx, cz, { open = true, s = 1, W = 6.0, D = 4.6, sd =
     if (poly.length < 3) return;
     const mx = poly.reduce((a, v) => a + v[0], 0) / poly.length, mz = poly.reduce((a, v) => a + v[1], 0) / poly.length, pts = [];
     poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length], m = max(1, Math.round(hypot(b[0] - a[0], b[1] - a[1]) / 0.07)); for (let j = 0; j < m; j++) { let v = [a[0] + (b[0] - a[0]) * j / m, a[1] + (b[1] - a[1]) * j / m]; const edge = abs(abs(v[0]) - W / 2) < 0.01 || abs(abs(v[1]) - D / 2) < 0.01; if (!edge) v = warp(v); v = [max(-W / 2, min(W / 2, v[0])), max(-D / 2, min(D / 2, v[1]))]; const d = hypot(v[0] / EA, v[1] / EB); if (d < 1) v = [v[0] / (d || 1), v[1] / (d || 1)]; pts.push(v); } });
-    const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)));
-    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.055, bevelSize: 0.04, bevelOffset: -0.055, bevelSegments: 4 }); geo.rotateX(-H);
+    const slim = pts.filter((v, i) => { const u = pts[(i + pts.length - 1) % pts.length]; return hypot(v[0] - u[0], v[1] - u[1]) > 0.03; });
+    const sh = new THREE.Shape(slim.map(([x, z]) => new THREE.Vector2(x, -z)));
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.022, bevelOffset: -0.03, bevelSegments: 4 }); geo.rotateX(-H);
     mesh(g, geo, flesh(C(0xdfe6a4).lerp(C(0xf2ecc4), seed(k + sd)).getHex()), 0, 0.02, 0);
   });
   // 가장자리 밑판과 기공 속
-  box(g, W, 0.12, D, matte(0x9fb45c), 0, -0.08, 0, 0.03);
+  box(g, W, 0.12, D, matte(0xc3cf7e), 0, -0.08, 0, 0.03);
+  { const under = mesh(g, new THREE.PlaneGeometry(W - 0.08, D - 0.08), matte(0xb4c466), 0, 0.075, 0); under.rotation.x = -H; }
   if (open) { const hole = mesh(g, new THREE.CircleGeometry(1, 64), matte(0x2c4a22), 0, 0.215, 0); hole.rotation.x = -H; hole.scale.set(L * 0.68, gapW + 0.14, 1); }
   const anchor = {};
   for (const k of [-1, 1]) {
@@ -301,7 +303,7 @@ export function funnelRig(p, x = 0, z = 0, { gas = 0.5, bubbles = true } = {}) {
   beakerG(g, 0, 0, 0, { r: R, h: 3.6, level, o: 0.2 });
   [[-0.5, -0.2, 1], [0.1, 0.35, 2], [0.55, -0.15, 3], [-0.1, -0.45, 4], [-0.35, 0.45, 5]].forEach(([hx, hz, k]) => hydrilla(g, [hx * 1.2, 0.12, hz], [hx * 0.45, 1.25 + 0.2 * seed(k), hz * 0.5], { sd: k, s: 0.95, whorls: 12, bend: 0.25 }));
   const prof = [[1.38, 0.32], [1.36, 0.42], [0.17, 1.9], [0.14, 2.0], [0.14, 2.95]];
-  order(lathe(g, prof, clear(0xd3ebf2, 0.2)), 5);
+  { const fm = order(lathe(g, prof, new THREE.MeshBasicMaterial({ color: 0xbfe0ee, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide })), 5); quiet(fm); fm.userData.plain = true; }
   for (const k of [-1, 1]) order(tube(g, prof.map(([a, b]) => [k * a, b, 0]), 0.02, clear(0x7fb0c5, 0.85), { curve: 'catmullrom', n: 90 }), 7);
   order(torus(g, 1.38, 0.035, clear(0x7fb0c5, 0.95), 0, 0.33, 0), 6).rotation.x = H;
   order(torus(g, 0.14, 0.018, clear(0x7fb0c5, 0.95), 0, 2.95, 0), 6).rotation.x = H;
@@ -397,7 +399,7 @@ export function cloth(p, w, h, x, y, z, { c = 0x23262d, folds = 7, amp = 0.12, s
 }
 
 // ───────────── 시험관 묶음
-export const BTB = { yellow: 0xffc000, green: 0x35a04a, blue: 0x1f5fd0 };
+export const BTB = { yellow: 0xffe600, green: 0x35a04a, blue: 0x1f5fd0 };
 export function foilTube(p, x, y, z, { r = 0.34, h = 2.6, sd = 1 } = {}) {
   const geo = new THREE.LatheGeometry([[0, -0.03], [r * 0.6, 0.02], [r * 0.98, 0.18], [r + 0.045, 0.42], [r + 0.05, h * 0.5], [r + 0.05, h - 0.34], [r + 0.035, h - 0.22]].map(q => new THREE.Vector2(...q)), 40);
   const a = geo.attributes.position;
@@ -419,7 +421,7 @@ export function tubeSet(p, list, { x = 0, gap = 1.1 } = {}) {
   const g = grp(p, x, 0, 0), xs = rack(g, list.length, { gap }), out = {}, names = 'abcd';
   list.forEach((q, i) => {
     const X = xs[i], y = 0.22, r = 0.36, h = 2.7, t = names[i];
-    glassTube(g, X, y, 0, { r, h, color: BTB[q.c || 'yellow'], level: 2.12, opacity: q.plant || q.snail ? 0.56 : 0.82 });
+    glassTube(g, X, y, 0, { r, h, color: BTB[q.c || 'yellow'], level: 2.12, opacity: q.plant || q.snail ? 0.72 : 0.92 });
     if (q.plant) { hydrilla(g, [X - 0.04, y + 0.16, 0.02], [X + 0.05, y + 1.82, 0], { s: 0.7, sd: i + 2, whorls: 11, bend: 0.04 }); [[0.14, 1.95, 0.05], [-0.1, 1.65, 0.03]].forEach(([a, b, c]) => bubble(g, X + a, y + b, c, 0.032)); }
     if (q.snail) snail(g, X + 0.01, y + 0.62, 0.05, 0.72, { turn: -0.15 });
     if (q.foil) foilTube(g, X, y, 0, { r, h, sd: i + 3 });
@@ -484,13 +486,14 @@ export function petri(p, x, z, r = 1.6, { water = false } = {}) {
 }
 export function dishLeaf(p, x, z, o = {}, { r = 1.7, water = false, s = 1.6 } = {}) {
   petri(p, x, z, r, { water });
-  const g = grp(p, x, water ? 0.16 : 0.09, z); g.rotation.y = -0.95;
-  expLeaf(g, 0, 0, 0.62 * s, s, { ...o, rot: [-H, 0, 0], cup: 0.03 });
+  const g = grp(p, x, water ? 0.29 : 0.28, z); g.rotation.y = -0.95;
+  const lf = expLeaf(g, 0, 0, 0.62 * s, s, { ...o, rot: [-H, 0, 0], cup: 0.03 });
+  if (o.flat) lf.traverse(m => { if (m.isMesh && m.material.map) m.material = new THREE.MeshBasicMaterial({ map: m.material.map, side: THREE.DoubleSide, toneMapped: false }); });
   p.updateMatrixWorld(true);
   const w = (a, b) => { const v = g.localToWorld(V([a, 0.06, 0.62 * s - b * s])); return [v.x, v.y, v.z]; };
   return { band: w(0.2, 0.82), tip: w(0, 1.35), base: w(-0.18, 0.35), dish: [x + r, 0.3, z] };
 }
-export const IOD = { color: '#2c2f66', vein: '#5b5c92', paintOn: band('#d9b877') };
+export const IOD = { flat: true, color: '#2c2f66', vein: '#5b5c92', paintOn: band('#d9b877') };
 export const PALE = { color: '#e8e4bd', vein: '#f7f3d8' };
 
 // ───────────── 눈금실린더와 가지
@@ -902,10 +905,10 @@ export function hungLeaves(p) {
     pipe(top, [[0, 0.06, 0], [0.02, -0.25, 0.02], [0, -0.52, 0]], () => 0.035, stemM(), { n: 10, m: 8 });
     const L = grp(top, 0, -0.45, 0); L.rotation.set(0, 0, PI);
     expLeaf(L, 0, 0, 0, 1.55, { stalk: false, cup: 0.06, color: under ? '#9fbf6e' : '#3f8a2e', vein: under ? '#dfeab6' : '#a9cf72' });
-    const film = (dx, dy, a, b) => { const m = ball(top, dx, dy, 0.12, a, b, 0.02, clear(0xf4fbff, 0.2, { roughness: 0.02, clearcoat: 1 })); m.userData.plain = true; quiet(m); order(m, 8); };
+    const film = (dx, dy, a, b) => { const m = ball(top, dx, dy, 0.12, a, b, 0.02, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.09, depthWrite: false })); m.userData.plain = true; quiet(m); order(m, 8); };
     const streak = (pts, r) => quiet(tube(top, pts.map(([u, v]) => [u, v, 0.17]), r, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })));
-    if (t !== 'a') { film(0, -1.45, 0.5, 0.78); streak([[-0.38, -1.62], [-0.37, -1.3], [-0.26, -1.02]], 0.024); streak([[-0.4, -1.82], [-0.39, -1.74]], 0.024); streak([[0.24, -2.02], [0.33, -1.82], [0.36, -1.62]], 0.016); }
-    if (t === 'd') { const f = grp(top, 0, -2.55, 0.14); f.rotation.set(-0.55, 0, 0); expLeaf(f, 0, 0, 0, 0.55, { stalk: false, color: '#9fbf6e', vein: '#dfeab6' }); const m = ball(f, -0.06, 0.34, 0.09, 0.14, 0.2, 0.015, clear(0xffffff, 0.45)); m.userData.plain = true; quiet(m); }
+    if (t !== 'a') { film(0, -1.45, 0.66, 0.96); streak([[-0.38, -1.62], [-0.37, -1.3], [-0.26, -1.02]], 0.024); streak([[-0.4, -1.82], [-0.39, -1.74]], 0.024); streak([[0.24, -2.02], [0.33, -1.82], [0.36, -1.62]], 0.016); }
+    if (t === 'd') { const f = grp(top, 0, -2.55, 0.14); f.rotation.set(-0.55, 0, 0); expLeaf(f, 0, 0, 0, 0.55, { stalk: false, color: '#9fbf6e', vein: '#dfeab6' }); quiet(tube(f, [[-0.2, 0.22, 0.09], [-0.19, 0.4, 0.1], [-0.08, 0.52, 0.09]], 0.026, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }))); }
     out[t] = [x, y - 1.9, 0.2]; out['clip' + t] = [x, y, 0.1];
   });
   return out;
