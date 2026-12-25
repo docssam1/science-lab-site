@@ -124,15 +124,17 @@ export function pluto(p, x, y, z, r, o = {}) {
     c = lerp3(c, hex(0x5f3827), (1 - ss(0.7, 1.2, hypot((L + 62) / 46, (B + 9) / 15) + 0.9 * a + 0.7 * b)) * 0.94);
     c = lerp3(c, hex(0x9a735a), ss(48, 70, B) * 0.6); c = lerp3(c, hex(0xd8c4a6), 0.5 * ss(0.03, 0.2, b - a) * ss(20, 55, B));
     const WL = lo / D + 14 * (n3(u, v, w, 7) - 0.5) + 7 * (n3(u, v, w, 17) - 0.5) + 3 * fine, WB = la / D + 14 * (n3(u + 3, v, w, 7) - 0.5) + 7 * (n3(u, v + 3, w, 17) - 0.5) + 3 * (n3(u, v, w + 2, 60) - 0.5);
-    const dist = abs(WL) < 46 && abs(WB - 3) < 42 ? inPoly(WL, WB, HEART) : -20, west = 1 - ss(0, 9, WL + 8 * b), heart = ss(-1.4 - 5 * (1 - west), 0.7 + 3 * (1 - west), dist);
+    const dist = abs(WL) < 46 && abs(WB - 3) < 42 ? inPoly(WL, WB, HEART) : -20, west = 1 - ss(0, 9, WL + 8 * b), heart = ss(-2.8 - 6 * (1 - west), 1.6 + 4 * (1 - west), dist + 7 * (f3(u + 5, v, w, 13) - 0.5));
+    const hills = (1 - ss(1, 6.5, abs(dist + 2.5))) * west * ss(0.42, 0.66, n3(u, v, w, 22));
     const [hg, dv] = dent(PT, u, v, w);
     c = c.map(q => q + dv * (1 - heart * 0.93) + 26 * b + 12 * fine);
     let ice = lerp3(hex(0xd9cbb2), hex(0xf4ecde), cl(0.55 + 2.4 * a + 1.2 * b)), trough = 0;
-    if (heart > 0.02 && west > 0.02) { let d1 = 1e9, d2 = 1e9, id = 0; const qx = lo / D + 5 * (n3(u, v, w, 14) - 0.5), qy = la / D + 5 * (n3(u + 1, v, w, 14) - 0.5); for (let i = 0; i < cells.length; i++) { const e = hypot(qx - cells[i][0], qy - cells[i][1]); if (e < d1) { d2 = d1; d1 = e; id = i; } else if (e < d2) d2 = e; } trough = (1 - ss(0, 1.5, d2 - d1)) * west * cl(0.25 + 1.6 * (n3(u, v, w, 9) - 0.3)); ice = ice.map(q => q + 9 * (seed(id + 5) - 0.5) * west); }
+    if (heart > 0.02 && west > 0.02) { let d1 = 1e9, d2 = 1e9, id = 0; const qx = lo / D + 5 * (n3(u, v, w, 14) - 0.5), qy = la / D + 5 * (n3(u + 1, v, w, 14) - 0.5); for (let i = 0; i < cells.length; i++) { const e = hypot(qx - cells[i][0], qy - cells[i][1]); if (e < d1) { d2 = d1; d1 = e; id = i; } else if (e < d2) d2 = e; } trough = (1 - ss(0, 1.5, d2 - d1)) * west * cl(0.25 + 1.6 * (n3(u, v, w, 9) - 0.3)); ice = ice.map(q => q + 4 * (seed(id + 5) - 0.5) * west); }
     else ice = lerp3(ice, hex(0xc9b193), (1 - west) * ss(-0.02, 0.14, b - a) * 0.8);
-    ice = lerp3(ice, hex(0xbfa88e), trough * 0.55).map(q => q + 9 * fine);
-    c = lerp3(c, ice, heart * (0.97 - 0.12 * (1 - west)));
-    return [...c, 0.5 + (hg * (1 - heart) + 0.22 * b * (1 - heart) - 0.05 * trough * heart + 0.02 * fine)];
+    ice = lerp3(ice, hex(0xcdb99f), trough * 0.3 * ss(0.4, 0.62, n3(u + 2, v, w, 5))).map(q => q + 9 * fine);
+    c = lerp3(c, ice, heart * (0.95 - 0.16 * (1 - west)));
+    c = lerp3(c, lerp3(hex(0x6e4f3d), hex(0xd2bfa4), cl(0.5 + 2.6 * (f3(u, v, w, 20) - 0.5))), hills * 0.8);
+    return [...c, 0.5 + (hg * (1 - heart) + 0.22 * b * (1 - heart) - 0.018 * trough * heart + 0.02 * fine + 0.16 * hills * (f3(u, v, w, 20) - 0.35))];
   }, 2048, 1024);
   return globe(p, x, y, z, r, map, { kind: 0, bump: 1.6, gain: 0.98, ...o });
 }
@@ -239,22 +241,43 @@ export function binoculars(p, x, y, z, s = 1) {
   return { ...ob, knob: [x, y + 0.6 * s, z - 0.3 * s] };
 }
 
+// 구겨진 단열 덮개(금빛 막)의 요철
+function foilTex() {
+  const q = document.createElement('canvas'); q.width = q.height = 512; const g = q.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 900; i++) { const x = seed(i + 1) * 512, y = seed(i * 1.9 + 3) * 512, r = 8 + 44 * seed(i + 5) ** 2, v = g.createLinearGradient(x - r, y - r, x + r, y + r), k = 60 + 140 * seed(i + 7); v.addColorStop(0, `rgb(${k},${k},${k})`); v.addColorStop(1, `rgb(${255 - k},${255 - k},${255 - k})`); g.globalAlpha = 0.45; g.fillStyle = v; g.beginPath(); for (let n = 0; n < 4; n++) { const a = n * 1.57 + seed(i + n * 31) * 1.2, rr = r * (0.5 + seed(i * 3 + n)); g.lineTo(x + rr * cos(a), y + rr * sin(a)); } g.fill(); }
+  const t = new THREE.CanvasTexture(q); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.8, 0.8); return t;
+}
 export function probe(p, x, y, z, s = 1) {
-  const g = grp(p, x, y, z); g.scale.setScalar(s);
-  const gold = metal(0xd9a93a, { roughness: 0.42, metalness: 0.85 }), wh = paint(0xf1efe8, { roughness: 0.45, side: THREE.DoubleSide }), D = metal(0x363c44, { roughness: 0.45 }), al = metal(0xc8ced6, { roughness: 0.3 });
-  const sh = new THREE.Shape(); [[-1.25, -0.75], [1.25, -0.75], [1.4, -0.3], [0.4, 1.15], [-0.4, 1.15], [-1.4, -0.3]].forEach(([a, b], i) => i ? sh.lineTo(a, b) : sh.moveTo(a, b));
-  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.6, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2 }); geo.rotateX(-H); geo.translate(0, -0.3, 0); 
-  const gp = geo.attributes.position; for (let i = 0; i < gp.count; i++) { const a = gp.getX(i), b = gp.getY(i), c = gp.getZ(i); gp.setY(i, b + 0.02 * (noise(a * 6, c * 6) - 0.5)); } geo.computeVertexNormals(); mesh(g, geo, gold);
-  for (const [a, b, c] of [[-0.8, 0.02, 0.8], [0.3, -0.05, 0.8]]) { box(g, 0.5, 0.34, 0.12, D, a, b, c, 0.03); }
-  const sn = cyl(g, 0.13, 0.13, 0.2, D, -0.8, 0.02, 0.92); sn.rotation.x = H; cyl(g, 0.09, 0.09, 0.02, paint(0x6fb7cf, { roughness: 0.05 }), -0.8, 0.02, 1.03).rotation.x = H;
-  cyl(g, 0.5, 0.62, 0.3, al, 0, 0.45, 0);
-  const prof = N(14, i => { const r = 0.06 + i / 13 * 1.5; return [r, 0.66 + r * r * 0.17]; }); lathe(g, prof, wh); torus(g, 1.56, 0.03, al, 0, prof.at(-1)[1], 0).rotation.x = H;
-  for (let i = 0; i < 3; i++) { const a = i * 2 * PI / 3 + 0.4; line(g, [1.1 * cos(a), 0.66 + 1.21 * 0.17, 1.1 * sin(a)], [0, 1.62, 0], al, 0.022); } cyl(g, 0.2, 0.14, 0.12, al, 0, 1.64, 0); cyl(g, 0.02, 0.02, 0.4, al, 0, 1.9, 0); cyl(g, 0.12, 0.08, 0.14, wh, 0, 2.08, 0);
-  const rt = grp(g, -1.3, 0, 0.15); line(rt, [0, 0, 0], [-0.5, 0, 0], al, 0.09); const core = cyl(rt, 0.24, 0.24, 1.2, matte(0x23272e), -1.1, 0, 0); core.rotation.z = H; N(8, i => { const a = i * PI / 4, f = box(rt, 1.2, 0.03, 0.2, matte(0x3a4049), -1.1, 0.3 * sin(a), 0.3 * cos(a), 0.008); f.rotation.x = -a; });
-  for (const q of [-1.7, -0.5]) torus(rt, 0.25, 0.025, al, q, 0, 0).rotation.y = H;
-  for (const [a, c] of [[1.25, 0.75], [-1.2, 0.75], [0.4, -1.12]]) { box(g, 0.12, 0.14, 0.12, D, a, -0.1, c, 0.02); cyl(g, 0.02, 0.06, 0.1, D, a, -0.2, c); }
+  const g = grp(p, x, y, z); g.scale.setScalar(s); const foil = foilTex();
+  const gold = metal(0xc99b45, { roughness: 0.36, metalness: 0.9, bumpMap: foil, bumpScale: 3 }), black = matte(0x1d2026, { roughness: 0.55, bumpMap: foil, bumpScale: 1.6 }), wh = paint(0xeeebe2, { roughness: 0.5, side: THREE.DoubleSide }), D = metal(0x363c44, { roughness: 0.45 }), al = metal(0xc8ced6, { roughness: 0.3 }), lens = paint(0x2d4a78, { roughness: 0.04, metalness: 0.5 });
+  const pts = [[-1.3, 0.85], [1.3, 0.85], [1.45, 0.6], [0.2, -1.3], [-0.2, -1.3], [-1.45, 0.6]];
+  const sh = new THREE.Shape(); pts.forEach(([a, b], i) => i ? sh.lineTo(a, -b) : sh.moveTo(a, -b));
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.56, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 2 }); geo.rotateX(-H); geo.translate(0, -0.28, 0); geo.computeVertexNormals(); mesh(g, geo, gold);
+  for (let i = 0; i < pts.length; i++) { const [a, c] = pts[i], [d, e] = pts[(i + 1) % pts.length]; for (const yy of [-0.29, 0.29]) line(g, [a, yy, c], [d, yy, e], al, 0.022); line(g, [a, -0.29, c], [a, 0.29, c], al, 0.02);
+    const L = hypot(d - a, e - c); for (let k = 1; k < L / 0.16; k++) { const t = k * 0.16 / L; for (const yy of [-0.29, 0.29]) ball(g, mix(a, d, t), yy, mix(c, e, t), 0.028, 0.028, 0.028, al); } }
+  // 앞면의 관측 장비: 망원 카메라, 색 카메라 상자, 분광기, 별 추적기, 추력기
+  const zc = (r1, r2, l, m, xx, yy, zz, n = 40) => { const k = cyl(g, r1, r2, l, m, xx, yy, zz, n); k.rotation.x = H; return k; };
+  zc(0.2, 0.2, 0.3, D, -0.8, 0.02, 1.02); zc(0.23, 0.23, 0.07, al, -0.8, 0.02, 1.17); zc(0.17, 0.17, 0.02, lens, -0.8, 0.02, 1.21); torus(g, 0.175, 0.025, black, -0.8, 0.02, 1.215);
+  box(g, 0.56, 0.4, 0.26, black, 0.1, -0.02, 1.02, 0.04); zc(0.13, 0.13, 0.1, D, -0.02, -0.02, 1.19); zc(0.095, 0.095, 0.02, lens, -0.02, -0.02, 1.25); box(g, 0.16, 0.2, 0.06, al, 0.26, -0.02, 1.18, 0.01);
+  box(g, 0.3, 0.2, 0.2, al, 0.72, -0.1, 1.0, 0.03); box(g, 0.14, 0.06, 0.02, black, 0.72, -0.1, 1.11, 0.005);
+  for (const q of [0.95, 1.18]) { const c = grp(g, q, 0.14, 0.96); c.rotation.set(-0.3, 0.2, 0); cyl(c, 0.075, 0.075, 0.2, D, 0, 0, 0.06, 24).rotation.x = H; cyl(c, 0.055, 0.055, 0.02, lens, 0, 0, 0.17, 24).rotation.x = H; }
+  for (const [a, c] of [[1.3, 0.8], [-1.3, 0.8], [1.3, 0.55], [-1.3, 0.55], [0, -1.15]]) { box(g, 0.14, 0.12, 0.14, D, a, -0.36, c, 0.02); cyl(g, 0.02, 0.07, 0.12, al, a, -0.47, c, 20); }
+  // 접시 안테나
+  cyl(g, 0.46, 0.6, 0.3, black, 0, 0.45, 0, 48); torus(g, 0.53, 0.02, al, 0, 0.46, 0).rotation.x = H;
+  const R = 1.55, yd = r => 0.66 + r * r * 0.19;
+  lathe(g, N(28, i => { const r = 0.02 + i / 27 * (R - 0.02); return [r, yd(r)]; }), wh); lathe(g, N(28, i => { const r = 0.02 + i / 27 * (R - 0.02); return [r, yd(r) - 0.05]; }), matte(0xb9b4a8, { side: THREE.DoubleSide }));
+  torus(g, R, 0.04, al, 0, yd(R) - 0.025, 0).rotation.x = H;
+  for (const r of [0.55, 1.05]) torus(g, r, 0.009, matte(0xbdb9ae), 0, yd(r) + 0.006, 0).rotation.x = H;
+  for (let i = 0; i < 12; i++) { const a = i * PI / 6; tube(g, [0.1, 0.55, 1.05, 1.52].map(r => [r * cos(a), yd(r) + 0.006, r * sin(a)]), 0.008, matte(0xbdb9ae)); }
+  for (let i = 0; i < 3; i++) { const a = i * 2 * PI / 3 + 0.5, q = 1.18; line(g, [q * cos(a), yd(q), q * sin(a)], [0.17 * cos(a), 1.76, 0.17 * sin(a)], al, 0.025); }
+  lathe(g, [[0, 1.68], [0.22, 1.76], [0.24, 1.8], [0, 1.8]], al); cyl(g, 0.05, 0.05, 0.24, al, 0, 1.92, 0); lathe(g, [[0, 2.02], [0.08, 2.04], [0.15, 2.14], [0.14, 2.15], [0.06, 2.07], [0, 2.06]], wh);
+  // 원자력 전지: 방열 날개가 달린 검은 통
+  const rt = grp(g, -1.42, 0, 0.55); rt.rotation.y = 0.2; for (const [yy, zz] of [[0.14, 0], [-0.14, 0.12], [-0.14, -0.12]]) line(rt, [0.12, 0, 0], [-0.55, yy, zz], al, 0.035);
+  const tube1 = (r, l, m, xx) => { const c = cyl(rt, r, r, l, m, xx, 0, 0, 40); c.rotation.z = H; return c; };
+  tube1(0.23, 1.45, black, -1.25); for (const q of [-0.52, -1.98]) tube1(0.26, 0.09, al, q); tube1(0.14, 0.08, D, -2.06);
+  for (let i = 0; i < 8; i++) { const a = i * PI / 4 + 0.2, f = box(rt, 1.3, 0.025, 0.2, matte(0x444b55, { roughness: 0.4, metalness: 0.5 }), -1.25, 0.31 * sin(a), 0.31 * cos(a), 0.006); f.rotation.x = -a; }
   g.updateMatrixWorld(true); const W = v => g.localToWorld(new THREE.Vector3(...v)).toArray();
-  return { dish: W([0.7, 0.8, 0.5]), body: W([0.7, 0, 0.8]), power: W([-2.6, 0.2, 0.15]), camera: W([-0.8, 0.02, 1.05]) };
+  return { dish: W([0.7, 0.8, 0.5]), body: W([0.6, 0, 0.9]), power: W([-2.7, 0, 0.3]), camera: W([-0.8, 0.02, 1.22]) };
 }
 
 export function rover(p, x, y, z, s = 1, turn = -0.55) {
@@ -348,7 +371,7 @@ export function view3d(p, w, h, W, Hh, setup) {
 
 // ── 달 표면: 구덩이(솟은 테두리, 안쪽 그늘, 가운데 봉우리), 잔돌, 낮은 햇빛의 긴 그림자, 먼 언덕
 export function moonLand(p, w, h) {
-  return view3d(p, w, h, 2880, 1728, () => {
+  return view3d(p, w, h, 2520, 1512, () => {
     const G = 2048, XR = 46, Z0 = 9, Z1 = -62, K = 2.6, sh0 = Math.sinh(K);
     const X = u => XR * Math.sinh(K * (2 * u - 1)) / sh0, U = x => (Math.asinh(x / XR * sh0) / K + 1) / 2;
     const Z = v => Z0 + (Z1 - Z0) * (Math.expm1(2.2 * v) / Math.expm1(2.2)), V = z => Math.log1p((z - Z0) / (Z1 - Z0) * Math.expm1(2.2)) / 2.2;
@@ -390,17 +413,17 @@ export function moonLand(p, w, h) {
     }
     tg.putImageData(im, 0, 0);
     const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020308);
-    const M2 = 900, geo = new THREE.PlaneGeometry(1, 1, M2, M2), a = geo.attributes.position, uv = geo.attributes.uv;
+    const M2 = 700, geo = new THREE.PlaneGeometry(1, 1, M2, M2), a = geo.attributes.position, uv = geo.attributes.uv;
     for (let j = 0; j <= M2; j++) for (let i = 0; i <= M2; i++) { const k = j * (M2 + 1) + i, u = i / M2, v = 1 - j / M2, x = X(u), z = Z(v); a.setXYZ(k, x, at2(x, z), z); uv.setXY(k, u, v); }
     const t = new THREE.CanvasTexture(tex); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
     scene.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide })));
     const protos = N(5, q => { const g = new THREE.SphereGeometry(1, 48, 32), b = g.attributes.position, col = [], v = new THREE.Vector3(); for (let i = 0; i < b.count; i++) { v.fromBufferAttribute(b, i).normalize(); const r = 1 + 0.55 * (f3(v.x + q * 3, v.y, v.z, 1.6) - 0.5) * 1.6 + 0.3 * (f3(v.x, v.y + q, v.z, 4) - 0.5) + 0.07 * (n3(v.x, v.y, v.z, 12) - 0.5); b.setXYZ(i, v.x * r * (1 + 0.25 * (q % 3 - 1)), v.y * r * 0.66, v.z * r); } g.computeVertexNormals(); const nn = g.attributes.normal; for (let i = 0; i < b.count; i++) { const x = b.getX(i), y = b.getY(i), z = b.getZ(i), c = shade(nn.getX(i), nn.getY(i), nn.getZ(i), 0.44 + 0.5 * (f3(x + q, y, z, 5) - 0.5) + 0.3 * (n3(x, y, z, 17) - 0.5), 1, Math.max(0, nn.getY(i))) * (0.55 + 0.45 * ss(-0.5, 0.2, y)); col.push(c * 0.93, c * 0.91, c * 0.87); } g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; });
     const rm = new THREE.MeshBasicMaterial({ vertexColors: true }); rocks.forEach((q, i) => { const m = new THREE.Mesh(protos[i % 5], rm); m.position.set(q.x, q.y + q.r * 0.12, q.z); m.scale.setScalar(q.r); m.rotation.y = seed(i + 3) * 6; scene.add(m); });
-    const cam = new THREE.PerspectiveCamera(36, 2880 / 1728, 0.1, 400); cam.position.set(0, 3.5, 10.6); cam.lookAt(0, 0.75, -1.6); cam.updateMatrixWorld(true);
+    const cam = new THREE.PerspectiveCamera(36, 2520 / 1512, 0.1, 400); cam.position.set(0, 3.5, 10.6); cam.lookAt(0, 0.75, -1.6); cam.updateMatrixWorld(true);
     const sky = [], scol = []; for (let i = 0; i < 700; i++) { const q = new THREE.Vector3((seed(i + 1) - 0.5) * 420, -10 + 90 * seed(i + 901), -200); sky.push(q.x, q.y, q.z); const b = 0.25 + 0.75 * seed(i + 61) ** 3; scol.push(b, b, b); }
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sky, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(scol, 3)); scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ size: 3.2, sizeAttenuation: false, vertexColors: true })));
     const eq = new THREE.Vector3(0.56, 0.74, 0.5).unproject(cam).sub(cam.position).normalize(), ep = cam.position.clone().addScaledVector(eq, 120); earth(scene, ep.x, ep.y, ep.z, 3.7);
-    return { scene, cam, at: { crater: [-3.1, at2(-3.1, -0.9) , -0.9], rim: [2.9, at2(2.9, 2.05), 2.05], plain: [0.3, at2(0.3, 3.9), 3.9] } };
+    return { scene, cam, at: { crater: [-3.1, at2(-3.1, -0.9) , -0.9], rim: [2.9, at2(2.9, 2.05), 2.05], plain: [0.5, at2(0.5, -11), -11] } };
   });
 }
 
@@ -438,8 +461,8 @@ export function cabin(p, x, y, z, s = 1, turn = 0.35) {
 export function floorMat(kind) {
   const q = document.createElement('canvas'); q.width = q.height = 1024; const g = q.getContext('2d');
   if (kind === 'wood') { for (let i = 0; i < 8; i++) { g.fillStyle = ['#cf9f62', '#c79658', '#d6a86b', '#c29052'][(i * 3) % 4]; g.fillRect(0, i * 128, 1024, 128); for (let k = 0; k < 70; k++) { g.strokeStyle = `rgba(${seed(k + i * 9) > 0.5 ? '110,66,30' : '235,200,150'},${0.1 + 0.16 * seed(k + i)})`; g.lineWidth = 1 + 3 * seed(k + 2); const y = i * 128 + 128 * seed(k * 3 + i * 71), x = 1024 * seed(k + i * 13), L = 80 + 300 * seed(k + 5); g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + L * 0.3, y + 5 * seed(k) - 2, x + L * 0.6, y - 4, x + L, y + 2); g.stroke(); } g.fillStyle = 'rgba(70,40,18,.55)'; g.fillRect(0, i * 128, 1024, 3); g.fillRect(1024 * seed(i + 33), i * 128, 3, 128); } }
-  else { g.fillStyle = '#2b3040'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 26000; i++) { g.fillStyle = `rgba(${seed(i + 3) > 0.5 ? '180,190,215' : '5,8,16'},${0.05 + 0.2 * seed(i + 9)})`; g.fillRect(1024 * seed(i), 1024 * seed(i * 1.7 + 5), 2.5, 2.5); } g.strokeStyle = 'rgba(10,12,20,.55)'; g.lineWidth = 3; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 1024); g.moveTo(0, i * 128); g.lineTo(1024, i * 128); g.stroke(); } }
-  const t = new THREE.CanvasTexture(q); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
+  else { g.fillStyle = '#2b3040'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 60000; i++) { g.fillStyle = `rgba(${seed(i + 3) > 0.5 ? '180,190,215' : '5,8,16'},${0.04 + 0.12 * seed(i + 9)})`; g.fillRect(1024 * seed(i), 1024 * seed(i * 1.7 + 5), 2.5, 2.5); } g.strokeStyle = 'rgba(10,12,20,.3)'; g.lineWidth = 2; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 1024); g.moveTo(0, i * 128); g.lineTo(1024, i * 128); g.stroke(); } }
+  const t = new THREE.CanvasTexture(q); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (kind !== 'wood') { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); } return new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 });
 }
 // 탐구 활동용 탁상 전등과 공 받침
 export function lamp(p, x, z, y = 1.1) {
@@ -457,4 +480,9 @@ export function stand(p, x, z, top = 1.2) {
   lathe(g, [[0, 0], [0.3, 0], [0.31, 0.03], [0.29, 0.09], [0.24, 0.12], [0.11, 0.14], [0.08, 0.2], [0, 0.2]], w); torus(g, 0.302, 0.012, matte(0x2f353d), 0, 0.02, 0).rotation.x = H;
   cyl(g, 0.045, 0.055, top - 0.2, w, 0, 0.18 + (top - 0.2) / 2, 0, 24); torus(g, 0.058, 0.016, al, 0, 0.24, 0).rotation.x = H;
   lathe(g, [[0, top - 0.05], [0.055, top - 0.05], [0.075, top - 0.01], [0.14, top + 0.05], [0.12, top + 0.06], [0, top + 0.01]], al); return g;
+}
+
+// 직접 쓴 셰이더(천체 공)는 sRGB 값을 내므로 선형으로 바꿔 내보낸다. 고품질 촬영에서 감마가 두 번 걸려 뿌옇게 되는 것을 막는다.
+export function srgbFix(root) {
+  root.traverse(o => { const m = o.material; if (!m?.isShaderMaterial || m.fragmentShader.includes('colorspace_fragment')) return; m.fragmentShader = m.fragmentShader.replace(/}\s*$/, '  gl_FragColor.rgb = mix(gl_FragColor.rgb / 12.92, pow((max(gl_FragColor.rgb, vec3(0.)) + .055) / 1.055, vec3(2.4)), step(vec3(.04045), gl_FragColor.rgb));\n#include <colorspace_fragment>\n}'); m.needsUpdate = true; });
 }

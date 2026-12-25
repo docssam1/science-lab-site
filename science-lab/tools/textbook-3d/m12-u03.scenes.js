@@ -126,3 +126,5 @@ export const SCENES = {
   'phase-6': phase(90, -1),
   'phase-7': phase(45, -1),
 };
+
+for (const q of Object.values(SCENES)) { const b = q.build; q.build = p => { const r = b(p); M.srgbFix(p); return r; }; }
