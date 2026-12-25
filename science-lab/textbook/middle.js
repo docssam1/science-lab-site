@@ -22,6 +22,7 @@ function measure(htmls) {
 }
 const GAP = 7 * mm;
 function flowPages(kind, htmls, opt = {}) {
+  if (!htmls.length) return;
   const { H, hs } = measure(htmls);
   const columns = [[]]; let used = 0;
   const top = opt.top ? 12 * mm : 0; // 첫 쪽 머리 줄(평가 점수 칸 등)

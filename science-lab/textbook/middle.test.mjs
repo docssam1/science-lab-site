@@ -15,13 +15,14 @@ for (const id of units) {
     for (const L of book.lessons) for (const b of L.concept.flatMap(p => p.blocks)) if (b.quick) for (const it of b.quick) { assert.ok(it.a !== undefined && it.a !== '', it.q); const n = (it.q.match(/\(\?\)/g) || []).length; if (n) assert.equal([].concat(it.a).length, n, it.q); }
   });
   test(`${id} 색인: 유형표에 있는 유형 · 묻는 힘 · 난이도 1~5 · 범위`, () => {
-    assert.ok(book.topics.length >= 10, '유형 수 ' + book.topics.length);
+    assert.ok(book.topics.length >= (book.short ? 3 : 10), '유형 수 ' + book.topics.length);
     for (const t of book.topics) assert.ok(book.standards.some(s => s.code === t.std), t.id + ' 성취기준');
     for (const r of rows) { assert.ok(r.topicName, r.id + ' 유형 ' + r.topic); assert.ok(SKILLS[r.skill], r.id + ' ' + r.skill); assert.ok(r.level >= 1 && r.level <= 5, r.id); assert.ok(SCOPES.includes(r.scope), r.id); }
     for (const t of book.topics) { const l = rows.filter(r => r.topic === t.id && !/-C\d/.test(r.id)); assert.ok(l.length >= 2, `${t.id} ${t.name} 문항 ${l.length}`); assert.ok(new Set(l.map(r => r.level)).size >= 2, `${t.id} 난이도가 한 가지뿐`); }
     assert.ok(rows.filter(r => /-L\d+-|-E\d|-X\d/.test(r.id)).every(r => r.scope !== 'high'), '고등 연결 문항은 「고등으로 한 걸음」에만 둔다');
   });
   test(`${id} 난이도 비율이 설계 범위 안에 있다`, () => {
+    if (book.short) return; // 짧은 단원(사회 영역)은 비율을 보지 않는다
     const n = rows.filter(r => r.scope !== 'high' && !/-C\d/.test(r.id)), p = k => 100 * n.filter(r => k.includes(r.level)).length / n.length;
     assert.ok(p([1, 2]) >= 35 && p([1, 2]) <= 55, '확인·기본 ' + p([1, 2]).toFixed()); assert.ok(p([3]) >= 25 && p([3]) <= 42, '실력 ' + p([3]).toFixed()); assert.ok(p([4]) >= 10 && p([4]) <= 24, '심화 ' + p([4]).toFixed()); assert.ok(p([5]) >= 2 && p([5]) <= 8, '도전 ' + p([5]).toFixed());
   });
