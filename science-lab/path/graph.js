@@ -1,0 +1,259 @@
+// 계통 연계도와 학습 설계가 함께 쓰는 것. 위쪽 계산은 DOM을 만지지 않는 순수 함수이고(graph.test.mjs로 검사), 맨 아래에 두 화면 공용 도우미(고르기 목록, CSS 붙이기, 인쇄)가 있다.
+import { UNITS } from '../data/path/index.gen.js';
+import { STRANDS, PLACE, PLANNED, HIGH, EDGES, MATH, NEEDS, CONTESTS } from '../data/path/strands.js';
+
+export { STRANDS, PLACE, EDGES, MATH, HIGH, CONTESTS };
+
+// 학년 열: 3~6 초등, 7~9 중학교, 10 고1, 11 대회
+export const COLUMNS = [
+  { col: 3, label: '초3' }, { col: 4, label: '초4' }, { col: 5, label: '초5' }, { col: 6, label: '초6' },
+  { col: 7, label: '중1' }, { col: 8, label: '중2' }, { col: 9, label: '중3' }, { col: 10, label: '고1' }, { col: 11, label: '대회' },
+];
+export const colLabel = col => COLUMNS.find(c => c.col === col)?.label || '';
+
+const UNIT = new Map(UNITS.map(u => [u.id, u]));
+const HI = new Map(HIGH.map(h => [h.id, h]));
+const CON = new Map(CONTESTS.map(c => [c.id, c]));
+const MT = new Map(MATH.map(m => [m.id, m]));
+export const strandById = id => STRANDS.find(s => s.id === id);
+export const mathById = id => MT.get(id);
+export const MATH_ORDERED = [...MATH].sort((a, b) => a.order - b.order);
+
+// 단원 정보: 교재 원고에서 뽑은 것(UNITS)이 먼저, 없으면 PLANNED
+export function unitInfo(id) {
+  const u = UNIT.get(id), p = PLANNED[id], src = u || p;
+  if (!src) return null;
+  const stage = u?.stage || (id[0] === 's' ? 'elementary' : id[0] === 'm' ? 'middle' : 'high');
+  return {
+    id, sem: src.sem, no: src.no, title: src.title, domain: src.domain, stage,
+    question: u?.question || '', cover: u?.cover || '', lessons: u?.lessons || [],
+    written: !!u?.lessons?.length, ready: !!u?.ready,
+  };
+}
+
+// 마디 하나: 단원, 고1 갈래, 대회를 같은 꼴로
+export function nodeInfo(id) {
+  if (HI.has(id)) {
+    const h = HI.get(id), u = unitInfo(h.unit);
+    return { ...u, id, kind: 'high', unit: h.unit, title: h.title, question: h.what, strand: h.strand, lane: h.lane, lessons: [], written: false, ready: false };
+  }
+  if (CON.has(id)) {
+    const c = CON.get(id);
+    return { id, kind: 'contest', title: c.title, strand: c.strand, url: c.url, after: c.after || null, areas: c.areas, sem: '', stage: 'contest', question: '', lessons: [], written: false, ready: false };
+  }
+  const u = unitInfo(id);
+  return u && { ...u, kind: 'unit', unit: id, strand: PLACE[id]?.[0], lane: PLACE[id]?.[1] };
+}
+
+// 학년 열 번호
+export function column(id) {
+  if (CON.has(id)) return 11;
+  if (HI.has(id) || /^h\d/.test(id)) return 10;
+  const m = id.match(/^([sm])(\d)/);
+  return m ? Number(m[2]) + (m[1] === 'm' ? 6 : 0) : 0;
+}
+
+// 배우는 때: 작을수록 먼저
+export function timeKey(id) {
+  if (CON.has(id)) return 11000 + CONTESTS.indexOf(CON.get(id));
+  const unit = HI.get(id)?.unit || id;
+  const m = unit.match(/^([smh])(\d)(\d)?-u(\d\d)/);
+  if (!m) return 99999;
+  const [, kind, a, b, no] = m;
+  const col = kind === 'h' ? 10 : Number(a) + (kind === 'm' ? 6 : 0);
+  const term = kind === 'h' ? Number(a) : Number(b);
+  return col * 1000 + term * 100 + Number(no);
+}
+
+const FORWARD = EDGES.filter(e => e[3] === 'main' || e[3] === 'cross');
+const push = (map, k, v) => { (map.get(k) || map.set(k, []).get(k)).push(v); };
+const INTO = new Map(), FROM = new Map();
+for (const [from, to, why, kind] of FORWARD) { push(INTO, to, { from, to, why, kind }); push(FROM, from, { from, to, why, kind }); }
+export const edgesInto = id => INTO.get(id) || [];
+export const edgesFrom = id => FROM.get(id) || [];
+export const backLinks = id => EDGES.filter(e => e[3] === 'back' && (e[0] === id || e[1] === id)).map(([from, to, why]) => ({ other: from === id ? to : from, why }));
+
+function walk(starts, next) {
+  const seen = new Set(), todo = [...starts];
+  while (todo.length) for (const n of next(todo.pop())) if (!seen.has(n)) { seen.add(n); todo.push(n); }
+  return seen;
+}
+// 앞 단원(자기 자신은 빼고)
+export const ancestors = ids => walk([].concat(ids), id => edgesInto(id).map(e => e.from));
+export const descendants = ids => walk([].concat(ids), id => edgesFrom(id).map(e => e.to));
+
+// 차례: 앞 단원이 늘 먼저, 그 안에서는 배우는 때 순서
+export function orderNodes(ids) {
+  const set = new Set(ids);
+  const wait = new Map([...set].map(id => [id, edgesInto(id).filter(e => set.has(e.from)).length]));
+  const out = [];
+  while (wait.size) {
+    const open = [...wait].filter(([, n]) => n === 0).map(([id]) => id);
+    const pool = open.length ? open : [...wait.keys()]; // 고리가 있어도 멈추지 않는다
+    pool.sort((a, b) => timeKey(a) - timeKey(b) || a.localeCompare(b));
+    const id = pool[0];
+    out.push(id); wait.delete(id);
+    for (const e of edgesFrom(id)) if (wait.has(e.to)) wait.set(e.to, wait.get(e.to) - 1);
+  }
+  return out;
+}
+
+export function needsOf(id) {
+  const src = CON.get(id) || NEEDS[id] || {};
+  return { must: src.must || [], help: src.help || [] };
+}
+// 수학 정도: 꼭 둘 이상 3, 하나 2, 알면 쉬움만 1, 없음 0
+export function degree(id) {
+  const { must, help } = needsOf(id);
+  return must.length >= 2 ? 3 : must.length === 1 ? 2 : help.length ? 1 : 0;
+}
+// 지금 수학 진도(MATH의 order 값)와 견준 상태. 고르지 않았으면 null
+export function mathStatus(topic, current) {
+  const t = MT.get(topic);
+  if (!t || current == null || current === '') return null;
+  const cur = Number(current);
+  if (t.order <= cur) return 'ready';
+  const at = [...MATH_ORDERED].reverse().find(m => m.order <= cur);
+  return at && at.grade === t.grade ? 'soon' : 'first';
+}
+export const STATUS_TEXT = { ready: '배웠어요', soon: '지금 배우는 중', first: '수학 먼저' };
+const RANK = { ready: 1, soon: 2, first: 3 };
+export function unitMath(id, current) {
+  const { must, help } = needsOf(id);
+  const make = list => list.map(t => ({ ...MT.get(t), status: mathStatus(t, current) })).sort((a, b) => a.order - b.order);
+  const m = make(must), h = make(help);
+  const worst = list => list.reduce((w, x) => (x.status && (!w || RANK[x.status] > RANK[w]) ? x.status : w), null);
+  // 알면 쉬운 것만 있는 단원은 아직 안 배웠어도 「수학 먼저」로 막지 않는다
+  const status = m.length ? worst(m) : (h.length && worst(h) === 'ready' ? 'ready' : null);
+  return { degree: degree(id), must: m, help: h, status };
+}
+
+// 한 줄기의 연계도: 마디와 화살표. 다른 줄기에서 가져다 쓰는 단원은 ghost
+export function strandGraph(sid) {
+  const own = [
+    ...Object.keys(PLACE).filter(id => PLACE[id][0] === sid),
+    ...HIGH.filter(h => h.strand === sid).map(h => h.id),
+  ];
+  const inner = new Set(own);
+  const contests = CONTESTS.filter(c => c.strand === sid).map(c => c.id);
+  const ghosts = new Set();
+  for (const id of own) for (const e of edgesInto(id)) if (!inner.has(e.from)) ghosts.add(e.from);
+  const nodes = [
+    ...own.map(id => ({ id, lane: nodeInfo(id).lane, ghost: false })),
+    ...contests.map((id, k) => ({ id, lane: k, ghost: false })),
+    ...[...ghosts].map(id => ({ id, lane: strandById(sid).lanes.length, ghost: true })),
+  ];
+  const edges = [];
+  for (const id of own) for (const e of edgesInto(id)) if (inner.has(e.from) || ghosts.has(e.from)) edges.push(e);
+  for (const id of contests) { const c = CON.get(id); if (c.after) edges.push({ from: c.after, to: id, why: '', kind: 'main' }); }
+  return { strand: strandById(sid), nodes, edges, hasGhost: ghosts.size > 0 };
+}
+
+export const contestUnits = id => {
+  const c = CON.get(id);
+  if (!c) return [];
+  return [...new Set([...(c.after ? contestUnits(c.after) : []), ...c.areas.flatMap(a => a[1])])];
+};
+
+// 「어디까지」 → 목표 마디들
+export function goalTargets(goal, strand) {
+  if (goal === 'high') return HIGH.filter(h => h.strand === strand).map(h => h.id);
+  if (CON.has(goal)) return contestUnits(goal);
+  return nodeInfo(goal) ? [goal] : [];
+}
+export function defaultGoal(strand) {
+  const ids = Object.keys(PLACE).filter(id => PLACE[id][0] === strand).sort((a, b) => timeKey(a) - timeKey(b));
+  if (strand === 'phy') return 'm31-u04';
+  return ids[ids.length - 1];
+}
+export function goalName(goal, strand) {
+  if (goal === 'high') return `고1 ${strandById(strand).name} 갈래`;
+  return nodeInfo(goal)?.title || '';
+}
+export const pathTo = (goal, strand) => {
+  const t = goalTargets(goal, strand);
+  return orderNodes(new Set([...t, ...ancestors(t)]));
+};
+
+/* 날짜. 'YYYY-MM-DD' 글자로만 다뤄 시간대에 흔들리지 않는다 */
+const toDay = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const toText = t => new Date(t).toISOString().slice(0, 10);
+export const weekday = s => new Date(toDay(s)).getUTCDay();
+// start부터 고른 요일(0 일 ~ 6 토)에만 날짜 n개
+export function lessonDates(start, days, n) {
+  const pick = new Set((days || []).map(Number));
+  const out = [];
+  if (!pick.size || !/^\d{4}-\d\d-\d\d$/.test(start || '')) return out;
+  for (let t = toDay(start); out.length < n; t += 86400000) if (pick.has(new Date(t).getUTCDay())) out.push(toText(t));
+  return out;
+}
+// 차시 하나를 초등은 이틀, 중등은 사흘, 단원 끝에 정리와 평가 하루
+export const perLesson = stage => (stage === 'elementary' ? 2 : 3);
+export const sessionsOf = info => (info.written ? info.lessons.length * perLesson(info.stage) + 1 : 0);
+
+export function buildPlan({ goal, strand, math = null, days = [], start = '', done = [] }) {
+  const finished = new Set(done);
+  const ids = pathTo(goal, strand);
+  const bridged = new Set();
+  const rows = [];
+  for (const id of ids) {
+    const info = nodeInfo(id);
+    if (finished.has(id)) { rows.push({ type: 'unit', id, info, done: true, n: 0 }); continue; }
+    for (const m of unitMath(id, math).must) {
+      if (!m.status || m.status === 'ready' || bridged.has(m.id)) continue;
+      bridged.add(m.id);
+      // 원고가 없는 단원 앞의 징검다리는 날짜 없이 알려 주기만 한다
+      rows.push({ type: 'math', id: m.id, topic: m, before: id, status: m.status, n: info.written ? 1 : 0 });
+    }
+    rows.push({ type: 'unit', id, info, done: false, n: sessionsOf(info) });
+  }
+  const total = rows.reduce((s, r) => s + r.n, 0);
+  const dates = lessonDates(start, days, total);
+  let at = 0;
+  for (const r of rows) {
+    r.dates = dates.slice(at, at + r.n);
+    at += r.n;
+  }
+  const units = rows.filter(r => r.type === 'unit' && !r.done && r.n);
+  return {
+    goal, strand, rows,
+    summary: {
+      units: units.length,
+      lessons: units.reduce((s, r) => s + r.info.lessons.length, 0),
+      sessions: total,
+      end: dates[dates.length - 1] || '',
+      waiting: rows.filter(r => r.type === 'unit' && !r.done && !r.info.written).length,
+      done: rows.filter(r => r.done).length,
+      math: rows.filter(r => r.type === 'math').map(r => r.id),
+    },
+    units: units.map(r => r.id),
+  };
+}
+
+// 「지금 수학 진도」 고르기 목록. 두 화면이 같은 값(state.math)을 쓴다
+export function mathOptions(current) {
+  const grades = [...new Set(MATH_ORDERED.map(m => m.grade))];
+  const on = v => (current != null && Number(current) === v ? ' selected' : '');
+  return `<option value="">고르지 않았어요</option>${grades.map(gr => `<optgroup label="${gr === '고등' ? '고등학교' : gr}">${MATH_ORDERED.filter(m => m.grade === gr).map(m => `<option value="${m.order}"${on(m.order)}>${gr === '고등' ? '고등' : gr} ${m.name}까지</option>`).join('')}</optgroup>`).join('')}`;
+}
+export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export function useCss(name, v = '1') {
+  const href = new URL(`./${name}.css?v=${v}`, import.meta.url).href;
+  let link = document.querySelector(`link[data-view-css="${name}"]`);
+  if (!link) { link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href }); link.dataset.viewCss = name; document.head.append(link); }
+  return link.sheet ? Promise.resolve() : new Promise(done => { link.addEventListener('load', done, { once: true }); link.addEventListener('error', done, { once: true }); });
+}
+// 인쇄: 화면 대신 sheet 하나만 종이에 낸다. @page는 인쇄할 때만 넣어 다른 화면과 섞이지 않게 한다
+export function printSheet(build, pageCss) {
+  clearSheet();
+  const style = Object.assign(document.createElement('style'), { textContent: `@page { ${pageCss} }` });
+  style.id = 'gf-print-page';
+  document.head.append(style);
+  build();
+  document.body.classList.add('gf-printing');
+}
+export function clearSheet() {
+  document.body.classList.remove('gf-printing');
+  document.getElementById('gf-print-page')?.remove();
+  document.getElementById('gf-sheet')?.remove();
+}

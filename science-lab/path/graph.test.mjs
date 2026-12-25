@@ -1,0 +1,102 @@
+// node --test science-lab/path/graph.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as g from './graph.js';
+
+test('단원 정보는 원고가 먼저, 없으면 준비 중 목록', () => {
+  assert.equal(g.unitInfo('s61-u02').written, true);
+  assert.equal(g.unitInfo('m31-u04').written, false);
+  assert.equal(g.unitInfo('m31-u04').title, '운동과 에너지');
+  assert.equal(g.unitInfo('없는것'), null);
+  for (const id of Object.keys(g.PLACE)) assert.ok(g.unitInfo(id), id);
+});
+
+test('학년 열', () => {
+  assert.deepEqual(['s31-u01', 's62-u03', 'm11-u03', 'm32-u02', 'h-force', 'phy-basic'].map(g.column), [3, 6, 7, 9, 10, 11]);
+});
+
+test('모든 목표에서 앞 단원이 빠짐없이, 앞 단원이 늘 먼저', () => {
+  for (const s of g.STRANDS) {
+    const { nodes } = g.strandGraph(s.id);
+    const goals = [...nodes.filter(n => !n.ghost).map(n => n.id), ...(s.id === 'soc' ? [] : ['high'])];
+    for (const goal of goals) {
+      const path = g.pathTo(goal, s.id);
+      const at = new Map(path.map((id, i) => [id, i]));
+      assert.equal(at.size, path.length, goal);
+      for (const t of g.goalTargets(goal, s.id)) assert.ok(at.has(t), `${goal}: 목표 ${t}`);
+      for (const id of path) for (const e of g.edgesInto(id)) {
+        assert.ok(at.has(e.from), `${goal}: ${id}의 앞 ${e.from}`);
+        assert.ok(at.get(e.from) < at.get(id), `${goal}: ${e.from} 먼저`);
+      }
+    }
+  }
+});
+
+test('물리 「운동과 에너지」까지의 길', () => {
+  assert.deepEqual(g.pathTo('m31-u04', 'phy'), ['s31-u01', 's61-u02', 'm12-u01', 'm31-u04']);
+  assert.ok(!g.ancestors('s32-u04').has('s41-u04'), '거꾸로 보는 이어짐은 앞 단원이 아니다');
+});
+
+test('차례는 배우는 때 순서', () => {
+  assert.deepEqual(g.orderNodes(['m11-u03', 's52-u02', 's31-u02']), ['s31-u02', 's52-u02', 'm11-u03']);
+});
+
+test('수학 정도', () => {
+  assert.equal(g.degree('m31-u04'), 3);
+  assert.equal(g.degree('s61-u02'), 2);
+  assert.equal(g.degree('s52-u02'), 1);
+  assert.equal(g.degree('s31-u02'), 0);
+});
+
+test('수학 상태의 경계', () => {
+  const ratio = g.mathById('ratio').order; // 초6 6.3
+  assert.equal(g.mathStatus('ratio', null), null);
+  assert.equal(g.mathStatus('ratio', ratio), 'ready');          // 딱 거기까지 = 배움
+  assert.equal(g.mathStatus('decimal-div', ratio), 'ready');
+  assert.equal(g.mathStatus('percent', ratio), 'soon');         // 같은 학년의 뒤
+  assert.equal(g.mathStatus('power', ratio), 'first');          // 다음 학년
+  assert.equal(g.mathStatus('ratio', g.mathById('mean').order), 'first'); // 초5까지 → 초6은 먼저
+  assert.equal(g.mathStatus('ratio', String(ratio)), 'ready');
+  assert.equal(g.unitMath('s61-u02', ratio).status, 'ready');   // 알면 쉬운 것은 막지 않는다
+  assert.equal(g.unitMath('s52-u02', 3.5).status, null);
+  assert.equal(g.unitMath('m31-u04', ratio).status, 'first');
+});
+
+test('날짜는 고른 요일에만, 시작 날부터', () => {
+  const d = g.lessonDates('2027-01-01', [1, 3], 9); // 2027-01-01은 금요일
+  assert.equal(d.length, 9);
+  assert.equal(d[0], '2027-01-04');
+  for (const x of d) assert.ok([1, 3].includes(g.weekday(x)), x);
+  assert.deepEqual([...d].sort(), d);
+  assert.equal(new Set(d).size, 9);
+  assert.deepEqual(g.lessonDates('2027-01-01', [], 3), []);
+  assert.deepEqual(g.lessonDates('', [1], 3), []);
+});
+
+test('설계: 차시 날 수, 징검다리, 끝낸 단원, 원고 없는 단원', () => {
+  const base = { goal: 'm31-u04', strand: 'phy', days: [1, 3, 5], start: '2027-01-04', done: [] };
+  const p = g.buildPlan(base);
+  const row = id => p.rows.find(r => r.id === id);
+  assert.equal(row('s61-u02').n, row('s61-u02').info.lessons.length * 2 + 1);
+  assert.equal(row('m12-u01').n, row('m12-u01').info.lessons.length * 3 + 1);
+  assert.equal(row('m31-u04').n, 0);
+  assert.deepEqual(row('m31-u04').dates, []);
+  assert.equal(p.summary.math.length, 0);
+  assert.ok(!p.units.includes('m31-u04'));
+  assert.equal(p.summary.end, p.rows.flatMap(r => r.dates).at(-1));
+
+  const q = g.buildPlan({ ...base, math: g.mathById('mean').order, done: ['s31-u01'] });
+  assert.equal(q.rows.find(r => r.id === 's31-u01').n, 0);
+  assert.ok(!q.units.includes('s31-u01'));
+  assert.equal(q.summary.math.filter(x => x === 'ratio').length, 1, '징검다리는 한 번만');
+  const i = q.rows.findIndex(r => r.type === 'math' && r.id === 'ratio');
+  const j = q.rows.findIndex(r => r.id === 's61-u02');
+  assert.ok(i < j, '징검다리는 단원 앞');
+  assert.equal(q.rows[i].n, 1);
+});
+
+test('대회 목표는 영역의 단원을 모두 담는다', () => {
+  const path = new Set(g.pathTo('chem-deep', 'chem'));
+  for (const id of g.contestUnits('chem-deep')) assert.ok(path.has(id), id);
+  assert.ok(path.has('m31-u01'));
+});
