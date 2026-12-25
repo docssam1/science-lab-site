@@ -89,7 +89,7 @@
 /* 초록 표지 */
 .cv-b { background: #1e4631; color: #fdfbf5; }
 .cv-b::before { content: ""; position: absolute; inset: 9mm; border: .35mm solid #a87c22; }
-.cv-b .cv-big { right: 15mm; bottom: 92mm; font-size: 120pt; color: rgba(217, 166, 46, .34); }
+.cv-b .cv-big { right: 15mm; bottom: 80mm; font-size: 70pt; color: rgba(217, 166, 46, .34); }
 .cv-b .cv-series, .cv-b .cv-vol, .cv-b li i, .cv-b .cv-sub b { color: #e6bd5c; }
 .cv-b .cv-sub { color: #d5e0d8; }
 .cv-b figure img { padding: 6mm; background: radial-gradient(closest-side, #fdfbf5 99%, transparent 100%); }

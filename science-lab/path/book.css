@@ -43,7 +43,7 @@ html, body { background: #e8eef8; }
 .bk-math .bk-check { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; margin-top: 2.4mm; }
 .bk-check > div { position: relative; padding-left: 5.4mm; }
 .bk-check b { position: absolute; left: 0; font-family: var(--sans); color: var(--key); }
-.bk-check span { display: block; height: 13mm; border-bottom: .2mm solid var(--line); }
+.bk-check .bk-line { display: block; height: 13mm; border-bottom: .2mm solid var(--line); }
 .bk-ans { font-family: var(--serif); font-size: 9pt; line-height: 1.55; break-inside: avoid; margin-bottom: 4mm; }
 .bk-ans p b { font-family: var(--sans); color: var(--key); margin-right: 1.4mm; }
 

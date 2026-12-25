@@ -66,7 +66,7 @@ FIG.l3Formula = () => svg(480, 120,
   lead(131, 62, 90, 40) + L(52, 32, '분자의 수', { fill: RED }) + L(52, 49, '3개', { size: 12 }) +
   lead(163, 45, 150, 22) + L(140, 17, '원자의 종류') +
   lead(195, 84, 213, 101) + LS(216, 108, 'H 원자 2개', { fill: BLUE }) +
-  lead(226, 45, 250, 24) + LS(246, 17, '원자의 종류(1은 생략)') +
+  lead(226, 45, 250, 24) + LS(246, 17, 'O 원자 1개(1은 생략)') +
   line(284, 40, 284, 92, { c: C.line }) + mol(326, 66, 'H2O', 1.1) + mol(384, 66, 'H2O', 1.1) + mol(442, 66, 'H2O', 1.1) + L(384, 108, '물 분자 3개'));
 
 FIG.l3Lattice = () => {
@@ -79,8 +79,9 @@ FIG.l3Lattice = () => {
   const inner = [[1, 1, 1], [3, 3, 1], [3, 1, 3], [1, 3, 3]];
   const P = ([x, y, z]) => [196 + x * 17 + z * 7.5, 99 - y * 17 - z * 6];
   let dia = '';
-  for (const c of inner) for (const a of at) if (Math.abs((a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2 + (a[2] - c[2]) ** 2 - 3) < 0.1) dia += line(...P(a), ...P(c), { c: '#6d727b', w: 2.2 });
-  dia += [...at, ...inner].sort((a, b) => b[2] - a[2]).map(a => ball(...P(a), 'C', 1, 6)).join('');
+  const bonded = (a, c) => Math.abs((a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2 + (a[2] - c[2]) ** 2 - 3) < 0.1;
+  for (const c of inner) for (const a of at) if (bonded(a, c)) dia += line(...P(a), ...P(c), { c: '#6d727b', w: 2.2 });
+  dia += [...at.filter(a => inner.some(c => bonded(a, c))), ...inner].sort((a, b) => b[2] - a[2]).map(a => ball(...P(a), 'C', 1, 6)).join('');
   let salt = '';
   for (let k = 2; k >= 0; k--) for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const x = 352 + i * 30 + k * 13, y = 36 + j * 28 - k * 11; if (i < 2) salt += line(x, y, x + 30, y, { c: '#8d97a8' }); if (j < 2) salt += line(x, y, x, y + 28, { c: '#8d97a8' }); if (k > 0) salt += line(x, y, x - 13, y + 11, { c: '#8d97a8' }); salt += (i + j + k) % 2 ? ball(x, y, 'Na', 1, 7) : ball(x, y, 'Cl', 1, 11); }
   return svg(480, 130, fe + L(75, 124, '철(Fe)') + dia + L(243, 124, '다이아몬드(C)') + salt + L(390, 124, '염화 나트륨(NaCl)') +

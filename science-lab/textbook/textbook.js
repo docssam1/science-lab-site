@@ -28,6 +28,8 @@ let book, FIG;
 let blanks = []; // 지금 짜는 쪽의 빈칸 정답
 // 글 표시: {{빈칸}} · **굵게** · ==형광== · [[분자/분모]] · _{아래} · ^{위} · 줄바꿈
 const UNIT = /(\d) (?=(?:kg|mg|g|km|cm|mm|m|N|J|W|V|A|Ω|Hz|Pa|kcal|cal|℃|°C|mL|L|kWh|hPa|psu|기압|cm³|cm²|m²)(?![a-zA-Z]))/g; // 숫자와 단위가 두 줄로 갈라지지 않게(중등)
+// 글자 수를 잴 때 위·아래 첨자 표시는 빼고 센다
+const plain = s => String(s).replace(/[_^]\{(.+?)\}/g, '$1');
 function fmt(s) {
   return esc(book?.stage === 'middle' ? String(s).replace(UNIT, '$1\u00a0') : s)
     .replace(/\{\{(.+?)\}\}/g, (_, a) => {
@@ -107,10 +109,10 @@ function block(b) {
 // 바로 확인: 물음 속 (?) 자리에 답 칸을 넣고, 자리가 없으면 끝에 괄호를 붙인다. 번호는 꼭지 안에서 이어진다.
 let quickNo = 0;
 function quickHtml(list) {
-  const slot = a => `<span class="tb-slot" style="--n:${Math.max(2, [...String(a)].length)}"><b>${teacher ? esc(a) : ''}</b></span>`;
+  const slot = a => `<span class="tb-slot" style="--n:${Math.max(2, [...String(a)].length)}"><b>${teacher ? fmt(a) : ''}</b></span>`;
   return `<section class="tb-now"><h4>바로 확인</h4><ol>${list.map(it => {
     const a = [].concat(it.a); let k = 0;
-    const text = it.q.includes('(?)') ? fmt(it.q).replace(/\(\?\)/g, () => slot(a[k++])) : `${fmt(it.q)}<span class="tb-paren">( <b>${teacher ? esc(a.join(', ')) : ''}</b> )</span>`;
+    const text = it.q.includes('(?)') ? fmt(it.q).replace(/\(\?\)/g, () => slot(a[k++])) : `${fmt(it.q)}<span class="tb-paren">( <b>${teacher ? fmt(a.join(', ')) : ''}</b> )</span>`;
     return `<li class="${it.wide ? 'wide' : ''}"><i>${++quickNo}</i><div>${text}${it.fig ? figure(it.fig, it.cap, it.w) : ''}</div></li>`;
   }).join('')}</ol></section>`;
 }
@@ -137,7 +139,7 @@ const answerText = it => it.choices ? (Array.isArray(it.a) ? it.a : [it.a]).map(
 function checkItem(it, n) {
   const tagHtml = it.tag ? `<span class="tb-tag tb-tag-${it.tag === '중요' ? 'key' : 'deep'}">${it.tag}</span>` : '';
   const bogi = it.bogi ? `<div class="tb-bogi"><span>보기</span><ul>${it.bogi.map((t, i) => `<li><i>${BOGI[i]}</i><div>${fmt(t)}</div></li>`).join('')}</ul></div>` : '';
-  const paren = `<span class="tb-paren">( <b>${teacher ? esc(answerText(it)) : ''}</b> )</span>`;
+  const paren = `<span class="tb-paren">( <b>${teacher ? fmt(answerText(it)) : ''}</b> )</span>`;
   const tail = it.choices ? '' : it.write ? lines(it.write, it.a) : '';
   return `<article class="tb-q"><div class="tb-qno">${pad(n)}${tagHtml}</div><div class="tb-qbody">
     <p class="tb-qt">${fmt(it.q)}${it.write ? '' : paren}</p>${it.given ? `<div class="tb-given">${it.given.map(t => `<p>${fmt(t)}</p>`).join('')}</div>` : ''}${it.fig ? figure(it.fig, it.cap, it.w) : ''}${it.table ? tableHtml(it.table) : ''}${bogi}${it.choices ? choiceList(it) : ''}${tail}</div></article>`;
@@ -163,7 +165,7 @@ function answerBlocks() {
     if (!want('check', L.no) && !want('essay', L.no) && !want('steam', L.no)) return;
     out.push(`<h2 class="tb-al"><b>${L.no}</b>${esc(L.title)}</h2>`);
     const items = want('check', L.no) ? L.check.flatMap(p => p.items) : [];
-    if (items.length) out.push(head('개념 다지기') + `<div class="tb-quick">${items.map((it, i) => `<span><i>${pad(i + 1)}</i>${esc(answerText(it).length > 11 ? '풀이 참고' : answerText(it))}</span>`).join('')}</div>`);
+    if (items.length) out.push(head('개념 다지기') + `<div class="tb-quick">${items.map((it, i) => `<span><i>${pad(i + 1)}</i>${fmt(plain(answerText(it)).length > 11 ? '풀이 참고' : answerText(it))}</span>`).join('')}</div>`);
     items.forEach((it, i) => out.push(`<div class="tb-a"><i>${pad(i + 1)}</i><p>${fmt(it.why)}</p></div>`));
     const essays = want('essay', L.no) ? L.essay.flatMap(p => p.items) : [];
     essays.forEach((it, i) => out.push(`${i ? '' : head('서술형 잡기')}<div class="tb-a"><i>${pad(i + 1)}</i><div><p class="tb-a-model"><em>모범 답안</em>${fmt(it.parts ? it.parts.map(([l, , a]) => `${l}: ${a}`).join('\n') : it.a)}</p>${it.rubric ? `<p class="tb-a-rub"><em>채점 요소</em>${it.rubric.map(fmt).join(' · ')}</p>` : ''}${it.why ? `<p>${fmt(it.why)}</p>` : ''}</div></div>`));
@@ -275,7 +277,7 @@ function build() {
   fillPageNumbers();
 }
 function fillPageNumbers() {
-  pages.forEach((h, i) => { pages[i] = h.replace(/\{@([\w.]+)(~)?([\w.]*)\}/g, (_, a, dash, b) => { if (!at[a]) console.warn('쪽 이름 없음', a); const n = b ? `${at[a]}~${at[b]}` : dash ? `${at[a]}~${ends[a]}` : `${at[a]}`; return compose ? `<span data-ref="${n}">${n}</span>` : n; }); }); // 묶음 책은 새 쪽 번호로 바꿔야 해서 표시해 둔다
+  pages.forEach((h, i) => { pages[i] = h.replace(/\{@([\w.]+)(~)?([\w.]*)\}/g, (_, a, dash, b) => { if (!at[a]) console.warn('쪽 이름 없음', a); const n = b ? `${at[a]}~${(book?.stage === 'middle' && ends[b]) || at[b]}` : dash ? `${at[a]}~${ends[a]}` : `${at[a]}`; return compose ? `<span data-ref="${n}">${n}</span>` : n; }); }); // 묶음 책은 새 쪽 번호로 바꿔야 해서 표시해 둔다
 }
 
 // 쪽마다 글씨 크기(0.9~1.14배)와 사이 간격을 맞춰, 넘치지도 비지도 않게 한다.

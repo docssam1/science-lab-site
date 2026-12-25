@@ -22,9 +22,9 @@ FIG.n1Models = () => five([['+3', 3], ['+3', 2], ['+4', 4], ['+2', 3], ['+3', 4]
 FIG.n1Ten = () => svg(220, 180, atom(100, 90, { q: '㉠', e: 10, r0: 38, dr: 30, rn: 17, er: 6, size: 17 }));
 FIG.n1Charge = () => svg(240, 190, atom(120, 95, { p: 3, n: 4, e: 3, nr: 8.5, r0: 48, dr: 32, er: 7 }));
 FIG.n4Twelve = () => svg(240, 190, atom(120, 95, { q: '+12', e: 10, r0: 44, dr: 32, rn: 21, er: 6.5, size: 17 }));
-FIG.d1Three = () => svg(360, 162, [['A', 6, 6, 6], ['B', 6, 8, 6], ['C', 8, 8, 8]].map(([t, p, n, e], i) => { const x = 60 + i * 120; return atom(x, 70, { p, n, e, nr: 5.6, r0: 32, dr: 21, er: 5 }) + L(x, 154, t, { size: 15 }); }).join(''));
+FIG.d1Three = () => svg(360, 162, [['A', 6, 6, 6], ['B', 6, 8, 6], ['C', 8, 8, 8]].map(([t, p, n, e], i) => { const x = 60 + i * 120; return atom(x, 70, { p, n, e, nr: 5.2, r0: 36, dr: 19, er: 5 }) + L(x, 154, t, { size: 15 }); }).join(''));
 FIG.d1Five = () => svg(220, 180, atom(110, 90, { q: '+5', e: 5, r0: 38, dr: 30, rn: 19, er: 6, size: 17 }));
-FIG.d1Change = () => svg(300, 140, atom(68, 62, { p: 4, n: 5, e: 4, nr: 6.2, r0: 32, dr: 22, er: 5 }) + L(68, 136, '(가) 원자 A', { size: 14 }) + arrowTo(130, 62, 170, 62) + atom(232, 62, { p: 5, n: 5, e: 4, nr: 6.2, r0: 32, dr: 22, er: 5 }) + L(232, 136, '(나)', { size: 14 }));
+FIG.d1Change = () => svg(300, 140, atom(68, 62, { p: 4, n: 5, e: 4, nr: 5.6, r0: 36, dr: 19, er: 5 }) + L(68, 136, '(가) 원자 A', { size: 14 }) + arrowTo(130, 62, 170, 62) + atom(232, 62, { p: 5, n: 5, e: 4, nr: 5.6, r0: 36, dr: 19, er: 5 }) + L(232, 136, '(나)', { size: 14 }));
 FIG.d4Four = () => svg(300, 270, [['+11', 11], ['+11', 10], ['+8', 8], ['+9', 10]].map(([q, e], i) => { const x = 75 + (i % 2) * 150, y = 60 + Math.floor(i / 2) * 136; return atom(x, y, { q, e, r0: 25, dr: 14, rn: 15, er: 4.6, size: 14 }) + L(x, y + 70, KA[i]); }).join(''));
 FIG.d4Calcium = () => svg(220, 190, atom(110, 95, { q: '+20', e: 20, r0: 34, dr: 19, rn: 19, er: 4.6, size: 15 }));
 FIG.exAtom = () => svg(220, 180, atom(110, 90, { p: 8, n: 8, e: 8, nr: 7, r0: 46, dr: 30, er: 6 }));
@@ -51,6 +51,7 @@ FIG.n1Mix = () => panels(300, 112, [
 FIG.n3Four = () => panels(300, 92, ['O2', 'H2O', 'H2', 'CO2'], (m, cx, cy) => mol(cx, cy, m, 1.5), { cols: 2 });
 FIG.n3Carbon = () => panels(300, 80, ['CO', 'O2', 'CO2', 'CCO', 'OOC'], (m, cx, cy) => mol(cx, cy, m, 1.25), { cols: 3 });
 FIG.n3TwoMethane = () => svg(300, 120, mol(84, 56, 'CH4', 1.6) + mol(216, 56, 'CH4', 1.6));
+FIG.n3NO2 = () => svg(300, 70, [52, 150, 248].map(x => mol(x, 34, 'NO2', 1.3)).join(''));
 FIG.n3Ammonia = () => svg(240, 190, mol(120, 90, 'NH3', 3.4));
 FIG.t3Ex = () => svg(160, 120, mol(80, 56, 'NH3', 2.3));
 FIG.t3Peroxide = () => svg(200, 120, mol(100, 60, 'H2O2', 2.3));
@@ -73,29 +74,29 @@ FIG.exPure = () => panels(300, 112, [
 ], (list, cx, cy) => list.map(([m, dx, dy]) => mol(cx + dx, cy + dy, m, 0.85)).join(''), { cols: 3 });
 
 // ── 주기율표
-const full = { x: 50, y: 20, cw: 38, ch: 26, gap: 14 };
+const full = { x: 44, y: 22, cw: 30, ch: 25, gap: 8, size: 13 };
 const numbers = heads => () => {
   const t = table({ ...full, periods: 3, groups: heads });
   let o = t.heads() + t.cells((p, g) => g === 1 && heads ? '#fde9d9' : g === 2 && heads ? '#e3edfa' : '#fff');
-  for (let z = 1; z <= 18; z++) { const [p, g] = place(z); o += L(t.mid(p, g)[0], t.mid(p, g)[1] + 5, z, { size: 13 }); }
-  return svg(380, 130, o);
+  for (let z = 1; z <= 18; z++) { const [p, g] = place(z); o += L(t.mid(p, g)[0], t.mid(p, g)[1] + 5, z, { size: 14 }); }
+  return svg(296, 102, o);
 };
 FIG.t2TableEx = numbers(false);
 FIG.t2TableQ = numbers(true);
-FIG.n2Blank = () => { const t = table({ ...full, periods: 3 }); return svg(380, 130, t.heads() + t.cells(() => '#fff')); };
-FIG.n2Table = () => { const t = table({ ...full, periods: 3 }); return svg(380, 130, t.heads() + t.cells((p, g) => p === 3 && g === 2 ? '#f2b14a' : '#fff')); };
+FIG.n2Blank = () => { const t = table({ ...full, periods: 3 }); return svg(296, 102, t.heads() + t.cells(() => '#fff')); };
+FIG.n2Table = () => { const t = table({ ...full, periods: 3 }); return svg(296, 102, t.heads() + t.cells((p, g) => p === 3 && g === 2 ? '#f2b14a' : '#fff')); };
 FIG.n2Spots = () => {
-  const t = table({ x: 56, y: 20, cw: 38, ch: 26, gap: 14, periods: 4 });
+  const t = table({ ...full, periods: 4 });
   let o = t.heads() + t.cells(() => '#fff');
-  const mark = (p, g, s, size = 14) => { const [x, y] = t.mid(p, g); return L(x, y + size * 0.36, s, { size }); };
-  o += rect(t.X(1), t.Y(3), 38, 26, '#ffe7a8', { s: C.ink, sw: 1.6 }) + mark(3, 1, '나트륨', 12.5) + mark(2, 1, '㉠') + mark(2, 2, '㉡') + mark(4, 1, '㉢') + mark(3, 13, '㉣') + mark(2, 18, '㉤');
-  return svg(380, 130, o);
+  const mark = (p, g, s, size = 15) => { const [x, y] = t.mid(p, g); return L(x, y + size * 0.36, s, { size }); };
+  o += rect(t.X(1), t.Y(3), 30, 25, '#ffe7a8', { s: C.ink, sw: 1.6 }) + mark(3, 1, 'Na', 14) + mark(2, 1, '㉠') + mark(2, 2, '㉡') + mark(4, 1, '㉢') + mark(3, 13, '㉣') + mark(2, 18, '㉤');
+  return svg(296, 127, o);
 };
 FIG.d2Spots = () => {
   const t = table({ ...full, periods: 3 });
   let o = t.heads() + t.cells(() => '#fff');
-  for (const [p, g, s] of [[2, 1, 'A'], [2, 17, 'B'], [3, 1, 'C'], [2, 16, 'D'], [3, 18, 'E']]) { const [x, y] = t.mid(p, g); o += rect(t.X(g), t.Y(p), 38, 26, '#ffe7a8', { s: C.ink, sw: 1.2 }) + L(x, y + 5, s, { size: 14 }); }
-  return svg(380, 130, o);
+  for (const [p, g, s] of [[2, 1, 'A'], [2, 17, 'B'], [3, 1, 'C'], [2, 16, 'D'], [3, 18, 'E']]) { const [x, y] = t.mid(p, g); o += rect(t.X(g), t.Y(p), 30, 25, '#ffe7a8', { s: C.ink, sw: 1.2 }) + L(x, y + 5, s, { size: 15 }); }
+  return svg(296, 102, o);
 };
 // 18족 모두를 그리는 윤곽 주기율표
 const has18 = (p, g) => p === 1 ? g === 1 || g === 18 : p < 4 ? g <= 2 || g >= 13 : true;
@@ -153,7 +154,17 @@ FIG.d1Tree = () => {
 };
 FIG.n2Airship = () => svg(300, 170, img('airship', 0, 0, 300, 170).g);
 
-FIG.xAtoms = () => svg(300, 166, [['X', 3, 4, 3], ['Y', 3, 4, 2], ['Z', 4, 5, 4]].map(([t, p, n, e], i) => { const x = 50 + i * 100; return atom(x, 70, { p, n, e, nr: 6, r0: 30, dr: 15, er: 4.6 }) + L(x, 156, t, { size: 15 }); }).join(''));
+FIG.stepQ = () => one(140, 130, { q: '+9', e: 9, shells: [2, 7], r0: 30, dr: 20, rn: 15, er: 5, size: 15 });
+FIG.xAtoms = () => svg(300, 166, [['X', 3, 4, 3], ['Y', 3, 4, 2], ['Z', 4, 5, 4]].map(([t, p, n, e], i) => { const x = 50 + i * 100; return atom(x, 70, { p, n, e, nr: 5.4, r0: 33, dr: 15, er: 4.6 }) + L(x, 156, t, { size: 15 }); }).join(''));
 FIG.xMols = () => panels(300, 130, ['CO2', 'H2O2', 'CH4'], (m, cx, cy) => mol(cx, cy, m, 1.55), { cols: 2 });
+
+FIG.n4Lose = () => svg(300, 140, atom(58, 62, { q: '+11', e: 11, r0: 22, dr: 14, rn: 14 }) + L(58, 134, '처음') + arrowTo(122, 62, 178, 62, { w: 2.4 }) + circle(150, 20, 5, BLUE) + L(150, 40, '전자 1개', { size: 13 }) + arrowTo(96, 36, 141, 22, { c: BLUE, w: 1.8 }) + atom(242, 62, { q: '+11', e: 10, r0: 22, dr: 14, rn: 14 }) + L(242, 134, '나중'));
+FIG.exAmmonia2 = () => svg(220, 90, mol(60, 40, 'NH3', 1.7) + mol(160, 40, 'NH3', 1.7));
+FIG.t4Ion = () => svg(200, 160, atom(100, 80, { q: '+13', e: 10, r0: 40, dr: 27, rn: 19, er: 6, size: 16 }));
+FIG.t4Read = () => svg(300, 122,
+  `<text x="118" y="82" font-size="58" font-weight="800" fill="${C.ink}" text-anchor="start">O<tspan font-size="30" dy="-28" fill="#d23b34">2−</tspan></text>` +
+  lead(128, 66, 92, 66) + L(50, 63, '원소 기호', { size: 14 }) + L(50, 81, '(산소)', { size: 12 }) +
+  lead(172, 33, 200, 18) + LS(204, 20, '전하의 크기 2', { size: 14 }) +
+  lead(192, 50, 210, 70) + LS(214, 78, '전하의 종류 (−)', { size: 14 }) + L(150, 114, '산화 이온', { size: 14 }));
 
 export { FIG as FIGQ };

@@ -110,7 +110,7 @@ export function build() {
   T.page('open', `<div class="tb-open2">
     <h3 class="tb-h plain">배움의 연결</h3>
     <div class="tb-links">${[['이미 배운 내용', B.links.before], ['이 단원', B.links.now], ['다음에 배울 내용', B.links.after]].map(([t, v], i) => `<div class="${i === 1 ? 'now' : ''}"><b>${t}</b><em>${T.esc(v[0])}</em><p>${T.fmt(v[1])}</p></div>`).join('<i></i>')}</div>
-    <h3 class="tb-h plain">준비 학습</h3><div class="md-ready">${B.ready.map((it, i) => `<div><i>${i + 1}</i><div><p class="tb-qt">${T.fmt(it.q)}<span class="tb-paren">( <b>${T.teacher ? T.esc(it.a) : ''}</b> )</span></p>${it.fig ? T.figure(it.fig, it.cap, it.w) : ''}</div></div>`).join('')}</div>
+    <h3 class="tb-h plain">준비 학습</h3><div class="md-ready">${B.ready.map((it, i) => `<div><i>${i + 1}</i><div><p class="tb-qt">${T.fmt(it.q)}<span class="tb-paren">( <b>${T.teacher ? T.fmt(it.a) : ''}</b> )</span></p>${it.fig ? T.figure(it.fig, it.cap, it.w) : ''}</div></div>`).join('')}</div>
     <h3 class="tb-h plain">한눈에 보는 단원</h3>${T.figure('map', '')}
     <div class="tb-std"><b>2022 개정 교육과정 성취기준</b>${B.standards.map(s => `<p><i>[${T.esc(s.code)}]</i>${T.esc(s.text)}</p>`).join('')}</div>
   </div>`, { strip: false });
@@ -158,21 +158,21 @@ export function build() {
 export function answers() {
   const B = T.book, out = [];
   const head = t => `<h3 class="tb-ah">${T.esc(t)}</h3>`;
-  const right = it => { const a = it.rubric ? '풀이 참고' : String(T.answerText(it)); return a.length > 12 ? '풀이 참고' : a; };
+  const right = it => { const a = it.rubric ? '풀이 참고' : String(T.answerText(it)); return a.replace(/[_^]\{(.+?)\}/g, '$1').length > 12 ? '풀이 참고' : a; };
   const want = T.want || (() => true); // 묶음 책에서 고른 차시·꼭지만(그 밖에는 늘 참)
   const group = (title, items, kind, no) => {
     if (!items.length || !want(kind, no)) return;
-    out.push(head(title) + `<div class="tb-quick">${items.map((it, i) => `<span><i>${T.pad(i + 1)}</i>${T.esc(right(it))}</span>`).join('')}</div>`);
+    out.push(head(title) + `<div class="tb-quick">${items.map((it, i) => `<span><i>${T.pad(i + 1)}</i>${T.fmt(right(it))}</span>`).join('')}</div>`);
     items.forEach((it, i) => out.push(`<div class="tb-a"><i>${T.pad(i + 1)}</i><div>${it.rubric
       ? `<p class="tb-a-model"><em>모범 답안</em>${T.fmt(it.parts ? it.parts.map(([l, , a]) => `${l}: ${a}`).join('\n') : it.a)}</p><p class="tb-a-rub"><em>채점 요소</em>${it.rubric.map(T.fmt).join(' · ')}</p>${it.why ? `<p>${T.fmt(it.why)}</p>` : ''}`
       : `<p>${T.fmt(it.why)}</p>${it.wrong ? it.wrong.map(w => `<p class="md-wrong">${T.fmt(w)}</p>`).join('') : ''}`}</div></div>`));
   };
-  if (want('open')) out.push(`<h2 class="tb-al"><b>+</b>준비 학습</h2><div class="tb-quick">${B.ready.map((it, i) => `<span><i>${i + 1}</i>${T.esc(it.a)}</span>`).join('')}</div>`);
+  if (want('open')) out.push(`<h2 class="tb-al"><b>+</b>준비 학습</h2><div class="tb-quick">${B.ready.map((it, i) => `<span><i>${i + 1}</i>${T.fmt(it.a)}</span>`).join('')}</div>`);
   B.lessons.forEach(L => {
     if (!['concept', 'inq', 'type', 'drill', 'deep'].some(k => want(k, L.no))) return;
     out.push(`<h2 class="tb-al"><b>${L.no}</b>${T.esc(L.title)}</h2>`);
     const quick = L.concept.flatMap(p => p.blocks.filter(b => b.quick).flatMap(b => b.quick));
-    if (want('concept', L.no)) out.push(head('바로 확인') + `<div class="md-line">${quick.map((it, i) => `<span><i>${i + 1}</i>${T.esc([].concat(it.a).join(', '))}</span>`).join('')}</div>`);
+    if (want('concept', L.no)) out.push(head('바로 확인') + `<div class="md-line">${quick.map((it, i) => `<span><i>${i + 1}</i>${T.fmt([].concat(it.a).join(', '))}</span>`).join('')}</div>`);
     L.inquiry.forEach(q => group(`탐구 ${q.no} 확인`, q.items, 'inq', L.no));
     if (want('type', L.no)) out.push(head('유형 익히기'));
     (want('type', L.no) ? L.types : []).forEach((t, i) => t.tries.forEach((it, k) => out.push(`<div class="tb-a md-a-type"><i>${i + 1}-${k + 1}</i><div><p class="tb-a-model"><em>답</em>${T.fmt(it.a)}</p><p>${T.fmt(it.why)}</p></div></div>`)));

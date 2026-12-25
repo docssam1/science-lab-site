@@ -1,6 +1,6 @@
 // 독쌤의 과학사전 화면. 왼쪽 찾기와 목록, 오른쪽 낱말 펼침(좁으면 목록 → 낱말). 주소: #/dict?w=밀도 · ?unit=m21-u01 · ?strand=phy
 import { STRANDS, MATH } from '../data/path/strands.js';
-import { loadWords, filterWords, findWord, unitInfo, unitOrder, INITIALS, LEVELS, choseong } from './words.js?v=1';
+import { loadWords, filterWords, findWord, unitInfo, unitOrder, initialOf, INITIALS, LEVELS } from './words.js?v=1';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // 원고 표시(**굵게**, _{아래}, ^{위})를 화면 글로
@@ -50,7 +50,7 @@ export async function mount(el, { params }) {
     list = filterWords(all, { strand, unit, level: memo.level, cho: memo.cho, q: memo.q });
     $items.innerHTML = list.length ? list.map(e => `<li><a href="${esc(link(e))}" ${chosen && e.key === chosen.key ? 'aria-current="true"' : ''}><b>${esc(e.w)}</b>${e.hom && e.h ? `<i>${esc(e.h)}</i>` : ''}<span>${unitInfo(e.u[0])?.label || ''}</span></a></li>`).join('')
       : `<li class="dc-none">찾는 낱말이 없어요. 첫소리만 적거나 거르기를 풀어 보세요.</li>`;
-    $('#dc-n').textContent = `낱말 ${list.length}개`;
+    $('#dc-n').textContent = `낱말 ${list.length.toLocaleString("ko")}개`;
     const q = new URLSearchParams(Object.entries({ print: 'dict', strand, unit, level: memo.level, cho: memo.cho, q: memo.q }).filter(([, v]) => v));
     const $p = $('#dc-print'); $p.href = `book.html?${q}`;
     if (!list.length) $p.removeAttribute('href');

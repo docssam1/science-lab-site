@@ -43,7 +43,7 @@ export function mathTopics(ids) {
   return MATH.filter(m => need.has(m.id)).sort((a, b) => a.order - b.order);
 }
 
-// 책 이름: 적은 이름 → 「○○의 과학」 → 「지필드 과학 · 줄기(학기)」
+// 책 이름: 적은 이름 → 「○○의 과학」 → 줄기(학기) 이름. 「지필드 과학」은 표지 위에 따로 적힌다
 export function bookNames(cfg, ids = cfg.units.map(u => u.id)) {
   const strands = [...new Set(ids.map(id => PLACE[id]?.[0]).filter(Boolean))];
   const sems = [...new Set(ids.map(id => BY.get(id)?.sem))];
@@ -51,8 +51,8 @@ export function bookNames(cfg, ids = cfg.units.map(u => u.id)) {
   const of = strand?.name || (sems.length === 1 && sems[0] ? termLabel(sems[0]) : '');
   const labels = [...new Set([...ids].sort((a, b) => unitOrder(a) - unitOrder(b)).map(id => unitInfo(id)?.label))].filter(Boolean);
   return {
-    title: cfg.title.trim() || (cfg.name.trim() ? `${cfg.name.trim()}의 과학` : of ? `지필드 과학 · ${of}` : '지필드 과학'),
-    sub: [of, labels.length > 1 ? `${labels[0]}부터 ${labels.at(-1)}까지` : labels[0]].filter(Boolean).join(', '),
+    title: cfg.title.trim() || (cfg.name.trim() ? `${cfg.name.trim()}의 과학` : of || '지필드 과학'),
+    sub: [cfg.title.trim() || cfg.name.trim() ? of : '', labels.length > 1 ? `${labels[0]}부터 ${labels.at(-1)}까지` : labels[0]].filter(Boolean).join(', '),
     grades: labels.length > 1 ? `${labels[0]}–${labels.at(-1)}` : labels[0] || '',
     of,
   };

@@ -145,13 +145,16 @@ function mapPage(sid, ids, names) {
   const g = strandGraph(sid), inBook = new Set(ids);
   const nodes = g.nodes.filter(n => column(n.id) <= 10);
   const cols = [...new Set(nodes.map(n => column(n.id)))].sort((a, b) => a - b);
-  const W = 180, LEFT = 13, rowH = Math.min(31, 228 / cols.length), boxH = 12.5, at = new Map();
+  const W = 180, LEFT = 13, rowH = Math.min(34, 226 / cols.length), boxH = 12, at = new Map();
+  // 갈래마다 세로 자리를 정해 두면 같은 갈래의 화살표가 곧게 선다. 한 학년에 같은 갈래가 둘이면 고르게 늘어놓는다.
+  const lanes = [...new Set(nodes.map(n => n.lane))].sort((a, b) => a - b);
+  const byLane = new Set(nodes.map(n => `${column(n.id)}:${n.lane}`)).size === nodes.length, top = byLane ? 11 : 8;
   cols.forEach((c, r) => {
     const row = nodes.filter(n => column(n.id) === c).sort((a, b) => a.lane - b.lane || a.id.localeCompare(b.id));
-    const slot = (W - LEFT) / row.length, w = Math.min(44, slot - 3);
-    row.forEach((n, i) => at.set(n.id, { ...n, col: c, x: LEFT + slot * (i + .5), y: 8 + r * rowH, w }));
+    const slot = (W - LEFT) / (byLane ? lanes.length : row.length), w = Math.min(44, slot - 2.4);
+    row.forEach((n, i) => at.set(n.id, { ...n, col: c, x: LEFT + slot * ((byLane ? lanes.indexOf(n.lane) : i) + .5), y: top + r * rowH, w }));
   });
-  const H = 8 + cols.length * rowH;
+  const H = top + cols.length * rowH - (rowH - boxH) + 1;
   let edges = '', labels = '', boxes = '';
   for (const e of g.edges) {
     const a = at.get(e.from), b = at.get(e.to); if (!a || !b) continue;
@@ -169,15 +172,16 @@ function mapPage(sid, ids, names) {
     const must = (NEEDS[n.id]?.must || []);
     if (must.length && g.edges.some(e => e.to === n.id)) {
       const names2 = mathTopicNames(must), text = wrapText(`수학: ${names2.join(', ')}`, Math.floor((n.w + 3) / 2.3));
-      text.slice(-2).forEach((t, i, all) => { const y = n.y - 1.6 - (all.length - 1 - i) * 3; labels += `<text x="${n.x}" y="${y}" text-anchor="middle" font-size="2.5" font-weight="700" fill="#8f4222" stroke="#fff" stroke-width="1.3" paint-order="stroke">${esc(t)}</text>`; });
+      text.forEach((t, i, all) => { const y = n.y - 4.3 - (all.length - 1 - i) * 2.9; labels += `<text x="${n.x}" y="${y}" text-anchor="middle" font-size="2.5" font-weight="700" fill="#8f4222" stroke="#fff" stroke-width="1.3" paint-order="stroke">${esc(t)}</text>`; });
     }
   }
-  const rowNames = cols.map((c, r) => `<text x="0" y="${8 + r * rowH + boxH / 2 + 1.2}" font-size="3.3" font-weight="700" fill="#2f6b4a">${colLabel(c)}</text>`).join('');
+  const rowNames = cols.map((c, r) => `<text x="0" y="${top + r * rowH + boxH / 2 + 1.2}" font-size="3.3" font-weight="700" fill="#2f6b4a">${colLabel(c)}</text>`).join('');
+  const laneNames = byLane ? lanes.map((l, i) => `<text x="${LEFT + (W - LEFT) / lanes.length * (i + .5)}" y="3.4" text-anchor="middle" font-size="3" font-weight="700" fill="#7a6f5c">${esc(g.strand.lanes[l] || '다른 줄기')}</text>`).join('') : '';
   const head = id => `<marker id="bkmap-${id}" viewBox="0 0 6 6" refX="5.4" refY="3" markerWidth="2.8" markerHeight="2.8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="${id === 'on' ? '#2f6b4a' : '#a89c7f'}"/></marker>`;
   const page = shell('계통도', names, { cls: 'bk-map' });
   page.querySelector('.tb-body').innerHTML = `<h2 class="bk-head">${esc(g.strand.name)}의 길</h2>
     <p>초록으로 칠한 단원이 이 책에 있어요. 화살표는 이어지는 차례이고, 붉은 글씨는 그 단원에 들어가기 전에 필요한 수학이에요.${g.hasGhost ? ' 점선 칸은 다른 줄기에서 가져다 쓰는 단원이에요.' : ''}</p>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.strand.name)} 계통도"><defs>${head('on')}${head('off')}</defs>${edges}${boxes}${labels}${rowNames}</svg>`;
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.strand.name)} 계통도"><defs>${head('on')}${head('off')}</defs>${laneNames}${edges}${boxes}${labels}${rowNames}</svg>`;
   return page;
 }
 let mathNames = null;
@@ -191,7 +195,7 @@ function mathBlocks(topics, STEPS) {
     questions.push(div('bk-math', `<h3><i>${m.grade === '고등' ? '고등' : m.grade} 수학</i>${fmt(s.title)}</h3><p>${fmt(s.why)}</p>
       <div class="bk-two"><div><ol>${s.how.map(h => `<li>${fmt(h)}</li>`).join('')}</ol><p class="bk-sci">${fmt(s.science)}</p></div>
       <div class="bk-eg"><h4>보기</h4><p>${fmt(s.eg.q)}</p>${s.eg.a.map(a => `<p>${fmt(a)}</p>`).join('')}</div></div>
-      <div class="bk-check">${s.check.map((c, k) => `<div><b>${k + 1}</b>${fmt(c.q)}<span></span></div>`).join('')}</div>`));
+      <div class="bk-check">${s.check.map((c, k) => `<div><b>${k + 1}</b>${fmt(c.q)}<span class="bk-line"></span></div>`).join('')}</div>`));
     answers.push(div('bk-ans', `${i ? '' : '<h2 class="tb-al"><b>+</b>수학 징검다리</h2>'}<h4 class="tb-ah">${fmt(s.title)}</h4>${s.check.map((c, k) => `<p><b>${k + 1}</b>${fmt(c.a)}. ${fmt(c.how)}</p>`).join('')}`));
   });
   return { questions, answers };
