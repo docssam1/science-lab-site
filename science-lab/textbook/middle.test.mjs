@@ -30,6 +30,7 @@ for (const id of units) {
   test(`${id} 객관식은 보기 5개, 정답 자리가 몰리지 않는다`, () => {
     const c = items.filter(i => i.choices), n = [0, 0, 0, 0, 0];
     for (const it of c) { assert.equal(it.choices.length, 5, it.q); assert.equal(new Set(it.choices).size, 5, it.q); [].concat(it.a).forEach(a => { assert.ok(a >= 0 && a < 5, it.q); n[a]++; }); if (it.bogi) for (const ch of it.choices.join('').match(/[ㄱ-ㅁ]/g) || []) assert.ok('ㄱㄴㄷㄹㅁ'.indexOf(ch) < it.bogi.length, it.q); }
+    for (const it of c) { const k = it.choices.map(x => String(x).replace(/[\s,]/g, '')); if (k.every(x => /^[ㄱ-ㅎ]+$/.test(x))) assert.deepEqual(k, [...k].sort((x, y) => x.length - y.length || (x < y ? -1 : 1)), '〈보기〉 답 순서(짧은 것부터 가나다) ' + it.q); }
     assert.ok(Math.min(...n) >= c.length * 0.1 && Math.max(...n) <= c.length * 0.32, '정답 자리 ' + n);
   });
   test(`${id} 그림이 모두 있고 쓰면 안 되는 말이 없다`, () => {

@@ -83,7 +83,7 @@ function d1LeafFlow() {
   const p = put.fit('leafCut', 20, 52, 262, 156);
   const [xx, xy] = p.at('xylem'), [sx, sy] = p.at('stoma'), [tx, ty] = p.at('stoma2');
   return svg(300, 255, p.g + sun(40, 22, 9) + arrow(58, 30, 96, 52, { c: '#b8860b', w: 2.2 }) + TS(64, 22, '빛', { size: 13 })
-    + arrow(264, 22, xx + 3, xy - 4, { c: BLUE, w: 2.4 }) + T(280, 24, 'A', { size: 16 })
+    + arrow(280, xy, xx + 8, xy, { c: BLUE, w: 2.6 }) + T(290, xy + 5, 'A', { size: 16 })
     + arrow(sx - 24, sy + 46, sx - 2, sy + 4, { w: 2.4 }) + T(sx - 34, sy + 52, 'B', { size: 16 })
     + arrow(tx + 2, ty + 4, tx + 28, ty + 44, { w: 2.4, dash: '5 3' }) + T(tx + 40, ty + 50, 'C', { size: 16 }));
 }
@@ -111,7 +111,12 @@ function dayGraph(w, h, marks) {
   return g.g + (marks ? [6, 12, 18].map(t => line(g.X(t), g.Y(200), g.X(t), g.Y(640), { dash: '5 4', w: 1.3, c: RED })).join('') : '') + g.curve(DAY, { c: GREEN, w: 2.8 });
 }
 const n2Day = () => svg(300, 165, dayGraph(300, 165, false));
-const d2Day = () => svg(300, 285, dayGraph(300, 285, true));
+const CLOUDY = [[0, 500], [3, 550], [6, 590], [9, 560], [12, 520], [15, 490], [18, 470], [21, 520], [24, 570]];
+function d2Day() {
+  const g = graph({ w: 300, h: 270, l: 34, x1: 24, y0: 200, y1: 650, xt: [0, 3, 6, 9, 12, 15, 18, 21, 24], yt: [300, 400, 500, 600], xname: '시각(시)', yname: '이산화 탄소 농도(상대값)', t: 26, b: 34 });
+  return svg(300, 270, g.g + [6, 18].map(t => line(g.X(t), g.Y(200), g.X(t), g.Y(640), { dash: '5 4', w: 1.3, c: RED })).join('') + g.curve(DAY, { c: GREEN, w: 2.8 }) + g.curve(CLOUDY, { c: BLUE, w: 2.8, dash: '7 4' })
+    + T(g.X(12), g.Y(330), 'A 맑은 날') + T(g.X(12), g.Y(550), 'B 흐린 날'));
+}
 function d2Arrow() {
   const leaf = (y) => `<path d="M80 ${y}C116 ${y - 56} 196 ${y - 50} 228 ${y}C196 ${y + 50} 116 ${y + 56} 80 ${y}Z" fill="#dcefc8" stroke="${GREEN}" stroke-width="1.8"/>` + line(80, y, 214, y, { c: GREEN, w: 1.2 });
   const panel = (y, mark, a, b, w) => leaf(y) + TS(4, y - 46, mark, { size: 14 }) + arrow(24, y - 16, 98, y - 6, { w }) + TS(14, y - 24, a, { size: 12 }) + arrow(206, y + 6, 280, y + 16, { w }) + TE(298, y + 36, b, { size: 12 });
@@ -129,9 +134,6 @@ function d2Starch() {
     + g.poly([[0, 2], [12, 10], [24, 2]], { c: GREEN, w: 2.8 }) + [6, 12, 18, 24, 6].map((t, i) => T(X(i * 6), Y(0) + 15, String(t), { size: 11.5, w: 600 })).join(''));
 }
 const d2Potato = () => { const p = put.fit('potatoPlant', 2, 30, 296, 320); return svg(300, 375, sun(268, 30, 11) + p.g + tag(p, 'leaf', 40, 40, '잎') + tag(p, 'tuber', 262, 366, '감자', { dy: -12 })); };
-
-// ── 읽을거리 문항
-const steamJarQ = () => { const p = put.fit('jarsMouse', 40, 2, 220, 120); return svg(300, 140, p.g + letters(p, ['jara', 'jarb'], 137, ['(가) 쥐', '(나) 쥐 + 박하'])); };
 
 // ── 내신 2
 function n2Parts() {
@@ -185,7 +187,7 @@ function exPlantIn() {
   const p = put.fit('plantSun', 60, 2, 196, 180);
   const [rx, ry] = p.at('root'), [lx, ly] = p.at('leaf');
   return svg(300, 185, p.g + arrow(34, ry, rx - 6, ry, { w: 2.6 }) + T(22, ry + 5, 'A', { size: 15 })
-    + arrow(34, ly - 4, lx - 4, ly, { w: 2.6 }) + T(22, ly + 1, 'B', { size: 15 }) + arrow(lx + 62, ly + 24, 272, ly + 40, { w: 2.6 }) + T(286, ly + 45, 'C', { size: 15 }));
+    + arrow(46, ly + 46, lx - 4, ly + 6, { w: 2.6 }) + T(36, ly + 55, 'B', { size: 15 }) + arrow(lx + 62, ly + 24, 272, ly + 40, { w: 2.6 }) + T(286, ly + 45, 'C', { size: 15 }));
 }
 function exLeaf() {
   const p = put.fit('leafPlain', 34, 14, 232, 156);
@@ -257,6 +259,11 @@ function x1CO2() {
   const g = graph({ w: 300, h: 165, l: 30, x1: 10, y0: -4, y1: 12, xt: [2, 4, 6, 8, 10], yt: [-4, 0, 4, 8, 12], xname: '빛의 세기', yname: 'CO₂ 출입량(mg)', t: 24, b: 32 });
   return svg(300, 165, g.g + g.poly([[0, -4], [8, 12], [10, 12]], { c: GREEN, w: 2.8 }) + TS(g.X(0.4), g.Y(10), '흡수 +', { size: 12 }) + TS(g.X(3.4), g.Y(-3), '방출 −', { size: 12 }));
 }
+function x6TempLight() {
+  const g = graph({ w: 300, h: 190, l: 24, x1: 50, y1: 80, xt: [0, 10, 20, 30, 40, 50], xname: '온도(℃)', yname: '광합성량', t: 24, b: 36 });
+  return svg(300, 190, g.g + g.curve([[5, 6], [10, 17], [20, 40], [30, 62], [35, 70], [40, 44], [45, 14]], { c: '#a5492f', w: 2.8 }) + g.curve([[5, 6], [10, 16], [15, 25], [20, 28], [30, 29], [35, 29], [40, 22], [45, 9]], { c: BLUE, w: 2.8, dash: '7 4' })
+    + TE(g.X(27), g.Y(64), '센 빛') + T(g.X(25), g.Y(18), '약한 빛'));
+}
 // 끈에 매단 잎과 바셀린을 바른 면
 function x4Vaseline() {
   const p = put.fit('vaseline', 52, 2, 246, 104);
@@ -266,7 +273,10 @@ function x4Vaseline() {
   return svg(300, 165, g + TS(2, 139, '윗면', { size: 12.5 }) + TS(2, 159, '아랫면', { size: 12.5 }) + [125, 145].map(y => line(2, y, 298, y, { c: '#cfc7b2', w: 1 })).join('') + T(24, 116, '바셀린', { size: 12 }));
 }
 
+// 대단원 평가는 네 쪽에 담느라 그림을 줄여 싣는다 — 글자는 그만큼 키운다.
+const small = f => () => f().replace(/font-size="([\d.]+)"/g, (m, v) => `font-size="${+(v * 1.2).toFixed(1)}"`);
+
 export const FIGQ = { i1Btb, i2Lamp, i3Lime, t1Light, t1Transp, t2Thermos, t2Cycle, t2CO2, t2Girdle, n1Cell, n1Leaf, n1Eq, n1Foil, n1Steps, n1Breath, n1Light, n1Temp, n1Stoma,
-  d1Funnel, d1Tubes, d1LeafFlow, d1Co2, d1Branch, d1Cell, d1TempLight, d1Blue, d2Jars, d2Day, d2Arrow, d2Girdle, d2Starch, d2Potato, steamJarQ,
+  d1Funnel, d1Tubes, d1LeafFlow, d1Co2, d1Branch, d1Cell, d1TempLight, d1Blue, d2Jars, d2Day, d2Arrow, d2Girdle, d2Starch, d2Potato,
   n2Parts, n2Lime, n2Cell, n2Cycle, n2Gas, n2Day, n2Energy, n2Path, n2Store, n2O2, n2Bottles,
-  exPlantIn, exLeaf, exIodine, exCo2, exStoma, exLime, exCycle, exCO2x, exEnergy, exPlantPath, exPath, exTemp, exBoxes, exLamp, exDay, exBtb, exFoilKit, x1CO2, x4Vaseline };
+  exPlantIn: small(exPlantIn), exLeaf: small(exLeaf), exIodine: small(exIodine), exCo2: small(exCo2), exStoma: small(exStoma), exLime: small(exLime), exCycle: small(exCycle), exCO2x: small(exCO2x), exEnergy: small(exEnergy), exPlantPath: small(exPlantPath), exPath: small(exPath), exTemp: small(exTemp), exBoxes: small(exBoxes), exLamp: small(exLamp), exDay: small(exDay), exBtb: small(exBtb), exFoilKit: small(exFoilKit), x1CO2, x4Vaseline, x6TempLight };

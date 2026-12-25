@@ -98,8 +98,8 @@ function l2Resp() {
 function l2Cycle() {
   const chl = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="58" ry="32" fill="#cfe6b4" stroke="${GREEN}" stroke-width="2"/>` + [-30, -4, 22].map(d => [0, 1, 2].map(k => rect(x + d, y - 13 + k * 9, 16, 6, '#3f7f2c', 'rx="3"')).join('')).join('');
   const mito = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="58" ry="32" fill="#f6d2b8" stroke="#a5492f" stroke-width="2"/><path d="M${x - 44} ${y - 6}q9 -22 18 0q9 22 18 0q9 -22 18 0q9 22 18 0q9 -22 16 -2" fill="none" stroke="#a5492f" stroke-width="2.2"/>`;
-  return svg(480, 150, chl(118, 80) + mito(362, 80) + T(118, 132, '엽록체(광합성)', { size: 13 }) + T(362, 132, '마이토콘드리아(호흡)', { size: 13 })
-    + curve(146, 46, 240, -4, 334, 46, { w: 2.4 }) + T(240, 34, '포도당 + 산소', { size: 13 }) + curve(334, 114, 240, 164, 146, 114, { w: 2.4 }) + T(240, 130, '이산화 탄소 + 물', { size: 13 })
+  return svg(480, 164, chl(118, 80) + mito(362, 80) + T(108, 134, '엽록체(광합성)', { size: 13 }) + T(378, 134, '마이토콘드리아(호흡)', { size: 13 })
+    + curve(160, 57, 240, 6, 320, 57, { w: 2.4 }) + T(240, 22, '포도당 + 산소', { size: 13 }) + curve(320, 103, 240, 156, 160, 103, { w: 2.4 }) + T(240, 153, '이산화 탄소 + 물', { size: 13 })
     + sun(22, 24, 9) + arrow(34, 36, 66, 62, { c: '#b8860b', w: 2.4 }) + TS(4, 58, '빛에너지', { size: 12.5 })
     + arrow(424, 70, 472, 46, { c: RED, w: 2.4 }) + TE(476, 30, '에너지', { size: 12.5 }));
 }
