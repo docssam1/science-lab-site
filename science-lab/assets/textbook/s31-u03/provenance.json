@@ -1,0 +1,425 @@
+{
+ "ph-ginkgo": {
+  "file": "ph-ginkgo.jpg",
+  "name": "은행나무 잎",
+  "taxon": "Ginkgo biloba",
+  "grade": "research",
+  "observed_on": "2026-11-06",
+  "photo_id": "760501812",
+  "license": "CC0",
+  "author": "kazenature",
+  "observation": "https://www.inaturalist.org/observations/381bf5a3-39ae-49b4-a136-5786aca79a7c",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/760501812/original.jpg",
+  "crop": [
+   0.05,
+   0.12,
+   0.95,
+   0.72
+  ],
+  "size": [
+   800,
+   711
+  ],
+  "sha256": "12d13e5e443800194ec925f7c6695e907025d7867595669388c9067dd4c5f780"
+ },
+ "ph-maple": {
+  "file": "ph-maple.jpg",
+  "name": "단풍나무 잎",
+  "taxon": "Acer palmatum",
+  "grade": "research",
+  "observed_on": "2020-05-22",
+  "photo_id": "75100498",
+  "license": "CC0",
+  "author": "chrismerck",
+  "observation": "https://www.inaturalist.org/observations/a22db754-0eda-498b-98b5-f2dfed1f261e",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/75100498/original.jpg",
+  "crop": [
+   0.2,
+   0.28,
+   0.84,
+   0.76
+  ],
+  "size": [
+   700,
+   700
+  ],
+  "sha256": "0f4516fd0c99bc2387bc6108b07a260b441149cccab00599e1733543253d1528"
+ },
+ "ph-clover": {
+  "file": "ph-clover.jpg",
+  "name": "토끼풀 잎",
+  "taxon": "Trifolium repens",
+  "grade": "research",
+  "observed_on": "2008-07-04",
+  "photo_id": "429514255",
+  "license": "CC0",
+  "author": "hannawacker",
+  "observation": "https://www.inaturalist.org/observations/74e1b910-9ce8-4721-86d8-662409d4ac73",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/429514255/original.jpeg",
+  "crop": [
+   0.0,
+   0.05,
+   0.95,
+   0.95
+  ],
+  "size": [
+   900,
+   640
+  ],
+  "sha256": "288f1e9f7d06c7dee4bc8ec882e42ea02772a20d1a650a2696944a615923eba3"
+ },
+ "ph-dandelion": {
+  "file": "ph-dandelion.jpg",
+  "name": "서양민들레",
+  "taxon": "Taraxacum officinale",
+  "grade": "research",
+  "observed_on": "2019-03-05",
+  "photo_id": "32446140",
+  "license": "CC0",
+  "author": "damiano_oldoni",
+  "observation": "https://www.inaturalist.org/observations/bdcc4705-336c-4bc6-9e69-e7133a15420f",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/32446140/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   900
+  ],
+  "sha256": "e6efd6f2900adf785812a7edd15c8edb9f46bce4a941aa65b4dd56e605aff89f"
+ },
+ "ph-pine": {
+  "file": "ph-pine.jpg",
+  "name": "스트로브잣나무 잎",
+  "taxon": "Pinus strobus",
+  "grade": "research",
+  "observed_on": "2020-09-29",
+  "photo_id": "98021881",
+  "license": "CC0",
+  "author": "rbelshee",
+  "observation": "https://www.inaturalist.org/observations/c3315dc2-3eea-4b4a-842b-7c1d2919cb50",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/98021881/original.jpeg",
+  "crop": [
+   0.0,
+   0.05,
+   1.0,
+   0.75
+  ],
+  "size": [
+   700,
+   871
+  ],
+  "sha256": "d03d54337ac81c31ce16c0ca2925d9e00f0121232b1b28d7308e481f4eb792c5"
+ },
+ "ph-pinetree": {
+  "file": "ph-pinetree.jpg",
+  "name": "소나무",
+  "taxon": "Pinus densiflora",
+  "grade": "research",
+  "observed_on": "2026-06-04",
+  "photo_id": "672697834",
+  "license": "CC0",
+  "author": "elacroix-carignan",
+  "observation": "https://www.inaturalist.org/observations/9fd70c48-39b4-4925-a146-88a12e6b9b69",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/672697834/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   1200
+  ],
+  "sha256": "356b1a2a21e9a5b8b63233b1a5d5041a6244557ec71caa0bdcb0054c7cc35428"
+ },
+ "ph-ginkgotree": {
+  "file": "ph-ginkgotree.jpg",
+  "name": "은행나무",
+  "taxon": "Ginkgo biloba",
+  "grade": "research",
+  "observed_on": "2026-11-06",
+  "photo_id": "762236493",
+  "license": "CC0",
+  "author": "umamimomma",
+  "observation": "https://www.inaturalist.org/observations/5989f639-45a0-4d6d-981a-2eac2bbad469",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/762236493/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   0.95,
+   1.0
+  ],
+  "size": [
+   900,
+   1263
+  ],
+  "sha256": "289c369d1ef39d64e3074d620c56fdd3b4b30cc6e905bf760f9142746df64a5f"
+ },
+ "ph-hyacinth": {
+  "file": "ph-hyacinth.jpg",
+  "name": "부레옥잠",
+  "taxon": "Pontederia crassipes",
+  "grade": "research",
+  "observed_on": "2025-01-11",
+  "photo_id": "463214803",
+  "license": "CC0",
+  "author": "dande",
+  "observation": "https://www.inaturalist.org/observations/7dcd8d06-6897-44a6-85ad-f27ba1d62b0b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/463214803/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1000,
+   648
+  ],
+  "sha256": "a75bdccb78dc59314a1db3cc87b4fc38949fbb336b5ca6f3422e3a2a670e9886"
+ },
+ "ph-lotusdrop": {
+  "file": "ph-lotusdrop.jpg",
+  "name": "연잎 위의 물방울",
+  "taxon": "Nelumbo nucifera",
+  "grade": "research",
+  "observed_on": "2020-06-28",
+  "photo_id": "81366801",
+  "license": "CC0",
+  "author": "violalarson",
+  "observation": "https://www.inaturalist.org/observations/635cbe20-c34e-48f5-a8d2-5851bbb1ad0f",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/81366801/original.jpeg",
+  "crop": [
+   0.0,
+   0.52,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1000,
+   641
+  ],
+  "sha256": "f8c0fb544b5ff6f6ad512873f7ca8cf0f1b7d707ab65f4856246c837bdff9ec9"
+ },
+ "ph-saguaro": {
+  "file": "ph-saguaro.jpg",
+  "name": "사와로선인장",
+  "taxon": "Carnegiea gigantea",
+  "grade": "research",
+  "observed_on": "2019-07-28",
+  "photo_id": "46719643",
+  "license": "CC0",
+  "author": "whiteoak",
+  "observation": "https://www.inaturalist.org/observations/844cfd30-2a5e-4ad7-b68e-92fc0e963f3c",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/46719643/original.jpg",
+  "crop": [
+   0.0,
+   0.05,
+   1.0,
+   0.95
+  ],
+  "size": [
+   900,
+   1080
+  ],
+  "sha256": "ce489915697405813a88000eb23513f2719a3672978a3966083cf03071ecfb78"
+ },
+ "ph-spine": {
+  "file": "ph-spine.jpg",
+  "name": "선인장의 가시",
+  "taxon": "Opuntia polyacantha nicholii",
+  "grade": "research",
+  "observed_on": "2026-09-16",
+  "photo_id": "738066474",
+  "license": "CC0",
+  "author": "aparrot1",
+  "observation": "https://www.inaturalist.org/observations/7fa724fb-a331-42fd-92d3-fdc889d3643b",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/738066474/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   821
+  ],
+  "sha256": "08e1e5f501948e9645a27cb1456a5de196b04b7669f2af913e2559d0b2b7b744"
+ },
+ "ph-morning": {
+  "file": "ph-morning.jpg",
+  "name": "갯메꽃",
+  "taxon": "Calystegia soldanella",
+  "grade": "research",
+  "observed_on": "2024-07-11",
+  "photo_id": "406016986",
+  "license": "CC0",
+  "author": "jeanpaulboerekamps",
+  "observation": "https://www.inaturalist.org/observations/a6a1b25f-c74a-450d-a7cc-8e812575ce60",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/406016986/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1000,
+   750
+  ],
+  "sha256": "49275400b6d1ce14d87b8b8d00ff03a452d2a83826893f867063acf6a1e3a35c"
+ },
+ "ph-burr": {
+  "file": "ph-burr.jpg",
+  "name": "도꼬마리 열매",
+  "taxon": "Xanthium orientale",
+  "grade": "research",
+  "observed_on": "2023-11-01",
+  "photo_id": "332615010",
+  "license": "CC0",
+  "author": "aparrot1",
+  "observation": "https://www.inaturalist.org/observations/cff8a731-9387-4a95-a6a1-a0b88f2e4580",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/332615010/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   900,
+   842
+  ],
+  "sha256": "e4b30c0c24ec178b48518c9ada430acc7a6731c4de0925c59e3f1fc6e375d57f"
+ },
+ "ph-samara": {
+  "file": "ph-samara.jpg",
+  "name": "단풍나무 열매",
+  "taxon": "Acer palmatum",
+  "grade": "research",
+  "observed_on": "2025-08-12",
+  "photo_id": "554829798",
+  "license": "CC0",
+  "author": "someplant",
+  "observation": "https://www.inaturalist.org/observations/e408368f-ee5d-4b1b-b66a-35866dc9eba4",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/554829798/original.jpg",
+  "crop": [
+   0.12,
+   0.2,
+   0.92,
+   0.8
+  ],
+  "size": [
+   800,
+   451
+  ],
+  "sha256": "2faffd9454cde723cc3bac74bcba86d92d3b4cc5cfc3823a2e9ff9cb5c0512fa"
+ },
+ "ph-duckweed": {
+  "file": "ph-duckweed.jpg",
+  "name": "개구리밥",
+  "license": "CC0",
+  "author": "olearam",
+  "copied_from": "assets/observe/duckweed-1.jpg",
+  "observation": "https://www.inaturalist.org/observations/399632925",
+  "size": [
+   914,
+   685
+  ],
+  "sha256": "d2d2b8f817995d04aef82d47792d883ca5d7ffbb7d068ca0a6994a75bcfd4441"
+ },
+ "ph-hydrilla": {
+  "file": "ph-hydrilla.jpg",
+  "name": "검정말",
+  "license": "CC0",
+  "author": "agnestrekker",
+  "copied_from": "assets/observe/hydrilla-1.jpg",
+  "observation": "https://www.inaturalist.org/observations/332276850",
+  "size": [
+   683,
+   512
+  ],
+  "sha256": "138cf96d7369cc5e23f34a5ff6958f5f0424f75a5f45b97a03ae9fcf5d781c00"
+ },
+ "ph-lily": {
+  "file": "ph-lily.jpg",
+  "name": "수련",
+  "license": "CC0",
+  "author": "lallen",
+  "copied_from": "assets/observe/lily-1.jpg",
+  "observation": "https://www.inaturalist.org/observations/106210996",
+  "size": [
+   1024,
+   603
+  ],
+  "sha256": "28d3a0896772c8a6c108281181e63631376fbdbea3491425a91cd34d242acfc6"
+ },
+ "ph-typha": {
+  "file": "ph-typha.jpg",
+  "name": "부들",
+  "license": "CC0",
+  "author": "silverbird",
+  "copied_from": "assets/observe/typha-2.jpg",
+  "observation": "https://www.inaturalist.org/observations/0d17c409-a2c4-43e2-a8a3-d2a776fe23bd",
+  "size": [
+   1024,
+   683
+  ],
+  "sha256": "5001e730b80ce4741243d1fc1892dab544d4fe497404d58ff1257162435fc540"
+ },
+ "ph-cherry": {
+  "file": "ph-cherry.jpg",
+  "name": "벚나무 잎",
+  "license": "CC0",
+  "author": "kaipatiki_naturewatch",
+  "copied_from": "assets/observe/lk-cherry-1.jpg",
+  "observation": "https://www.inaturalist.org/observations/b716ba94-1735-4479-ad3b-762c596c61c4",
+  "size": [
+   717,
+   768
+  ],
+  "sha256": "395a121c9a91439e24ff972dc935f99fd2bc9f978481ca10bfe4c45c16e1f57f"
+ },
+ "ph-persimmon": {
+  "file": "ph-persimmon.jpg",
+  "name": "감나무 잎",
+  "license": "CC0",
+  "author": "leaf0605",
+  "copied_from": "assets/observe/alt-entire-1.jpg",
+  "observation": "https://www.inaturalist.org/observations/279488178",
+  "size": [
+   1024,
+   768
+  ],
+  "sha256": "3928ecf39b74b1049df908caa7df120b3ec25fa17c2a2037a70ee20eef814188"
+ },
+ "ph-opener": {
+  "file": "ph-opener.jpg",
+  "name": "연꽃이 핀 연못",
+  "taxon": "Nelumbo nucifera",
+  "grade": "research",
+  "observed_on": "2025-03-18",
+  "photo_id": "477747801",
+  "license": "CC0",
+  "author": "svetlanarussia",
+  "observation": "https://www.inaturalist.org/observations/c0bb052e-f88d-4626-93e5-ab591cd65fb5",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/477747801/original.jpeg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "size": [
+   1600,
+   1200
+  ],
+  "sha256": "58c6c96462f3fe634248dd0c37dee7c12e1eeb9f3f29c95db0f0eba478c9b81d"
+ }
+}
