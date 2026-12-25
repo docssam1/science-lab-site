@@ -68,6 +68,9 @@ function needleDeg(px, py, nx, ny, sx, sy) {
 }
 const push = (x, y, dir, color = C.n) => arrow(x, y, x + dir * 22, y, { color, width: 2.6 });
 
+const towerPhoto = (name, w, notes) => svg(230, 150, `<image href="../assets/textbook/${name}.webp" x="4" y="2" width="${w}" height="146"/>
+     ${notes.map(([x, y, ty, s, c]) => `<path d="M${x} ${y}L121 ${ty - 3}" stroke="${c}" stroke-width=".8" fill="none"/>${txt(124, ty, s, { size: 9.5, w: 700, fill: c, anchor: 'start' })}`).join('')}`);
+
 export const FIG = {
   kinds: () => svg(480, 104,
     `${bar(8, 30, 84, 20)}${label(50, 92, '막대자석')}
@@ -186,11 +189,10 @@ export const FIG = {
      ${g('translate(70 166) scale(1.3)', tower(0, 0, ['N', 'S', 'N', 'S']))}${g('translate(235 166) scale(1.3)', tower(0, 0, ['N', 'N', 'N', 'N']))}${g('translate(400 166) scale(1.3)', tower(0, 0, ['N', 'S', 'S', 'N']))}
      ${txt(75, 188, '모두 떠 있는 탑', { size: 12, w: 600, fill: C.soft })}${txt(240, 188, '모두 붙은 탑', { size: 12, w: 600, fill: C.soft })}${txt(405, 188, '두 군데만 뜬 탑', { size: 12, w: 600, fill: C.soft })}`),
 
-  ring2: () => svg(230, 132, `${g('translate(100 112) scale(1.5)', tower(0, 0, ['N', 'S'], { note: false }))}${label(162, 85, '틈', { anchor: 'start' })}<line x1="146" y1="81" x2="158" y2="81" stroke="${C.ink}" stroke-width=".8"/>
-     ${tag(32, 62, '㉠')}<line x1="41" y1="64" x2="56" y2="69" stroke="${C.ink}" stroke-width=".8"/>${tag(32, 100, '㉡')}<line x1="41" y1="98" x2="56" y2="93" stroke="${C.ink}" stroke-width=".8"/>`),
+  // 3D 실험실(scenes/ring-tower.js)의 고리 자석 탑을 인쇄용으로 찍은 그림. 물어보는 극은 색으로도 드러내지 않는다.
+  ring2: () => towerPhoto('ring-tower-2', 99.4, [[76, 84, 74, '㉠ 위 자석의 아랫면', C.ink], [72, 100, 108, '㉡ 아래 자석의 윗면', C.ink]]),
 
-  ring3: () => svg(230, 150, `${g('translate(80 136) scale(1.5)', tower(0, 0, ['N', 'S', 'N'], { note: false, hide: [1, 2] }))}
-     ${txt(134, 130, '맨 아래 자석의 윗면: N극', { size: 9.5, w: 700, fill: C.nd, anchor: 'start' })}${txt(134, 93, '가운데 자석의 윗면: ( ㉠ )', { size: 9.5, w: 700, anchor: 'start' })}${txt(134, 51, '맨 위 자석의 윗면: ( ㉡ )', { size: 9.5, w: 700, anchor: 'start' })}`),
+  ring3: () => towerPhoto('ring-tower-3', 105.6, [[81, 57, 52, '맨 위 자석의 윗면: ( ㉡ )', C.ink], [79, 83, 82, '가운데 자석의 윗면: ( ㉠ )', C.ink], [77, 104, 114, '맨 아래 자석의 윗면: N극', C.nd]]),
 
   unknown: () => svg(230, 96,
     `${bar(14, 30, 92, 20, { plain: true })}${tag(96, 18, '㉠')}<line x1="96" y1="27" x2="96" y2="30" stroke="${C.ink}"/>${bar(130, 30, 92, 20)}
