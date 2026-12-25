@@ -6,6 +6,7 @@ import * as G from './parts-gas.js';
 import * as M from './parts-m31-u01.js';
 import { candle, lamp, glove, fire } from './parts-s62-u02.js';
 import { zipbag } from './parts-m11-u04.js';
+import { person } from './parts-s62-u04.js';
 const { grp, box, cyl, torus, tube, line, paint, matte, metal, mesh, lathe } = P;
 const { ball, seed, cloud, beaker, pool } = W;
 const { N, tr, flat, od, hush, hoop, vessel, rnd, rod, BOLT, bolt, nutFlat } = M;
@@ -24,22 +25,27 @@ const onScale = (fill, o = {}) => one(p => {
 
 const inBottle = (g, level, color, o) => { od(lathe(g, [[0, 0.16], [0.45, 0.12], [0.72, 0.05], [0.9, 0.08], [0.95, 0.2], [0.95, level], [0, level]], tr(color, o, { side: THREE.DoubleSide })), 2); od(cyl(g, 0.95, 0.95, 0.012, tr(0xf2fafd, 0.85), 0, level, 0), 3); };
 const precSep = (g, y) => {
-  const b = M.pbottle(g, 0, 0, 0); inBottle(b.g, 0.95, 0xbfe3f2, 0.5);
-  M.vial(b.g, 0.34, 0.14, 0.12, { tilt: -0.09, liq: 0.62, color: 0xa9d8ee });
+  const b = M.pbottle(g, 0, 0, 0); inBottle(b.g, 0.95, 0x93cdea, 0.56);
+  M.vial(b.g, 0.34, 0.14, 0.12, { tilt: -0.09, liq: 0.62, color: 0x86c6e8, o: 0.72 });
   return { cap: [0, y + 3.5, 0], inner: [0.45, y + 1.7, 0.4], outer: [-0.55, y + 0.6, 0.8], bottle: [-1.0, y + 1.9, 0], right: [1.0, y + 1.6, 0] };
 };
 const precMix = (g, y) => {
   const b = M.pbottle(g, 0, 0, 0);
-  M.precipitate(b.g, 0, 0.14, 0, 0.9, { h: 0.34, haze: 0.95 });
-  inBottle(b.g, 1.3, 0xd5ecf6, 0.4);
+  M.precipitate(b.g, 0, 0.14, 0, 0.9, { h: 0.44, haze: 1.0 });
+  inBottle(b.g, 1.3, 0xa9d4ec, 0.44);
   M.vial(b.g, 0.62, 0.55, 0.1, { tilt: 0.62, liq: 0, r: 0.25 });
   return { cap: [0, y + 3.5, 0], precipitate: [-0.45, y + 0.4, 0.8], inner: [-0.25, y + 1.9, 0.3], bottle: [-1.0, y + 2.0, 0] };
 };
+// 마개 막은 유리병
+const jarBottle = g => { const q = grp(g); G.vessel(q, [[0.001, 0.03], [0.95, 0.03], [1.04, 0.12], [1.04, 2.35], [0.94, 2.62], [0.58, 2.92], [0.55, 3.3], [0.64, 3.4]], { o: 0.14, lip: 0.04 }); od(tube(q, [[-0.76, 0.35, 0.73], [-0.76, 2.2, 0.73]], 0.035, tr(0xffffff, 0.8)), 10); M.rubberCork(q, 0, 3.37, 0, 0.56); return q; };
+const inJar = (g, level, color, o) => { od(lathe(g, [[0, 0.08], [0.96, 0.08], [1.0, 0.16], [1.0, level], [0, level]], tr(color, o, { side: THREE.DoubleSide })), 2); od(cyl(g, 1.0, 1.0, 0.012, tr(0xf2fafd, 0.85), 0, level, 0), 3); };
+const jarSep = (g, y) => { const b = jarBottle(g); inJar(b, 0.95, 0x93cdea, 0.56); M.vial(b, 0.34, 0.08, 0.12, { tilt: -0.09, liq: 0.62, color: 0x86c6e8, o: 0.72, r: 0.29 }); return { cap: [0, y + 3.7, 0], inner: [0.45, y + 1.7, 0.4], outer: [-0.55, y + 0.55, 0.9], bottle: [-1.04, y + 1.8, 0] }; };
+const jarMix = (g, y) => { const b = jarBottle(g); M.precipitate(b, 0, 0.08, 0, 0.98, { h: 0.46, haze: 1.0 }); inJar(b, 1.35, 0xa9d4ec, 0.44); M.vial(b, 0.66, 0.5, 0.1, { tilt: 0.62, liq: 0, r: 0.27 }); return { cap: [0, y + 3.7, 0], precipitate: [-0.45, y + 0.4, 0.9], inner: [-0.2, y + 1.9, 0.3], bottle: [-1.04, y + 2.0, 0] }; };
 const shells = (g, y0, r, n, s, k = 1) => N(n, i => { const a = i * 2.39996, q = r * sqrt((i + 0.5) / n); M.shell(g, q * cos(a), y0 + 0.1 + 0.1 * rnd(i + k), q * sin(a), s * (0.8 + 0.4 * rnd(i)), i + k); });
 const gasBottle = mode => (g, y) => {
   const b = M.pbottle(g, mode === 'open' ? -0.3 : 0, 0, 0, { cap: mode !== 'open' });
   const run = mode !== 'sep';
-  shells(b.g, 0.12, 0.62, 9, 0.3, 3);
+  shells(b.g, 0.14, 0.6, 9, 0.36, 3);
   if (!run) M.vial(b.g, 0.45, 0.32, 0.2, { tilt: -0.08, liq: 0.6, color: 0xcfe8f4, o: 0.55 });
   else { inBottle(b.g, 1.05, 0xd5ecf6, 0.34); M.vial(b.g, 0.62, 0.5, 0.1, { tilt: 0.62, liq: 0, r: 0.25 }); M.bubbles(b.g, 0, 0.25, 1.02, 0, 0.75, mode === 'open' ? 60 : 110, 0.05); N(34, i => { const a = i * 2.39996, q = 0.86 * sqrt(rnd(i + 5)), s = 0.04 + 0.05 * rnd(i); od(ball(b.g, q * cos(a), 1.08, q * sin(a), s, s, s, tr(0xffffff, 0.82)), 4); }); }
   let capAt = [0, y + 3.5, 0];
@@ -47,8 +53,8 @@ const gasBottle = mode => (g, y) => {
   return { cap: capAt, mouth: [mode === 'open' ? -0.3 : 0, y + 3.35, 0], bubbles: [-0.5, y + 0.8, 0.8], shell: [-0.2, y + 0.3, 0.9], inner: [0.4, y + 1.8, 0.3], bottle: [-1.0, y + 2.0, 0] };
 };
 const flaskEgg = open => (g, y) => {
-  shells(g, 0.04, 0.8, 11, 0.34, 8);
-  M.erlen(g, 0, 0, 0, { level: 1.05, color: 0xcfe7f4, o: 0.42, marks: false });
+  shells(g, 0.06, 0.78, 11, 0.42, 8);
+  M.erlen(g, 0, 0, 0, { level: 1.05, color: 0xa9d9f0, o: 0.42, marks: false });
   M.bubbles(g, 0, 0.25, 1.02, 0, 0.85, 130, 0.052);
   N(40, i => { const a = i * 2.39996, q = 0.92 * sqrt(rnd(i + 5)), s = 0.04 + 0.055 * rnd(i); od(ball(g, q * cos(a), 1.08, q * sin(a), s, s, s, tr(0xffffff, 0.82)), 4); });
   if (!open) M.rubberCork(g, 0, 3.05, 0);
@@ -56,8 +62,8 @@ const flaskEgg = open => (g, y) => {
 };
 const beakerL = (g, x, level, color, o) => { const b = beaker(g, x, 0, 0, { r: 0.82, h: 2.1 }); if (level) pool(b, 0.76, 0.06, level, { color, top: 0xf2fafd, opacity: o }); return b; };
 const silver = after => (g, y) => {
-  if (!after) { beakerL(g, -1.02, 1.05, 0xbfe3f2, 0.42); beakerL(g, 1.02, 1.05, 0xbfe3f2, 0.42); }
-  else { const b = beaker(g, -1.02, 0, 0, { r: 0.82, h: 2.1 }); M.precipitate(b, 0, 0.06, 0, 0.74, { h: 0.34, haze: 1.2 }); pool(b, 0.76, 0.06, 1.85, { color: 0xd5ecf6, top: 0xf2fafd, opacity: 0.36 }); beakerL(g, 1.02, 0, 0, 0); }
+  if (!after) { beakerL(g, -1.02, 1.05, 0x8fcbea, 0.5); beakerL(g, 1.02, 1.05, 0x8fcbea, 0.5); }
+  else { const b = beaker(g, -1.02, 0, 0, { r: 0.82, h: 2.1 }); M.precipitate(b, 0, 0.06, 0, 0.74, { h: 0.46, haze: 1.3 }); pool(b, 0.76, 0.06, 1.85, { color: 0x9fcfea, top: 0xf2fafd, opacity: 0.42 }); beakerL(g, 1.02, 0, 0, 0); }
   return { a: [-1.02, y + 2.25, 0], b: [1.02, y + 2.25, 0], aIn: [-1.02, y + 0.6, 0.8], bIn: [1.02, y + 0.6, 0.8] };
 };
 const candleJar = lit => (g, y) => {
@@ -73,14 +79,13 @@ const candleJar = lit => (g, y) => {
 
 // ── 윗접시저울과 강철솜
 const steelBal = tilt => one(p => M.upperPan(p, 0, 0, { tilt, left: (g, y) => M.steelWool(g, 0, y, 0, { a: 0.95, b: 0.5, c: 0.82, k: 3 }), right: (g, y) => M.steelWool(g, 0, y, 0, tilt ? { a: 0.92, b: 0.44, c: 0.8, k: 9, burnt: 1 } : { a: 0.95, b: 0.5, c: 0.82, k: 9 }) }), { elev: 0.24, turn: 0, view: [9.4, 5], look: [0, 1.5, 0], px: 190 });
-const woolOnDish = o => (p) => { M.evapDish(p, 0, 0, 0, 1.35); M.steelWool(p, 0, 0.12, 0, { a: 0.98, b: 0.5, c: 0.85, ...o }); return { wool: [0, 0.75, 0.8], dish: [-1.3, 0.4, 0.3] }; };
-const woolView = { elev: 0.42, turn: 0, view: [4.6, 3.6], look: [0, 0.55, 0], px: 260 };
+const V3 = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 const burning = (g, y) => {
   M.evapDish(g, 0, 0, 0, 1.3);
   M.steelWool(g, 0, 0.12, 0, { a: 0.95, b: 0.55, c: 0.82, k: 14, glow: 0.3, burnt: 0.5 });
   M.glow(g, 0.1, 0.85, 0.95, 2.6, 0xff8a1f, 0.42, 11);
   N(5, i => M.glow(g, -0.6 + i * 0.3, 0.7 + 0.35 * rnd(i), 0.75, 0.5, 0xffb03a, 0.85, 12));
-  N(70, i => { const a = rnd(i) * 2 * PI, q = 0.3 + 1.3 * rnd(i + 5), up = 0.3 + 1.5 * rnd(i + 9); const from = [0.5 * cos(a), 0.85, 0.45 * sin(a)], to = [from[0] * (1 + q), from[1] + up, from[2] * (1 + q * 0.5)]; const d = to.map((v, j) => v - from[j]), s = from.map((v, j) => v + d[j] * 0.7); hush(line(g, s, to, flat(i % 3 ? 0xff9d1f : 0xffc53a), 0.011)); hush(ball(g, ...to, 0.028, 0.028, 0.028, flat(0xff7a12))); });
+  N(70, i => { const a = rnd(i) * 2 * PI, q = 0.3 + 1.3 * rnd(i + 5), up = 0.3 + 1.5 * rnd(i + 9); const from = [0.5 * cos(a), 0.85, 0.45 * sin(a)], to = [from[0] * (1 + q), from[1] + up, from[2] * (1 + q * 0.5)]; const d = to.map((v, j) => v - from[j]), s = from.map((v, j) => v + d[j] * 0.7); hush(line(g, s, to, flat(i % 3 ? 0xff9d1f : 0xffc53a), 0.007)); if (i % 3 === 0) hush(ball(g, ...to, 0.015, 0.015, 0.015, flat(0xffb02a))); const m = V3(from, to, 0.45); hush(line(g, m, V3(from, to, 0.6), flat(0xffd257), 0.008)); });
   return { wool: [0, y + 0.7, 0.9], spark: [0.9, y + 2.0, 0], dish: [-1.3, y + 0.4, 0.3] };
 };
 
@@ -113,11 +118,11 @@ const white = g => { M.heap(g, 0xf8f7f2, { r: 0.58, y: 0.36, h: 0.3, k: 7, n: 50
 const heating = (fill, o = {}) => p => {
   const h = M.tripodStand(p, 0, 0, { h: 2.75, r: 1.3 });
   M.clayTriangle(p, 0, h + 0.1, 0, { r: 0.66 });
-  M.crucible(p, 0, h + 0.02, 0, { r: 0.9, h: 1.0, fill });
+  M.crucible(p, 0, h + 0.02, 0, { r: 0.9, h: 1.0, fill: g => { const q = grp(g, 0, 0.06, 0); q.scale.set(0.82, 1.15, 0.82); fill(q); } });
   lamp(p, 0, 0, 0, { s: 0.92, fh: 0.95, glow: 0.4 });
   return { sample: [0, h + 0.75, 0.3], crucible: [-0.9, h + 0.6, 0.3], mouth: [0, h + 1.15, 0], flame: [0, 2.2, 0.2], lamp: [0.9, 0.5, 0.4], tripod: [1.45, 1.4, 0.3] };
 };
-const heatView = { elev: 0.3, turn: -0.15, view: [5.4, 6.2], look: [0, 2.2, 0], px: 180 };
+const heatView = { elev: 0.5, turn: -0.15, view: [5.4, 6.2], look: [0, 2.2, 0], px: 180 };
 const mgOpen = p => {
   night(p); bench(p, 0);
   const h = M.tripodStand(p, 0, 0, { h: 2.6, r: 1.3 });
@@ -144,9 +149,9 @@ const bnGroup = p => {
 };
 
 // ── 실린더
-const cylView = { elev: 0.16, turn: 0, view: [4, 6.6], look: [0, 2.75, 0], px: 160 };
+const cylView = { elev: 0.16, turn: 0, view: [5.2, 6.8], look: [0, 2.75, 0], px: 160 };
 const cells = (v, o = {}) => one(p => M.pistonCyl(p, 0, 0, { v, cells: 4, unit: 1.0, ...o }), cylView);
-const volView = { elev: 0.16, turn: 0, view: [4, 6.6], look: [0, 2.8, 0], px: 160 };
+const volView = { elev: 0.16, turn: 0, view: [5.2, 6.8], look: [0, 2.8, 0], px: 160 };
 const vol = ml => one(p => { const o = M.pistonCyl(p, 0, 0, { v: ml / 10, cells: 7, unit: 0.6, minor: 2 }); for (let i = 0; i <= 7; i++) o['m' + i * 10] = o['t' + i]; return o; }, volView);
 const volQ = p => {
   const o = M.pistonCyl(p, 0, 0, { v: 7, cells: 7, unit: 0.6, hide: true });
@@ -176,7 +181,7 @@ const eudio = p => {
 // ── 생활 속 발열·흡열
 const fabric = () => M.speck('#f4efe2', ['#e6dfcc', '#ffffff', '#dcd5c2'], { n: 5000, r: 2 });
 const warmer = p => {
-  const b = M.pouch(p, 0, 0, 0, { w: 3.4, d: 2.5, puff: 0.3, map: fabric() });
+  const b = M.pouch(p, 0, 0, 0, { w: 3.4, d: 2.5, puff: 0.34, color: 0xe9dcbb, map: fabric() });
   N(120, i => { const u = ((i % 12) - 5.5) / 8.4, v = (Math.floor(i / 12) - 4.5) / 6.6; const q = b.pt(u, v, 1); ball(p, q[0], q[1] + 0.006, q[2], 0.018, 0.008, 0.018, matte(0xb9b19c)); });
   return { pack: [0, 0.4, 0], edge: [1.6, 0.1, 0.6] };
 };
@@ -235,8 +240,8 @@ const warmerCut = p => {
   return { ...out, mix: [-0.9, 0.35, 0.4], hole: [-0.3, 1.25, -1.45], bag: [-2.1, 0.3, 0.9] };
 };
 const warmerZip = p => {
-  const b = M.pouch(p, 0.1, 0, 0, { w: 3.0, d: 2.2, puff: 0.24, map: fabric() });
-  zipbag(p, 0, 0, 0, { w: 4.6, d: 3.1, puff: 0.3, o: 0.2 });
+  const b = M.pouch(p, 0.1, 0, 0, { w: 3.0, d: 2.2, puff: 0.3, color: 0xd2ba88, map: fabric() });
+  zipbag(p, 0, 0, 0, { w: 4.6, d: 3.1, puff: 0.3, o: 0.11 });
   return { pack: [0.1, 0.6, 0], zip: [-2.15, 0.35, 0], bag: [1.9, 0.3, 0.9] };
 };
 const coolBag = p => {
@@ -244,7 +249,7 @@ const coolBag = p => {
   const g = grp(p, -0.6, 0.02, 0);
   od(lathe(g, [[0, 0.06], [1.2, 0.07], [1.44, 0.3], [1.46, 1.35], [0, 1.35]], tr(0x7fc9ea, 0.46)), 3).scale.z = 0.4;
   od(cyl(g, 1.46, 1.46, 0.012, tr(0xe2f5fd, 0.85), 0, 1.35, 0), 4).scale.z = 0.4;
-  M.heap(grp(g, -0.15, -0.14, 0.05), 0xfbfbf8, { r: 0.95, y: 0.2, h: 0.36, k: 4, n: 900, s: 0.045 });
+  M.heap(grp(g, -0.15, 0, 0.05), 0xfbfbf8, { r: 0.95, y: 0.2, h: 0.36, k: 4, n: 900, s: 0.045 });
   N(120, i => ball(g, (rnd(i) - 0.5) * 2.3, 0.25 + rnd(i + 2) ** 2 * 1.0, (rnd(i + 4) - 0.5) * 0.7, 0.028, 0.028, 0.028, matte(0xffffff, { emissive: 0x99a0a8, emissiveIntensity: 0.3 })));
   const t = M.thermometer(p, 0.05, 0.3, 0.84, { len: 4.6, range: [0, 40], t: 14, r: 0.11 });
   for (const y of [2.05, 2.75]) od(box(p, 0.72, 0.22, 0.02, tr(0xf2e2b0, 0.78), 0.05, y, 0.97, 0.005), 15);
@@ -265,7 +270,7 @@ const boardFlask = p => {
   const ice = matte(0xf4fbff, { roughness: 0.3, emissive: 0x9fc4d8, emissiveIntensity: 0.35, flatShading: true });
   N(320, i => { const a = rnd(i) * 2 * PI, q = 1.36 + 0.14 * rnd(i + 3) ** 2, s = 0.025 + 0.045 * rnd(i + 9) * (1.55 - q) * 4; const m = mesh(f, new THREE.OctahedronGeometry(Math.max(0.018, s), 0), ice, q * cos(a), 0.035, q * sin(a)); m.rotation.set(i, i * 2, i * 3); });
   N(34, i => { const a = -1.3 + 2.6 * rnd(i), y = 0.14 + 0.36 * rnd(i + 2), q = M.flR ? 1.34 : 1.34; const m = mesh(f, new THREE.OctahedronGeometry(0.03 + 0.03 * rnd(i + 4), 0), ice, sin(a) * q, y, cos(a) * q); m.rotation.set(i, i * 2, 0); });
-  glove(p, [-0.4, 4.3, 0.34], [0.3, 4.28, -0.34], [3.2, 5.4, 0.6], { r: 0.2 });
+  const hand = grp(p); glove(hand, [-0.2, 4.34, 0.54], [-0.2, 4.34, -0.54], [3.4, 4.9, 0.2], { r: 0.2, color: 0xe3b08a }); hand.traverse(o => { o.userData.noShadow = true; });
   return { flask: [-1.05, 3.0, 0.5], powder: [-0.2, 2.0, 1.1], board: [-1.7, 1.55, 1.25], frost: [1.2, 1.75, 0.8], gap: [-0.4, 0.6, 1.0], hand: [1.6, 4.7, 0.3], table: [3.0, 0, 1.4] };
 };
 const therms = p => {
@@ -296,9 +301,71 @@ const flasks3 = p => {
   return out;
 };
 
+// ── 첫 쪽: 강물에 비친 불꽃놀이
+const PW = 1024, PH = 1024, WX = 9.8, WY = 9.6;
+const cx = x => (x + WX / 2) / WX * PW, cy = y => (WY - y) / WY * PH;
+const BURSTS = [[-1.35, 7.35, 1.75, 338, 1], [1.55, 6.75, 1.45, 46, 2], [0.45, 8.45, 0.9, 190, 3], [3.35, 8.0, 1.0, 130, 4], [-3.55, 6.25, 0.95, 265, 5], [-0.05, 5.6, 0.7, 14, 6], [3.3, 5.55, 0.62, 300, 7]];
+const burst = (c, [x, y, r, hue, k]) => {
+  const X = cx(x), Y = cy(y), R = r / WX * PW;
+  const h = c.createRadialGradient(X, Y, 0, X, Y, R * 1.25); h.addColorStop(0, `hsla(${hue},95%,62%,0.34)`); h.addColorStop(1, `hsla(${hue},95%,55%,0)`); c.fillStyle = h; c.beginPath(); c.arc(X, Y, R * 1.25, 0, 7); c.fill();
+  c.lineCap = 'round';
+  for (const [n, f, hu, lw] of [[46, 1, hue, 3.4], [28, 0.58, (hue + 42) % 360, 2.8], [14, 0.3, (hue + 320) % 360, 2.4]]) for (let i = 0; i < n; i++) {
+    const a = i / n * PI * 2 + rnd(i + k * 31 + n) * 0.09, L = R * f * (0.86 + 0.22 * rnd(i * 3 + k + n)), drop = R * 0.16 * f;
+    const x1 = X + Math.cos(a) * L, y1 = Y + Math.sin(a) * L + drop, x0 = X + Math.cos(a) * L * 0.3, y0 = Y + Math.sin(a) * L * 0.3 + drop * 0.1;
+    const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, `hsla(${hu},95%,60%,0)`); g.addColorStop(0.75, `hsla(${hu},98%,62%,0.95)`); g.addColorStop(1, `hsla(${hu},100%,84%,1)`);
+    c.strokeStyle = g; c.lineWidth = lw * (r > 1.2 ? 1.15 : 0.9); c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 - drop * 0.6, x1, y1); c.stroke();
+    c.fillStyle = `hsla(${hu},100%,80%,1)`; c.beginPath(); c.arc(x1, y1, lw * 0.95, 0, 7); c.fill();
+  }
+};
+const HOR = 4.05;
+const openPaint = c => {
+  let g = c.createLinearGradient(0, 0, 0, cy(HOR)); g.addColorStop(0, '#0b1230'); g.addColorStop(0.62, '#1b2858'); g.addColorStop(1, '#4a4a7c'); c.fillStyle = g; c.fillRect(0, 0, PW, cy(HOR) + 1);
+  for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(255,255,255,${0.15 + 0.5 * rnd(i)})`; c.beginPath(); c.arc(PW * rnd(i + 1), cy(HOR) * 0.8 * rnd(i + 2), 0.6 + rnd(i + 3), 0, 7); c.fill(); }
+  for (let i = 0; i < 46; i++) { const X = PW * rnd(i + 40), Y = cy(5.2 + 3 * rnd(i + 41)), R = 40 + 90 * rnd(i + 42); const s = c.createRadialGradient(X, Y, 0, X, Y, R); s.addColorStop(0, 'rgba(150,150,190,0.09)'); s.addColorStop(1, 'rgba(150,150,190,0)'); c.fillStyle = s; c.beginPath(); c.arc(X, Y, R, 0, 7); c.fill(); }
+  for (const b of BURSTS) burst(c, b);
+  for (const [x, y0, y1, hue] of [[-2.55, HOR, 5.4, 40], [2.35, HOR, 5.05, 200], [0.9, HOR, 4.95, 30]]) { const q = c.createLinearGradient(0, cy(y0), 0, cy(y1)); q.addColorStop(0, `hsla(${hue},100%,70%,0)`); q.addColorStop(1, `hsla(${hue},100%,80%,1)`); c.strokeStyle = q; c.lineWidth = 4; c.beginPath(); c.moveTo(cx(x - 0.1), cy(y0)); c.quadraticCurveTo(cx(x - 0.08), cy((y0 + y1) / 2), cx(x), cy(y1)); c.stroke(); }
+  for (const [col, seedK, lo, hi] of [['#272b52', 3, 0.45, 1.25], ['#151a37', 11, 0.2, 0.8]]) for (let x = -5, i = 0; x < 5; i++) { const w = 0.34 + 0.42 * rnd(i + seedK), h = lo + (hi - lo) * rnd(i * 2 + seedK); c.fillStyle = col; c.fillRect(cx(x), cy(HOR + h), cx(x + w) - cx(x) + 1, cy(HOR) - cy(HOR + h) + 1); for (let a = 0.08; a < w - 0.1; a += 0.13) for (let b = 0.14; b < h - 0.08; b += 0.17) if (rnd(i * 71 + a * 97 + b * 53) > 0.62) { c.fillStyle = rnd(a * 31 + b) > 0.3 ? '#ffd47a' : '#a8d8ff'; c.fillRect(cx(x + a), cy(HOR + b), 6, 8); } x += w + 0.02; }
+  g = c.createLinearGradient(0, cy(HOR), 0, PH); g.addColorStop(0, '#2a3566'); g.addColorStop(0.45, '#152149'); g.addColorStop(1, '#0a1230'); c.fillStyle = g; c.fillRect(0, cy(HOR), PW, PH - cy(HOR));
+  for (const [x, y, r, hue, k] of BURSTS) { const depth = (y - HOR) * 0.55; for (let i = 0; i < 190 * r; i++) { const t = rnd(i + k * 13), yy = HOR - 0.08 - depth * 0.45 - (rnd(i * 5 + k) - 0.5) * r * 1.9; if (yy > HOR - 0.05 || yy < 0.6) continue; const spread = r * 0.95 * (1 - Math.abs(yy - (HOR - depth * 0.55)) / (r * 1.4)); if (spread <= 0.05) continue; const xx = x + (t - 0.5) * 2 * spread; const len = 10 + 36 * rnd(i + 7); c.strokeStyle = `hsla(${(hue + (rnd(i + 9) > 0.7 ? 42 : 0)) % 360},95%,${58 + 22 * rnd(i + 3)}%,${0.25 + 0.5 * rnd(i + 4)})`; c.lineWidth = 2.2 + 2.4 * rnd(i + 8); c.beginPath(); c.moveTo(cx(xx) - len / 2, cy(yy)); c.lineTo(cx(xx) + len / 2, cy(yy)); c.stroke(); } }
+  for (let i = 0; i < 700; i++) { const y = HOR - 0.05 - (HOR - 0.6) * rnd(i + 2), x = PW * rnd(i); c.strokeStyle = `rgba(150,175,230,${0.05 + 0.12 * rnd(i + 5)})`; c.lineWidth = 2; c.beginPath(); c.moveTo(x, cy(y)); c.lineTo(x + 14 + 30 * rnd(i + 6), cy(y)); c.stroke(); }
+};
+const bridge = p => {
+  const stone = matte(0x6b6f8c, { roughness: 0.8 }), deck = matte(0x8d8fa8), y0 = 2.95, h = 0.95;
+  const s = new THREE.Shape(); s.moveTo(-5.1, y0 + h); s.lineTo(5.1, y0 + h); s.lineTo(5.1, y0);
+  for (const x of [3.68, 1.16, -1.36, -3.88]) { s.lineTo(x + 1.02, y0); s.quadraticCurveTo(x, y0 + 1.25, x - 1.02, y0); }
+  s.lineTo(-5.1, y0); s.lineTo(-5.1, y0 + h);
+  mesh(p, new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, curveSegments: 24 }), stone, 0, 0, -0.9);
+  for (const x of [4.92, 2.42, -0.1, -2.62, -5.14]) box(p, 0.42, 0.55, 0.66, stone, x, y0 - 0.2, -0.65, 0.1);
+  box(p, 10.4, 0.11, 0.66, deck, 0, y0 + h + 0.05, -0.65, 0.03);
+  for (let x = -4.9; x < 5; x += 0.24) box(p, 0.05, 0.2, 0.05, deck, x, y0 + h + 0.2, -0.34, 0.01);
+  box(p, 10.4, 0.05, 0.08, deck, 0, y0 + h + 0.31, -0.34, 0.02);
+  for (let x = -4.4; x < 5; x += 1.26) { line(p, [x, y0 + h + 0.1, -0.36], [x, y0 + h + 0.66, -0.36], matte(0x2a2e44), 0.022); ball(p, x, y0 + h + 0.7, -0.36, 0.07, 0.07, 0.07, flat(0xffe2a0)); M.glow(p, x, y0 + h + 0.7, -0.25, 0.55, 0xffc766, 0.8, 8); }
+  for (let i = 0; i < 90; i++) { const x = -4.4 + 1.26 * (i % 8) + (rnd(i) - 0.5) * 0.14, y = 2.6 - 1.2 * rnd(i + 2) ** 1.3; hush(box(p, 0.08 + 0.14 * rnd(i + 3), 0.022, 0.01, flat(0xd9a45a, { transparent: true, opacity: 0.75 }), x, y, -0.4, 0.005)); }
+};
+const openScene = p => {
+  p.parent.background = new THREE.Color(0x0b1230);
+  hush(mesh(p, new THREE.PlaneGeometry(WX, WY), new THREE.MeshBasicMaterial({ map: M.canvasTex(PW, PH, openPaint), toneMapped: false }), 0, WY / 2, -2));
+  bridge(p);
+  const bank = new THREE.Shape(); bank.moveTo(-5.2, -0.3); bank.lineTo(-5.2, 1.15); bank.bezierCurveTo(-2.5, 1.75, -0.6, 0.95, 1.4, 1.1); bank.bezierCurveTo(2.9, 1.25, 4.0, 1.7, 5.2, 1.45); bank.lineTo(5.2, -0.3);
+  mesh(p, new THREE.ExtrudeGeometry(bank, { depth: 1.0, bevelEnabled: true, bevelSize: 0.07, bevelThickness: 0.07, curveSegments: 30 }), matte(0x24402f, { roughness: 1 }), 0, 0, -0.5);
+  for (let i = 0; i < 1100; i++) { const x = -5 + 10 * rnd(i), top = x < -2.5 ? 1.3 : x > 3 ? 1.45 : 1.05, y = 0.02 + (top - 0.1) * rnd(i + 1); line(p, [x, y, 0.6], [x + (rnd(i + 2) - 0.5) * 0.07, y + 0.07 + 0.09 * rnd(i + 3), 0.62], matte([0x35583b, 0x2b4a34, 0x416642][i % 3]), 0.012); }
+  const who = (x, y, s, o) => { const g = person(p, x, 0.95, { s, y, ...o }); g.rotation.y = o.turn ?? PI; return g; };
+  who(-1.25, 0.42, 0.78, { shirt: 0xc8503a, hair: 0x2a1f1a });
+  who(-0.42, 0.42, 0.62, { shirt: 0xe0a93a, hair: 0x3a2b22, hairStyle: 'pony' });
+  who(0.3, 0.42, 0.74, { shirt: 0x3a7ba8, hair: 0x241a16, hairStyle: 'long' });
+  who(2.25, 0.55, 0.56, { shirt: 0x4f8f5a, hair: 0x2a1f1a, hairStyle: 'bob', turn: PI - 0.35 });
+  who(2.95, 0.55, 0.74, { shirt: 0x8a5aa0, hair: 0x2a1f1a, turn: PI + 0.2 });
+  who(-3.2, 0.6, 0.7, { shirt: 0x5a6fa8, hair: 0x3a2b22, hairStyle: 'bun', turn: PI - 0.2 });
+  for (const [x, y, s] of [[-4.35, 1.0, 1], [4.4, 1.15, 0.85]]) { const g = grp(p, x, y, -0.2); g.scale.setScalar(s); cyl(g, 0.09, 0.13, 1.1, matte(0x3a2a20), 0, 0.5, 0, 16); for (const [a, b, c, r] of [[0, 1.55, 0, 0.66], [-0.45, 1.2, 0.1, 0.45], [0.45, 1.25, 0, 0.46], [0.15, 2.05, 0, 0.44], [-0.25, 1.85, 0.2, 0.42]]) ball(g, a, b, c, r, r * 0.9, r * 0.8, matte(0x1e3b31, { roughness: 1 })); }
+  return { sky: [0, 7.8, 0], burst: [-1.35, 7.35, 0], bridge: [-2.5, 3.9, 0], water: [0.5, 2.4, 0], people: [-0.4, 1.8, 1.0] };
+};
+
 export const SCENES = {
+  'open': one(openScene, { elev: 0, turn: 0, view: [9.36, 9.18], look: [0, 4.62, 0], ground: 0, bleed: true, px: 200 }),
   'precSep': onScale(precSep),
   'precMix': onScale(precMix),
+  'jarSep': onScale(jarSep),
+  'jarMix': onScale(jarMix),
   'gasSep': onScale(gasBottle('sep')),
   'gasMix': onScale(gasBottle('mix')),
   'gasOpen': onScale(gasBottle('open')),
@@ -310,19 +377,15 @@ export const SCENES = {
   'steelBurn': onScale(burning),
   'steelEven': steelBal(0),
   'steelTilt': steelBal(-1),
-  'steelRaw': one(woolOnDish({ k: 3 }), woolView),
-  'steelAsh': one(woolOnDish({ k: 9, burnt: 1 }), woolView),
-  'mgBurn': one(mgBurn, { elev: 0.2, turn: 0, view: [8.4, 4.85], look: [0.2, 2.1, 0], ground: 0, bleed: true, px: 190 }),
+  'mgBurn': one(mgBurn, { elev: 0.2, turn: 0, view: [9.4, 5.42], look: [0, 2.3, 0], ground: 0, bleed: true, px: 190 }),
   'mgRibbon': one(onTile(mgRaw), mgView),
   'mgBent': one(onTile(mgBent), mgView),
   'mgAsh': one(onTile(mgAshOn), mgView),
-  'mgOpen': one(mgOpen, { elev: 0.3, turn: 0, view: [7.4, 4.81], look: [0, 3.0, 0], ground: 0, bleed: true, px: 200 }),
+  'mgOpen': one(mgOpen, { elev: 0.44, turn: 0, view: [7.4, 4.81], look: [0, 3.0, 0], ground: 0, bleed: true, px: 200 }),
   'cuPowder': one(cruc(copper), cuView),
   'cuOxide': one(cruc(oxide), cuView),
   'cuHeat': one(heating(copper), heatView),
   'whiteHeat': one(heating(white), heatView),
-  'bolt': one(comp(0), compView),
-  'nut': one(p => { nutFlat(p, 0, 0, 0.3); return { nut: [0, 0.4, 0] }; }, boltView({ view: [1.6, 1.4], px: 320, elev: 0.75 })),
   'bn1': one(comp(1), compView),
   'bn2': one(comp(2), compView),
   'boltGroup': one(bnGroup, boltView({ view: [7, 4.6] })),
@@ -332,8 +395,6 @@ export const SCENES = {
   'boltsEx': one(scatter([['b', -3.9, -1.0, 0.2], ['n', -2.2, -1.05], ['b', -0.6, -1.05, -0.3], ['n', 1.0, -1.1, 0.6], ['b', 2.6, -1.0, 0.12], ['n', 4.2, -0.9, 0.2], ['n', -4.25, 0.15, 0.9], ['b', -2.65, 0.15, -0.18], ['n', -1.05, 0.1, 0.4], ['b', 0.55, 0.1, 0.35], ['n', 2.1, 0.2, 0.1], ['b', 3.65, 0.2, -0.25], ['n', -3.5, 1.2, 0.3], ['n', -1.9, 1.25, 0.8], ['n', -0.4, 1.2, 0.2], ['n', 2.0, 1.3, 0.5]]), boltView({ view: [11.6, 5], px: 170 })),
   'cyl1': cells(1),
   'cyl2': cells(2),
-  'cyl3': cells(3),
-  'cyl4': cells(4),
   'vol10': vol(10),
   'vol20': vol(20),
   'vol25': vol(25),
@@ -348,7 +409,7 @@ export const SCENES = {
   'warmerCut': one(warmerCut, { elev: 0.75, turn: 0, view: [8.4, 5.4], look: [0.3, 0.3, 0], px: 200 }),
   'warmerZip': one(warmerZip, { elev: 0.82, turn: -0.12, view: [6, 4.4], look: [0, 0.2, 0], px: 220 }),
   'coolBag': one(coolBag, { elev: 0.18, turn: -0.12, view: [8.6, 5.8], look: [0.4, 2.4, 0], px: 200 }),
-  'boardFlask': one(boardFlask, { elev: 0.22, turn: -0.2, view: [8.4, 7], look: [0.3, 2.6, 0], px: 180 }),
+  'boardFlask': one(boardFlask, { elev: 0.22, turn: -0.2, view: [9.4, 7.6], look: [0.3, 2.6, 0], px: 180 }),
   'therms': one(therms, { elev: 0.04, turn: 0, view: [4.4, 6.2], look: [0, 2.6, 0], px: 180, ground: 0 }),
-  'dissolve': one(dissolve, { elev: 0.22, turn: -0.1, view: [6.6, 7.4], look: [0.3, 2.85, 0], px: 170 }),
+  'dissolve': one(dissolve, { elev: 0.22, turn: -0.1, view: [8.8, 7.6], look: [0.4, 2.85, 0], px: 170 }),
 };

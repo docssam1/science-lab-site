@@ -71,8 +71,8 @@ export function precipitate(p, x, y, z, r, { h = 0.34, haze = 1.1, n = 1 } = {})
   const geo = new THREE.SphereGeometry(1, 72, 24, 0, PI * 2, 0, H), a = geo.attributes.position, v = new THREE.Vector3();
   for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); const k = 1 + 0.28 * sin(v.x * 9 + 1) * sin(v.z * 8) * v.y + 0.1 * sin(v.x * 21) * sin(v.z * 19); a.setXYZ(i, v.x * r, v.y * h * k, v.z * r); }
   geo.computeVertexNormals(); od(mesh(g, geo, m), 1);
-  for (let i = 0; i < 520 * n; i++) { const q = r * 0.93 * sqrt(rnd(i)), t = rnd(i + 3) * 2 * PI, f = rnd(i + 7) ** 1.7; const s = 0.022 + 0.04 * rnd(i + 9) * (1 - f * 0.6); hush(ball(g, q * cos(t), h * 0.7 * (1 - q / r) + 0.06 + f * haze, q * sin(t), s, s, s, m)); }
-  for (let i = 0; i < 90 * n; i++) { const q = r * 0.7 * sqrt(rnd(i + 70)), t = rnd(i + 71) * 2 * PI, f = rnd(i + 72); cloud(g, q * cos(t), 0.12 + f * haze * 0.85, q * sin(t), 0.6 + 0.4 * rnd(i + 73), 0.6 * (1 - f * 0.55), 0xffffff); }
+  for (let i = 0; i < 520 * n; i++) { const q = r * 0.93 * sqrt(rnd(i)), t = rnd(i + 3) * 2 * PI, f = rnd(i + 7) ** 1.7; const s = 0.012 + 0.02 * rnd(i + 9) * (1 - f * 0.6); hush(ball(g, q * cos(t), h * 0.7 * (1 - q / r) + 0.06 + f * haze, q * sin(t), s, s, s, m)); }
+  for (let i = 0; i < 90 * n; i++) { const q = r * 0.7 * sqrt(rnd(i + 70)), t = rnd(i + 71) * 2 * PI, f = rnd(i + 72); cloud(g, q * cos(t), 0.12 + f * haze * 0.85, q * sin(t), 0.55 + 0.4 * rnd(i + 73), 0.5 * (1 - f * 0.7), 0xffffff); }
 }
 export function bubbles(p, x, y0, y1, z, r, n, s = 0.05) {
   N(n, i => { const a = i * 2.39996, k = r * sqrt(rnd(i + 1)), q = s * (0.45 + rnd(i + 9)), yy = y0 + (y1 - y0) * rnd(i + 17); od(ball(p, x + k * cos(a), yy, z + k * sin(a), q, q, q, tr(0xdff3fc, 0.42)), 4); if (q > 0.035) od(hush(torus(p, q * 0.93, q * 0.1, tr(0x6ea9c4, 0.75), x + k * cos(a), yy, z + k * sin(a) + q * 0.2)), 5); od(ball(p, x + k * cos(a) - q * 0.3, yy + q * 0.4, z + k * sin(a) + q * 0.85, q * 0.26, q * 0.26, q * 0.12, flat(0xffffff)), 5); });
@@ -358,7 +358,7 @@ export function thermometer(p, x, y, z, { len = 4, range = [0, 40], t = 20, r = 
   if (plate) box(g, 0.82, len + 0.3, 0.1, matte(0xfbfaf6), 0, len / 2 + 0.03, -r - 0.08, 0.16);
   od(cyl(g, r, r, len - 0.1, tr(0xeaf6fa, 0.42), 0, len / 2 + 0.05, 0, 32), 12);
   for (const k of [-1, 1]) od(line(g, [k * r, 0.14, 0], [k * r, len, 0], tr(0x6f9fb4, 0.95), 0.016), 13);
-  const red = new THREE.MeshBasicMaterial({ color: 0xd6332a, toneMapped: false });
+  const red = new THREE.MeshBasicMaterial({ color: 0xd6332a, toneMapped: false, transparent: true });
   od(ball(g, 0, 0.1, 0, r * 1.5, r * 2.0, r * 1.5, paint(0xd23b2f)), 12);
   od(cyl(g, r * 0.36, r * 0.36, Y(t) - 0.1, red, 0, (Y(t) + 0.1) / 2, 0, 16), 13);
   const ink = flat(0x2a2a2a), span = range[1] - range[0];
