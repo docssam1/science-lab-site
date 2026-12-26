@@ -2205,7 +2205,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "몸은 어떻게 자라고, 부모의 특징은 어떻게 자녀에게 전해질까?",
   "cover": "assets/textbook/m32-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "표면적과 부피",
    "염색체와 유전자",
@@ -2303,7 +2303,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "과학 원리를 알면 재해·재난의 피해를 어떻게 줄일 수 있을까?",
   "cover": "assets/textbook/m32-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "재해·재난의 분류",
    "원인과 피해 분석",
