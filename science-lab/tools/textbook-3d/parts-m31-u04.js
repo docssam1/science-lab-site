@@ -154,6 +154,23 @@ export function paperBall(p, x, y, z, r, sd = 3) {
   const e = new THREE.EdgesGeometry(geo, 22), q = e.attributes.position; for (let i = 0; i < q.count; i += 4) quiet(line(p, [x + q.getX(i), y + q.getY(i), z + q.getZ(i)], [x + q.getX(i + 1), y + q.getY(i + 1), z + q.getZ(i + 1)], matte(0xb3ad9e), r * 0.008));
   return m;
 }
+export function crumple(p, x, y, z, r) {
+  const axes = N(16, i => new THREE.Vector3(seed(i * 3.1 + 1) - 0.5, seed(i * 5.7 + 2) - 0.5, seed(i * 7.3 + 3) - 0.5).normalize()), off = N(16, i => (seed(i * 11 + 4) - 0.5) * 1.1);
+  const rad = n => { let k = 1 + 0.16 * fbm(n.x * 1.9 + n.z + 4, n.y * 1.9 - n.z); axes.forEach((ax, i) => { const d = abs(n.dot(ax) - off[i]); if (d < 0.17) k -= (i % 3 === 0 ? -0.07 : 0.065) * (1 - d / 0.17); }); return r * k; };
+  const geo = new THREE.IcosahedronGeometry(r, 24), a = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).normalize(); v.multiplyScalar(rad(v.clone())); a.setXYZ(i, v.x, v.y, v.z); }
+  geo.computeVertexNormals(); const m = mesh(p, geo, matte(0xf7f4ea, { roughness: 0.8, flatShading: true, emissive: 0x2a2822 }), x, y, z);
+  const on = (lat, lon, lift = 1.006) => { const n = new THREE.Vector3(Math.cos(lat) * sin(lon), sin(lat), Math.cos(lat) * Math.cos(lon)), k = rad(n) * lift; return [x + n.x * k, y + n.y * k, z + n.z * k]; };
+  const rule = matte(0x6f9cc8);
+  for (const [lat, tilt, a0, a1] of [[0.55, 0.35, -1.3, 0.5], [0.3, 0.35, -1.2, 0.3], [0.05, 0.35, -0.9, 0.1], [-0.2, -0.45, -0.2, 1.3], [-0.45, -0.45, -0.3, 1.1]]) quiet(tube(p, N(40, i => { const lon = a0 + (a1 - a0) * i / 39; return on(lat + tilt * (lon - a0) * 0.5, lon); }), r * 0.012, rule, { curve: 'catmullrom', n: 90 }));
+  const paper = matte(0xfbf9f1, { side: THREE.DoubleSide, roughness: 0.75, emissive: 0x232119 }), edge = matte(0x8f8a7e);
+  for (const [la, lo, tip] of [[0.75, -0.9, [-0.5, 0.42, 0.25]], [-0.15, 1.45, [0.55, 0.05, 0.3]], [-0.7, -0.6, [-0.38, -0.4, 0.3]]]) {
+    const b = on(la + 0.3, lo - 0.15, 0.93), c = on(la - 0.3, lo + 0.2, 0.93), base = on(la, lo, 0.9), t = [base[0] + tip[0] * r, base[1] + tip[1] * r, base[2] + tip[2] * r];
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...b, ...t, ...c], 3)); g.setIndex([0, 1, 2]); g.computeVertexNormals(); mesh(p, g, paper, 0, 0, 0);
+    for (const [s0, s1] of [[b, t], [t, c]]) quiet(line(p, s0, s1, edge, r * 0.01));
+  }
+  return m;
+}
 export function paperSheetF(p, x, y, z, w = 1.5, h = 2.0, { rot = [0, 0, 0] } = {}) {
   const g = grp(p, x, y, z); g.rotation.set(...rot);
   const bend = (u, v) => 0.12 * sin(u / w * PI * 1.3) + 0.07 * (v / h) ** 2 * 3;

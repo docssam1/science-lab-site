@@ -119,7 +119,7 @@ const tubeHold = p => {
 };
 const paperFall = p => {
   M.paperSheetF(p, -2.2, 2.05, 0, 2.1, 2.2, { rot: [-1.15, 0.3, 0.1] });
-  M.paperBall(p, 2.2, 0.95, 0, 0.6);
+  M.crumple(p, 2.2, 0.95, 0, 0.6);
   for (const [x, y] of [[-2.2, 2.85], [2.2, 2.0]]) for (const [dx, l] of [[-0.4, 0.3], [0, 0.45], [0.4, 0.3]]) M.quiet(line(p, [x + dx, y, 0], [x + dx, y + l, 0], M.ghost(0x6f7a85, 0.65), 0.025));
   return { sheet: [-2.2, 2.05, 0], ball: [2.2, 0.95, 0] };
 };
@@ -226,7 +226,13 @@ const sitter = (g, o = {}) => child(g, 0, 0, { turn: H, hip: [0, 0.42, -0.2], ch
 const n1c = p => {
   const ang = 0.34, hAt = x => 1.0 - x * Math.tan(ang) * 0.9;
   snowGround(p, 5.6, 2.8);
-  M.extrude(p, [[[-2.8, 0]], [[2.6, 0]], [[0.9, 0.34], [1.6, 0.04]], [[-2.8, 2.2]]], 2.2, matte(0xf4f8fc, { roughness: 0.95 }), 0.1, 0, 0, -0.1);
+  const top = q => q < 0.9 ? 2.2 - (q + 2.8) * (1.86 / 3.7) : q < 1.6 ? 0.34 - (q - 0.9) * (0.3 / 0.7) : 0.04;
+  M.extrude(p, [[[-2.8, 0]], [[1.5, 0]], [[0.9, 0.06]], [[-2.8, 1.92]]], 2.16, matte(0x9c7656, { roughness: 1 }), 0.05, 0, 0, -0.1);
+  M.extrude(p, [[[-2.8, 1.88]], [[0.9, 0.02]], [[2.6, 0]], [[1.6, 0.06]], [[0.9, 0.34], [1.3, 0.12]], [[-2.8, 2.2]]], 2.3, matte(0xdcebf8, { roughness: 0.95 }), 0.07, 0, 0, -0.1);
+  N(90, i => { const q = -2.7 + 3.5 * seed(i + 41); ball(p, q, top(q) - 0.2 - 0.05 * seed(i + 7), 1.085, 0.11 + 0.08 * seed(i + 5), 0.045 + 0.035 * seed(i + 3), 0.015, matte([0xe9f3fc, 0xc9def3, 0xd8e8f8][i % 3], { roughness: 1 })); });
+  N(1500, i => { const q = -2.75 + 4.3 * seed(i + 11), z = -1.2 + 2.2 * seed(i + 911); ball(p, q, top(q) + 0.074, z, 0.026, 0.014, 0.026, matte([0xffffff, 0xaac6e2, 0xc4d9ee][i % 3], { roughness: 1 })); });
+  for (const z of [-1.2, 1.0]) M.quiet(tube(p, [[-2.8, 2.22, z], [0.9, 0.36, z], [1.6, 0.07, z]], 0.035, matte(0xffffff), { curve: 'catmullrom', n: 120 }));
+  for (const q of [-0.32, 0.32]) M.quiet(line(p, [-2.75, top(-2.75) + 0.02, 0.25 + q], [-1.55, top(-1.55) + 0.02, 0.25 + q], matte(0x8fb0d2), 0.03));
   const a = Math.atan2(2.2 - 0.34, 3.7), x = -0.9, y = 2.2 - (x + 2.8) * Math.tan(a) + 0.11;
   const t = grp(p, x, y, 0.25); t.rotation.z = -a; M.sled(t, 0, 0, 0); const k = grp(t, -0.05, 0.1, 0); sitter(k, { shirt: 0xc8453a, hair: 0x2a201a });
   for (const q of [-0.3, 0.3]) M.quiet(line(t, [-0.8, 0.0, q], [-1.9, 0.0, q], matte(0xc9d6e2), 0.025));
@@ -387,7 +393,7 @@ const school = p => {
 const pend = p => {
   base(p, 0xd9b98b, 11, 2.6);
   const pv = M.pendStand(p, { w: 9.6, h: 3.7, z: -0.45 }); const A = 1.12, L = 2.85;
-  const pa = M.bob(p, pv, L, -A), pb = M.bob(p, pv, L, 0, { a: 0.55 }), pc = M.bob(p, pv, L, A, { a: 0.55 });
+  const pa = M.bob(p, pv, L, -A), pb = M.bob(p, pv, L, 0, { a: 0.8 }), pc = M.bob(p, pv, L, A, { a: 0.8 });
   const arc = N(40, i => { const t = -A + 2 * A * i / 39; return [pv[0] + L * sin(t), pv[1] - L * cos(t), pv[2]]; });
   for (let i = 1; i < arc.length - 1; i += 2) M.quiet(line(p, arc[i], arc[i + 1], M.ghost(0x6f7a85, 0.5), 0.012));
   return { A: pa, B: pb, C: pc, pivot: pv, under: [0, pv[1] - L - 0.5, pv[2]] };
@@ -395,9 +401,9 @@ const pend = p => {
 const damp = p => {
   base(p, 0xd9b98b, 7.6, 2.6);
   const pv = M.pendStand(p, { w: 6.6, h: 4.7, z: -0.45 }); const L = 3.6, out = { pivot: pv };
-  const seq = [[-0.8, 1], [0.6, 0.55], [-0.42, 0.38], [0.24, 0.26]];
+  const seq = [[-0.8, 1], [0.6, 0.82], [-0.42, 0.68], [0.24, 0.56]];
   seq.forEach(([a, al], i) => { out['b' + (i + 1)] = M.bob(p, pv, L, a, { a: al }); });
-  out.low = M.bob(p, pv, L, 0, { a: 0.1, string: false });
+  out.low = M.bob(p, pv, L, 0, { a: 0.22, string: false });
   return out;
 };
 // ── 롤러코스터 레일(옆에서, 높이 다른 다섯 점)
@@ -527,7 +533,7 @@ const slide = p => {
   return { child: [q.x, q.y + 1.9, 0.3], top: [-1.95, 2.45, 0], bottom: [2.9, 0.38, 0] };
 };
 const road35 = p => {
-  const g = grp(p, 0, 0, 0); g.rotation.y = 1.0;
+  const g = grp(p, 0, 0, 0); g.rotation.y = 0.1;
   box(g, 12.6, 0.22, 3.6, matte(0x93bb62), 0, -0.14, 0, 0.09); box(g, 12.6, 0.04, 2.3, matte(0x6b6e72, { roughness: 0.95 }), 0, -0.012, 0, 0.008); for (let x = -5.9; x < 5.8; x += 1.3) box(g, 0.7, 0.012, 0.08, matte(0xf5f1e6), x + 0.3, 0.012, -0.5, 0.003);
   for (let k = 0; k < 6; k++) box(g, 0.75, 0.012, 0.17, matte(0xf7f5ee), 5.2, 0.014, -0.85 + k * 0.34, 0.003);
   const c = grp(g, -4.2, 0, 0.3); sedan(c, 0, 0, 0, 1.05, { color: 0xc8453a });
@@ -572,7 +578,7 @@ export const SCENES = {
   'exCart': one(cart8, { elev: 0.3, turn: -0.18, view: [10.4, 5.2], look: [0.1, 1.1, 0] }),
   'exLift': one(lift5, { elev: 0.18, turn: -0.18, view: [5.8, 4.6], look: [0.1, 1.35, 0], px: 230 }),
   'exSlide': one(slide, { elev: 0.2, turn: -0.3, view: [8.6, 6.2], look: [-0.3, 2.0, 0] }),
-  'x6Road': one(road35, { elev: 0.72, turn: 0, view: [10.6, 10.4], look: [0, 0.6, 0], px: 180 }),
+  'x6Road': one(road35, { elev: 0.34, turn: 0, view: [13.6, 4.8], look: [0, 0.9, 0], px: 180 }),
   'n3w1': five(n3a, { view: [5.9, 4.6], look: [0.1, 1.55, 0] }),
   'n3w2': five(n3b, { view: [5.2, 4.2], look: [0, 1.55, 0], turn: -0.16 }),
   'n3w3': five(n3c, { view: [5.4, 4.0], look: [0, 1.45, 0], turn: -0.16 }),
