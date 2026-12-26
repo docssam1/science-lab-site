@@ -15,7 +15,8 @@ const S0 = 0.94, Y = 0.2;
 // 위에서 본 세포 위의 X 염색체와 가닥
 const X = (p, c, k, x, z, rz = 0, s = S0) => G.xchrom(p, c, k, { x, z, y: Y, rz, s, flat: true });
 const R = (p, c, k, x, z, rz = 0, s = S0, y = Y) => G.rodchrom(p, c, k, { x, z, y, rz, s, flat: true });
-const poles = (g, px) => { for (const k of [-1, 1]) G.pole(g, k * px, 0); };
+// 식물 세포에는 중심체(별 모양)가 없으므로 방추사만 양 끝으로 모은다.
+const poles = (g, px, isPlant = false) => { if (!isPlant) for (const k of [-1, 1]) G.pole(g, k * px, 0); };
 // 가운데 판의 염색체 차례(위→아래): 긴 초록, 짧은 주홍, 긴 주홍, 짧은 초록
 const PLATE = [[D, L, -1.86], [O, S, -0.47], [O, L, 0.66], [D, S, 2.05]];
 const POLE_Z = [-1.95, -0.66, 0.66, 1.9];
@@ -38,20 +39,20 @@ export function mitosis(p, kind, isPlant = false, pinching = false) {
     G.nucleusFlat(p, 0, 0, 2.5, 2.3, { broken: true });
     const at = [[D, L, -1.05, -0.8, 0.45], [O, L, 1.2, 0.5, -0.7], [O, S, 0.75, -1.25, 1.15], [D, S, -0.8, 1.2, -0.3]];
     for (const [c, k, x, z, rz] of at) X(p, c, k, x, z, rz);
-    const px = isPlant ? 2.95 : 3.15; poles(p, px);
+    const px = isPlant ? 2.95 : 3.15; poles(p, px, isPlant);
     for (const k of [-1, 1]) for (const b of [-0.75, 0, 0.75]) G.fiber(p, [k * px, 0], [k * (px - 1.15), b], 0);
     Object.assign(out, { envelope: [2.5, 0.1, -0.3], chrom: [-1.05, 0.35, -0.8], pole: [px, 0.2, 0], spindle: [-2.5, 0.15, -0.4] });
   }
   if (kind === 'meta') {
     const px = isPlant ? 2.95 : 3.15;
     for (const [c, k, z] of PLATE) { X(p, c, k, 0, z); }
-    for (const s of [-1, 1]) { G.pole(p, s * px, 0); for (const [, , z] of PLATE) G.fiber(p, [s * px, 0], [s * 0.2, z], z * 0.1); G.fiber(p, [s * px, 0], [-s * px, 0], s * 2.35); }
+    for (const s of [-1, 1]) { if (!isPlant) G.pole(p, s * px, 0); for (const [, , z] of PLATE) G.fiber(p, [s * px, 0], [s * 0.2, z], z * 0.1); G.fiber(p, [s * px, 0], [-s * px, 0], s * 2.35); }
     Object.assign(out, { chrom: [0.4, 0.35, -2.2], centromere: [0, 0.4, 0.66], spindle: [-1.7, 0.15, -0.95], pole: [px, 0.2, 0], plate: [0, 0.1, 2.75] });
   }
   if (kind === 'ana') {
     const px = isPlant ? 2.95 : 3.2, cx = 1.85;
     PLATE.forEach(([c, k], i) => { for (const s of [-1, 1]) { G.vee(p, c, k, s * cx, POLE_Z[i], s); G.fiber(p, [s * px, 0], [s * (cx + 0.08), POLE_Z[i]], POLE_Z[i] * 0.06); } });
-    poles(p, px); G.fiber(p, [-px, 0], [px, 0], -2.45); G.fiber(p, [-px, 0], [px, 0], 2.45);
+    poles(p, px, isPlant); G.fiber(p, [-px, 0], [px, 0], -2.45); G.fiber(p, [-px, 0], [px, 0], 2.45);
     Object.assign(out, { chromatidL: [-1.6, 0.3, -1.9], chromatidR: [1.6, 0.3, -1.9], spindle: [-2.5, 0.15, 0.5], pole: [px, 0.2, 0] });
   }
   if (kind === 'telo') {

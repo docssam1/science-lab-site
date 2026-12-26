@@ -389,12 +389,12 @@ const cloudSoft = (p, x, y, z, s, o) => cloud(p, x, y, z, s, o, 0xaebfc9);
 export function shareCup(p) {
   base(p, 6.2, 3.2, 0xdde3df); table(p, 0, 0.15, 3.4, 1.5, 1.15);
   person(p, -1.9, 0.15, { turn: H, shirt: 0x2f6b4a, hands: [[-0.14, 1.55, 0.8], [0.45, 1.0, 0.1]] });
-  person(p, 0.05, -1.0, { turn: 0, shirt: 0xd9a441, hairStyle: 'pony', head: [0, 2.2, 0.0], tilt: -0.22, hands: [[-0.08, 1.9, 0.62], [0.45, 1.2, 0.4]], elbows: [[-0.5, 1.5, 0.45], [0.55, 1.35, 0.15]] });
-  person(p, 1.9, 0.15, { turn: -H, shirt: 0xb4512e, hairStyle: 'bob', hands: [[-0.45, 1.0, 0.1], [0.1, 1.55, 0.8]] });
-  cup(p, -0.03, 1.66, -0.3, { r: 0.17, h: 0.4, c: 0xc8372e }); torus(p, 0.1, 0.03, paint(0xc8372e), -0.22, 1.86, -0.3);
+  person(p, 0.05, -1.0, { turn: 0, shirt: 0xd9a441, hairStyle: 'pony', hands: [[-0.45, 1.2, 0.4], [0.62, 1.72, 0.86]], elbows: [[-0.55, 1.35, 0.15], [0.72, 1.5, 0.3]] });
+  person(p, 1.9, 0.15, { turn: -H, shirt: 0xb4512e, hairStyle: 'bob', hands: [[-0.45, 1.0, 0.1], [0.02, 1.66, 0.93]] });
+  cup(p, 0.82, 1.55, 0.02, { r: 0.19, h: 0.46, c: 0xc8372e }); torus(p, 0.11, 0.032, paint(0xc8372e), 0.82, 1.79, 0.23);
 
   plate(p, 0.0, 1.16, 0.35, 0.42); for (let i = 0; i < 3; i++) ball(p, -0.16 + i * 0.16, 1.27, 0.35, 0.09, 0.07, 0.09, matte(0xd9a15a));
-  return { cup: [-0.03, 2.0, -0.25] };
+  return { cup: [0.82, 2.0, 0.02] };
 }
 export function vaccine(p) {
   base(p, 5.0, 3.0, 0xdde8e4); box(p, 4.6, 3.6, 0.14, matte(0xeef2ee), 0, 1.8, -1.35, 0.02);
