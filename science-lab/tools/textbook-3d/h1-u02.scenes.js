@@ -33,10 +33,17 @@ const sharedAt = r => Object.fromEntries(r.shared.slice().sort((a, b) => a[0] - 
 
 // ── 분자: 1 Å = 1.15 ──
 const L = 1.15;
+// 공유 전자쌍 수를 묻는 문항에 쓰므로 결합 막대 없이 원자를 겹쳐 그린다.
+const RAD = { H: 0.3, O: 0.44, C: 0.48, N: 0.45 };
 const molecule = (atoms, o = {}) => flat(p => {
-  const g = grp(p, 0, 0, 0), at = {};
-  const pos = atoms.map(([k, v]) => v.map(x => x * L));
-  atoms.forEach(([k, , name, from = 0], i) => { atomBall(g, ...pos[i], k); if (name) at[name] = pos[i]; if (i) M.stick(g, pos[from], pos[i], 0.11, paint(0xb9bfc6, { roughness: 0.35 })); });
+  const g = grp(p, 0, 0, 0), at = {}, pos = [];
+  atoms.forEach(([k, v, , from = 0], i) => {
+    if (!i) { pos.push(v.map(x => x * L)); return; }
+    const d = v.map((x, j) => x - atoms[from][1][j]), s = (RAD[k] + RAD[atoms[from][0]]) * 0.78 / hypot(...d);
+    pos.push(d.map((x, j) => pos[from][j] + x * s));
+  });
+  if (atoms.length === 2) { const c = pos[0].map((x, j) => (x + pos[1][j]) / 2); pos.forEach((q, i) => { pos[i] = q.map((x, j) => x - c[j]); }); }
+  atoms.forEach(([k, , name], i) => { atomBall(g, ...pos[i], k); if (name) at[name] = pos[i]; });
   return at;
 }, { view: [4.4, 4.0], px: 220, elev: 0.2, turn: 0, ...o });
 const deg = a => a * PI / 180;

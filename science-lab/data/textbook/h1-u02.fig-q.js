@@ -70,7 +70,7 @@ const d2Finger = () => {
 };
 const d2Mix = () => {
   const x0 = 10, w = 326;
-  return svg(380, 66, spectrum(x0, 6, w, 30, { type: 'em', lines: [410, 434, 486, 589, 656] }) + ruler(x0, 39, w, { step: 50, minor: 10, size: 12.5 }));
+  return svg(380, 66, spectrum(x0, 6, w, 30, { type: 'em', lines: [410, 434, 486, [588.2, 1, 1.8], [590.8, 1, 1.8], 656] }) + ruler(x0, 39, w, { step: 50, minor: 10, size: 12.5 }));
 };
 const Qc = { u: '#f39a2b', d: '#8a5bc4' };
 const quark = (x, y, k) => circ(x, y, 3.6, Qc[k], 'stroke="#4a2a00" stroke-width=".8"');
@@ -114,8 +114,9 @@ const d4Nucleons = () => {
 // ── 01 실력 ──
 const x1Three = () => {
   const L = [430, 480, 590];
-  return svg(360, 132, bands([{ name: '(가)', type: 'cont' }, { name: '(나)', type: 'abs', lines: L }, { name: '(다)', type: 'em', lines: L }],
-    { W: 360, left: 40, right: 36, h: 24, gap: 8, step: 100, minor: 20, size: 12.5, nameSize: 13 }).g);
+  const b = bands([{ name: '(가)', type: 'cont' }, { name: '(나)', type: 'abs', lines: L }, { name: '(다)', type: 'em', lines: L }],
+    { W: 360, left: 40, right: 36, h: 34, gap: 12, step: 100, minor: 20, size: 12.5, nameSize: 13 });
+  return svg(360, b.H + 2, b.g);
 };
 const x2Stars = () => lineSet([
   { name: '원소 X', type: 'em', lines: [430, 500, 620] }, { name: '원소 Y', type: 'em', lines: [460, 540] }, { name: '원소 Z', type: 'em', lines: [480, 570, 650] },
@@ -258,8 +259,8 @@ const x2Compare = () => {
 };
 const x2Solar = () => {
   let s = '';
-  [['solNebula', '(가)'], ['solDisk', '(나)'], ['solSystem', '(다)']].forEach(([n, k], i) => { s += space(n, 2 + i * 120, 2, 116, 100) + T(60 + i * 120, 122, k, { size: 13.5 }); });
-  return svg(360, 128, s);
+  [['solNebula', '(가)', 2, 2], ['solDisk', '(나)', 122, 2], ['solSystem', '(다)', 62, 128]].forEach(([n, k, x, y]) => { s += space(n, x, y, 116, 100) + T(x + 58, y + 118, k, { size: 13.5 }); });
+  return svg(240, 250, s);
 };
 const x2Density = () => {
   const G = graph({ x0: 42, y0: 150, w: 320, h: 120, xm: 8, ym: 6, ys: 1, xticks: [], yname: '밀도(g/cm³)', size: 12.5, grid: true });
@@ -329,6 +330,10 @@ const d3Table = () => {
   return svg(372, 188, s);
 };
 const d3Oil = () => svg(150, 140, img('oilJar', 20, 2, 110, 136).g);
+const d4Mats = () => {
+  const a = img('matSilicon', 0, 4, 116, 88), b = img('matCopper', 124, 4, 112, 88), c = img('matGlass', 244, 4, 116, 88);
+  return svg(360, 122, a.g + b.g + c.g + T(58, 114, '(가)', { size: 14 }) + T(180, 114, '(나)', { size: 14 }) + T(302, 114, '(다)', { size: 14 }));
+};
 const shells3 = list => { let s = ''; for (const [cx, sh, k, nuc] of list) s += atom(cx, 54, sh, { nucleus: nuc || '', nr: 11, r0: 19, dr: 12, er: 3.8 }) + T(cx, 116, k, { size: 14 }); return s; };
 const d3Shell = () => svg(360, 122, shells3([[58, [2, 1], '(가)'], [176, [2, 2], '(나)'], [298, [2, 8, 1], '(다)']]));
 const d3Na = () => {
@@ -350,9 +355,9 @@ const d3N2 = () => svg(220, 90, img('molN2', 20, 6, 180, 78).g);
 const d3Hand = () => svg(220, 140, img('wetPlug', 0, 1, 220, 138).g);
 
 // ── 03 실력 ──
-const x3Shells = () => svg(338, 106, (() => {
+const x3Shells = () => svg(250, 208, (() => {
   let s = '';
-  [[38, [2, 1], 'A'], [110, [2, 8], 'B'], [193, [2, 8, 1], 'C'], [289, [2, 8, 7], 'D']].forEach(([cx, sh, k]) => s += atom(cx, 53, sh, { nucleus: k, nr: 11, r0: 19, dr: 13, er: 4, size: 14 }));
+  [[60, 50, [2, 1], 'A'], [186, 50, [2, 8], 'B'], [60, 156, [2, 8, 1], 'C'], [186, 156, [2, 8, 7], 'D']].forEach(([cx, cy, sh, k]) => s += atom(cx, cy, sh, { nucleus: k, nr: 11, r0: 19, dr: 14, er: 4.2, size: 14 }));
   return s;
 })());
 const x3Alk = () => svg(360, 138, (() => {
@@ -393,11 +398,11 @@ const bondFig = (atoms, bonds, er = 3.4) => {
 };
 const x3Cov = () => {
   let s = bondFig([[44, 52, 22, 0, 0], [76, 52, 22, 0, 0]], [[0, 1, 1]], 4.2);
-  s += bondFig([[146, 52, 31, 2, 4], [194, 52, 31, 2, 4]], [[0, 1, 2]], 4.2);
-  s += bondFig([[300, 40, 31, 2, 4], [267, 68, 21, 0, 0], [333, 68, 21, 0, 0]], [[0, 1, 1], [0, 2, 1]], 4.2);
-  s += bondFig([[397, 52, 31, 2, 2], [445, 52, 31, 2, 2]], [[0, 1, 3]], 4.2);
-  s += [[60, '(가)'], [170, '(나)'], [300, '(다)'], [421, '(라)']].map(([x, t]) => T(x, 112, t, { size: 15.500 })).join('');
-  return svg(480, 118, s);
+  s += bondFig([[161, 52, 31, 2, 4], [209, 52, 31, 2, 4]], [[0, 1, 2]], 4.2);
+  s += bondFig([[64, 158, 31, 2, 4], [31, 186, 21, 0, 0], [97, 186, 21, 0, 0]], [[0, 1, 1], [0, 2, 1]], 4.2);
+  s += bondFig([[161, 170, 31, 2, 2], [209, 170, 31, 2, 2]], [[0, 1, 3]], 4.2);
+  s += [[60, 112, '(가)'], [185, 112, '(나)'], [64, 228, '(다)'], [185, 228, '(라)']].map(([x, y, t]) => T(x, y, t, { size: 14 })).join('');
+  return svg(250, 236, s);
 };
 const x3O2 = () => {
   const o = cx => circ(cx, 55, 17, 'none', 'stroke="#8a7f6a" stroke-width="1"') + circ(cx, 55, 36, 'none', 'stroke="#8a7f6a" stroke-width="1"')
@@ -481,10 +486,10 @@ const x4Silicate = () => {
   return svg(420, 162, s);
 };
 const x4Water = () => {
-  const G = graph({ x0: 44, y0: 160, w: 222, h: 134, xlo: 0, ylo: 0, xm: 10, ym: 10, xs: 1, ys: 1, yfmt: v => v % 2 ? '' : v, xname: '아미노산 수(개)', yname: '빠진 물 분자 수(개)', size: 12 });
+  const G = graph({ x0: 44, y0: 216, w: 222, h: 190, xlo: 0, ylo: 0, xm: 10, ym: 10, xs: 1, ys: 1, yfmt: v => v % 2 ? '' : v, xname: '아미노산 수(개)', yname: '빠진 물 분자 수(개)', size: 12 });
   let s = G.g;
   for (let n = 2; n <= 10; n++) s += circ(G.X(n), G.Y(n - 1), 4.200, C.s, `stroke="${ink}" stroke-width=".8"`);
-  return svg(300, 202, s);
+  return svg(300, 258, s);
 };
 const x4Two = () => {
   const a = img('proteinA', 20, 4, 140, 108), b = img('proteinB', 200, 4, 140, 108);
@@ -567,13 +572,13 @@ const e3Clock = () => {
 };
 const boxT = (x, y, w, t, fill = '#efe6f5', h = 30) => rect(x, y, w, h, fill, `rx="7" stroke="${ink}" stroke-width="1.100"`) + T(x + w / 2, y + h / 2 + 4.800, t, { size: 13, halo: '' });
 const e5Life = () => {
-  let s = boxT(2, 51, 50, '성운') + boxT(68, 51, 60, '원시별') + boxT(144, 51, 70, '주계열성', '#fff1c9');
-  s += flow(52, 66, 15) + flow(128, 66, 15);
-  s += Q(180, 50, 186, 22, 222, 22, { c: '#8a7f6a', w: 2.200, head: 9 }) + Q(180, 82, 186, 110, 222, 110, { c: '#8a7f6a', w: 2.200, head: 9 });
-  s += boxT(224, 7, 56, '㉠', '#ffd9c2') + flow(282, 22, 14) + boxT(298, 7, 80, '백색 왜성', '#eef1f6');
-  s += boxT(224, 95, 56, '초거성', '#ffd9c2') + flow(282, 110, 14) + boxT(298, 95, 80, '㉡', '#fde2e2');
-  s += T(190, 14, '윗길', { size: 12, fill: soft }) + T(188, 128, '아랫길', { size: 12, fill: soft });
-  return svg(380, 134, s);
+  let s = boxT(105, 4, 90, '성운') + boxT(105, 56, 90, '원시별') + boxT(100, 108, 100, '주계열성', '#fff1c9');
+  s += flow(150, 37, 15, '#8a7f6a', 90) + flow(150, 89, 15, '#8a7f6a', 90);
+  s += Q(98, 123, 62, 126, 62, 166, { c: '#8a7f6a', w: 2.2, head: 9 }) + Q(202, 123, 238, 126, 238, 166, { c: '#8a7f6a', w: 2.2, head: 9 });
+  s += boxT(20, 170, 84, '㉠', '#ffd9c2') + flow(62, 204, 18, '#8a7f6a', 90) + boxT(20, 226, 84, '백색 왜성', '#eef1f6');
+  s += boxT(196, 170, 84, '초거성', '#ffd9c2') + flow(238, 204, 18, '#8a7f6a', 90) + boxT(196, 226, 84, '㉡', '#fde2e2');
+  s += TE(52, 138, '왼쪽 길', { size: 12.5, fill: soft }) + TS(248, 138, '오른쪽 길', { size: 12.5, fill: soft });
+  return svg(300, 262, s);
 };
 const e7Form = () => {
   let s = '';
@@ -597,8 +602,9 @@ const oneShell = (sh, name, w, h, cy) => atom(w / 2, cy, sh, { nucleus: name, nr
 const e10Shell = () => svg(180, 140, oneShell([2, 8, 2], 'X', 180, 140, 70));
 const e11Shell = () => svg(190, 176, oneShell([2, 8, 8, 1], 'Y', 190, 176, 88));
 const e12Mols = () => {
-  const a = img('molH2', 2, 14, 66, 36), b = img('molH2O', 92, 6, 82, 56), c = img('molNH3', 196, 4, 86, 60), d = img('molCH4', 302, 0, 72, 68);
-  return svg(380, 92, a.g + b.g + c.g + d.g + T(35, 86, '(가)', { size: 14 }) + T(133, 86, '(나)', { size: 14 }) + T(239, 86, '(다)', { size: 14 }) + T(338, 86, '(라)', { size: 14 }));
+  const a = img('molH2', 16, 18, 80, 50), b = img('molH2O', 126, 6, 82, 68), c = img('molNH3', 14, 104, 86, 70), d = img('molCH4', 128, 100, 78, 76);
+  const key = [['H', '#f4f4f0'], ['O', '#d93a2f'], ['C', '#23262b'], ['N', '#2a62c9']].map(([k, f], i) => circ(56 + i * 36, 214, 6, f, `stroke="${ink}" stroke-width=".9"`) + TS(65 + i * 36, 218.5, k, { size: 12.5 })).join('');
+  return svg(224, 224, a.g + b.g + c.g + d.g + T(56, 90, '(가)', { size: 14 }) + T(167, 90, '(나)', { size: 14 }) + T(56, 192, '(다)', { size: 14 }) + T(167, 192, '(라)', { size: 14 }) + key);
 };
 const e14Sil = () => {
   const a = img('silIso', 4, 6, 186, 128), b = img('silSheet', 228, 0, 122, 140);
@@ -610,8 +616,8 @@ const e16Dna = () => {
   return svg(300, 108, `<g transform="translate(1 104) rotate(-90)">${p.g}</g>`);
 };
 const e17Items = () => {
-  const a = img('matCopper', 2, 14, 132, 82), b = img('useChip', 140, 6, 126, 94), c = img('rubberGlove', 280, 2, 92, 104);
-  return svg(380, 138, a.g + b.g + c.g + tag(68, 122, '㉠', { r: 11, size: 14 }) + tag(203, 122, '㉡', { r: 11, size: 14 }) + tag(326, 122, '㉢', { r: 11, size: 14 }));
+  const a = img('matCopper', 4, 10, 120, 76), b = img('useChip', 136, 4, 120, 88), c = img('rubberGlove', 84, 122, 92, 96);
+  return svg(260, 246, a.g + b.g + c.g + tag(64, 104, '㉠', { r: 11, size: 14 }) + tag(196, 104, '㉡', { r: 11, size: 14 }) + tag(130, 232, '㉢', { r: 11, size: 14 }));
 };
 // LED 한 개만 보이게 자른다
 const e18Led = () => {
@@ -648,16 +654,12 @@ const x5Nucle = () => {
   return svg(300, 130, s);
 };
 const x5Mols = () => {
-  const b = (x, y, r, fill, t) => ionBall(x, y, r, fill, t, r > 15 ? 17 : 14);
-  const stick = (x1, y1, x2, y2) => line(x1, y1, x2, y2, { c: '#9aa0a8', w: 7 });
-  let s = '';
-  const cx = 82, cy = 68;
-  const H = [[cx, cy - 46], [cx - 46, cy + 20], [cx + 46, cy + 20], [cx + 4, cy + 46]];
-  H.forEach(([x, y]) => s += stick(cx, cy, x, y));
-  s += b(cx, cy, 23, '#c9a0c9', 'E') + H.map(([x, y]) => b(x, y, 14, '#f4f2ec', 'H')).join('');
-  s += stick(196, 68, 326, 68) + b(198, 68, 21, '#f3b0a5', 'O') + b(262, 68, 23, '#c9a0c9', 'E') + b(326, 68, 21, '#f3b0a5', 'O');
-  s += T(82, 140, 'EH' + sub(4), { size: 15 }) + T(262, 140, 'EO' + sub(2), { size: 15 });
-  return svg(360, 148, s);
+  const b = (x, y, r, fill, t) => ionBall(x, y, r, fill, t, r > 18 ? 17 : 14);
+  const cx = 120, cy = 62;
+  let s = b(cx, cy, 25, '#c9a0c9', 'E') + [[cx, cy - 35], [cx - 35, cy], [cx + 35, cy], [cx, cy + 35]].map(([x, y]) => b(x, y, 15, '#f4f2ec', 'H')).join('');
+  s += b(80, 176, 24, '#f3b0a5', 'O') + b(160, 176, 24, '#f3b0a5', 'O') + b(120, 176, 25, '#c9a0c9', 'E');
+  s += T(120, 132, 'EH' + sub(4), { size: 15 }) + T(120, 226, 'EO' + sub(2), { size: 15 });
+  return svg(240, 234, s);
 };
 const x5Dna = () => {
   let s = TS(2, 27, '첫째 가닥', { size: 13 }) + TS(2, 85, '둘째 가닥', { size: 13 });
@@ -687,7 +689,7 @@ const x5Bars = () => {
 export const FIGQ = {
   i1Kit, t1Types, t2Lines, d0Tube, d1Types, d1Setup, d2Finger, d2Lines, d2Mix, d3Stages, d3Fog, d4Nucleons,
   x1Three, x2Far, x2Stars, x3Particles, x4Pie, i2Abund, t2Layers, t2Abund, d2aStar, d2bBirth, d2cLayers, d2dDisk, d2eHuman, d2fSpec,
-  x2Layers, x2Compare, x2Solar, x2Density, x2Earth, x2Body, i3Alkali, i3Cond, t3Shell, d3Table, d3Oil, d3Shell, d3Na, d3Ions, d3Mols, d3Co2, d3Hand, d3N2,
+  x2Layers, x2Compare, x2Solar, x2Density, x2Earth, x2Body, i3Alkali, i3Cond, t3Shell, d3Table, d3Oil, d4Mats, d3Shell, d3Na, d3Ions, d3Mols, d3Co2, d3Hand, d3N2,
   x3Shells, x3Alk, x3MN, x3Cov, x3O2, x3Melt, i4Dna, t4Silicate, d4aTetra, d4bChain, d4cBeads, d4cChain, d4dNucleo, d4eWire, d4fUse, d4gChip,
   x4Silicate, x4Water, x4Two, x4Temp, x4Doping, x4Lamp, stSize, steamPlate, stPayne,
   e1Spec, e2Lines, e3Clock, e5Life, e7Form, e8Abund, e10Shell, e11Shell, e12Mols, e14Sil, e15Chain, e16Dna, e17Items, e18Led, e19Ions, e20Body, e21Spec, e22Shell, e23Min,
