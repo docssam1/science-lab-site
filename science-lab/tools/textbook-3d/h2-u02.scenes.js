@@ -3,6 +3,7 @@ import { THREE } from './rig.js';
 import { art } from './parts-m22-u04.js';
 import { coastOpen } from './parts-h2-u02-open.js';
 import * as P from './parts.js';
+import { ball } from './parts-water.js';
 import * as A from './parts-land.js';
 import * as L from './parts-h2-u02-life.js';
 import * as E from './parts-h2-u02-eco.js';
@@ -12,6 +13,7 @@ import * as T from './parts-h2-u02-plant.js';
 import * as N from './parts-h2-u02-energy.js';
 import * as Q from './parts-h2-u02-devices.js';
 import * as M from './parts-m22-u03.js';
+import { cloudyEarth } from './parts-m31-u02.js';
 import { fox, foxGround } from './parts-m11-u02-life.js';
 const { grp, box, cyl, paint, matte, metal } = P;
 const one = (build, o = {}) => ({ elev: 0.3, turn: -0.25, px: 220, view: [8, 6], look: [0, 1.2, 0], ground: 0.22, ...o, build });
@@ -25,13 +27,34 @@ export const SCENES = {
   'open': flatShot(W0, H0, 1872 / 11.2, openShot),
   'org-grass': org(p => { L.grassClump(p, -0.35, 0, 0, 1.25, 3); L.grassClump(p, 0.5, 0, 0.3, 0.9, 9, false); L.grassClump(p, 0.1, 0, -0.4, 1.0, 14); return { grass: [0, 0.9, 0.2] }; }),
   'org-hopper': org(p => { L.grasshopper(p, 0.05, 0, 0, 2.3, -0.22); return { hopper: [0.4, 0.9, 0.2] }; }, { view: [4.2, 3.0], look: [0, 0.9, 0] }),
+  'globe': flatShot(6.6, 6.6, 200, p => { cloudyEarth(p, 0, 0, 0, 3, { lon: 128, tilt: 0 }); return { c: [0, 0, 0], right: [3, 0, 0], top: [0, 3, 0] }; }),
+  'org-clover': org(p => {
+    const { line } = P, green = matte(0x4f9a3a), pale = matte(0xa9cf7a), stem = matte(0x5c8f3a), white = matte(0xf4efe2);
+    const seed = i => { const v = Math.sin(i * 91.7 + 3.1) * 4375.5; return v - Math.floor(v); };
+    for (let i = 0; i < 26; i++) {
+      const x = -1.0 + seed(i) * 2.0, z = -0.55 + seed(i + 40) * 1.1, h = 0.32 + seed(i + 80) * 0.55, rot = seed(i + 7) * 6.28;
+      line(p, [x * 0.8, 0, z * 0.8], [x, h, z], stem, 0.022);
+      for (let k = 0; k < 3; k++) {
+        const a = rot + k * 2.0944, g = grp(p, x + Math.cos(a) * 0.13, h, z + Math.sin(a) * 0.13);
+        g.rotation.y = -a;
+        ball(g, 0, 0, 0, 0.14, 0.028, 0.12, green);
+        ball(g, 0.02, 0.024, 0, 0.05, 0.012, 0.085, pale);
+      }
+    }
+    for (const [x, z, h] of [[-0.55, 0.35, 1.0], [0.45, -0.1, 1.12], [0.85, 0.4, 0.85]]) {
+      line(p, [x * 0.9, 0, z], [x, h, z], stem, 0.026);
+      for (let k = 0; k < 22; k++) { const a = k * 2.4, r = 0.11 * Math.sqrt(k / 22); ball(p, x + Math.cos(a) * r, h + 0.1 - r * 0.9, z + Math.sin(a) * r, 0.045, 0.07, 0.045, white); }
+    }
+    return { grass: [0, 0.6, 0.2] };
+  }, { view: [3.2, 2.4], look: [0, 0.55, 0], elev: 0.42 }),
+  'org-tree': org(p => { A.tree(p, 0, 0, 0, 2.5, 0); return { tree: [0, 1.9, 0.5] }; }, { view: [4.2, 4.2], look: [0, 1.5, 0] }),
   'org-rabbit': org(p => { L.rabbit(p, 0, 0, 0, 1.5, -0.45); return { rabbit: [0, 0.8, 0.5] }; }, { look: [0.1, 1.1, 0] }),
   'org-frog': org(p => { L.frog(p, 0, 0, 0, 2.5, -0.5); return { frog: [0.3, 1.4, 0.6] }; }, { view: [4.4, 3.2], look: [0, 0.85, 0], elev: 0.32 }),
   'org-snake': org(p => { L.snake(p, 0.1, 0, 0, 1.35, -0.2); return { snake: [0, 0.3, 0.6] }; }, { view: [5.8, 3.1], look: [0.1, 0.55, 0], elev: 0.55 }),
   'org-hawk': org(p => { L.hawk(p, 0, 0.3, 0, 1.45, -0.45); return { hawk: [0, 1.6, 0.4] }; }, { view: [3.8, 3.4], look: [0, 1.35, 0], elev: 0.14 }),
   'org-fox': org(p => { L.redFox(p); return { fox: [0, 1.4, 0.4] }; }, { view: [5.8, 4.0], look: [-0.3, 1.35, 0], elev: 0.14, turn: -0.06 }),
   'fox-arctic': org(p => { foxGround(p, 'arctic'); return fox(p, 'arctic'); }, { view: [5.8, 4.0], look: [-0.3, 1.35, 0], elev: 0.14, turn: -0.06 }),
-  'fox-desert': org(p => { foxGround(p, 'fennec'); const g = grp(p, -0.1, 0, 0); g.scale.setScalar(0.84); const at = fox(g, 'fennec'); return Object.fromEntries(Object.entries(at).map(([k, v]) => [k, [v[0] * 0.84 - 0.1, v[1] * 0.84, v[2] * 0.84]])); }, { view: [5.8, 4.0], look: [-0.3, 1.35, 0], elev: 0.14, turn: -0.06 }),
+  'fox-desert': org(p => { foxGround(p, 'fennec'); const g = grp(p, -0.1, 0, 0); g.scale.setScalar(0.65); const at = fox(g, 'fennec'); return Object.fromEntries(Object.entries(at).map(([k, v]) => [k, [v[0] * 0.65 - 0.1, v[1] * 0.65, v[2] * 0.65]])); }, { view: [5.8, 4.0], look: [-0.3, 1.35, 0], elev: 0.14, turn: -0.06 }),
   'eco-forest': one(p => E.forestCut(p), { elev: 0.3, turn: -0.12, view: [14.4, 9.2], look: [0, 1.25, 0], px: 170, ground: 0 }),
   'eco-forest2': one(p => E.forestCut(p, { full: false }), { elev: 0.3, turn: -0.14, view: [11, 8.4], look: [0, 1.2, 0], px: 180, ground: 0 }),
   'pyramid': one(p => E.pyramid(p), { elev: 0.3, turn: 0, view: [13, 7.6], look: [0, 2.3, 0], px: 180 }),
