@@ -120,17 +120,24 @@ export const KOREA = {
   lim: [[139.8, 47], [137.3, 44.6], [134.8, 42.7], [132.4, 42.1]],
   nk: [[131.6, 41.8], [130.3, 40.8], [129.3, 39.8], [129.1, 38.8]],
 };
+const l3Two = () => {
+  const M = map('mapPacific', { ...PAC, h: 250, latMid: 31 }), f = (k, color, width, dash = '') => flow(M.pts(GYRE[k]), { color, width, dash, h: width > 3 ? 14 : 9 });
+  const g = M.g + f('nec', '#8d939b', 2.4) + f('npc', '#8d939b', 2.4) + f('kuro', WARM, 6) + f('cal', COLD, 6, '10 5')
+    + T(...M.p(131, 24), '쿠로시오 해류(난류)', { size: 15, w: 800, anchor: 'start', fill: WARM }) + T(...M.p(232, 27), '캘리포니아 해류(한류)', { size: 15, w: 800, anchor: 'end', fill: COLD })
+    + T(...M.p(119, 48), '아시아', { size: 14, anchor: 'start' }) + T(...M.p(250, 52), '북아메리카', { size: 14, anchor: 'end' });
+  return svg(480, 250, g);
+};
 const l3Korea = () => {
   const M = map('mapKorea', { w: 420, h: 440, lonW: 119, lonE: 141.6, latMid: 39.2 }), f = (k, color, dash = '') => flow(M.pts(KOREA[k]), { color, width: 4.6, dash, h: 13 });
   const W = k => f(k, WARM), K = k => f(k, COLD, '8 5');
   const band = `<ellipse cx="${M.p(132.4, 39.4)[0]}" cy="${M.p(132.4, 39.4)[1]}" rx="56" ry="15" fill="#fff" fill-opacity=".45" stroke="${INK}" stroke-width="1.8" stroke-dasharray="4 3"/>`;
-  const L = (lon, lat, s, color, anchor = 'start') => T(...M.p(lon, lat), s, { size: 14, w: 800, fill: color, anchor });
+  const L = (lon, lat, s, color, anchor = 'start') => T(...M.p(lon, lat), s, { size: 17, w: 800, fill: color, anchor });
   const g = M.g + band + W('kuro') + W('tsu') + W('yel') + W('ekw') + K('lim') + K('nk')
     + L(135.5, 31, '쿠로시오 해류', WARM, 'middle') + L(132.6, 34.9, '쓰시마 난류', WARM) + L(123.6, 37.9, '황해 난류', WARM, 'middle')
     + L(131.5, 37.2, '동한 난류', WARM) + L(136.4, 42.4, '연해주 한류', COLD, 'middle') + L(128.6, 40.7, '북한 한류', COLD, 'end')
-    + L(135.6, 39.4, '조경 수역', INK) + T(...M.p(127.6, 36.6), '우리나라', { size: 14 }) + T(...M.p(139.3, 37.6), '일본', { size: 14 });
-  const key = (x, color, label, dash) => line(x, 26, x + 28, 26, { stroke: color, width: 4.6, dash }) + txt(x + 34, 31, label, { size: 14, anchor: 'start' });
-  return svg(420, 440, g + rect(8, 10, 160, 32, '#fff', '#6b6150', 1, 4) + key(16, WARM, '난류', '') + key(92, COLD, '한류', '8 5'));
+    + L(135.6, 39.4, '조경 수역', INK) + T(...M.p(127.6, 36.6), '우리나라', { size: 16 }) + T(...M.p(139.3, 37.6), '일본', { size: 16 });
+  const key = (x, color, label, dash) => line(x, 26, x + 28, 26, { stroke: color, width: 4.6, dash }) + txt(x + 34, 32, label, { size: 17, anchor: 'start' });
+  return svg(420, 440, g + rect(8, 10, 176, 32, '#fff', '#6b6150', 1, 4) + key(16, WARM, '난류', '') + key(100, COLD, '한류', '8 5'));
 };
 const l3Energy = () => {
   const M = map('mapPacificTall', { x: 0, y: 0, w: 320, h: 340, lonW: 124, lonE: 236, latMid: 15 });
@@ -161,9 +168,9 @@ const mapFig = ({ blank, answer } = {}) => {
   g += line(284, 100, 304, 100, { stroke: '#8a7c5a' }) + rect(304, 80, 248, 40, C.tint, '#a8966c', 1.3, 8) + (blank ? q(350, 87, '㉢', '염류') + txt(424, 106, '의 양', { size: 15, w: 800, anchor: 'start' }) : txt(428, 106, '염류의 양', { size: 15, w: 800 }));
   g += rect(304, 148, 78, 40, C.tint, '#a8966c', 1.3, 8) + q(310, 155, '㉡', '바람') + arrow(304, 168, 286, 168, { width: 2 }) + txt(343, 208, '해류를 만든다', { size: 13, fill: SOFT });
   g += path(P([[250, 188], [250, 222], [416, 222], [416, 178], [446, 178]]), { stroke: '#8a7c5a', width: 1.6 }) + head(456, 178, 0, 10, '#8a7c5a') + box(456, 158, 96, 40, ['기후']) + txt(333, 240, '열을 옮긴다', { size: 13, fill: SOFT });
-  g += box(216, 264, 108, 40, ['지하수']) + box(336, 264, 108, 40, ['강·호수']) + rect(456, 264, 96, 40, C.tint, '#a8966c', 1.3, 8) + q(471, 271, '㉠', '빙하');
-  g += path(P([[192, 244], [216, 252], [504, 252], [504, 264]]), { stroke: '#8a7c5a', width: 1.6 }) + line(270, 252, 270, 264, { stroke: '#8a7c5a' }) + line(390, 252, 390, 264, { stroke: '#8a7c5a' });
+  g += box(216, 270, 108, 40, ['지하수']) + box(336, 270, 108, 40, ['강·호수']) + rect(456, 270, 96, 40, C.tint, '#a8966c', 1.3, 8) + q(471, 277, '㉠', '빙하');
+  g += path(P([[192, 244], [204, 244], [204, 256], [504, 256], [504, 270]]), { stroke: '#8a7c5a', width: 1.6 }) + line(270, 256, 270, 270, { stroke: '#8a7c5a' }) + line(390, 256, 390, 270, { stroke: '#8a7c5a' });
   return svg(560, 320, g);
 };
 
-export const FIGC = { l1Share, l1Use, l1Ground, l2Sst, l2Layer, l2Season, l2Dish, l2Lat, l3Wind, l3Gyre, l3Korea, l3Energy, map: mapFig };
+export const FIGC = { l1Share, l1Use, l1Ground, l2Sst, l2Layer, l2Season, l2Dish, l2Lat, l3Wind, l3Gyre, l3Two, l3Korea, l3Energy, map: mapFig };

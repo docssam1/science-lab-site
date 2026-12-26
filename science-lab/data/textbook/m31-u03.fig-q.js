@@ -1,6 +1,6 @@
 // 중3-1 3단원 탐구·문항 그림. 그림에는 답(이름·계절·층 이름)을 넣지 않는다.
 import { C, svg, txt, put, map, T, P, path, line, rect, dot, lead, tag, arrow, flow, wind, plot, series, head, r1, WARM, COLD, NAVY, INK, SOFT } from './m31-u03.fig-kit.js';
-import { GYRE, KOREA } from './m31-u03.fig-c.js';
+import { GYRE } from './m31-u03.fig-c.js';
 
 const DARK = '#1f2a44';
 const sector = (cx, cy, r, a, b, fill) => {
@@ -46,8 +46,8 @@ const n1Rain = () => {
   return svg(460, 250, G.g + v.map((n, i) => rect(G.X(i + 0.18), G.Y(n), G.X(0.64) - G.X(0), G.Y(0) - G.Y(n), '#4d9fc4', INK, 1) + txt(G.X(i + 0.5), 228, i + 1, { size: 17 })).join('') + txt(4, 20, '강수량(mm)', { size: 17, anchor: 'start' }) + txt(452, 248, '(월)', { size: 17, anchor: 'end' }));
 };
 const n1Source = () => {
-  const fills = ['#4d9fc4', '#c9e6ef', '#8a7a5c'], s = pieOf(112, 112, 102, [35, 48, 17], fills);
-  return svg(440, 224, s.map(o => o.g).join('') + [['하천', 35], ['댐', 48], ['지하수', 17]].map(([n, v], i) => rect(258, 46 + i * 52, 28, 28, fills[i], INK) + txt(298, 67 + i * 52, `${n} ${v} %`, { size: 21, w: 800, anchor: 'start' })).join(''));
+  const fills = ['#4d9fc4', '#c9e6ef', '#8a7a5c'], s = pieOf(112, 112, 102, [34, 48, 18], fills);
+  return svg(440, 224, s.map(o => o.g).join('') + [['하천', 34], ['댐', 48], ['지하수', 18]].map(([n, v], i) => rect(258, 46 + i * 52, 28, 28, fills[i], INK) + txt(298, 67 + i * 52, `${n} ${v} %`, { size: 21, w: 800, anchor: 'start' })).join(''));
 };
 const d1Tree = () => {
   const box = (x, y, w, h, a, b) => rect(x, y, w, h, C.tint, '#8a7c5a', 1.6, 8) + (b ? txt(x + w / 2, y + 24, a, { size: 20, w: 800 }) + txt(x + w / 2, y + 47, b, { size: 17 }) : txt(x + w / 2, y + h / 2 + 7, a, { size: 20, w: 800 }));
@@ -175,58 +175,35 @@ const gyre = (w, h, win, names, size, extra = () => '') => {
 };
 const GW = { lonW: 108, lonE: 252, latMid: 30 };
 const q3Gyre = () => gyre(460, 280, GW, { kuro: '㉠', npc: '㉡', cal: '㉢', nec: '㉣' }, 18);
-const korea = M => { const q = M.p(127.8, 36.5); return dot(q[0], q[1], 5, '#c92f27') + T(q[0] + 4, q[1] - 12, '우리나라', { size: 16 }); };
-const n3Gyre = () => gyre(460, 280, GW, { cal: 'A', nec: 'B', kuro: 'C', npc: 'D' }, 19, M => { const q = M.p(127.8, 36.8); return dot(q[0], q[1], 5.5, '#c92f27') + T(q[0] - 2, q[1] - 14, '우리나라', { size: 17 }); });
+const n3Gyre = () => gyre(460, 224, GW, { cal: 'A', nec: 'B', kuro: 'C', npc: 'D' }, 19, M => { const q = M.p(127.8, 36.8); return dot(q[0], q[1], 5.5, '#c92f27') + T(q[0] - 2, q[1] - 14, '우리나라', { size: 17 }); });
 const d3Gyre = () => gyre(460, 250, { lonW: 108, lonE: 252, latMid: 29 }, { nec: 'A', kuro: 'B', npc: 'C', cal: 'D' }, 19);
 const e5Gyre = () => gyre(460, 200, { lonW: 106, lonE: 256, latMid: 28.5 }, { nec: 'A', kuro: 'B', npc: 'C', cal: 'D' }, 18);
 const n3Wind = () => {
-  const M = map('mapPacific', { w: 460, h: 300, lonW: 118, lonE: 252, latMid: 30 });
+  const M = map('mapPacific', { w: 460, h: 232, lonW: 118, lonE: 252, latMid: 30 });
   let g = M.g + flow(M.pts(GYRE.nec), { color: DARK, width: 5, h: 15 });
   for (const lon of [150, 184, 218]) g += wind(...M.p(lon + 16, 24), ...M.p(lon - 6, 24), 16);
   g += tag(M.p(184, 6)[0], M.p(184, 6)[1], '㉠', { size: 19 }) + tag(M.p(184, 33)[0], M.p(184, 33)[1], '㉡', { size: 19 });
   g += rect(130, 8, 200, 34, '#fff', '#6b6150', 1.2, 5) + wind(142, 25, 180, 25, 12) + txt(186, 31, '바람', { size: 17, anchor: 'start' }) + flow([[240, 25], [262, 25]], { color: DARK, width: 4.5, h: 12 }) + txt(280, 31, '해류', { size: 17, anchor: 'start' });
-  return svg(460, 300, g);
+  return svg(460, 232, g);
 };
-// 우리나라 주변 해류 문항
-const kmap = (w, h, win, list, extra = '') => {
-  const M = map('mapKorea', { w, h, ...win });
-  const g = M.g + list.map(k => flow(M.pts(KOREA[k].filter(p => p[1] < M.latN - 0.4 && p[1] > M.latS + 0.4)), { color: DARK, width: 4.8, h: 14 })).join('');
-  return { M, g };
+const n3Lat35 = () => {
+  const G = plot({ x: 56, y: 34, w: 400, h: 150, xr: [140, 240], yr: [14, 30], xt: [150, 180, 210, 235], yt: [15, 20, 25, 30], size: 17, fx: v => ({ 150: '동경 150°', 180: '180°', 210: '서경 150°', 235: '서경 125°' })[v] });
+  const v = [[142, 27], [150, 26], [160, 25], [170, 24], [180, 23], [190, 22.5], [200, 22], [210, 21], [220, 20], [230, 17.5], [236, 16]];
+  return svg(480, 252, G.g + series(G, v, { color: DARK, marks: true }) + txt(4, 22, '8월 표층 수온(℃)', { size: 17, anchor: 'start' })
+    + txt(56, 240, '◀ 아시아 쪽', { size: 16, anchor: 'start', fill: SOFT }) + txt(456, 240, '북아메리카 쪽 ▶', { size: 16, anchor: 'end', fill: SOFT }));
 };
-const marks = (M, list, size) => list.map(([lon, lat, s]) => { const q = M.p(lon, lat); return tag(q[0], q[1], s, { size }); }).join('');
-const n3Korea = () => {
-  const { M, g } = kmap(420, 420, { lonW: 119, lonE: 141.6, latMid: 39 }, ['tsu', 'yel', 'ekw', 'lim', 'nk']);
-  return svg(420, 420, g + marks(M, [[122.8, 35.2, 'A'], [131.4, 37.3, 'B'], [135.4, 36.2, 'C'], [128, 40.4, 'D'], [137.3, 43.2, 'E']], 19));
-};
-const n3Front = () => {
-  const one = (x, lat, name) => {
-    const M = map('mapEastSea', { x, y: 34, w: 204, h: 320, lonW: 126.8, lonE: 137.2, latMid: 39.5 });
-    return M.g + path(P(M.pts([[128.8, lat - 0.3], [131, lat + 0.3], [133, lat - 0.1], [135.6, lat + 0.3]])), { stroke: '#fff', width: 11 }) + path(P(M.pts([[128.8, lat - 0.3], [131, lat + 0.3], [133, lat - 0.1], [135.6, lat + 0.3]])), { stroke: DARK, width: 6, dash: '3 8' })
-      + txt(x + 102, 24, name, { size: 20, w: 800 });
-  };
-  return svg(420, 356, one(2, 40, '(가)') + one(214, 37.4, '(나)'));
-};
+const d3Two = () => gyre(460, 250, { lonW: 108, lonE: 252, latMid: 29 }, {}, 19, M => [[127.5, 29.5, 'P', 24], [237, 31, 'Q', -24]].map(([lon, lat, s, dx]) => { const p = M.p(lon, lat); return dot(p[0], p[1], 7, '#c92f27') + T(p[0] + dx, p[1] + 7, s, { size: 23, w: 800 }); }).join(''));
+const e6Kuro = () => gyre(460, 230, { lonW: 106, lonE: 256, latMid: 28.5 }, {}, 18, M => { const p = M.p(125.5, 27); return tag(p[0] - 22, p[1], '㉠', { size: 19 }); });
+const s4Duck = () => gyre(460, 250, { lonW: 108, lonE: 252, latMid: 32 }, {}, 18, M => { const p = M.p(179, 43.2); return T(p[0], p[1] + 9, '★', { size: 28, w: 800, fill: '#c92f27' }) + T(...M.p(212, 56), '알래스카', { size: 17 }); });
 const n3Warm = () => {
-  const G = plot({ x: 56, y: 30, w: 384, h: 164, xr: [0, 50], yr: [15, 17.5], xt: [0, 10, 20, 30, 40, 50], yt: [15, 15.5, 16, 16.5, 17, 17.5], size: 17, fy: v => v.toFixed(1) });
+  const G = plot({ x: 56, y: 30, w: 384, h: 112, xr: [0, 50], yr: [15, 17.5], xt: [0, 10, 20, 30, 40, 50], yt: [15, 15.5, 16, 16.5, 17, 17.5], size: 17, fy: v => v.toFixed(1) });
   const v = [15.6, 15.75, 15.7, 16.0, 15.9, 16.2, 16.15, 16.5, 16.45, 16.8, 17.0];
-  return svg(460, 250, G.g + series(G, v.map((t, i) => [i * 5, t]), { color: DARK, marks: true }) + txt(4, 19, '연평균 표층 수온(℃)', { size: 17, anchor: 'start' }) + txt(440, 244, '지난 햇수(년)', { size: 17, anchor: 'end' }));
+  return svg(460, 198, G.g + series(G, v.map((t, i) => [i * 5, t]), { color: DARK, marks: true }) + txt(4, 19, '연평균 표층 수온(℃)', { size: 17, anchor: 'start' }) + txt(440, 192, '지난 햇수(년)', { size: 17, anchor: 'end' }));
 };
 const d3Drift = () => {
   const M = map('mapPacific', { w: 460, h: 250, lonW: 108, lonE: 252, latMid: 30 }), q = M.p(220, 12);
   return svg(460, 250, M.g + line(0, M.p(0, 30)[1], 460, M.p(0, 30)[1], { stroke: SOFT, width: 1, dash: '4 4' }) + T(8, M.p(0, 30)[1] - 6, '북위 30°', { size: 17, anchor: 'start' }) + dot(q[0], q[1], 7, '#c92f27') + T(q[0] + 20, q[1] + 7, 'P', { size: 23, w: 800 })
     + T(...M.p(116, 46), '아시아', { size: 17, anchor: 'start' }) + T(...M.p(250, 50), '북아메리카', { size: 17, anchor: 'end' }));
-};
-const d3Korea = () => {
-  const { M, g } = kmap(440, 340, { lonW: 119, lonE: 143, latMid: 39 }, ['tsu', 'yel', 'ekw', 'lim', 'nk']);
-  return svg(440, 340, g + marks(M, [[122.6, 35.4, 'A'], [131.6, 37.2, 'B'], [128, 40.3, 'C'], [137.6, 43.1, 'D']], 20));
-};
-const e6Korea = () => {
-  const { M, g } = kmap(440, 290, { lonW: 118.5, lonE: 143.5, latMid: 38.6 }, ['tsu', 'yel', 'ekw', 'lim', 'nk']);
-  return svg(440, 290, g + marks(M, [[131.9, 37.5, '㉠']], 21));
-};
-const d3Stations = () => {
-  const M = map('mapEastSea', { w: 400, h: 300, lonW: 125.8, lonE: 140, latMid: 38.2 });
-  return svg(400, 300, M.g + front(M, [[131.6, 36.2], [131.6, 38.3], [131.6, 40.4]], ['㉠', '㉡', '㉢'], 21) + T(...M.p(127.7, 36.2), '우리나라', { size: 18 }));
 };
 const d3City = () => {
   const p = [6, 7, 10, 14, 18, 21, 24, 25, 22, 18, 13, 8], q = [-2, 0, 5, 11, 16, 20, 22, 23, 19, 13, 6, 0];
@@ -295,4 +272,4 @@ const t3Trend = () => {
   return svg(480, 290, G.g + series(G, v.map((t, i) => [i + 1, t]), { color: DARK, marks: true }) + txt(4, 22, '9월 표층 수온(℃)', { size: 16, anchor: 'start' }) + txt(460, 284, '관측한 해(1~20년째)', { size: 16, anchor: 'end' }));
 };
 
-export const FIGQ = { i1Foot, q1Pie, q1Use, n1Pie, n1Ground, n1Rain, n1Source, d1Tree, d1Use, d1Island, d1Land, d1Well, i2Tank, q2Layer, n2Sst, n2Layer, n2Season, n2Exp, n2Lat, d2Two, d2Month, d2Sst, d2Yellow, i3Points, q3Gyre, n3Wind, n3Gyre, n3Korea, n3Front, n3Warm, d3Gyre, d3Drift, d3Korea, d3Stations, d3City, steamDuck, e1Ground, e2Graph, e3Iso, e4TS, e5Gyre, e6Korea, e7Heat, t1Typhoon, t2Buoys, t3Trend };
+export const FIGQ = { i1Foot, q1Pie, q1Use, n1Pie, n1Ground, n1Rain, n1Source, d1Tree, d1Use, d1Island, d1Land, d1Well, i2Tank, q2Layer, n2Sst, n2Layer, n2Season, n2Exp, n2Lat, d2Two, d2Month, d2Sst, d2Yellow, i3Points, q3Gyre, n3Wind, n3Gyre, n3Warm, n3Lat35, d3Two, e6Kuro, s4Duck, d3Gyre, d3Drift, d3City, steamDuck, e1Ground, e2Graph, e3Iso, e4TS, e5Gyre, e7Heat, t1Typhoon, t2Buoys, t3Trend };
