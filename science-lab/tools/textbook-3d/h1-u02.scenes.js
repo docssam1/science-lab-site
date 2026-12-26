@@ -10,6 +10,10 @@ import { magnifier, deskLamp } from './parts-m21-u03.js';
 import { ridge } from './parts-m12-u03.js';
 import * as U from './parts-m22-u04.js';
 import * as M from './parts-h1-u02.js';
+import { glove } from './parts-s32-u01.js';
+import { hand } from './parts-s51-u04.js';
+import { child } from './parts-land.js';
+import { telescope } from './parts-s42-u01.js';
 const { grp, box, cyl, lathe, torus, tube, line, paint, matte, metal, glass, mesh } = P, PI = Math.PI, H = PI / 2, { sin, cos, exp, hypot, max, min, pow, abs, sqrt, atan2 } = Math;
 const { art, canvas, field, bgStars, rgb, turb } = U;
 const V3 = a => new THREE.Vector3(...a);
@@ -93,6 +97,7 @@ const gasBox = (p, x, z) => {
 };
 
 // ── 알칼리 금속 ──
+const floatLumps = g => g.children.slice(2, 6).forEach((m, i) => m.position.set(...[[-0.4, 1.5, 0.12], [0.38, 1.49, -0.12], [0.06, 1.51, 0.38], [-0.02, 1.48, -0.36]][i]));
 const NA = 0xd5dbe0;
 const chunk = (p, x, y, z, s, cut = true) => { M.metalLump(p, x, y + 0.3 * s, z, 0.55 * s, 0.34 * s, 0.42 * s, 0x8f918c, 5, { roughness: 0.75, metalness: 0.45 }); if (cut) { const f = cyl(p, 0.31 * s, 0.31 * s, 0.05, metal(0xf3f6f9, { roughness: 0.1 }), x + 0.48 * s, y + 0.3 * s, z, 7); f.rotation.z = H; f.scale.z = 1.25; } };
 const fizz = (p, x, y, z, n = 1) => { const m = ball(p, x, y + 0.1, z, 0.3, 0.2, 0.28, metal(NA, { roughness: 0.2 })); bubbles(p, x, y - 0.08, y + 0.14, z, 46, 0.55, 0.065, n); torus(p, 0.36, 0.035, paint(0xffffff), x, y + 0.01, z).rotation.x = H; for (let i = 0; i < 14; i++) ball(p, x + (seed(i + 3) - 0.5) * 0.7, y + 0.25 + seed(i + 9) * 0.5, z + (seed(i + 6) - 0.5) * 0.4, 0.025, 0.025, 0.025, new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 })); };
@@ -187,6 +192,52 @@ const solar = (p, x, z, s = 1) => {
 const plateTex = k => canvas(700, 480, c => { c.fillStyle = 'rgba(214,224,220,.96)'; c.fillRect(0, 0, 700, 480); for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(60,66,62,${0.12 * seed(i)})`; c.fillRect(seed(i + 1) * 700, seed(i + 2) * 480, 1.6, 1.6); } for (let row = 0; row < 3; row++) { const y = 55 + row * 135; for (let x = 40; x < 660; x++) { const v = 130 + 60 * sin(x * 0.011 + row) + 30 * noise(x * 0.07, row); c.fillStyle = `rgb(${v},${v + 4},${v})`; c.fillRect(x, y, 1, 90); } for (let i = 0; i < 34; i++) { const x = 45 + seed(i * 7 + row * 91) * 605, w = 1 + 6 * seed(i + row * 13) ** 4; c.fillStyle = `rgba(14,16,14,${0.45 + 0.5 * seed(i + 5)})`; c.fillRect(x, y, w, 90); } c.fillStyle = 'rgba(30,34,30,.5)'; for (let i = 0; i < 60; i++) { c.fillRect(45 + i * 10.2, y - 14, 1.5, i % 5 ? 6 : 11); } } });
 const plate = (p, x, y, z, turn, tex) => { const g = grp(p, x, y, z); g.rotation.y = turn; const t = new THREE.CanvasTexture(tex); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = mesh(g, new THREE.BoxGeometry(3.1, 0.07, 2.1), new THREE.MeshPhysicalMaterial({ color: 0xbcd4cc, roughness: 0.08, transparent: true, opacity: 0.55, clearcoat: 1 })); const f = mesh(g, new THREE.PlaneGeometry(3.0, 2.0), new THREE.MeshStandardMaterial({ map: t, roughness: 0.25 }), 0, 0.04, 0); f.rotation.x = -H; };
 
+// ── 젖은 손과 콘센트 ──
+const wetPlug = p => {
+  box(p, 3.0, 3.9, 0.18, matte(0xe6dfcd, { roughness: 0.9 }), 1.75, 1.95, -0.62, 0.05);
+  box(p, 1.45, 1.45, 0.12, paint(0xfbfaf5, { roughness: 0.35 }), 1.3, 2.0, -0.48, 0.12);
+  cyl(p, 0.5, 0.5, 0.05, paint(0xe4e2da), 1.3, 2.0, -0.42, 48).rotation.x = H;
+  for (const k of [-1, 1]) cyl(p, 0.085, 0.085, 0.05, matte(0x1c2026), 1.3 + k * 0.2, 2.0, -0.39, 24).rotation.x = H;
+  const g = hand(p, [-1.05, 1.55, 0.95], [0, 0, 0], { curl: 0.7, arm: 1.9, sleeve: 0x2f6b4a });
+  g.rotation.set(H, 0.62, 0.05, 'YXZ');
+  const plug = grp(g, 1.38, -0.42, -0.42), body = paint(0xf4f4f0, { roughness: 0.3 });
+  cyl(plug, 0.27, 0.27, 0.62, body, 0, 0, 0, 40).rotation.z = H; cyl(plug, 0.2, 0.2, 0.1, paint(0xd8dad6), -0.34, 0, 0, 32).rotation.z = H;
+  for (const k of [-1, 1]) cyl(plug, 0.055, 0.055, 0.34, metal(0xcfd5da, { roughness: 0.2 }), 0.47, k * 0.17, 0, 20).rotation.z = H;
+  tube(plug, [[-0.35, 0, 0], [-0.75, 0.05, 0.12], [-1.05, 0.0, 0.62], [-1.0, -0.1, 1.45], [-1.3, -0.1, 2.0]], 0.085, paint(0xeeeeea), { n: 80 });
+  const water = new THREE.MeshPhysicalMaterial({ color: 0xbfe6fb, roughness: 0.02, clearcoat: 1, transparent: true, opacity: 0.78, emissive: 0x1a4560, emissiveIntensity: 0.25 });
+  for (const [x, y, z, r] of [[0.2, 0.22, -0.1, 0.085], [0.45, 0.22, 0.18, 0.07], [0.62, 0.2, -0.2, 0.095], [0.34, 0.21, 0.3, 0.055], [0.82, 0.14, 0.12, 0.065], [1.05, 0.1, -0.1, 0.06], [-0.15, 0.3, 0.1, 0.075], [-0.45, 0.32, -0.06, 0.06], [0.75, 0.16, -0.36, 0.05], [1.2, 0.04, 0.3, 0.05], [0.55, 0.05, -0.66, 0.07], [0.05, 0.25, -0.25, 0.05]]) { const d = ball(g, x, y, z, r, r * 0.75, r, water); d.userData.noShadow = true; }
+  for (const [x, y, z, r] of [[-0.35, 0.95, 1.1, 0.085], [0.02, 0.55, 0.7, 0.07], [-0.12, 0.12, 0.9, 0.095], [0.3, 0.9, 0.45, 0.05]]) { const d = ball(p, x, y, z, r, r * 1.35, r, water); d.userData.noShadow = true; mesh(p, new THREE.ConeGeometry(r * 0.8, r * 1.6, 24), water, x, y + r * 1.5, z).userData.noShadow = true; }
+  return { drop: [-0.12, 0.12, 0.9], socket: [1.3, 2.0, -0.4] };
+};
+// ── 태양 전지 가로등: 낮(햇빛, 불 꺼짐)·밤(달, 불 켜짐) ──
+const glowSprite = (p, x, y, z, s, col) => { const c = canvas(256, 256, q => { const v = q.createRadialGradient(128, 128, 0, 128, 128, 128); v.addColorStop(0, col + 'ee'); v.addColorStop(0.35, col + '66'); v.addColorStop(1, col + '00'); q.fillStyle = v; q.fillRect(0, 0, 256, 256); }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); sp.position.set(x, y, z); sp.scale.set(s, s, 1); p.add(sp); return sp; };
+const streetLamp = (p, on) => {
+  cyl(p, 1.9, 2.0, 0.2, matte(on ? 0x5c6b5a : 0x86b56c, { roughness: 0.95 }), 0.2, -0.1, 0, 64);
+  const post = metal(0x5d6773, { roughness: 0.4 });
+  cyl(p, 0.3, 0.34, 0.25, post, 0, 0.12, 0, 32); cyl(p, 0.1, 0.13, 3.9, post, 0, 2.0, 0, 32);
+  const tilt = grp(p, 0, 4.45, 0); tilt.rotation.set(-0.95, 0, 0.0);
+  U.panel(tilt, 2.3, 1.45, 0, 0, 0, { cells: [6, 4] });
+  cyl(p, 0.07, 0.07, 0.5, post, 0, 4.15, 0, 24);
+  tube(p, [[0, 3.35, 0], [0.45, 3.72, 0], [1.05, 3.68, 0], [1.3, 3.45, 0]], 0.075, post, { n: 40 });
+  lathe(p, [[0.001, 3.55], [0.16, 3.54], [0.34, 3.4], [0.52, 3.18], [0.5, 3.12], [0.001, 3.12]], paint(0x39424e, { roughness: 0.35 }), 1.3, 0, 0);
+  const lens = on ? new THREE.MeshBasicMaterial({ color: 0xfff3b0, toneMapped: false }) : new THREE.MeshPhysicalMaterial({ color: 0xdfe6ec, roughness: 0.08, clearcoat: 1 });
+  lathe(p, [[0.001, 2.9], [0.24, 2.93], [0.38, 3.02], [0.43, 3.12]], lens, 1.3, 0, 0);
+  if (on) {
+    glowSprite(p, 1.3, 2.98, 0.45, 2.3, '#ffe27a');
+    const beam = mesh(p, new THREE.CylinderGeometry(0.42, 1.05, 2.9, 48, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe890, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }), 1.3, 1.5, 0); beam.userData.noShadow = true; beam.renderOrder = 3;
+    const pool = cyl(p, 1.05, 1.05, 0.02, new THREE.MeshBasicMaterial({ color: 0xffe58a, transparent: true, opacity: 0.75, toneMapped: false }), 1.3, 0.015, 0, 48); pool.userData.noShadow = true;
+    ball(p, -1.6, 4.9, -0.4, 0.34, 0.34, 0.34, new THREE.MeshStandardMaterial({ color: 0xf1efe2, roughness: 0.9, emissive: 0x9a987f, emissiveIntensity: 0.7 }));
+    for (const [x, y, r] of [[-1.68, 5.0, 0.07], [-1.45, 4.82, 0.05], [-1.62, 4.72, 0.04]]) ball(p, x, y, -0.09, r, r, 0.02, matte(0xc9c5ad));
+    glowSprite(p, -1.6, 4.9, -0.9, 1.3, '#fff8d8');
+  } else {
+    ball(p, -1.6, 4.9, -0.4, 0.38, 0.38, 0.38, new THREE.MeshBasicMaterial({ color: 0xffc93a, toneMapped: false }));
+    for (let i = 0; i < 10; i++) { const a = i * PI / 5; box(p, 0.07, 0.24, 0.04, new THREE.MeshBasicMaterial({ color: 0xf6a623, toneMapped: false }), -1.6 + 0.62 * cos(a), 4.9 + 0.62 * sin(a), -0.4, 0.02).rotation.z = a - H; }
+  }
+  return { panel: [0, 4.55, 0.2], led: [1.3, 2.95, 0.35], sun: [-1.6, 4.9, -0.4] };
+};
+
+// 석유 속 금속 조각은 금속 광택이 나게
+const silver = g => g.children.slice(2, 6).forEach(m => m.traverse(o => { if (o.isMesh) o.material = metal(0x8f979f, { roughness: 0.32, metalness: 0.8 }); }));
 export const SCENES = {
   'open': { bleed: true, elev: 0.2, turn: 0, px: 190, view: [10.4, 10.0], look: [0, 2.4, 0], ground: 0, build: p => {
     const K = 170, W = 12, Hh = 13, F = field(W * K, Hh * K), w = F.W, h = F.H, hz = h * 0.585;
@@ -253,9 +304,9 @@ export const SCENES = {
 
   'naCut': one(p => { table(p, 6.6, 4.2); filterPaper(p, 0, 0, 2.0); const s = 1.55; M.cutMetal(p, -0.95, 0.03, -0.15, 0.95, -1.05, 1); M.cutMetal(p, 0.85, 0.03, 0.3, 0.72, 0.9, -1); knifeTool(p, 0.55, 0.05, -1.25, -0.45); tweezers(p, [1.25, 0.34, 0.45], [0.8, 0.18, 0.6], { len: 2.2 }); return { cut: [-0.75, 0.55, 0.3], skin: [-1.45, 0.8, -0.2], knife: [-0.1, 0.2, -1.45] }; }, { view: [8, 6], look: [0, 0.6, 0], elev: 0.55, turn: -0.15, px: 200 }),
   'naWater': one(p => { table(p, 10.4, 5.4); basin(p, -2.7, -0.2, 0x86cbea, 0.4); fizz(p, -2.3, 1.06, 0.15, 3); pinkTrail(p, -2.7, -0.2, [[-0.75, -0.35, 0.3], [-0.45, -0.05, 0.3], [-0.12, 0.2, 0.26], [0.15, 0.32, 0.2]]); basin(p, 1.3, -0.5, 0xe8417f, 0.5); tweezers(p, [-0.5, 0.16, 1.9], [1, 0.02, 0.18], { len: 2.0 }); goggles(p, 3.8, 1.1, -0.5); return { metal: [-2.3, 1.15, 0.15], bubble: [-2.0, 1.55, 0.15], pink: [-3.4, 1.05, -0.55], water: [-3.2, 0.5, 1.2], red: [1.3, 0.6, 0.9], tweezers: [0.5, 0.2, 2.1], goggles: [3.8, 0.6, 1.1] }; }, { view: [11.4, 7], look: [0, 0.8, 0], elev: 0.62, turn: -0.1, px: 170 }),
-  'alkaliJars': one(p => { table(p, 10.2, 3.6); const at = {}; [['li', -3.1], ['na', 0], ['k', 3.1]].forEach(([n, x], i) => { oilJar(p, x, 0, 0, { color: [0xbfc2c4, 0xd9d6cf, 0xb9bcc8][i], k: i + 1 }); at[n] = [x, 0.55, 0.4]; at[n + 'Low'] = [x, 0.02, 1.0]; }); return at; }, { view: [11, 5.6], look: [0, 1.2, 0], elev: 0.2, turn: 0, px: 180 }),
+  'alkaliJars': one(p => { table(p, 10.2, 3.6); const at = {}; [['li', -3.1], ['na', 0], ['k', 3.1]].forEach(([n, x], i) => { const j = oilJar(p, x, 0, 0, { color: [0xbfc2c4, 0xd9d6cf, 0xb9bcc8][i], k: i + 1 }); silver(j); if (n === 'li') floatLumps(j); at[n] = [x, n === 'li' ? 1.5 : 0.55, 0.4]; at[n + 'Low'] = [x, 0.02, 1.0]; }); return at; }, { view: [11, 5.6], look: [0, 1.2, 0], elev: 0.2, turn: 0, px: 180 }),
   'halogens': one(p => { table(p, 10.2, 3.6); M.flask(p, -3.1, 0, { gas: 0xa9cc14, gasOp: 0.85 }); M.flask(p, 0, 0, { gas: 0xa8320c, gasOp: 0.7 }); const br = lathe(p, [[0, 0.08], [0.82, 0.1], [0.96, 0.26], [0.99, 0.55], [0, 0.55]], new THREE.MeshPhysicalMaterial({ color: 0x7a1602, emissive: 0x2a0600, roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.93 }), 0, 0, 0); br.renderOrder = 3; M.flask(p, 3.1, 0, { gas: 0x7a35b0, gasOp: 0.4 }); for (let i = 0; i < 46; i++) { const a = i * 2.4, r = 0.72 * sqrt(seed(i + 2)), m = mesh(p, new THREE.OctahedronGeometry(0.1 + 0.11 * seed(i + 5), 0), metal(0x3a2f52, { roughness: 0.3, metalness: 0.7, flatShading: true }), 3.1 + r * cos(a), 0.17 + 0.3 * (1 - r) * seed(i + 8), r * sin(a)); m.rotation.set(seed(i) * 3, seed(i + 1) * 3, seed(i + 3) * 3); m.scale.y = 0.45; } return { cl: [-3.1, 1.1, 1.0], br: [0, 0.4, 1.0], i: [3.1, 0.3, 0.9] }; }, { view: [11, 5.8], look: [0, 1.5, 0], elev: 0.2, turn: 0, px: 180 }),
-  'oilJar': one(p => { oilJar(p, 0, 0, 0, { color: 0xc9ced3, k: 2 }); return { metal: [0, 0.5, 0.5], oil: [-0.55, 1.2, 0.5], lid: [0, 2.6, 0] }; }, { view: [3.6, 4.2], look: [0, 1.4, 0], elev: 0.24, turn: -0.2, px: 220 }),
+  'oilJar': one(p => { silver(oilJar(p, 0, 0, 0, { color: 0xc9ced3, k: 2 })); return { metal: [0, 0.5, 0.5], oil: [-0.55, 1.2, 0.5], lid: [0, 2.6, 0] }; }, { view: [3.6, 4.2], look: [0, 1.4, 0], elev: 0.24, turn: -0.2, px: 220 }),
 
   'condSaltWater': cond(true, solution(0x9fd4ee)),
   'condSugarSolid': cond(false, solidDish(g => { const s = grp(g, 0, 0.04, 0); sugarPile(s, 0, 0, -0.08); })),
@@ -286,7 +337,7 @@ export const SCENES = {
   'minFeldspar': mineral(p => { feldspar(p, -0.15, 0, 0, 2.0, { turn: 0.35 }); return { c: [-0.15, 1.3, 1.1] }; }),
   'minQuartz': mineral(p => { const E = new THREE.Euler(), top = [0, 0, 0]; [[0, 0, 0, 0.04, 2.3, 0.5, 0.2, 2], [0.55, 0.1, -0.05, -0.55, 1.7, 0.38, 0.5, 4], [-0.55, 0.15, 0.04, 0.6, 1.5, 0.36, 0, 6], [0.1, 0.55, 0.6, -0.12, 1.3, 0.34, 0.9, 9], [-0.25, -0.4, -0.45, 0.25, 1.6, 0.34, 0.4, 11]].forEach(([x, z, lean, tilt, h, r, turn, sd], i) => { const up = new THREE.Vector3(0, 1, 0).applyEuler(E.set(lean, turn, tilt, 'YXZ')), c = [x + up.x * h / 2 * 0.9, 0.3 + up.y * h / 2 * 0.9, z + up.z * h / 2 * 0.9]; const q = quartz(p, ...c, 1, { h, r, lean, tilt, turn, sd, clear: 0.7 }); q.updateMatrixWorld(true); q.position.y -= new THREE.Box3().setFromObject(q).min.y - 0.2; if (!i) top.splice(0, 3, q.position.x + up.x * h * 0.3, q.position.y + up.y * h * 0.3, q.position.z + 0.45); }); M.metalLump(p, 0, 0.16, 0.05, 1.35, 0.34, 1.05, 0xb3a999, 7, { roughness: 0.95, metalness: 0, flatShading: true }); for (let i = 0; i < 40; i++) pebble(p, (seed(i + 4) - 0.5) * 2.6, 0.18 + 0.1 * seed(i), (seed(i + 8) - 0.5) * 1.9, 0.07 + 0.1 * seed(i + 2), 0xa89d8d); return { c: top }; }),
 
-  'peptide': one(p => { const pts = N(10, i => [-3.6 + i * 0.8, 0.9 + 0.38 * sin(i * 1.25), 0.25 * cos(i * 1.25)]); chainPts(p, pts, order1.slice(0, 10).map(i => bead[i]), 0.3); const at = { bead: pts[0], bond: [0, 1, 2].map(k => (pts[2][k] + pts[3][k]) / 2), end: pts[9] }; [[-2.6, 2.25], [-0.2, 2.35], [2.0, 2.2]].forEach(([x, y], i) => { const g = grp(p, x, y, 0); g.scale.setScalar(0.62); atomBall(g, 0, 0, 0, 'O'); for (const k of [-1, 1]) { const q = [k * 0.5, -0.38, 0]; atomBall(g, ...q, 'H'); M.stick(g, [0, 0, 0], q, 0.1, paint(0xb9bfc6)); } at['water' + (i + 1)] = [x, y, 0]; }); return at; }, { view: [9.4, 4.6], look: [0, 1.3, 0], elev: 0.14, turn: 0, ground: 0.12, px: 180 }),
+  'peptide': one(p => { const pts = N(10, i => [-3.6 + i * 0.8, 0.9 + 0.38 * sin(i * 1.25), 0.25 * cos(i * 1.25)]); chainPts(p, pts, order1.slice(0, 10).map(i => bead[i]), 0.3); const at = { bead: pts[0], bond: [0, 1, 2].map(k => (pts[2][k] + pts[3][k]) / 2), end: pts[9] }; N(9, i => [-3.2 + i * 0.8, i % 2 ? 2.85 : 2.15]).forEach(([x, y], i) => { const g = grp(p, x, y, 0); g.scale.setScalar(0.62); atomBall(g, 0, 0, 0, 'O'); for (const k of [-1, 1]) { const q = [k * 0.5, -0.38, 0]; atomBall(g, ...q, 'H'); M.stick(g, [0, 0, 0], q, 0.1, paint(0xb9bfc6)); } at['water' + (i + 1)] = [x, y, 0]; }); return at; }, { view: [9.4, 4.8], look: [0, 1.6, 0], elev: 0.14, turn: 0, ground: 0.12, px: 180 }),
   'proteinA': protein(folded1, order1),
   'proteinB': protein(folded2, order2),
 
@@ -305,6 +356,13 @@ export const SCENES = {
   'useChip': one(p => { chip(p, 0, 0, 0, 1); return { chip: [0, 0.55, 0], wire: [1.6, 0.2, 0.6] }; }, { view: [6, 4.6], look: [0, 0.2, 0], elev: 0.72, turn: -0.4, px: 220 }),
   'sandChip': one(p => { const g = grp(p, -1.9, 0, -0.3); porcelain(g, 0, 0, 0, 1.45); powder(g, 0, 0.12, 0, 1.0, 0.75, 0xe4d3ac, 2600, 0.045); quartz(p, -2.6, 0.55, 1.45, 0.75, { h: 1.5, r: 0.42, tilt: H - 0.12, turn: 0.7, clear: 0.7 }); chip(p, 1.65, 0, 0.3, 0.78); return { sand: [-1.9, 0.85, -0.3], quartz: [-2.6, 0.6, 1.6], chip: [1.65, 0.45, 0.3] }; }, { view: [9, 6], look: [0, 0.4, 0.2], elev: 0.58, turn: -0.2, px: 180 }),
 
+  'rubberGlove': one(p => { glove(p, 0, 0, 0, 1, 0xe0607c); return { glove: [0, 1.6, 0.2] }; }, { view: [3.6, 4.0], look: [0.1, 1.45, 0], elev: 0.14, turn: -0.15, px: 200 }),
+  'wetPlug': one(p => wetPlug(p), { view: [9.2, 7.2], look: [-0.3, 2.0, 0], elev: 0.2, turn: -0.12, px: 200 }),
+  'lampDay': one(p => streetLamp(p, false), { view: [6.4, 7.6], look: [0, 2.2, 0], elev: 0.2, turn: -0.1, px: 190 }),
+  'lampNight': one(p => streetLamp(p, true), { view: [6.4, 7.6], look: [0, 2.2, 0], elev: 0.2, turn: -0.1, px: 190 }),
+  'person': one(p => { child(p, 0, 0, { turn: 0, shirt: 0x2f6b4a, hands: [[-0.62, 1.05, 0.05], [0.62, 1.05, 0.05]] }); return { head: [0, 2.2, 0.45], chest: [0.05, 1.55, 0.35], arm: [0.56, 1.2, 0.1], leg: [-0.2, 0.6, 0.15] }; }, { view: [2.8, 3.4], look: [0, 1.4, 0], elev: 0.1, turn: -0.12, px: 260 }),
+  'telescope': one(p => { telescope(p, 0, 0, 0, { turn: 0 }); return { eye: [0, 1.6, 0.4] }; }, { view: [5, 5], look: [0, 1.5, 0], elev: 0.2, turn: -0.3, px: 200 }),
+  'condMetal': cond(true, solidDish(g => { box(g, 1.1, 0.34, 0.62, metal(0xaab0b6, { roughness: 0.35, metalness: 0.75 }), 0, 0.23, -0.02, 0.06); })),
   'steamPlate': { bleed: true, elev: 0.62, turn: 0, px: 190, view: [8.8, 5.2], look: [0, 0.5, -0.2], ground: 0, build: p => {
     box(p, 16, 0.3, 9, matte(0x9a6233, { roughness: 0.65 }), 0, -0.15, -0.2, 0.05);
     for (let i = 0; i < 9; i++) tube(p, N(20, k => [-7 + k * 0.75, 0.006, -3.4 + i * 0.82 + 0.06 * sin(k * 0.8 + i * 2.3)]), 0.01, matte(0x6e4222));
