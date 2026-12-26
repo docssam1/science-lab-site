@@ -40,7 +40,7 @@ function l1Atmos() {
   const G = graph({ x0: 62, y0: 214, w: 270, h: 186, xlo: -100, xm: 100, ym: 110, xticks: [-100, -50, 0, 50, 100], yticks: [0, 11, 50, 85, 110], grid: false, size: 12 });
   const bands = [[0, 11, '#c9e2f7', '대류권'], [11, 50, '#eaf6e4', '성층권'], [50, 85, '#fdf3dc', '중간권'], [85, 110, '#f6e6f4', '열권']];
   let o = bands.map(([a, b, f]) => rect(G.X(-100), G.Y(b), 270, G.Y(a) - G.Y(b), f)).join('');
-  o += rect(G.X(-100), G.Y(30), 270, G.Y(20) - G.Y(30), '#cdbcf0', 'opacity="0.75"') + T(G.X(-58), G.Y(25) + 4.5, '오존층', { size: 12, fill: '#4b2f8a' });
+  o += rect(G.X(-100), G.Y(30), 270, G.Y(20) - G.Y(30), '#cdbcf0', 'opacity="0.75"') + T(G.X(-20), G.Y(25) + 4.5, '오존층', { size: 12, fill: '#4b2f8a' });
   for (const h of [11, 50, 85]) o += line(G.X(-100), G.Y(h), G.X(100), G.Y(h), { c: '#8a7f6a', w: 0.9, dash: '5 4' });
   o += img('cloud', G.X(-92), G.Y(11) + 1, 40, 19).g + img('aurora', G.X(-62), G.Y(108), 70, 34).g;
   o += G.g;
@@ -268,17 +268,17 @@ function l3Momentum() {
   let o = W.g;
   o += A(16, 16, 66, 16, { c: C.ink, w: 2, head: 8 }) + TS(72, 21, '(+) 방향', { size: 13 });
   const ball = (x, y) => img('ball-red', x - 15, y - 15, 30, 30).g;
-  o += TS(12, 64, '부딪치기 전', { size: 13.5 }) + ball(156, 60) + A(176, 60, 266, 60, { c: BLUE, w: 3.6, head: 11 }) + T(222, 50, '10 m/s', { size: 14, fill: BLUE });
-  o += TS(12, 132, '부딪친 뒤', { size: 13.5 }) + ball(266, 128) + A(246, 128, 174, 128, { c: RED, w: 3.6, head: 11 }) + T(208, 118, '8 m/s', { size: 14, fill: RED });
+  o += TS(12, 64, '부딪히기 전', { size: 13.5 }) + ball(156, 60) + A(176, 60, 266, 60, { c: BLUE, w: 3.6, head: 11 }) + T(222, 50, '10 m/s', { size: 14, fill: BLUE });
+  o += TS(12, 132, '부딪힌 뒤', { size: 13.5 }) + ball(266, 128) + A(246, 128, 174, 128, { c: RED, w: 3.6, head: 11 }) + T(208, 118, '8 m/s', { size: 14, fill: RED });
   o += T(156, 92, '공 0.2 kg', { size: 13 }) + T(404, 90, '벽', { size: 13.5 });
   return svg(420, 170, o);
 }
 
 function l3Ft() {
-  const G = graph({ x0: 70, y0: 178, w: 280, h: 140, xm: 0.022, ym: 660, xticks: [0, 0.01, 0.02], yticks: [0, 300, 600], grid: true, size: 13 });
-  const pts = [[G.X(0), G.Y(0)], [G.X(0.01), G.Y(600)], [G.X(0.02), G.Y(0)]];
+  const G = graph({ x0: 70, y0: 178, w: 280, h: 140, xm: 0.0022, ym: 6600, xticks: [0, 0.001, 0.002], yticks: [0, 3000, 6000], grid: true, size: 13 });
+  const pts = [[G.X(0), G.Y(0)], [G.X(0.001), G.Y(6000)], [G.X(0.002), G.Y(0)]];
   let o = G.g + poly(pts, { c: BLUE, w: 3, fill: '#cfe1f7' });
-  o += T(G.X(0.01), G.Y(150), '넓이 = 충격량', { size: 14 }) + T(G.X(0.01), G.Y(58), '6 N·s', { size: 14 });
+  o += T(G.X(0.001), G.Y(1500), '넓이 = 충격량', { size: 14 }) + T(G.X(0.001), G.Y(580), '6 N·s', { size: 14 });
   o += TS(10, 18, '힘(N)', { size: 13 }) + TE(392, 216, '시간(s)', { size: 13 });
   return svg(400, 220, o);
 }

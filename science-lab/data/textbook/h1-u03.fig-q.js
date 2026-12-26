@@ -8,7 +8,7 @@ const quake = (x, y, r = 4) => circ(x, y, r, RED, 'stroke="#fff" stroke-width="1
 
 // ══ 01 지구시스템 ══
 function t1Temp() {
-  const G = graph({ x0: 46, y0: 186, w: 200, h: 152, xlo: -100, xm: 40, ym: 110, xticks: [-100, -50, 0], yticks: [0, 20, 50, 85, 100], grid: false, size: 13 });
+  const G = graph({ x0: 46, y0: 186, w: 200, h: 152, xlo: -100, xm: 40, ym: 110, xticks: [-100, -50, 0], yticks: [0, 11, 50, 85, 110], grid: false, size: 13 });
   let o = '';
   const bands = [[0, 11, '#dcecf8', '㉠'], [11, 50, '#f3f1e2', '㉡'], [50, 85, '#e3eef4', '㉢'], [85, 110, '#f4ecf2', '㉣']];
   for (const [a, b, f] of bands) o += rect(46, G.Y(b), 200, G.Y(a) - G.Y(b), f);
@@ -40,16 +40,33 @@ function d1Five() {
   return svg(300, 130, o);
 }
 
-function layerLabels(W, H, imgY, imgHt, names) {
-  const e = imgH('earth-cut', 4, imgY, imgHt);
-  let o = e.g;
-  const keys = ['crust', 'mantle', 'outer', 'inner'];
-  const ys = [0.15, 0.38, 0.63, 0.86].map(f => f * H);
-  keys.forEach((k, i) => { const [x, y] = at(e, k); o += lead(x, y, W - 36, ys[i]) + tag(W - 24, ys[i], names[i], { r: 13, size: 17 }); });
-  return svg(W, H, o);
+// 내신용: 지구를 4분의 1로 자른 단면(깊이 없음). 개념 쪽 입체 그림과 다르게 그린다.
+function d1Earth() {
+  const cx = 14, cy = 168, R = 158, t = 30 * Math.PI / 180;
+  const quarter = (r, fill) => path(`M${cx} ${cy}L${cx} ${r1(cy - r)}A${r} ${r} 0 0 1 ${r1(cx + r)} ${cy}Z`, { c: '#5a3416', w: 1.4, fill });
+  const ro = R * 3500 / 6400, ri = R * 1300 / 6400;
+  let o = quarter(R, '#7a5232') + quarter(R - 6, '#d9803a') + quarter(ro, '#f2b33d') + quarter(ri, '#fbe08a');
+  [[R - 3, 'A', 22], [(R - 6 + ro) / 2, 'B', 66], [(ro + ri) / 2, 'C', 110], [ri * 0.55, 'D', 152]].forEach(([r, n, ty]) => {
+    o += lead(r1(cx + r * Math.sin(t)), r1(cy - r * Math.cos(t)), 204, ty) + tag(216, ty, n, { r: 13, size: 17 });
+  });
+  return svg(240, 176, o);
 }
-const d1Earth = () => layerLabels(240, 170, 2, 166, ['A', 'B', 'C', 'D']);
-const e1Earth = () => layerLabels(240, 170, 2, 166, ['A', 'B', 'C', 'D']);
+// 평가용: 지구 중심에서 편 부채꼴 단면. 지각은 얇아 두께를 키워 그린다.
+function e1Earth() {
+  const cx = 150, cy = 232, R = 204, a = 30 * Math.PI / 180;
+  const sector = (r, fill) => path(`M${cx} ${cy}L${r1(cx - r * Math.sin(a))} ${r1(cy - r * Math.cos(a))}A${r} ${r} 0 0 1 ${r1(cx + r * Math.sin(a))} ${r1(cy - r * Math.cos(a))}Z`, { c: '#5a3416', w: 1.4, fill });
+  const ro = R * 3500 / 6400, ri = R * 1300 / 6400;
+  let o = sector(R, '#7a5232') + sector(R - 7, '#d9803a') + sector(ro, '#f2b33d') + sector(ri, '#fbe08a');
+  for (const [r, t] of [[R, '0 km'], [ro, '2900 km'], [ri, '5100 km']]) {
+    const x = cx - r * Math.sin(a), y = cy - r * Math.cos(a);
+    o += line(x - 8, y, x, y, { w: 1.2 }) + TE(x - 11, y + 6, t, { size: 16, w: 600 });
+  }
+  o += TE(cx - 11, cy + 6, '6400 km', { size: 16, w: 600 }) + line(cx - 8, cy, cx, cy, { w: 1.2 });
+  [[R - 3.5, 'A', 20], [(R - 7 + ro) / 2, 'B', 66], [(ro + ri) / 2, 'C', 120], [ri * 0.6, 'D', 182]].forEach(([r, n, ty]) => {
+    o += lead(cx + 4, cy - r, 268, ty) + tag(280, ty, n, { r: 13, size: 17 });
+  });
+  return svg(300, 244, o);
+}
 
 function d1Coast() {
   const a = imgH('coast-wave', 6, 2, 104), b = imgH('leaf-sun', 190, 2, 104);
@@ -130,7 +147,7 @@ function d1Temp() {
   o += poly(v, { c: RED, w: 2.8 }) + v.map(p => dot(...p, 3, RED)).join('');
   o += A(G.X(0), 8, G.X(0), G.Y(0.04), { c: INK, w: 2.4, head: 9 }) + TS(G.X(0) + 7, 17, '분출', { size: 15 });
   o += TS(2, 13, '기온 편차(℃)', { size: 14.5 }) + TE(334, 118, '분출한 해를 0으로 한 햇수(년)', { size: 14.5 });
-  return svg(336, 120, o).replace('viewBox="0 0 336 120"', 'viewBox="0 0 336 120"');
+  return svg(336, 126, o);
 }
 
 function d1Flat() {
@@ -160,7 +177,7 @@ function x1Layers() {
   o += poly([[X(20), Y(0)], [X(20), Y(200)], [X(14), Y(350)], [X(8), Y(520)], [X(5), Y(700)], [X(3.5), Y(1000)]], { c: BLUE, w: 3 });
   o += tag(X(7), Y(100), 'B', { r: 13, size: 17 }) + tag(X(19), Y(450), 'C', { r: 13, size: 17 });
   o += TS(246, 14, '깊이(m)', { size: 15 }) + TE(436, 20, '수온(℃)', { size: 15 });
-  return svg(440, 342, o);
+  return svg(440, 347, o);
 }
 
 function x1Fire() {
@@ -227,7 +244,7 @@ function t2Strobe() {
   ys.forEach((v, i) => { o += ball('ball-steel', 72, Y(v), 7.5) + ball('ball-steel', X(xs[i]), Y(v), 7.5); });
   o += T(72, 16, '(가)', { size: 15 }) + T(X(30), 16, '(나)', { size: 15 });
   o += TS(8, 16, '(cm)', { size: 12.5 }) + TE(318, 208, '수평 거리(cm)', { size: 12.5 });
-  return svg(320, 210, o);
+  return svg(320, 215, o);
 }
 
 // 지구 둘레를 도는 천체에서 뻗은 화살표 넷 (angle: 지구 중심에서 본 방향, 도)
@@ -258,7 +275,7 @@ function d2Graph() {
   const L = (a, b, n, c, dy = 5) => line(G.X(0), G.Y(a), G.X(3), G.Y(b), { c, w: 2.6 }) + TS(G.X(3) + 8, G.Y(b) + dy, n, { size: 17, fill: c });
   o += L(0, 39, 'A', '#7a4a9a') + L(0, 29.4, 'B', RED) + L(0, 15, 'C', GREEN) + L(9.8, 9.8, 'D', ORANGE) + L(10, 24.7, 'E', BLUE);
   o += TS(6, 14, '속력(m/s)', { size: 16.5 }) + TE(326, 265, '시간(s)', { size: 16.5 });
-  return svg(340, 267, o);
+  return svg(340, 272, o);
 }
 
 function d2Tube() {
@@ -369,11 +386,11 @@ function t3Hammer() {
 }
 
 function t3Ft() {
-  const G = graph({ x0: 58, y0: 160, w: 232, h: 124, xm: 0.01, ym: 800, xticks: [0, 0.005, 0.01], yticks: [800], size: 15.5, grid: false });
-  let o = poly([[G.X(0), G.Y(0)], [G.X(0.005), G.Y(800)], [G.X(0.01), G.Y(0)]], { c: RED, w: 2.8, fill: '#f6dcd5' });
-  o += line(G.X(0.005), G.Y(0), G.X(0.005), G.Y(800), { c: '#8a7f6a', w: 1, dash: '4 4' }) + line(G.X(0), G.Y(800), G.X(0.005), G.Y(800), { c: '#8a7f6a', w: 1, dash: '4 4' });
+  const G = graph({ x0: 58, y0: 160, w: 232, h: 124, xm: 0.002, ym: 4000, xticks: [0, 0.001, 0.002], yticks: [4000], size: 15.5, grid: false });
+  let o = poly([[G.X(0), G.Y(0)], [G.X(0.001), G.Y(4000)], [G.X(0.002), G.Y(0)]], { c: RED, w: 2.8, fill: '#f6dcd5' });
+  o += line(G.X(0.001), G.Y(0), G.X(0.001), G.Y(4000), { c: '#8a7f6a', w: 1, dash: '4 4' }) + line(G.X(0), G.Y(4000), G.X(0.001), G.Y(4000), { c: '#8a7f6a', w: 1, dash: '4 4' });
   o += G.g + TS(20, 14, '힘(N)', { size: 15.5 }) + TE(338, 197, '시간(s)', { size: 16 });
-  return svg(340, 200, o);
+  return svg(340, 205, o);
 }
 
 function d3Scene() {
@@ -396,7 +413,7 @@ function d3Vt() {
   const lab = [['A', 10, -8], ['B', -4, -10], ['C', 6, -10], ['D', 8, -10], ['E', 0, -10]];
   pts.forEach((p, i) => { o += dot(...p, 3.5, BLUE) + T(p[0] + lab[i][1], p[1] + lab[i][2], lab[i][0], { size: 15 }); });
   o += TS(6, 14, '속력(m/s)', { size: 15.5 }) + TE(338, 198, '시간(s)', { size: 16 });
-  return svg(340, 200, o);
+  return svg(340, 205, o);
 }
 
 function d3Car() {
@@ -434,7 +451,7 @@ function forceSteps(segs, ym, yticks) {
   let o = G.g;
   for (const [a, b, f] of segs) if (f) o += rect(G.X(a), G.Y(f), G.X(b) - G.X(a), G.Y(0) - G.Y(f), '#f6dcd5', 'stroke="#d2372c" stroke-width="2.6"');
   o += TS(12, 14, '힘(N)', { size: 15.5 }) + TE(338, 198, '시간(s)', { size: 15.5 });
-  return svg(340, 200, o);
+  return svg(340, 205, o);
 }
 const d3Step = () => forceSteps([[0, 2, 10], [2, 4, 5]], 12, [5, 10]);
 
@@ -442,7 +459,7 @@ function d3Tri() {
   const G = graph({ x0: 46, y0: 162, w: 256, h: 124, xm: 3.3, ym: 14, xticks: [0, 1.5, 3], yticks: [6, 12], size: 15.5 });
   let o = G.g + poly([[G.X(0), G.Y(0)], [G.X(1.5), G.Y(12)], [G.X(3), G.Y(0)]], { c: RED, w: 2.8, fill: '#f6dcd5' });
   o += TS(12, 14, '힘(N)', { size: 15.5 }) + TE(338, 198, '시간(s)', { size: 15.5 });
-  return svg(340, 200, o);
+  return svg(340, 205, o);
 }
 
 function d3AB() {
@@ -501,14 +518,14 @@ function x3Ft() {
   o += poly([[G.X(0), G.Y(0)], [G.X(0.01), G.Y(400)], [G.X(0.02), G.Y(0)]], { c: RED, w: 3 }) + poly([[G.X(0), G.Y(0)], [G.X(0.02), G.Y(200)], [G.X(0.04), G.Y(0)]], { c: BLUE, w: 3, dash: '9 5' });
   o += TS(G.X(0.012) + 4, G.Y(360), '(가)', { size: 15, fill: RED }) + TS(G.X(0.028), G.Y(150) - 4, '(나)', { size: 15, fill: BLUE });
   o += TS(12, 14, '힘(N)', { size: 16 }) + TE(358, 189, '시간(s)', { size: 16 });
-  return svg(360, 190, o);
+  return svg(360, 196, o);
 }
 
 function x3Push() {
   const G = graph({ x0: 44, y0: 148, w: 216, h: 110, xm: 4.4, ym: 8, xticks: [0, 1, 2, 3, 4], yticks: [2, 4, 6], size: 16 });
   let o = G.g + rect(G.X(0), G.Y(6), G.X(2) - G.X(0), G.Y(0) - G.Y(6), '#f6dcd5') + line(G.X(0), G.Y(6), G.X(2), G.Y(6), { c: RED, w: 3 }) + line(G.X(2), G.Y(6), G.X(2), G.Y(0), { c: RED, w: 1.4, dash: '4 4' }) + line(G.X(2), G.Y(0), G.X(4), G.Y(0), { c: RED, w: 4 });
   o += TS(10, 14, '힘(N)', { size: 16 }) + TE(298, 183, '시간(s)', { size: 16 });
-  return svg(300, 185, o);
+  return svg(300, 191, o);
 }
 
 function x3Quake() {
@@ -746,7 +763,7 @@ function e2Graph() {
   const G = graph({ x0: 46, y0: 162, w: 256, h: 124, xm: 3.3, ym: 34, xticks: [0, 1, 2, 3], yticks: [10, 20, 30], size: 15.5 });
   let o = G.g + line(G.X(0), G.Y(0), G.X(3), G.Y(30), { c: RED, w: 3 }) + dot(G.X(3), G.Y(30), 3.8, RED);
   o += TS(6, 14, '속력(m/s)', { size: 15.5 }) + TE(338, 198, '시간(s)', { size: 15.5 });
-  return svg(340, 200, o);
+  return svg(340, 205, o);
 }
 
 function e2Land() {
@@ -762,7 +779,7 @@ function e2Land() {
     return s;
   };
   o += one(2, 30, 'A', 'ball-red') + one(196, 60, 'B', 'ball-blue');
-  return svg(400, 132, o);
+  return svg(400, 137, o);
 }
 
 function e2Sat() {
@@ -795,7 +812,7 @@ function e3Ft() {
   let o = G.g;
   for (const [a, b, f] of [[0, 2, 8], [2, 4, 4]]) o += rect(G.X(a), G.Y(f), G.X(b) - G.X(a), G.Y(0) - G.Y(f), '#f6dcd5', 'stroke="#d2372c" stroke-width="2.6"');
   o += TS(12, 14, '힘(N)', { size: 15.5 }) + TE(338, 178, '시간(s)', { size: 15.5 });
-  return svg(340, 180, o);
+  return svg(340, 186, o);
 }
 
 function e4Cell() {
@@ -830,7 +847,7 @@ function e4Act() {
   o += A(306, 92, 306, 118, { c: BLUE, w: 1.8, head: 8 }) + A(306, 118, 306, 92, { c: BLUE, w: 1.8, head: 8 }) + tag(326, 105, '㉢', { r: 11, size: 15, c: BLUE });
   o += T(62, 108, '반응물', { size: 15.5 }) + T(280, 114, '생성물', { size: 15.5 });
   o += TS(6, 13, '에너지', { size: 15.5 }) + TE(356, 155, '반응의 진행', { size: 15.5 });
-  return svg(360, 157, o);
+  return svg(360, 162, o);
 }
 
 function e4DNA() {
@@ -839,7 +856,7 @@ function e4DNA() {
   const pairs = [['G', 'C'], ['A', 'T'], ['T', 'A'], ['C', 'G'], ['A', 'T'], ['C', 'G']];
   pairs.forEach(([a, b], i) => { o += line(X(i), 40, X(i), 160, { c: '#8a7f6a', w: 2.4 }) + baseCell(X(i), 52, a, 34, 46, 20) + baseCell(X(i), 102, b, 34, 46, 20); });
   o += T(170, 18, 'DNA 이중 나선을 펼친 모습', { size: 14 }) + T(170, 190, '마주 보는 두 염기가 쌍을 이룬다', { size: 13, w: 600 });
-  return svg(340, 200, o);
+  return svg(340, 205, o);
 }
 
 function e1Box() {
@@ -979,7 +996,7 @@ function t2Vt() {
   for (const t of [1, 2, 3]) o += dot(G.X(t), G.Y(10 * t), 4.5, BLUE);
   o += circ(G.X(4), G.Y(40), 6, '#fff', `stroke="${BLUE}" stroke-width="2.4"`) + T(G.X(4) + 16, G.Y(40) + 6, '?', { size: 17, fill: RED });
   o += TS(6, 14, '속력(m/s)', { size: 15.5 }) + TE(338, 198, '시간(s)', { size: 16 });
-  return svg(340, 200, o);
+  return svg(340, 205, o);
 }
 
 function x2Throw() {
@@ -987,7 +1004,7 @@ function x2Throw() {
   let o = G.g + line(G.X(0), G.Y(29.4), G.X(3), G.Y(0), { c: BLUE, w: 3.5 }) + line(G.X(3), G.Y(0), G.X(6), G.Y(29.4), { c: BLUE, w: 3.5 });
   o += line(G.X(6), G.Y(29.4), G.X(6), G.Y(0), { c: '#8a8272', w: 1.2, dash: '4 4' });
   o += TS(6, 16, '속력(m/s)', { size: 15.5 }) + TE(346, 198, '시간(s)', { size: 16 });
-  return svg(350, 200, o);
+  return svg(350, 205, o);
 }
 
 function t3Wall() {
