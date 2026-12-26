@@ -469,7 +469,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "과학기술은 미래 사회의 문제를 어떻게 풀고, 우리는 무엇을 함께 정해야 할까?",
   "cover": "assets/textbook/h2-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "병원체와 감염",
    "감염병의 진단",
