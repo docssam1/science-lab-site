@@ -4,7 +4,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL }
 const root = path.resolve(import.meta.dirname, '../..'), dir = path.join(root, 'data/textbook'), out = path.join(root, 'data/path/index.gen.js');
 const plain = s => String(s ?? '').replace(/\{\{(.+?)\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1').replace(/==(.+?)==/g, '$1').replace(/\[\[(.+?)\/(.+?)\]\]/g, '$1/$2').replace(/_\{(.+?)\}/g, '$1').replace(/\^\{(.+?)\}/g, '$1').replace(/\s+/g, ' ').trim();
 // 중학교·고등학교 단원은 그림과 문항 검토까지 끝난 것만 연다(나머지는 화면에 「준비 중」으로 나온다). 단원을 마치면 여기에 더하고 다시 돌린다.
-const DONE = new Set(['m11-u01', 'm11-u02', 'm11-u03', 'm11-u04', 'm12-u01', 'm12-u02', 'm12-u03', 'm21-u01', 'm21-u02', 'm21-u03', 'm21-u04', 'm22-u01', 'm22-u02', 'm22-u03', 'm22-u04', 'm31-u01', 'm31-u03']);
+const DONE = new Set(['m11-u01', 'm11-u02', 'm11-u03', 'm11-u04', 'm12-u01', 'm12-u02', 'm12-u03', 'm21-u01', 'm21-u02', 'm21-u03', 'm21-u04', 'm22-u01', 'm22-u02', 'm22-u03', 'm22-u04', 'm31-u01', 'm31-u03', 'm31-u04']);
 const units = [], words = [], skipped = [];
 for (const f of fs.readdirSync(dir).filter(f => /^[smh]\d\d?-u\d\d\.js$/.test(f)).sort()) {
   const id = f.slice(0, -3); let b;

@@ -5,8 +5,8 @@ import * as g from './graph.js';
 
 test('단원 정보는 원고가 먼저, 없으면 준비 중 목록', () => {
   assert.equal(g.unitInfo('s61-u02').written, true);
-  assert.equal(g.unitInfo('m31-u04').written, false);
   assert.equal(g.unitInfo('m31-u04').title, '운동과 에너지');
+  assert.equal(g.nodeInfo('h-force').written, false, '고1 갈래는 원고 대신 소개만 있다');
   assert.equal(g.unitInfo('없는것'), null);
   for (const id of Object.keys(g.PLACE)) assert.ok(g.unitInfo(id), id);
 });
@@ -74,15 +74,16 @@ test('날짜는 고른 요일에만, 시작 날부터', () => {
 });
 
 test('설계: 차시 날 수, 징검다리, 끝낸 단원, 원고 없는 단원', () => {
-  const base = { goal: 'm31-u04', strand: 'phy', days: [1, 3, 5], start: '2027-01-04', done: [] };
+  const base = { goal: 'h-force', strand: 'phy', days: [1, 3, 5], start: '2027-01-04', done: [] };
   const p = g.buildPlan(base);
   const row = id => p.rows.find(r => r.id === id);
   assert.equal(row('s61-u02').n, row('s61-u02').info.lessons.length * 2 + 1);
   assert.equal(row('m12-u01').n, row('m12-u01').info.lessons.length * 3 + 1);
-  assert.equal(row('m31-u04').n, 0);
-  assert.deepEqual(row('m31-u04').dates, []);
+  assert.equal(row('m31-u04').n, row('m31-u04').info.lessons.length * 3 + 1);
+  assert.equal(row('h-force').n, 0);
+  assert.deepEqual(row('h-force').dates, []);
   assert.equal(p.summary.math.length, 0);
-  assert.ok(!p.units.includes('m31-u04'));
+  assert.ok(!p.units.includes('h-force'));
   assert.equal(p.summary.end, p.rows.flatMap(r => r.dates).at(-1));
 
   const q = g.buildPlan({ ...base, math: g.mathById('mean').order, done: ['s31-u01'] });

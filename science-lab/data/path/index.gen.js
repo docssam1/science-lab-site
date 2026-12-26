@@ -1777,7 +1777,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "물체의 운동을 어떻게 나타내고, 운동하는 동안 에너지는 어떻게 바뀔까?",
   "cover": "assets/textbook/m31-u04/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "등속 운동",
    "시간-거리 그래프",
