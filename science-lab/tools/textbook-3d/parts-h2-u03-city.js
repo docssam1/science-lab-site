@@ -204,10 +204,12 @@ export function londonStreet(p) {
 }
 
 // ── 감염 예방 생활
-function washArm(p, pos, rot, sleeve = 0x2f6b4a) {
-  const h = hand(p, pos, rot, { arm: 1.55, curl: 0.12, sleeve });
-  lathe(h, [[0, -2.34], [0.22, -2.32], [0.39, -2.23], [0.47, -2.08], [0.5, -1.9], [0.49, -1.6], [0.47, -1.3]], matte(sleeve), 0, 0, 0, 40).rotation.z = -H;
-  torus(h, 0.465, 0.05, matte(0x245540), -1.3, 0, 0).rotation.y = H;
+// 팔은 손목에서 소매를 지나 그림 아래 가장자리 밖까지 이어진다(handwash 장면은 bleed로 아래를 자른다).
+function washArm(p, pos, rot, path, { sleeve = 0x2f6b4a, mirror = false } = {}) {
+  const h = hand(p, pos, rot, { arm: 1.55, curl: 0.16, sleeve }); h.remove(h.children[h.children.length - 1]); if (mirror) h.scale.z = -1; h.updateMatrix(); // hand()의 짧은 소맷부리는 빼고 긴 소매를 잇는다
+  const on = x => new THREE.Vector3(x, 0, 0).applyMatrix4(h.matrix);
+  tube(p, [on(-1.3), on(-1.95), ...path], 0.425, matte(sleeve), { n: 90 });
+  torus(h, 0.41, 0.055, matte(0x245540), -1.3, 0, 0).rotation.y = H;
 }
 export function handwash(p) {
   box(p, 7.4, 0.3, 4.6, matte(0xd9d2c4), 0, -0.12, -0.4, 0.04);
@@ -217,13 +219,13 @@ export function handwash(p) {
   tube(p, [[0, 0.3, -2.3], [0, 2.6, -2.25], [0, 3.05, -1.65], [0, 2.75, -0.8], [0, 2.55, -0.7]], 0.17, metal(0xb7c3c2), { n: 60 });
   cyl(p, 0.3, 0.34, 0.2, metal(0xb7c3c2), 0, 0.18, -2.3, 32); line(p, [0.1, 2.3, -2.28], [0.75, 2.45, -2.1], metal(0xb7c3c2), 0.08);
   od(cyl(p, 0.09, 0.14, 1.0, clear(0x8fd0ec, 0.72), 0, 2.03, -0.7, 20), 3);
-  washArm(p, [-0.56, 1.34, -0.4], [0, PI / 8, 0.05]); washArm(p, [0.56, 1.52, -0.4], [PI, -7 * PI / 8, 0.05]);
+  washArm(p, [-0.52, 1.6, 0.34], [0, 1.1, -0.12], [[-1.95, 1.45, 2.65], [-2.55, 0.35, 3.35], [-3.15, -2.8, 4.3]], { mirror: true }); washArm(p, [0.52, 1.36, 0.34], [PI, -2.04, 0.12], [[1.95, 1.3, 2.65], [2.55, 0.3, 3.35], [3.15, -2.8, 4.3]]);
   for (let i = 0; i < 34; i++) { const a = i * GA, k = 0.62 * sqrt((i + 0.5) / 34), r = 0.06 + 0.07 * ((i * 7) % 5) / 5; od(mesh(p, new THREE.SphereGeometry(r, 18, 12), clear(0xffffff, 0.82), k * cos(a), 1.62 + 0.12 * sin(i * 1.7) - 0.1 * k, -0.5 + 0.55 * k * sin(a)), 4); }
   od(cyl(p, 1.56, 1.5, 0.06, clear(0xaee0f2, 0.55), 0, 0.42, 0, 64), 2); for (const r of [0.45, 0.85]) torus(p, r, 0.012, clear(0xffffff, 0.9), 0, 0.46, -0.3).rotation.x = H;
-  box(p, 0.9, 0.34, 0.6, paint(0xf2c86b), 2.55, 0.2, 0.9, 0.16);
+  box(p, 0.9, 0.34, 0.6, paint(0xf2c86b), 3.0, 0.2, -0.55, 0.16);
   const sp = grp(p, -2.75, 0.03, -1.4); slab(sp, 0.9, 0.7, 1.3, 0.24, clear(0xbfe3d2, 0.85), 0, 0, 0, 0.12); cyl(sp, 0.16, 0.2, 0.2, WHITE(), 0, 1.4, 0, 24); line(sp, [0, 1.45, 0], [0, 1.78, 0], WHITE(), 0.06); box(sp, 0.66, 0.17, 0.24, WHITE(), 0.2, 1.82, 0, 0.07);
   const tw = grp(p, 2.95, 1.9, -2.55); line(tw, [-0.62, 0.72, 0], [0.62, 0.72, 0], metal(), 0.045); box(tw, 0.95, 1.4, 0.12, matte(0xf2c14e, { roughness: 1 }), 0, 0.04, 0.05, 0.06); for (const y of [-0.45, -0.3]) box(tw, 0.96, 0.05, 0.13, matte(0xfbfaf5), 0, y, 0.052, 0.012);
-  return { water: [0, 2.3, -0.8], tap: [0, 3.0, -1.6], foam: [0.1, 1.72, -0.3], soap: [2.45, 0.45, 0.9], dispenser: [-2.75, 1.9, -1.4], basin: [-1.8, 0.9, 0.9], towel: [2.95, 2.3, -2.4] };
+  return { water: [0, 2.3, -0.8], tap: [0, 3.0, -1.6], foam: [0.1, 1.72, -0.3], soap: [3.0, 0.45, -0.55], dispenser: [-2.75, 1.9, -1.4], basin: [-1.8, 0.9, 0.9], towel: [2.95, 2.3, -2.4] };
 }
 function room(p) {
   box(p, 6.4, 0.16, 2.8, matte(0x9a6b42), 0, -0.24, 0, 0.04); floorBoards(p, 0, 0, 6.4, 2.8, {});

@@ -66,7 +66,7 @@ export const SCENES = {
   'class-open': one(p => I.classroom(p, { open: true }), { elev: 0.42, turn: 0.2, view: [13, 9], look: [0, 1.6, -0.4], px: 165, ground: 0 }),
   'server': one(p => I.serverRoom(p), { elev: 0.32, turn: -0.3, view: [10, 7], look: [0, 2.4, 0], px: 180 }),
   // ── 감염 예방과 하수 검사
-  'handwash': one(p => C.handwash(p), { elev: 0.46, turn: -0.18, view: [9, 7], look: [0, 1.4, -0.4], px: 210, ground: 0 }),
+  'handwash': one(p => C.handwash(p), { elev: 0.46, turn: -0.18, view: [9, 6.4], look: [0, 1.72, -0.4], px: 210, ground: 0, bleed: true }),
   'cough': one(p => C.cough(p), { elev: 0.2, turn: -0.12, view: [8, 5.6], look: [0, 1.7, -0.3], px: 200, ground: 0 }),
   'cough-cover': one(p => C.coughCover(p), { elev: 0.2, turn: -0.12, view: [8, 5.6], look: [0, 1.7, -0.3], px: 200, ground: 0 }),
   'sewage-scene': one(p => C.sewageScene(p), { elev: 0.26, turn: -0.14, view: [11, 9], look: [0, -1.1, 0], px: 210, ground: 0 }),
