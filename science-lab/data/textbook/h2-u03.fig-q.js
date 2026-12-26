@@ -102,7 +102,7 @@ function i3Robot() {
   const r = img('robot-delivery-open', 66, 2, 148, 194);
   let o = r.g;
   const pin = (key, t, x, y) => { const [ax, ay] = r.at(key); return lead(ax, ay, x, y) + mark(x, y, t, { r: 13, size: 16 }); };
-  o += pin('sensor', '㉠', 248, 80) + pin('camera', '㉡', 252, 128) + pin('wheel', '㉢', 244, 180) + pin('cargo', '㉣', 30, 90);
+  o += pin('sensor', '㉠', 248, 80) + pin('camera', '㉡', 252, 128) + pin('wheel', '㉢', 244, 180);
   return svg(280, 198, o);
 }
 // ── 내신: 데이터가 쓰이는 단계
@@ -203,19 +203,19 @@ function steamMap() {
   o += rect(256, 176, 64, 44, '#c9a68a', `rx="4" stroke="#8b6a50" stroke-width="1.5"`) + L(288, 203, '양조장');
   pumps.forEach(([t, x, y]) => { o += `<circle cx="${x}" cy="${y}" r="10" fill="#2366a8" stroke="#fff" stroke-width="2"/>` + L(x, y + 4.5, 'P', { size: 13, fill: '#fff' }); });
   o += H(L(236, 192, '㉠', { size: 16 }) + L(58, 98, '㉡', { size: 16 }) + L(374, 58, '㉢', { size: 16 }) + L(388, 266, '㉣', { size: 16 }));
-  o += rect(10, 182, 116, 46, '#fff', `rx="6" stroke="${C.ink}" stroke-width="1"`) + dot(24, 195, 4) + LS(36, 200, '환자가 난 집') + `<circle cx="24" cy="215" r="8" fill="#2366a8"/>` + L(24, 219, 'P', { size: 11.5, fill: '#fff' }) + LS(36, 220, '펌프');
+  o += rect(10, 182, 116, 46, '#fff', `rx="6" stroke="${C.ink}" stroke-width="1"`) + dot(24, 195, 4) + LS(36, 200, '숨진 사람의 집') + `<circle cx="24" cy="215" r="8" fill="#2366a8"/>` + L(24, 219, 'P', { size: 11.5, fill: '#fff' }) + LS(36, 220, '펌프');
   return svg(440, 280, o);
 }
 // ── 평가: 두 사람의 병원체 양
 function eViral() {
   const g = viralAxes(400, 200, 10, 78);
   const a = pchip([[0, 0], [1, 0.6], [2, 2.4], [3, 5], [5, 8], [6, 8.3], [7, 7.6], [9, 5], [11, 2.8], [13, 1.3], [14, 0.9]]);
-  const b = pchip([[0, 0], [1, 0.25], [2, 0.8], [3, 2], [5, 3.8], [6, 4.1], [8, 3.4], [10, 2], [12, 1.1], [14, 0.5]]);
+  const b = pchip([[0, 0], [1, 0.25], [2, 0.8], [3, 1.9], [5, 3.4], [6, 3.6], [8, 3.0], [10, 1.8], [12, 1.0], [14, 0.5]]);
   let o = g.g;
   for (let v = 1; v <= 14; v++) o += line(g.X(v), g.Y(0), g.X(v), g.Y(9.4), { c: GRID, w: v % 2 ? 0.6 : 0.9 });
   o += line(g.X(0), g.Y(5), g.X(14), g.Y(5), { c: C.ink, w: 1.3, dash: '6 4' }) + line(g.X(0), g.Y(2), g.X(14), g.Y(2), { c: C.ink, w: 1.3, dash: '6 4' });
   o += curve(a, 0, 14, g.X, g.Y, { c: GA, w: 2.8 }) + curve(b, 0, 14, g.X, g.Y, { c: NA, w: 2.8, dash: '8 3' });
-  o += H(LS(g.X(7.6), g.Y(8), '(가)', { size: 13.5, fill: GA })) + H(L(g.X(6), g.Y(3) + 4, '(나)', { size: 13.5, fill: NA }));
+  o += H(LS(g.X(7.6), g.Y(8), '(가)', { size: 13.5, fill: GA })) + H(L(g.X(7.8), g.Y(3.7), '(나)', { size: 13.5, fill: NA }));
   [[5, '항원 검사의'], [2, '핵산 검사의']].forEach(([v, t]) => { o += LS(g.X(14) + 13, g.Y(v) - 2, t, { size: 13 }) + LS(g.X(14) + 13, g.Y(v) + 13, '최소 양', { size: 13 }); });
   return svg(400, 200, o);
 }

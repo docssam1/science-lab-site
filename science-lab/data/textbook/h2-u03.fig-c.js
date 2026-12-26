@@ -177,15 +177,15 @@ function l3Ethics() {
 // ── 개념 지도(채움 / 빈칸 / 교사용 답)
 function map({ blank = false, answer = false } = {}) {
   let o = card(160, 4, 160, 34, '#2f6b4a', '#2f6b4a') + L(240, 26, '과학과 미래 사회', { size: 15, fill: '#fff' });
-  const gap = (k, word, x, y) => blank
-    ? rect(x, y - 13, 60, 18, '#fff', `rx="4" stroke="${C.ink}" stroke-width="1.1"`) + (answer ? L(x + 30, y, word, { fill: '#c0392b' }) : L(x + 30, y, k))
-    : L(x + 30, y, word, { fill: G, w: 800 });
+  const gap = (k, word, x, y, w = 60) => blank
+    ? rect(x, y - 13, w, 18, '#fff', `rx="4" stroke="${C.ink}" stroke-width="1.1"`) + (answer ? L(x + w / 2, y, word, { fill: '#c0392b' }) : L(x + w / 2, y, k))
+    : L(x + w / 2, y, word, { fill: G, w: 800 });
   const col = (x, head, fill, stroke) => path([[240, 38], [240, 50], [x + 74, 50], [x + 74, 62]], { c: C.line, w: 1.6 }) + card(x + 8, 62, 132, 28, fill, stroke) + L(x + 74, 81, head, { size: 13.5 }) + rect(x, 96, 148, 86, '#fff', `rx="9" stroke="${stroke}" stroke-width="1.2"`);
   o += col(6, '감염병', '#eef6f0', '#a9c9b4') + col(166, '빅데이터·인공지능', '#eef4fb', '#b9cde6') + col(326, '과학 윤리', '#fbf6e8', '#e0cd9c');
   const row = i => 118 + i * 26;
-  o += LS(16, row(0), '진단:') + gap('㉠', '핵산', 50, row(0)) + LS(114, row(0), '검사') + LS(16, row(1), '추적: 접촉자·유전체') + LS(16, row(2), '예방: 감염 경로·백신');
-  o += LS(176, row(0), '문제:') + gap('㉡', '치우침', 210, row(0)) + LS(176, row(1), '로봇: 감지→판단→동작') + LS(176, row(2), '사물인터넷: 통신·조절');
-  o += LS(336, row(0), '논증: 주장과') + gap('㉢', '근거', 411, row(0)) + LS(336, row(1), '연구 윤리: 정직·동의') + LS(336, row(2), '이용 윤리: 존중·확인');
+  o += LS(16, row(0), '진단:') + gap('㉠', '핵산', 50, row(0)) + LS(114, row(0), '증폭') + LS(16, row(1), '추적: 접촉자·유전체') + LS(16, row(2), '예방: 감염 경로·백신');
+  o += LS(176, row(0), '표본:') + gap('㉡', '치우침', 210, row(0)) + LS(176, row(1), '로봇: 감지→판단→동작') + LS(176, row(2), '사물인터넷: 통신·조절');
+  o += LS(336, row(0), '논증:') + gap('㉢', '근거', 372, row(0), 50) + LS(426, row(0), '→ 주장') + LS(336, row(1), '연구 윤리: 정직·동의') + LS(336, row(2), '이용 윤리: 존중·확인');
   return svg(480, 186, o);
 }
 
