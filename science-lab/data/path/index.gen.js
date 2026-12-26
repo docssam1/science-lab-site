@@ -9,7 +9,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "원자에서 은하까지, 눈으로 볼 수 없는 것을 어떻게 재고 알아낼까?",
   "cover": "assets/textbook/h1-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "규모의 비교",
    "길이·시간 측정 방법",
