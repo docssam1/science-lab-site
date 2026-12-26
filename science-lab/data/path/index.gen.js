@@ -76,7 +76,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "지구와 내 몸을 이루는 원소는 어디에서 와서 어떻게 물질이 되었을까?",
   "cover": "assets/textbook/h1-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "스펙트럼의 종류",
    "별빛에서 원소 찾기",
