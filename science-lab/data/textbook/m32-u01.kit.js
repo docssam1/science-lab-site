@@ -32,6 +32,8 @@ export const arrow = (x1, y1, x2, y2, o) => route([[x1, y1], [x2, y2]], o);
 
 // 지시선: 물건의 점 p에서 (x, y)까지. 끝은 점.
 export const lead = (p, x, y) => line(x, y, p[0], p[1], { stroke: '#fff', width: 3.4 }) + line(x, y, p[0], p[1], { stroke: LEAD, width: 1.3 }) + circle(p[0], p[1], 2.9, LEAD, '#fff', 1.1);
+// 아주 작은 기관(뇌하수체)은 가리지 않게, 가장자리에 작은 점만 댄다.
+export const tip = (p, x, y) => line(x, y, p[0], p[1], { stroke: '#fff', width: 2.8 }) + line(x, y, p[0], p[1], { stroke: LEAD, width: 1.2 }) + circle(p[0], p[1], 1.7, LEAD, '#fff', .7);
 // 이름표: anchor가 start면 글 왼쪽에서, end면 글 오른쪽에서, middle이면 위나 아래에서 선이 나간다.
 export const lab = (p, x, y, s, { anchor = 'start', size = 14, fill = INK, w = 700 } = {}) => {
   // 선이 글자를 지나가지 않게, 가리키는 점에서 가까운 글 가장자리에 선을 댄다.
@@ -45,7 +47,11 @@ export const badge = (x, y, t, size = 14) => circle(x, y, size * 0.78, '#fff', I
 export const mark = (p, x, y, t, size = 14) => lead(p, x, y) + badge(x, y, t, size);
 
 // 사진을 네모 안에 맞추어 놓는다.
-export const img = (name, x, y, w, h) => put.fit(name, x, y, w, h);
+// uv(u, v)는 그림 안 0~1 자리를 화면 좌표로 바꾼다(자리표에 없는 점을 가리킬 때).
+export const img = (name, x, y, w, h) => {
+  const s = SHOTS[name], k = Math.min(w / s.w, h / s.h);
+  return { ...put.fit(name, x, y, w, h), uv: (u, v) => [r1(x + (w - s.w * k) / 2 + u * s.w * k), r1(y + (h - s.h * k) / 2 + v * s.h * k)] };
+};
 let cid = 0;
 // 사진의 일부(0~1)만 잘라 네모에 채운다. at(자리)도 함께 준다.
 export const crop = (name, [u0, v0, u1, v1], x, y, w, h) => {

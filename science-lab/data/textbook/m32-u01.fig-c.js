@@ -1,5 +1,5 @@
 // 중3-2 1단원 「자극과 반응」 개념·탐구·읽기 그림과 개념 지도. 생김새는 3D 사진, 이름표·길·그래프는 SVG.
-import { svg, T, P, path, line, rect, circle, arrow, route, lead, lab, img, crop, scene, card, box, badge, plot, series, put, SHOTS, INK, SOFT, RED, BLUE, GOLD, PURPLE, r1 } from './m32-u01.kit.js';
+import { svg, T, P, path, line, rect, circle, arrow, route, lead, tip, lab, img, crop, scene, card, box, badge, plot, series, put, SHOTS, INK, SOFT, RED, BLUE, GOLD, PURPLE, r1 } from './m32-u01.kit.js';
 
 // ── 눈
 const c1Eye = () => {
@@ -12,8 +12,8 @@ const c1Eye = () => {
     + lab(at('ciliary'), 72, 34, '섬모체', { anchor: 'end', size: 15 })
     + lab(at('iris'), 72, 78, '홍채', { anchor: 'end', size: 15 })
     + lab(at('pupil'), 72, 180, '동공', { anchor: 'end', size: 15 })
-    + lab(at('lens'), 72, 220, '수정체', { anchor: 'end', size: 15 })
-    + lab([at('cornea')[0] + 5, at('cornea')[1] + 62], 72, 260, '각막', { anchor: 'end', size: 15 })
+    + lab([at('cornea')[0] + 5, at('cornea')[1] + 62], 72, 220, '각막', { anchor: 'end', size: 15 })
+    + lab(at('lens'), 72, 260, '수정체', { anchor: 'end', size: 15 })
     + lab(at('choroid'), R, 20, '맥락막', { size: 15 })
     + lab(at('retina'), R + 14, 48, '망막', { size: 15 })
     + T(at('vitreous')[0] - 6, at('vitreous')[1] - 8, '유리체', { size: 15 })
@@ -51,7 +51,7 @@ const c1Ear = () => {
   const p = img('c1Ear', 30, 24, 420, 222), at = p.at;
   const go = [[at('pinna')[0] + 26, at('canal')[1] + 6], at('canal'), [at('drum')[0], at('drum')[1] + 2], at('stapes'), [at('cochlea')[0] - 22, at('cochlea')[1] - 6], [at('cochlea')[0] + 2, at('cochlea')[1] + 3], at('hearNerve')];
   return svg(480, 270, p.g + route(go, { color: '#e06a00', width: 3, h: 11, dash: '8 4' })
-    + lab([at('pinna')[0] + 8, at('pinna')[1] + 108], 8, 262, '귓바퀴', { size: 15 })
+    + lab(p.uv(0.09, 0.66), 8, 262, '귓바퀴', { size: 15 })
     + lab(at('canal'), 112, 214, '외이도', { size: 15, anchor: 'middle' })
     + lab([at('drum')[0] - 2, at('drum')[1] + 12], 190, 242, '고막', { size: 15, anchor: 'middle' })
     + lab(at('malleus'), 196, 44, '귓속뼈', { size: 15, anchor: 'middle' })
@@ -59,7 +59,7 @@ const c1Ear = () => {
     + lab(at('vestibule'), 388, 40, '전정 기관', { size: 15 })
     + lab([at('balanceNerve')[0] + 8, at('balanceNerve')[1]], 474, 84, '평형 감각 신경', { size: 15, anchor: 'end' })
     + lab(at('hearNerve'), 474, 214, '청각 신경', { size: 15, anchor: 'end' })
-    + lab([at('cochlea')[0] - 6, at('cochlea')[1] + 16], 378, 240, '달팽이관', { size: 15 })
+    + lab([at('cochlea')[0] - 4, at('cochlea')[1] + 9], 378, 240, '달팽이관', { size: 15 })
     + lab(at('tube'), 300, 264, '귀인두관', { size: 15, anchor: 'end' }));
 };
 // ── 코와 혀
@@ -71,7 +71,7 @@ const c1Smell = () => {
     + circle(t[0] - 10, t[1] + 8, 9, 'none', INK, 1.6) + line(t[0] - 3, t[1] + 2, 344, 34, { stroke: SOFT, width: 1.2, dash: '4 3' }) + line(t[0] - 3, t[1] + 15, 344, 144, { stroke: SOFT, width: 1.2, dash: '4 3' })
     + T(115, 18, '코: 냄새를 맡는 곳', { size: 16 }) + T(362, 18, '혀: 맛을 보는 곳', { size: 16 })
     + lab(o.at('cell'), 120, 180, '후각 세포', { size: 15, anchor: 'middle' })
-    + lab([o.at('bulb')[0] + 30, o.at('bulb')[1] + 1], 232, 184, '후각 신경', { size: 15, anchor: 'end' })
+    + lab(o.uv(0.735, 0.215), 232, 184, '후각 신경', { size: 15, anchor: 'end' })
     + lab(bu.at('cell'), 372, 180, '맛세포', { size: 15, anchor: 'middle' })
     + lab([bu.at('nerve')[0], bu.at('nerve')[1] - 2], 474, 180, '미각 신경', { size: 15, anchor: 'end' })
     + lab(bu.at('bud'), 262, 168, '맛봉오리', { size: 15, anchor: 'middle' })
@@ -93,10 +93,10 @@ const c1Skin = () => {
 const c2Neuron = () => {
   const p = img('c2Neuron', 10, 20, 460, 160), at = p.at;
   return svg(480, 200, p.g
-    + lab(at('dendrite'), 110, 22, '가지 돌기', { size: 15 })
+    + lab(p.uv(0.151, 0.215), 110, 22, '가지 돌기', { size: 15 })
     + lab([at('soma')[0] + 4, at('soma')[1] + 8], 138, 160, '신경 세포체', { size: 15 })
     + lab(at('nucleus'), 204, 26, '핵', { size: 15 })
-    + lab(at('node'), 236, 56, '축삭 돌기', { size: 15, anchor: 'middle' })
+    + lab(p.uv(0.265, 0.5), 236, 56, '축삭 돌기', { size: 15, anchor: 'middle' })
     + lab(at('myelin'), 330, 144, '말이집', { size: 15, anchor: 'middle' })
     + lab([at('terminal')[0] - 14, at('terminal')[1]], 476, 46, '축삭 돌기 끝', { size: 15, anchor: 'end' })
     + arrow(190, 184, 430, 184, { color: '#c35a00', width: 3 }) + T(180, 189, '신호의 방향', { size: 15, anchor: 'end', fill: '#a14a00' }));
@@ -149,7 +149,7 @@ const c2Reflex = () => {
 const c3Gland = () => {
   const p = crop('c3Gland', [0.1, 0, 0.9, Math.min(1, SHOTS.c3Gland.at.pancreas[1] + 0.09)], 6, 2, 164, 246), at = p.at;
   const row = (y, a, b) => T(182, y, a, { size: 14, anchor: 'start' }) + T(182, y + 17, b, { size: 13, w: 600, anchor: 'start', fill: SOFT });
-  return svg(300, 250, p.g + lead(at('pituitary'), 178, 33) + row(38, '뇌하수체', '성장호르몬')
+  return svg(300, 250, p.g + tip([at('pituitary')[0] + 5.6, at('pituitary')[1]], 178, 33) + row(38, '뇌하수체', '성장호르몬')
     + lead(at('thyroid'), 178, 83) + row(88, '갑상샘', '티록신')
     + lead(at('pancreas'), 178, 169) + row(174, '이자', '인슐린·글루카곤'));
 };
@@ -189,9 +189,9 @@ const c3Temp = () => {
   const steps = [['피부에서', '온도를 느낌'], ['간뇌가', '명령'], ['혈관·근육·', '땀샘이 반응'], ['체온', '일정']];
   const flow = steps.map((l, i) => card(6 + i * 122, 262, 100, 46, l, { size: 14, fill: i === 3 ? '#fff1c9' : '#fff', stroke: i === 3 ? '#a86a00' : '#8d836c' }) + (i ? arrow(6 + i * 122 - 21, 285, 6 + i * 122 - 1, 285, { h: 9, width: 2 }) : '')).join('');
   return svg(480, 312, flow + a.g + b.g + T(119, 20, '추울 때', { size: 18, fill: BLUE }) + T(361, 20, '더울 때', { size: 18, fill: RED })
-    + lab(a.at('vessel'), 148, 224, '혈관이 좁아짐', { size: 15, anchor: 'middle' })
+    + lab(a.uv(0.61, 0.672), 148, 224, '혈관이 좁아짐', { size: 15, anchor: 'middle' })
     + lab(a.at('hair'), 30, 46, '털이 섬', { size: 15 })
-    + lab(b.at('vessel'), 396, 224, '혈관이 넓어짐', { size: 15, anchor: 'middle' })
+    + lab(b.uv(0.602, 0.64), 396, 224, '혈관이 넓어짐', { size: 15, anchor: 'middle' })
     + lab(b.at('drop'), 270, 46, '땀', { size: 15 })
     + lab(b.at('sweat'), 278, 224, '땀샘', { size: 15, anchor: 'middle' })
     + T(119, 245, '빠져나가는 열이 줄어듦', { size: 14, w: 600 }) + T(361, 245, '빠져나가는 열이 늘어남', { size: 14, w: 600 }));

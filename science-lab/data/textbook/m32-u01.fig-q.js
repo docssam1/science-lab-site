@@ -1,5 +1,5 @@
 // 중3-2 1단원 「자극과 반응」 유형·내신·실력·평가 문항 그림. 문항의 답이 드러나는 말은 넣지 않는다.
-import { svg, T, P, path, line, rect, circle, arrow, route, lead, lab, mark, badge, img, crop, scene, card, box, plot, series, SHOTS, INK, SOFT, RED, BLUE, r1 } from './m32-u01.kit.js';
+import { svg, T, P, path, line, rect, circle, arrow, route, lead, tip, lab, mark, badge, img, crop, scene, card, box, plot, series, SHOTS, INK, SOFT, RED, BLUE, r1 } from './m32-u01.kit.js';
 
 const gn = (x, y, s, size = 17) => T(x, y, s, { size, w: 800 });
 // 두 눈 나란히
@@ -45,7 +45,7 @@ const e1Ear2 = () => {
     + rect(40, 326, 400, 260, 'none', SOFT, 1.5, 10) + img('e1Ear2in', 90, 330, 300, 252).g
     + mark([at('drum')[0] - 2, at('drum')[1] + 12], 182, 274, '㉠', 24) + mark(at('ossicles'), 214, 32, '㉡', 24)
     + inner());
-  function inner() { const s = img('e1Ear2in', 90, 330, 300, 252).at; return mark(s('semi').map((v, i) => i ? v + 8 : v - 6), 92, 360, '㉢', 24) + mark(s('cochlea'), 118, 552, '㉣', 24) + mark(s('vestibule'), 70, 458, '㉤', 24); }
+  function inner() { const s = img('e1Ear2in', 90, 330, 300, 252).at; return mark(s('semi').map((v, i) => i ? v + 8 : v - 6), 92, 360, '㉢', 24) + mark(img('e1Ear2in', 90, 330, 300, 252).uv(0.415, 0.90), 118, 552, '㉣', 24) + mark(s('vestibule'), 70, 458, '㉤', 24); }
 };
 // ── 냄새의 길
 const t2Smell = () => {
@@ -80,11 +80,11 @@ const x7Sense = () => {
 const upright = (name, len, cx, cy, deg) => {
   const p = img(name, -len / 2, -len / 2, len, len);
   const rot = ([x, y]) => deg === -90 ? [r1(cx + y), r1(cy - x)] : [r1(cx - y), r1(cy + x)];
-  return { g: `<g transform="translate(${cx} ${cy}) rotate(${deg})">${p.g}</g>`, at: a => rot(p.at(a)) };
+  return { g: `<g transform="translate(${cx} ${cy}) rotate(${deg})">${p.g}</g>`, at: a => rot(p.at(a)), uv: (u, v) => rot(p.uv(u, v)) };
 };
 const n2Neuron = () => {
   const p = upright('n2Neuron', 308, 150, 158, -90), at = p.at;
-  return svg(300, 315, p.g + mark(at('dendrite'), 46, 34, '㉠', 17) + mark(at('soma'), 254, 74, '㉡', 17) + mark(at('axonEnd').map((v, i) => i ? v - 34 : v), 62, 224, '㉢', 17));
+  return svg(300, 315, p.g + mark(p.uv(0.865, 0.19), 46, 34, '㉠', 17) + mark(at('soma'), 254, 74, '㉡', 17) + mark(at('axonEnd'), 62, 236, '㉢', 17));
 };
 const x0Sheath = () => {
   const p = upright('x0Sheath', 258, 118, 132, 90), at = p.at;
@@ -105,14 +105,15 @@ const n2Three = () => {
 };
 const e2Neuron = () => {
   const p = img('e2Neuron', 2, 32, 296, 80), at = p.at;
-  return svg(300, 146, p.g + gn(at('sensory')[0], 26, '(가)', 16) + gn(at('inter')[0], 26, '(나)', 16) + gn(at('motor')[0], 26, '(다)', 16)
+  return svg(300, 146, p.g + lead(p.uv(0.83, 0.45), 262, 26) + lead(at('inter'), 152, 26) + lead(p.uv(0.32, 0.70), 62, 26)
+    + gn(262, 22, '(가)', 16) + gn(152, 22, '(나)', 16) + gn(62, 22, '(다)', 16)
     + lab([at('muscle')[0] - 8, at('muscle')[1] + 4], 4, 138, '근육', { size: 14 })
     + lab([at('cord')[0], at('motor')[1] + 6], 150, 138, '척수', { size: 14, anchor: 'middle' })
     + lab([at('skin')[0] - 4, at('skin')[1] + 4], 296, 138, '피부', { size: 14, anchor: 'end' }));
 };
 const x2Neuron = () => {
   const p = img('x2Neuron', 14, 2, 272, 192), at = p.at;
-  return svg(300, 212, p.g + gn(at('sensory')[0] + 30, at('sensory')[1] + 16, '(가)', 16) + gn(at('inter')[0] + 4, at('inter')[1] + 56, '(나)', 16) + gn(at('motor')[0] + 30, at('motor')[1] - 8, '(다)', 16)
+  return svg(300, 212, p.g + gn(at('sensory')[0] + 30, at('sensory')[1] + 16, '(가)', 16) + lead(at('inter'), at('inter')[0] + 4, at('inter')[1] + 42) + gn(at('inter')[0] + 4, at('inter')[1] + 56, '(나)', 16) + gn(at('motor')[0] + 30, at('motor')[1] - 8, '(다)', 16)
     + T(at('skin')[0] + 24, 208, '피부', { size: 14 }) + T(at('muscle')[0] - 4, 208, '근육', { size: 14 }) + T(at('cord')[0] + 92, 20, '척수', { size: 14 }));
 };
 const n2Brain = () => {
@@ -185,7 +186,9 @@ const x6Spin = () => {
 // ── 내분비샘
 const cutOf = name => Math.min(1, SHOTS[name].at.pancreas[1] + 0.09);
 const gland = (name, W, H, x, w, size) => {
-  const p = crop(name, [0.06, 0, 0.94, cutOf(name)], x, 2, w, H - 4), m = (a, lx, ly, t) => mark(p.at(a), lx, ly, t, size);
+  const p = crop(name, [0.06, 0, 0.94, cutOf(name)], x, 2, w, H - 4);
+  // 뇌하수체는 아주 작아 점이 가리지 않게 가장자리에 댄다(기호는 왼쪽).
+  const m = (a, lx, ly, t) => a === 'pituitary' ? tip([p.at(a)[0] - 6, p.at(a)[1]], lx, ly) + badge(lx, ly, t, size) : mark(p.at(a), lx, ly, t, size);
   return { p, m };
 };
 const n3Gland2 = () => {
@@ -196,7 +199,10 @@ const n3Gland = () => {
   const { p, m } = gland('n3Gland', 200, 246, 16, 168, 15);
   return svg(200, 246, p.g + m('pituitary', 18, 30, '㉠') + m('thyroid', 184, 76, '㉡') + m('pancreas', 184, 200, '㉢'));
 };
-const x0Gland = () => svg(300, 235, crop('x0Gland', [0.06, 0, 0.94, cutOf('x0Gland')], 40, 2, 220, 231).g);
+const x0Gland = () => {
+  const { p, m } = gland('x0Gland', 300, 235, 40, 220, 15);
+  return svg(300, 235, p.g + m('pituitary', 52, 26, '㉠') + m('thyroid', 248, 74, '㉡') + m('pancreas', 248, 186, '㉢'));
+};
 // ── 혈당 조절
 const t3Sugar = () => {
   const c = (x, w, l, o = {}) => card(x, 48, w, 48, l, { size: 13, fill: '#fff', ...o });
