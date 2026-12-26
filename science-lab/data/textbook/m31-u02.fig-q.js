@@ -47,11 +47,11 @@ const d1Two = () => {
     + T(G.X(13), G.Y(42) - 12, 'A', { size: 21, w: 800 }) + T(G.X(13), G.Y(32) - 12, 'B', { size: 21, w: 800 }));
 };
 const d1Budget = () => svg(480, 290, rect(0, 80, 480, 82, '#cfe4f5', '#7aa8cc', 1.2) + ground(0, 242, 480, 44) + sun(32, 34, 18)
-  + band(62, 40, 100, 240, 30, '#ffd766') + band(98, 76, 146, 22, 14, '#ffeaa8') + band(72, 82, 160, 122, 14, '#ffd766')
-  + band(238, 242, 238, 166, 34, '#f49c86') + band(212, 242, 212, 26, 6, '#f49c86')
-  + band(320, 164, 320, 240, 26, '#f49c86') + band(420, 90, 420, 24, 20, '#f49c86')
-  + TS(58, 26, '태양 100', { size: 18 }) + T(182, 38, '30', { size: 19 }) + TS(150, 134, '20', { size: 19 }) + T(56, 214, '50', { size: 19 })
-  + T(272, 208, 'A', { size: 22, w: 800 }) + T(354, 208, '94', { size: 19 }) + T(450, 62, '60', { size: 19 })
+  + band(62, 40, 100, 240, 30, '#ffd766') + band(98, 76, 140, 22, 14, '#ffeaa8') + band(72, 82, 160, 122, 14, '#ffd766')
+  + band(268, 242, 268, 138, 34, '#f49c86') + band(222, 242, 222, 24, 8, '#f49c86')
+  + band(342, 164, 342, 240, 26, '#f49c86') + band(428, 90, 428, 24, 20, '#f49c86')
+  + TS(58, 26, '태양 100', { size: 18 }) + TS(148, 34, '30', { size: 19 }) + TS(230, 46, '10', { size: 19 }) + TS(150, 134, '20', { size: 19 }) + T(56, 214, '50', { size: 19 })
+  + T(302, 208, 'A', { size: 22, w: 800 }) + T(375, 208, '94', { size: 19 }) + T(456, 62, '60', { size: 19 })
   + TS(6, 100, '대기', { size: 17, fill: SOFT }) + TS(6, 268, '지표', { size: 17 }) + TE(474, 16, '우주', { size: 18, fill: SOFT }) + TE(204, 68, '', { size: 1 }));
 const d1Season = () => {
   const G = plot({ x: 46, y: 28, w: 398, h: 140, xr: [0, 36], yr: [404, 424], xt: [], yt: [404, 408, 412, 416, 420, 424], xlab: '', ylab: 'CO₂(ppm)', size: 17 });
@@ -67,16 +67,16 @@ const d1Season = () => {
   return svg(460, 240, g);
 };
 const d1Arrows = () => {
-  const data = [[60, 30], [50, 50], [30, 60], [50, 0], [0, 50]];
-  let g = line(120, 16, 146, 16, { stroke: SUN, width: 6 }) + txt(152, 22, '흡수', { size: 18, anchor: 'start' }) + line(250, 16, 276, 16, { stroke: WARM, width: 3, dash: '6 3' }) + txt(282, 22, '방출', { size: 18, anchor: 'start' });
+  const data = [[60, 30], [50, 50], [30, 60], [50, 0], [0, 50]], at = [[0, 30], [101, 30], [202, 30], [50, 112], [151, 112]];
+  let g = line(40, 16, 68, 16, { stroke: SUN, width: 7 }) + txt(74, 22, '흡수', { size: 17, anchor: 'start' }) + line(172, 16, 200, 16, { stroke: WARM, width: 4, dash: '7 3' }) + txt(206, 22, '방출', { size: 17, anchor: 'start' });
   data.forEach(([a, b], i) => {
-    const x = 6 + i * 95, cx = x + 44;
-    g += frame(x, 30, 88, 116) + rect(cx - 14, 74, 28, 28, '#b9b3a6', INK, 1.6, 3);
-    if (a) g += arrow(cx - 15 - a * 0.5, 88, cx - 15, 88, { color: SUN, width: 6, h: 9 });
-    if (b) g += arrow(cx + 15, 88, cx + 15 + b * 0.5, 88, { color: WARM, width: 3, h: 9 });
-    g += txt(cx, 137, 'ABCDE'[i], { size: 20, w: 800 });
+    const [x, y] = at[i], cx = x + 49, cy = y + 28;
+    g += frame(x + 1, y, 96, 78) + rect(cx - 12, cy - 14, 24, 28, '#b9b3a6', INK, 1.6, 3);
+    if (a) g += arrow(cx - 13 - a * 0.56, cy, cx - 13, cy, { color: SUN, width: 7, h: 10 });
+    if (b) g += arrow(cx + 13, cy, cx + 13 + b * 0.56, cy, { color: WARM, width: 4, h: 10 });
+    g += txt(cx, y + 69, 'ABCDE'[i], { size: 20, w: 800 });
   });
-  return svg(480, 150, g);
+  return svg(300, 192, g);
 };
 
 // ── 02 대기 대순환
@@ -292,8 +292,8 @@ const n4Asia = () => {
   return svg(420, 220, m.g + mark(a, 'A') + mark(b, 'B'));
 };
 const n4Symbols = () => {
-  const types = [['cold'], ['warm'], ['stat'], ['occl'], ['iso']];
-  return svg(460, 110, types.map(([t], i) => { const x = 10 + i * 90; return front([[x, 44], [x + 80, 44]], t, -1, { r: 9, step: 24 }) + txt(x + 40, 94, 'ㄱㄴㄷㄹㅁ'[i], { size: 21, w: 800 }); }).join(''));
+  const types = ['cold', 'warm', 'stat', 'occl', 'iso'];
+  return svg(300, 88, types.map((t, i) => { const x = 1 + i * 60; return rect(x, 2, 56, 84, '#fbfaf6', '#c9bda2', 1.2, 7) + front([[x + 4, 36], [x + 52, 36]], t, -1, { r: 9, step: 20, width: 4 }) + txt(x + 28, 74, 'ㄱㄴㄷㄹㅁ'[i], { size: 20, w: 800 }); }).join(''));
 };
 const n4Cold = () => {
   const p = put.fit('front-cold', 16, 2, 388, 224), c = p.at('cold'), w = p.at('warm'), f = p.at('front');
@@ -379,7 +379,7 @@ const d4Two = () => {
     b += T(cx, cy + 6, 'L', { size: 24, w: 800, fill: WARM });
     return m.g + clip(x, 26, 232, 200, b) + T(k[0], k[1] + 9, '★', { size: 26, fill: '#243184' }) + txt(x + 116, 19, name, { size: 19, w: 800 });
   };
-  return svg(480, 230, panel(2, '첫날', 119.5, 41) + panel(242, '다음 날', 137, 42));
+  return svg(480, 230, panel(2, '첫날', 117, 41) + panel(242, '다음 날', 137, 42));
 };
 const i5Three = () => {
   const W = 156, mk = x => map('mapKoreaWide', { x, y: 24, w: W, h: 150, lonW: 113, lonE: 142, latMid: 38.3, fade: 0.5 });
@@ -400,7 +400,16 @@ const i5Three = () => {
   gb += txt(162 + W / 2, 17, '위성 영상', { size: 17, w: 800 });
   gc += txt(322 + W / 2, 17, '레이더 영상', { size: 17, w: 800 });
   const legend = txt(348, 192, '약', { size: 18, anchor: 'end' }) + ['#a9ddf8', '#2e86d1', '#122a6b'].map((f, k) => rect(354 + k * 30, 180, 30, 12, f, INK, 1)).join('') + txt(450, 192, '강', { size: 18, anchor: 'start' });
-  return svg(480, 196, ga + gb + gc + legend);
+  // 결과를 적는 세 칸(교사용에만 예시 답을 빨간 글씨로)
+  const teach = typeof location !== 'undefined' && /mode=teacher/.test(location.search);
+  const model = [['서쪽에 저기압과 전선,', '남동쪽에 고기압'], ['저기압 중심과 전선을', '따라 구름이 많다'], ['전선 부근에 비,', '㉡에서 가장 세다']];
+  const table = [['일기도', '고기압·저기압·전선'], ['위성 영상', '구름이 있는 곳'], ['레이더 영상', '비가 오는 곳과 세기']].map(([name, what], i) => {
+    const x = 2 + 160 * i;
+    return rect(x, 200, W, 24, '#e6ecdc', '#6b6150', 1.2) + txt(x + W / 2, 217, name, { size: 15, w: 800 })
+      + rect(x, 224, W, 68, '#fff', '#6b6150', 1.2) + txt(x + W / 2, 240, what, { size: 12.5, w: 600, fill: SOFT })
+      + (teach ? model[i].map((t, k) => txt(x + W / 2, 263 + 18 * k, t, { size: 14, w: 700, fill: '#c92f27' })).join('') : '');
+  }).join('');
+  return svg(590, 294, `<g transform="translate(55 0)">${ga + gb + gc + legend + table}</g>`);
 };
 
 // ── 융합·평가·도전

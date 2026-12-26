@@ -98,15 +98,15 @@ export const dayGraph = ({ w = 440, h = 240, T: temp, H, dew, names, size = 16, 
 export const cyclone = ({ names = [], order = 'EMW', shade = false, winds = false, move = true, point = null, rings = true }) => {
   const Lx = 232, Ly = 82, cold = [[Lx, Ly], [202, 130], [168, 190], [112, 254]], warm = [[Lx, Ly], [290, 114], [352, 158], [392, 214]];
   let g = rect(2, 2, 476, 286, '#f6f3ea', '#6b6150', 1.4, 8);
-  if (shade) g += path(P(smoothPts([...warm, [430, 188], [392, 116], [316, 66], [246, 62]]), true), { fill: '#cbd8e8', stroke: 'none' }) + path(P(smoothPts([...cold, [86, 228], [138, 166], [176, 108], [218, 70]]), true), { fill: '#aec2de', stroke: 'none' });
+  if (shade) g += path(P(smoothPts([...warm, [434, 160], [398, 100], [334, 54], [248, 48]]), true), { fill: '#d6e8f8', stroke: '#5b7fb0', width: 1.2, dash: '5 4' }) + path(P(smoothPts([...cold, [96, 238], [149, 176], [185, 116], [218, 74]]), true), { fill: '#7c9ed2', stroke: '#2f4f86', width: 1.2 });
   if (rings) g += oval(Lx, Ly + 4, 46, 34, 12, { stroke: '#8d8470' }) + oval(Lx - 2, Ly + 22, 118, 84, 8, { stroke: '#8d8470' }) + path(P(smoothPts([[20, 70], [44, 196], [90, 270]])), { stroke: '#8d8470', width: 1.8 }) + path(P(smoothPts([[86, 12], [50, 56]])), { stroke: 'none' }) + path(P(smoothPts([[452, 60], [458, 180], [426, 276]])), { stroke: '#8d8470', width: 1.8 }) + oval(Lx, Ly + 52, 196, 160, 0, { stroke: 'none' });
   g += front(cold, 'cold', -1, { r: 9, step: 31 }) + front(warm, 'warm', -1, { r: 9, step: 31 });
   g += T(Lx, Ly + 9, 'L', { size: 32, w: 800, fill: WARM });
   const spot = { W: [92, 150], M: [258, 208], E: [424, 160] };
   order.split('').forEach((k, i) => { if (names[i]) g += T(spot[k][0], spot[k][1], names[i], { size: 24, w: 800 }); });
   if (winds) g += arrow(458, 232, 422, 200, { width: 3.4, h: 13 }) + arrow(236, 258, 290, 226, { width: 3.4, h: 13 }) + arrow(62, 66, 108, 112, { width: 3.4, h: 13 });
-  if (shade) g += rect(330, 250, 18, 14, '#cbd8e8', '#6b6150') + txt(354, 263, '비', { size: 17, anchor: 'start' }) + rect(392, 250, 18, 14, '#aec2de', '#6b6150') + txt(416, 263, '소나기', { size: 17, anchor: 'start' });
-  if (move) g += arrow(346, 34, 440, 34, { width: 4, h: 14 }) + T(392, 64, '서 → 동', { size: 23 });
+  if (shade) g += rect(326, 249, 24, 16, '#d6e8f8', '#5b7fb0') + txt(355, 263, '비', { size: 17, anchor: 'start' }) + rect(386, 249, 24, 16, '#7c9ed2', '#2f4f86') + txt(415, 263, '소나기', { size: 17, anchor: 'start' });
+  if (move) g += arrow(366, 20, 458, 20, { width: 4, h: 14 }) + T(414, 46, '서 → 동', { size: 23 });
   if (point) g += dot(point[0], point[1], 7) + T(point[0] + 20, point[1] + 7, point[2], { size: 24, w: 800 });
   return svg(480, 290, g);
 };

@@ -60,9 +60,10 @@ const globeArrows = (cx, cy, R) => {
   const latLine = lat => { const q = []; for (let lon = -100; lon <= 100; lon += 2) { const f = rad(lat), l = rad(lon); if (Math.sin(f) * Math.sin(t) + Math.cos(f) * Math.cos(l) * Math.cos(t) >= 0) q.push(proj(lat, lon)); } return path(P(q), { stroke: '#fff', width: 2.6, dash: '7 5' }); };
   const wind = (a, b) => { const p = proj(...a), q = proj(...b), ang = Math.atan2(q[1] - p[1], q[0] - p[0]); return path(P([p, q]), { stroke: '#fff', width: 7 }) + arrow(p[0], p[1], q[0] + 3 * Math.cos(ang), q[1] + 3 * Math.sin(ang), { color: '#c92f27', width: 3.6, h: 11 }); };
   let g = latLine(0) + latLine(30) + latLine(60);
-  for (const l of [-38, 8, 52]) g += wind([22, l + 8], [7, l - 8]);
-  for (const l of [-40, 6, 50]) g += wind([38, l - 10], [53, l + 8]);
-  for (const l of [-42, 30]) g += wind([79, l + 22], [66, l - 6]);
+  const blow = (lat, lon, dx, dy, L = 30) => { const [x, y] = proj(lat, lon), k = L / Math.hypot(dx, dy) / 2, ax = x - dx * k, ay = y - dy * k, bx = x + dx * k, by = y + dy * k; return path(P([[ax, ay], [bx, by]]), { stroke: '#fff', width: 7 }) + arrow(ax, ay, bx + dx * k * 0.15, by + dy * k * 0.15, { color: '#c92f27', width: 3.6, h: 11 }); };
+  for (const l of [-38, 4, 46]) g += blow(15, l, -1, 0.85);
+  for (const l of [-40, 6, 50]) g += blow(45, l, 1, -0.85);
+  for (const l of [-42, 36]) g += blow(73, l, -1, 0.65);
   return { g, proj };
 };
 // 옆에서 본 순환 고리: x0(적도)~x1(극), 위 yt, 아래 yb
@@ -198,19 +199,19 @@ const l4HL = () => {
 };
 const l4Cyclone = () => cyclone({ names: ['A', 'B', 'C'], order: 'EMW', shade: true, winds: true });
 
-const chip = (x, y, w, t, o = {}) => rect(x - w / 2, y - 17, w, 34, o.fill || '#fff', o.stroke || '#6b6150', 1.6, 7) + txt(x, y + 6.5, t, { size: o.size || 18, w: 700, fill: o.color || INK });
+const chip = (x, y, w, t, o = {}) => rect(x, y - 15, w, 30, o.fill || '#fff', o.stroke || '#6b6150', 1.6, 7) + txt(x + w / 2, y + 6, t, { size: o.size || 17, w: 700, fill: o.color || INK });
 const conceptMap = ({ blank = false, answer = false } = {}) => {
-  const hole = (x, y, w, mark, word) => chip(x, y, w, blank ? (answer ? word : mark) : word, blank ? { stroke: '#c92f27', fill: '#fffaf0', color: answer ? '#c92f27' : INK } : {});
-  const rows = [36, 94, 152, 208];
+  const hole = (x, y, w, mark, word) => chip(x, y, w, blank ? (answer ? word : mark) : word, blank ? { stroke: answer ? '#c92f27' : '#3f3a30', fill: '#fffaf0', color: answer ? '#c92f27' : INK } : {});
+  const groups = [[38, '대기권·', '복사 평형'], [100, '대기', '대순환'], [162, '구름과', '강수'], [242, '기압과', '날씨']];
   let g = '';
-  for (const y of rows) g += path(`M68 122C90 122 76 ${y} 96 ${y}`, { stroke: '#8a7d62', width: 1.8 }) + line(216, y, 232, y, { stroke: '#8a7d62', width: 1.8 });
-  g += rect(2, 93, 74, 58, '#2a241c', 'none', 0, 10) + txt(39, 118, '날씨와', { size: 17, w: 800, fill: '#fff' }) + txt(39, 139, '기후변화', { size: 17, w: 800, fill: '#fff' });
-  [['대기권·', '복사 평형'], ['대기', '대순환'], ['구름과', '강수'], ['기압과', '날씨']].forEach(([a, b], i) => { g += rect(96, rows[i] - 25, 120, 50, '#f0e8d6', '#6b6150', 1.6, 8) + txt(156, rows[i] - 3, a, { size: 17, w: 800 }) + txt(156, rows[i] + 17, b, { size: 17, w: 800 }); });
-  g += chip(286, 18, 108, '대류권~열권', { size: 15 }) + hole(286, 54, 108, '㉠', '온실 효과') + arrow(341, 54, 356, 54, { width: 1.8, h: 8 }) + chip(418, 54, 116, '지구 온난화', { size: 17 });
-  g += chip(272, 94, 80, '무역풍', { size: 17 }) + hole(358, 94, 82, '㉡', '편서풍') + chip(440, 94, 74, '극동풍', { size: 17 });
-  g += chip(280, 134, 96, '상대 습도', { size: 16 }) + chip(384, 134, 96, '단열 팽창', { size: 16 }) + hole(276, 170, 88, '㉢', '이슬점') + arrow(321, 170, 334, 170, { width: 1.8, h: 8 }) + chip(406, 170, 140, '빙정설·병합설', { size: 16 });
-  g += chip(270, 208, 76, '바람', { size: 17 }) + chip(360, 208, 92, '기단·전선', { size: 16 }) + chip(444, 208, 68, '고기압', { size: 16 }) + chip(444, 242, 68, '저기압', { size: 16 });
-  return svg(480, 260, g);
+  for (const [y] of groups) g += path(`M76 140C100 140 78 ${y} 98 ${y}`, { stroke: '#8a7d62', width: 1.8 }) + line(210, y, 230, y, { stroke: '#8a7d62', width: 1.8 });
+  g += rect(2, 111, 74, 58, '#2a241c', 'none', 0, 10) + txt(39, 136, '날씨와', { size: 17, w: 800, fill: '#fff' }) + txt(39, 157, '기후변화', { size: 17, w: 800, fill: '#fff' });
+  for (const [y, a, b] of groups) g += rect(98, y - 25, 112, 50, '#f0e8d6', '#6b6150', 1.6, 8) + txt(154, y - 4, a, { size: 17, w: 800 }) + txt(154, y + 17, b, { size: 17, w: 800 });
+  g += chip(232, 20, 120, '대류권~열권', { size: 15 }) + hole(232, 56, 100, '㉠', '온실 효과') + arrow(335, 56, 355, 56, { width: 1.8, h: 8 }) + chip(358, 56, 122, '지구 온난화');
+  g += chip(232, 100, 76, '무역풍') + hole(318, 100, 76, '㉡', '편서풍') + chip(404, 100, 76, '극동풍');
+  g += chip(232, 144, 106, '상대 습도', { size: 16 }) + chip(352, 144, 106, '단열 팽창', { size: 16 }) + hole(232, 180, 80, '㉢', '이슬점') + arrow(315, 180, 333, 180, { width: 1.8, h: 8 }) + chip(336, 180, 144, '빙정설·병합설', { size: 16 });
+  g += chip(232, 224, 106, '바람') + chip(352, 224, 106, '기단·전선', { size: 16 }) + chip(232, 260, 106, '고기압') + chip(352, 260, 106, '저기압');
+  return blank ? svg(540, 278, `<g transform="translate(29 0)">${g}</g>`) : svg(482, 278, g);
 };
 
 export const FIGC = { l1Layers, l1Balance, l1Green, l1Climate, i1Set, l2Sun, l2Lat, l2Globe, l2Role, l3Curve, l3Day, l3Rise, l3Rain, i3Set, l4Mercury, l4Breeze, l4Mass, l4Fronts, l4HL, l4Cyclone, map: conceptMap };
