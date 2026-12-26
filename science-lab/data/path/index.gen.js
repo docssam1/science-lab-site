@@ -175,7 +175,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "지구와 물체, 세포는 무엇을 주고받으며 하나의 시스템을 이룰까?",
   "cover": "assets/textbook/h1-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "지구시스템의 구성",
    "권역의 상호작용",
