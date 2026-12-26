@@ -327,15 +327,13 @@ const n3e = p => {
   const g = grp(p, -0.35, 1.15, 0); g.rotation.y = H - 0.55; carton(g, 0, 0, 0.68, 1.15, 0.75, 0.72);
   return { load: [0.25, 1.9, 0.4] };
 };
-// 눈썰매 끌기
+// 눈썰매 밀기(힘의 방향이 이동 방향과 같은 수평이 되게 뒤에서 민다)
 const n3sled = p => {
   snowGround(p, 7.8, 3.0); M.snowPine(p, -3.3, 0, -0.95, 0.95); M.snowPine(p, 2.9, 0, -1.0, 1.1); M.snowPine(p, 3.55, 0, -0.55, 0.7);
-  M.sled(p, -1.55, 0.02, 0.15); const k = grp(p, -1.65, 0.1, 0.15); sitter(k, { shirt: 0xf2b632, hair: 0x5b3b26 });
-  child(p, 1.55, 0.15, { turn: H, shirt: 0x2e6fb4, hip: [0, 0.94, 0.02], chest: [0, 1.55, 0.24], head: [0, 2.12, 0.42], hands: [[-0.52, 1.05, -0.42], [0.5, 1.1, 0.42]], elbows: [[-0.5, 1.3, -0.1], [0.55, 1.2, 0.15]], feet: [[-0.18, 0.09, -0.5], [0.18, 0.09, 0.46]], knees: [[-0.18, 0.46, -0.12], [0.18, 0.55, 0.42]] });
-  const hx = 1.55 - 0.42, hy = 1.05, hz = 0.15 + 0.52;
-  M.quiet(tube(p, [[-0.68, 0.34, 0.5], [0.25, 0.68, 0.62], [hx, hy, hz]], 0.028, matte(0x8a5a35), { curve: 'catmullrom' })); M.quiet(line(p, [-0.68, 0.34, 0.5], [-0.68, 0.34, -0.2], matte(0x8a5a35), 0.028));
-  for (const q of [-0.21, 0.51]) M.quiet(line(p, [-2.4, 0.008, q], [-3.6, 0.008, q], matte(0xc9d6e2), 0.025));
-  return { rope: [0.25, 0.7, 0.65], sled: [-1.55, 0.3, 0.6], person: [1.55, 2.7, 0.15], handle: [hx, hy, hz] };
+  M.sled(p, -0.45, 0.02, 0.15); const k = grp(p, -0.55, 0.1, 0.15); sitter(k, { shirt: 0xf2b632, hair: 0x5b3b26 });
+  child(p, -1.75, 0.15, { ...PUSH, shirt: 0x2e6fb4, hands: [[-0.26, 1.06, 0.86], [0.26, 1.06, 0.86]], elbows: [[-0.46, 1.08, 0.46], [0.46, 1.08, 0.46]] });
+  for (const q of [-0.21, 0.51]) M.quiet(line(p, [-3.6, 0.008, q], [-2.3, 0.008, q], matte(0xc9d6e2), 0.025));
+  return { sled: [-0.45, 0.3, 0.6], person: [-1.75, 2.7, 0.15], handle: [-0.89, 1.16, 0.6] };
 };
 const n3car = p => {
   box(p, 8.2, 0.2, 2.8, matte(0x6b6e72, { roughness: 0.95 }), 0, -0.1, 0, 0.05); for (let x = -3.6; x < 3.5; x += 1.4) box(p, 0.75, 0.012, 0.09, matte(0xf5f1e6), x + 0.4, 0.004, 0.95, 0.003);

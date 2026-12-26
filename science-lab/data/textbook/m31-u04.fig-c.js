@@ -61,7 +61,7 @@ export const FIGC = {
       const [tx, ty] = at(p, 'top' + i), [, zy] = at(p, 'zero' + i), [ax, ay] = at(p, 'after' + i);
       o += dimV(tx, ty, zy, i + ' m', { side: -1, size: 13 }) + lead(ax + 4, 214, ax - 4, ay + 1) + T(ax + 7, 226, 2 * i + ' cm', { size: 13, fill: RED });
     });
-    const [wx, wy] = at(p, 'w1'); o += T(wx, wy - 18, '2 kg', { size: 13 });
+    const [wx, wy] = at(p, 'w1'); o += T(wx, wy - 31, '2 kg', { size: 13 });
     return svg(300, 230, o);
   },
   l3Cart: () => {
@@ -107,10 +107,10 @@ export const FIGC = {
   },
   i4Tube: () => {
     const p = img('i4Tube', 0, 0, 300, 250); let o = p.g;
-    for (const [k, h] of [['O', '1.0 m'], ['A', '0.9 m'], ['B', '0.6 m'], ['C', '0.1 m']]) { const [x, y] = at(p, k), [rx, ry] = at(p, k + 'r'); o += T(x + 6, y + 5, k, { anchor: 'start', size: 15 }) + T(rx - 8, ry + 5, h, { anchor: 'end', size: 13.5 }); }
+    for (const [k, h] of [['O', '1.0 m'], ['A', '0.9 m'], ['B', '0.6 m'], ['C', '0.1 m']]) { const [x, y] = at(p, k), [rx, ry] = at(p, k + 'r'); o += T(x + 6, y + (k === 'O' ? 11 : 5), k, { anchor: 'start', size: 15 }) + T(rx - 8, ry + 5, h, { anchor: 'end', size: 13.5 }); }
     const [ax, ay] = at(p, 'A'), [bx, by] = at(p, 'B'), [cx, cy] = at(p, 'C'), [qx, qy] = at(p, 'ball');
     o += lead(228, by - 6, bx + 26, by) + line(228, by - 6, ax + 26, ay, { width: 1.1 }) + line(228, by - 6, cx + 26, cy, { width: 1.1 }) + T(232, by - 8, '속력', { anchor: 'start', size: 13.5 }) + T(232, by + 9, '측정기', { anchor: 'start', size: 13.5 });
-    o += lead(228, qy - 4, qx + 8, qy) + T(232, qy, '쇠구슬', { anchor: 'start', size: 13.5 });
+    o += lead(228, qy - 20, qx + 7, qy - 4) + T(232, qy - 16, '쇠구슬', { anchor: 'start', size: 13.5 });
     return svg(300, 250, o);
   },
   stepArea: () => {
@@ -128,22 +128,31 @@ export const FIGC = {
   },
   steamMoon: () => svg(300, 200, img('steamMoon', 0, 0, 300, 200).g),
   map: (opt = {}) => {
-    const blank = !!opt.blank, ans = !!opt.answer;
-    const slot = (x, y, mark, word, w) => !blank ? '' : rect(x - w / 2, y - 14, w, 19, '#fff', INK, 1.3, 4) + (ans ? txt(x, y, word, { size: 14, w: 800, fill: RED }) : txt(x, y, mark, { size: 14, w: 700 }));
-    const box = (x, y, fill) => rect(x, y, 206, 66, fill, INK, 1.4, 10);
-    const t = (x, y, s, o = {}) => txt(x, y, s, { size: 13.5, w: 600, ...o });
-    let o = '';
-    for (const [x, y] of [[106, 40], [374, 40], [106, 145], [374, 145]]) o += line(240, 92, x, y, { stroke: SOFT, width: 2 });
-    o += box(3, 6, '#e3eefb') + box(271, 6, '#fdf0d8') + box(3, 112, '#e6f3e4') + box(271, 112, '#f7e4ee');
-    o += t(106, 27, '자유 낙하', { size: 15, w: 800 });
-    o += blank ? t(52, 55, '1초마다') + slot(108, 55, '㉠', '9.8', 42) + t(132, 55, 'm/s 증가', { anchor: 'start' }) : t(106, 55, '1초마다 9.8 m/s 증가');
-    o += t(374, 24, '일 → 에너지', { size: 15, w: 800 });
-    o += blank ? t(298, 45, '높이:', { anchor: 'start' }) + slot(362, 45, '㉡', '위치', 46) + t(388, 45, '에너지', { anchor: 'start' }) : t(374, 45, '높이: 위치 에너지');
-    o += t(374, 64, '속력: 운동 에너지');
-    o += t(106, 133, '마찰 없을 때', { size: 15, w: 800 });
-    o += blank ? t(36, 161, '역학적 에너지', { anchor: 'start' }) + slot(154, 161, '㉢', '보존', 46) : t(106, 161, '역학적 에너지 보존');
-    o += t(374, 133, '등속 운동', { size: 15, w: 800 }) + t(374, 153, '시간-거리 그래프의') + t(374, 171, '기울기 = 속력');
-    o += rect(174, 72, 132, 40, '#27344d', 'none', 0, 20) + txt(240, 97, '운동과 에너지', { size: 16, w: 800, fill: '#fff' });
-    return svg(480, 185, o);
+    const blank = !!opt.blank, ans = !!opt.answer, LINE = '#7d8798';
+    const box = (x, y, w, h, fill) => rect(x, y, w, h, fill, INK, 1.3, 8);
+    const t = (x, y, s, o = {}) => txt(x, y, s, { size: 14, w: 600, ...o });
+    const note = (x, y, s, o = {}) => txt(x, y, s, { size: 12.5, w: 600, fill: SOFT, ...o });
+    const slot = (x, y, mark, word, w) => rect(x, y - 15, w, 21, '#fff', '#8d8d8d', 1.5, 4) + txt(x + w / 2, y + 1, ans ? word : mark, { size: 14, w: 800, fill: ans ? RED : INK });
+    const to = (a, b, c, d) => arrow(a, b, c, d, { color: LINE, width: 2, h: 8 });
+    const fork = (x, y, xm, ys, x2) => ys.map(v => line(x, y, xm, y, { stroke: LINE, width: 2 }) + line(xm, y, xm, v, { stroke: LINE, width: 2 }) + to(xm, v, x2, v)).join('');
+    let o = fork(84, 116, 92, [50, 178], 102) + fork(160, 50, 172, [22, 74], 186) + fork(160, 178, 172, [138, 206], 186);
+    o += rect(2, 94, 82, 44, '#27344d', 'none', 0, 10) + txt(43, 113, '운동과', { size: 14, w: 800, fill: '#fff' }) + txt(43, 131, '에너지', { size: 14, w: 800, fill: '#fff' });
+    o += box(102, 32, 58, 36, '#e3eefb') + t(131, 55, '운동', { size: 15, w: 800 }) + box(102, 160, 58, 36, '#fdf0d8') + t(131, 183, '에너지', { size: 15, w: 800 });
+    // 운동 갈래
+    o += box(186, 4, 112, 36, '#e3eefb') + t(242, 27, '등속 운동', { w: 800 });
+    o += box(186, 52, 112, 44, '#e3eefb') + t(242, 71, '속력이 변하는', { w: 800 }) + t(242, 89, '운동', { w: 800 });
+    o += to(298, 22, 376, 22) + note(337, 15, '그래프로') + box(378, 2, 180, 40, '#fff') + t(468, 19, '시간-거리 그래프의') + t(468, 36, '기울기 = 속력');
+    o += to(298, 74, 376, 74) + note(337, 66, '중력만') + note(337, 89, '받으면') + box(378, 50, 180, 50, '#f7e4ee') + t(468, 68, '자유 낙하', { w: 800 });
+    o += blank ? t(387, 91, '1초마다', { anchor: 'start', size: 13 }) + slot(437, 90, '㉠', '9.8', 40) + t(481, 91, 'm/s씩 증가', { anchor: 'start', size: 13 }) : t(468, 91, '1초마다 9.8 m/s씩 증가');
+    // 에너지 갈래
+    o += box(186, 118, 112, 40, '#fdf0d8') + t(242, 135, '일', { w: 800 }) + t(242, 152, '= 힘 × 거리', { size: 13 });
+    o += to(298, 138, 376, 138) + note(337, 130, '들어 올려') + box(378, 118, 180, 40, '#fdf0d8');
+    o += blank ? slot(414, 143, '㉡', '위치', 46) + t(466, 143, '에너지', { anchor: 'start', w: 800 }) : t(468, 143, '위치 에너지', { w: 800 });
+    o += to(468, 158, 468, 190) + note(478, 172, '떨어지며 전환', { anchor: 'start' }) + note(478, 186, '(중력이 일)', { anchor: 'start' });
+    o += box(378, 192, 180, 36, '#fdf0d8') + t(468, 215, '운동 에너지', { w: 800 });
+    o += to(376, 214, 300, 214) + note(340, 208, '더하면') + to(378, 154, 300, 198);
+    o += box(186, 180, 112, 60, '#e6f3e4') + t(242, 196, '역학적 에너지', { w: 800 }) + note(242, 211, '마찰 없으면', { fill: INK });
+    o += blank ? slot(219, 232, '㉢', '보존', 46) : t(242, 231, '보존', { w: 800 });
+    return svg(560, 242, o);
   },
 };

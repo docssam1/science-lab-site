@@ -124,7 +124,7 @@ export const FIGQ = {
   },
   n3Sled: () => {
     const p = img('n3Sled', 0, 14, 300, 120), [hx, hy] = at(p, 'handle'), [sx] = at(p, 'sled');
-    return svg(300, 170, p.g + arrow(hx, hy, hx + 46, hy - 26, { color: RED, width: 3.6, h: 12 }) + T(hx + 36, hy - 34, '60 N', { fill: RED }) + dimH(142, sx, sx + 150, '5 m') + arrow(sx + 118, 133, sx + 150, 133, { width: 1.6, h: 7 }));
+    return svg(300, 170, p.g + arrow(hx, hy, hx + 58, hy, { color: RED, width: 3.6, h: 12 }) + T(hx + 36, hy - 12, '60 N', { fill: RED }) + dimH(142, sx, sx + 140, '5 m') + arrow(sx + 108, 133, sx + 140, 133, { width: 1.6, h: 7 }));
   },
   n3Speed: () => {
     let o = '';
@@ -193,7 +193,7 @@ export const FIGQ = {
     return svg(220, 200, p.g + arrow(x, y + 6, x, y + 58, { color: BLUE, width: 4, h: 13 }));
   },
   n4Pend: () => {
-    const cx = 150, py = 30, L = 170; const A = bobAt(cx, py, L, 45), B = bobAt(cx, py, L, 0), Cc = bobAt(cx, py, L, -45);
+    const cx = 150, py = 30, L = 150; const A = bobAt(cx, py, L, 45), B = bobAt(cx, py, L, 0), Cc = bobAt(cx, py, L, -45);
     let o = stand(cx, py) + path(`M${A[0]} ${A[1]}A${L} ${L} 0 0 0 ${Cc[0]} ${Cc[1]}`, { dash: '5 5', stroke: SOFT });
     for (const [p, n, dx] of [[A, 'A', -28], [B, 'B', 0], [Cc, 'C', 28]]) o += line(cx, py, p[0], p[1], { width: 1.4 }) + ball(p[0], p[1], 14, '#e0b03c') + T(p[0] + dx, p[1] + (n === 'B' ? 36 : 6), n, { size: 17 });
     return svg(300, 250, o);
@@ -204,7 +204,7 @@ export const FIGQ = {
   },
   n4Bowl: () => {
     const p = img('n4Bowl', 0, 10, 300, 140); let o = p.g;
-    for (const [k, dx, dy] of [['A', -18, 4], ['B', 0, -12], ['C', -14, -6], ['D', -15, 14], ['E', 17, 2]]) { const [x, y] = at(p, k); o += T(x + dx, y + dy, k, { size: 15 }); }
+    for (const [k, dx, dy] of [['A', -18, 4], ['B', 0, -12], ['C', -14, -6], ['D', -17, 5], ['E', 17, 2]]) { const [x, y] = at(p, k); o += T(x + dx, y + dy, k, { size: 15 }); }
     return svg(300, 155, o);
   },
   n4Coaster: () => {
@@ -214,15 +214,30 @@ export const FIGQ = {
   },
   n4EG: () => graphQ(300, 200, { xm: 10, ym: 100, xs: 2.5, ys: 25, xv: [10], yv: [], xname: '높이(m)', yname: '에너지', l: 30 }, g => series(g, [[0, 0], [10, 92]], { color: BLUE }) + series(g, [[0, 92], [10, 0]], { color: RED, dash: '8 4' }) + names(g, [[9.8, 98, '위치 에너지', { fill: BLUE, anchor: 'end', size: 13.5 }], [0.3, 98, '운동 에너지', { fill: RED, anchor: 'start', size: 13.5 }]])),
   n4Nail: () => {
-    const cx = 130, py = 16, L = 128, th = 50, d = 52, rr = L - d; const rad = a => a * Math.PI / 180;
+    const cx = 166, py = 18, L = 166, th = 50, d = 68, rr = L - d; const rad = a => a * Math.PI / 180;
     const A = bobAt(cx, py, L, th), B = [cx, py + L], h = L * (1 - Math.cos(rad(th)));
-    let o = stand(cx, py, 50) + line(cx, py, A[0], A[1], { width: 1.4 }) + line(cx, py, B[0], B[1], { dash: '4 4', stroke: SOFT }) + path(`M${A[0]} ${A[1]}A${L} ${L} 0 0 0 ${B[0]} ${B[1]}`, { dash: '5 5', stroke: SOFT });
-    o += ball(A[0], A[1], 11, '#e0b03c') + T(A[0] - 18, A[1] + 5, 'A', { size: 16 }) + dot(cx, py + d, 5, RED) + T(cx - 14, py + d + 5, 'P', { size: 16 });
+    let o = stand(cx, py, 50) + line(cx, py, A[0], A[1], { width: 1.6 }) + line(cx, py, B[0], B[1], { dash: '4 4', stroke: SOFT }) + path(`M${A[0]} ${A[1]}A${L} ${L} 0 0 0 ${B[0]} ${B[1]}`, { dash: '5 5', stroke: SOFT });
+    o += ball(A[0], A[1], 13, '#e0b03c') + T(A[0] - 17, A[1] + 6, 'A', { size: 19, anchor: 'end' }) + dot(cx, py + d, 6, RED) + T(cx - 16, py + d + 6, 'P', { size: 19 });
     // ㄷ이 A와 같은 높이
-    const phi = [0.3, 0.65, 1, 1.45, 1.9].map(k => Math.acos(1 - k * h / rr));
+    const phi = [0.3, 0.63, 1, 1.45, 1.9].map(k => Math.acos(1 - k * h / rr));
     o += path(`M${B[0]} ${B[1]}` + Array.from({ length: 40 }, (_, i) => { const f = phi[4] * (i + 1) / 40; return `L${r1(cx + rr * Math.sin(f))} ${r1(py + d + rr * Math.cos(f))}`; }).join(''), { dash: '5 5', stroke: SOFT });
-    phi.forEach((f, i) => { const x = cx + rr * Math.sin(f), y = py + d + rr * Math.cos(f); o += dot(x, y, 4.5) + T(cx + (rr + 17) * Math.sin(f), py + d + (rr + 17) * Math.cos(f) + 5, 'ㄱㄴㄷㄹㅁ'[i], { size: 15 }); });
+    phi.forEach((f, i) => { const x = cx + rr * Math.sin(f), y = py + d + rr * Math.cos(f); o += dot(x, y, 6.5) + T(cx + (rr + 22) * Math.sin(f), py + d + (rr + 22) * Math.cos(f) + 7, 'ㄱㄴㄷㄹㅁ'[i], { size: 20 }); });
+    return svg(300, 212, o);
+  },
+  t2Stone: () => {
+    const p = img('exStone', 0, 4, 220, 192), [wx, wy] = at(p, 'watch');
+    return svg(220, 200, p.g + T(wx + 24, wy + 5, '2.5 s', { size: 14, anchor: 'start' }));
+  },
+  t2Graph: () => {
+    const g = chart({ W: 300, H: 170, xm: 6, ym: 60, xs: 1, ys: 9.8, xv: [], yv: [], grid: false, xname: '시간(s)', yname: '속력(m/s)', l: 36 });
+    const G = (x, y) => [g.X(x), g.Y(y)];
+    let o = g.g + series(g, [[0, 0], [5.6, 54.9]], { color: BLUE });
+    for (const [x, y, n] of [[1, 9.8, '㉮'], [5, 49, '㉯']]) o += line(g.X(0), g.Y(y), ...G(x, y), { dash: '4 4', stroke: SOFT }) + line(...G(x, y), g.X(x), g.Y(0), { dash: '4 4', stroke: SOFT }) + dot(...G(x, y), 3.6) + T(g.X(0) - 6, g.Y(y) + 4, String(y), { anchor: 'end', size: 13 }) + T(g.X(x), g.Y(0) + 15, n, { size: 13 });
     return svg(300, 170, o);
+  },
+  t2Two: () => {
+    const p = img('exTwo', 0, 0, 220, 192), [ax, ay] = at(p, 'smallUnder'), [bx, by] = at(p, 'bigUnder');
+    return svg(220, 200, p.g + T(ax, ay + 14, '0.2 kg', { size: 13.5 }) + T(bx + 4, by + 14, '2 kg', { size: 13.5 }));
   },
   d4AB: () => {
     const Y = h => 146 - h * 11; let o = ground(30, 290, Y(0)) + ball(100, Y(10), 11) + ball(200, Y(5), 15, '#4f8fd8');
@@ -274,11 +289,11 @@ export const FIGQ = {
   exRun: () => {
     const p = img('exRun', 0, 0, 300, 170), [sx, sy] = at(p, 'start'), [ex, ey] = at(p, 'end'), [wx, wy] = at(p, 'watch');
     const y = Math.max(sy, ey) + 16;
-    return svg(300, 195, p.g + dimH(y, sx, ex, '50 m') + T(wx, wy + 5, '5.0 s', { size: 14, halo: 0 }) + T(sx, y - 9, '출발', { size: 13 }) + T(ex, y - 9, '결승', { size: 13 }));
+    return svg(300, 195, p.g + dimH(y, sx, ex, '50 m') + T(wx + 20, wy + 5, '5.0 s', { size: 14, anchor: 'start' }) + T(sx, y - 9, '출발', { size: 13 }) + T(ex, y - 9, '결승', { size: 13 }));
   },
   exStone: () => {
     const p = img('exStone', 0, 4, 220, 192), [wx, wy] = at(p, 'watch');
-    return svg(220, 200, p.g + T(wx, wy + 5, '1.5 s', { size: 14, halo: 0 }));
+    return svg(220, 200, p.g + T(wx + 24, wy + 5, '1.5 s', { size: 14, anchor: 'start' }));
   },
   exTwo: () => {
     const p = img('exTwo', 0, 0, 220, 192), [ax, ay] = at(p, 'smallUnder'), [bx, by] = at(p, 'bigUnder');
