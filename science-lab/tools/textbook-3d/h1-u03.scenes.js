@@ -10,6 +10,7 @@ import * as M2 from './parts-h1-u03-mech2.js';
 import * as B from './parts-h1-u03-bio.js';
 import * as S from './parts-h1-u03-scene.js';
 import * as B2 from './parts-s51-u04.js';
+import * as X from './parts-h1-u03-extra.js';
 const { grp, box, cyl, lathe, torus, tube, line, paint, matte, metal, glass, mesh } = P;
 const PI = Math.PI, H = PI / 2, { sin, cos } = Math;
 const one = (build, o = {}) => ({ elev: 0.3, turn: -0.3, px: 200, view: [8, 6], look: [0, 1.2, 0], ground: 0.2, ...o, build });
@@ -77,4 +78,37 @@ export const SCENES = {
   'landslide': one(p => S.landslide(p), { elev: 0.42, turn: 0.3, view: [10.4, 8.2], look: [0, 1.35, 0], px: 170, ground: 0 }),
   'tree-roots': one(p => S.treeRoots(p), { elev: 0.1, turn: -0.12, view: [7.2, 8.4], look: [0, 0.85, 0], px: 170, ground: 0 }),
   'bones': one(p => { B2.skeleton(p); return { skull: [0.35, 9.45, 0.4], ribs: [-0.75, 6.9, 0.3], spine: [0, 5.55, 0], pelvis: [-0.6, 5.1, 0], femur: [-0.58, 3.5, 0], knee: [0.54, 2.4, 0.3], foot: [0.62, 0.15, 0.5] }; }, { elev: 0.06, turn: 0.3, view: [6.0, 11.4], look: [0, 4.95, 0], px: 120, ground: 0 }),
+  'car': one(p => X.sedan(p), { elev: 0.1, turn: -0.2, view: [4.6, 3.0], look: [0, 0.85, 0], px: 280 }),
+  'cart': one(p => X.cartBox(p, 0), { elev: 0.16, turn: -0.2, view: [2.6, 1.8], look: [0, 0.4, 0], px: 440 }),
+  'cart-a': one(p => X.cartBox(p, 2), { elev: 0.16, turn: -0.2, view: [2.6, 2.2], look: [0, 0.6, 0], px: 440 }),
+  'cart-b': one(p => X.cartBox(p, 1), { elev: 0.16, turn: -0.2, view: [2.6, 2.2], look: [0, 0.6, 0], px: 440 }),
+  'wall': one(p => X.brickWall(p), { elev: 0.1, turn: -0.42, view: [3.0, 3.6], look: [0, 1.35, 0], px: 280 }),
+  'ball-red': one(p => X.ballRed(p), { elev: 0.16, turn: -0.2, view: [1.4, 1.4], look: [0, 0.5, 0], px: 280, ground: 0 }),
+  'ball-blue': one(p => X.ballBlue(p), { elev: 0.16, turn: -0.2, view: [1.4, 1.4], look: [0, 0.5, 0], px: 280, ground: 0 }),
+  'ball-steel': one(p => X.ballSteel(p), { elev: 0.16, turn: -0.2, view: [1.4, 1.4], look: [0, 0.5, 0], px: 280, ground: 0 }),
+  'billiard-before': one(p => X.billiard(p, -2.0, 0.4), { elev: 0.62, turn: 0, view: [7.2, 2.4], look: [0, 0, 0], px: 180 }),
+  'billiard-after': one(p => X.billiard(p, -0.4, 1.9), { elev: 0.62, turn: 0, view: [7.2, 2.4], look: [0, 0, 0], px: 180 }),
+  'bat-ball': one(p => X.batBall(p), { elev: 0.08, turn: -0.12, view: [2.6, 3.4], look: [0.6, 1.6, 0], px: 300, ground: 0 }),
+  'table': one(p => X.deskTable(p), { elev: 0.16, turn: -0.12, view: [3.6, 2.8], look: [0, 0.9, 0], px: 240 }),
+  'building': one(p => X.building(p), { elev: 0.1, turn: -0.18, view: [5.4, 6.4], look: [0, 2.4, 0], px: 200, ground: 0.12 }),
+  'satellite': one(p => X.sat(p), { elev: 0.2, turn: -0.2, view: [6.0, 4.4], look: [0, 0, 0], px: 180, ground: 0 }),
+  'moon': one(p => X.fullMoon(p), { elev: 0, turn: 0, view: [2.3, 2.3], look: [0, 0, 0], px: 240, ground: 0 }),
+  'root-rock': one(p => X.rootRock(p), { elev: 0.22, turn: -0.16, view: [5.4, 4.6], look: [0, 1.4, 0], px: 210 }),
+  'five': wide(p => X.fiveSpheres(p), { view: [15.0, 8.6], look: [0, 2.3, 0], elev: 0.22, px: 170 }),
+  'gene': one(p => X.geneProtein(p), { elev: 0, turn: 0, view: [16.6, 5.4], look: [1.9, 0, 0], px: 150, ground: 0 }),
+  'cloud': one(p => X.oneCloud(p), { elev: 0, turn: 0, view: [3.6, 2.2], look: [0, 0, 0], px: 180, ground: 0 }),
+  'aurora': one(p => X.aurora(p), { elev: 0, turn: 0, view: [4.4, 2.4], look: [0, 0, 0], px: 160, ground: 0 }),
+  'plankton': one(p => X.plankton(p), { elev: 0, turn: 0, view: [4.2, 4.2], look: [0, 0, 0], px: 150, ground: 0 }),
+  'limestone': one(p => X.limestone(p), { elev: 0.35, turn: -0.45, view: [2.4, 1.9], look: [0, 0.5, 0], px: 220 }),
+  'coal': one(p => X.coal(p), { elev: 0.3, turn: -0.3, view: [2.2, 1.8], look: [0, 0.55, 0], px: 220 }),
+  'utube': one(p => X.utube(p), { elev: 0.16, turn: 0, view: [5, 4.8], look: [0, 1.6, 0], px: 220, ground: 0 }),
+  'block1': one(p => X.blocks(p, 1), { elev: 0.06, turn: 0, view: [1.5, 1.5], look: [0, 0.52, 0], px: 200, ground: 0 }),
+  'block4': one(p => X.blocks(p, 4), { elev: 0.04, turn: 0, view: [1.6, 4.5], look: [0, 2.02, 0], px: 110, ground: 0 }),
+  'cell-animal-tall': cell(p => X.cellTall(p), { view: [5.4, 6.9], look: [0, 0.6, 0], px: 200 }),
+  'dna': one(p => X.dnaOnly(p), { elev: 0, turn: 0, view: [6.8, 2.0], look: [0, 0, 0], px: 180, ground: 0 }),
+  'rna': one(p => X.rnaOnly(p), { elev: 0, turn: 0, view: [6.8, 2.0], look: [0, -0.2, 0], px: 180, ground: 0 }),
+  'protein': one(p => X.proteinOnly(p), { elev: 0, turn: 0, view: [6.8, 2.0], look: [0, 0, 0], px: 180, ground: 0 }),
+  'baseball': one(p => X.ballBase(p), { elev: 0.16, turn: -0.2, view: [1.4, 1.4], look: [0, 0.5, 0], px: 280, ground: 0 }),
+  'cup-floor': one(p => X.cupOn(p, false), { elev: 0.3, turn: -0.3, view: [3.4, 2.8], look: [0, 0.8, 0], px: 260 }),
+  'cup-cushion': one(p => X.cupOn(p, true), { elev: 0.3, turn: -0.3, view: [3.4, 2.8], look: [0, 0.8, 0], px: 260 }),
 };
