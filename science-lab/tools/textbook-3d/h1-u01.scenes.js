@@ -21,7 +21,34 @@ const dark = (p, k) => { night(p, k); };
 const zoomCyl = (v0, v1, level, labels) => flat(p => H1.gradCyl(p, 0, { r: 1.45, v0, v1, level, unit: 0.34, foot: false, y0: 0, labels, zoom: true }), { view: [5, (v1 - v0) * 0.34 + 1], look: [0, (v1 - v0) * 0.17, 0], px: 200 });
 const rulerShot = (a, b, o = {}) => flat(p => { const u = o.u || 0.6, n = o.n || 17, x0 = -n * u / 2; H1.pencilX(p, x0 + a * u, x0 + b * u, 0.3, { r: 0.25 }); const at = H1.ruler(p, x0, -0.02, { n, u, mm: o.mm !== false, h: 1.0 }); return { ...at, left: [x0 + a * u, 0.3, 0.2], right: [x0 + b * u, 0.3, 0.2], pencil: [x0 + (a + b) / 2 * u, 0.55, 0.2] }; }, { view: [(o.n || 17) * (o.u || 0.6) + 1.4, 2.6], look: [0, -0.1, 0], px: o.px || 200 });
 
+// 눈금 읽기: 옆에서 본 아이와 눈금실린더. 눈 자리(eye)와 액체면 자리(level·front)를 돌려준다.
+const look = bent => one(p => { const th = 1.0, cx = 0.5, x0 = -0.72, tilt = bent ? 0 : 0.5, head = bent ? [0, 1.66, 0.12] : [0, 2.22, 0.08];
+  table(p, cx + 0.05, 0, 1.0, 0.9, th, 0xd9ab6b);
+  const g = grp(p, cx, th, 0), a = H1.gradCyl(g, 0, { r: 0.25, v0: 0, v1: 50, level: 22, unit: 0.0165 });
+  const pose = bent ? { hip: [0, 0.55, -0.14], chest: [0, 1.14, 0.03], head, knees: [[-0.17, 0.52, 0.34], [0.17, 0.52, 0.34]], hands: [[-0.3, 0.98, 0.52], [0.3, 0.98, 0.52]] } : { head, hands: [[-0.42, 1.05, 0.16], [0.42, 1.05, 0.16]] };
+  child(p, x0, 0, { turn: H, tilt, ...pose });
+  const eye = [x0 + head[2] - 0.035 * sin(tilt) + 0.37 * cos(tilt), head[1] - 0.035 * cos(tilt) - 0.37 * sin(tilt), 0.14];
+  return { eye, level: [cx, a.level[1] + th, 0], near: [cx - 0.25, a.level[1] + th, 0], far: [cx + 0.25, a.level[1] + th, 0], top: [cx, a.top[1] + th, 0], base: [cx, th, 0.4] };
+}, { elev: 0, turn: 0, view: [3.1, 3.2], look: [-0.2, 1.4, 0], ground: 0.18, px: 220 });
+
+// 계산 화면: 격자점의 값과 같은 값을 이은 선(일기도 계산)
+function calcScreen(g, W, Hh) {
+  g.fillStyle = '#f7fafc'; g.fillRect(0, 0, W, Hh); g.fillStyle = '#2b3a48'; g.fillRect(0, 0, W, 70);
+  g.strokeStyle = '#d5dde5'; g.lineWidth = 3; for (let x = 60; x < W; x += 160) { g.beginPath(); g.moveTo(x, 70); g.lineTo(x, Hh); g.stroke(); } for (let y = 150; y < Hh; y += 105) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.strokeStyle = '#2a63a8'; g.lineWidth = 9; for (const r of [130, 250, 390]) { g.beginPath(); for (let a = 0; a <= 6.29; a += 0.05) { const k = 1 + 0.12 * sin(3 * a + r) + 0.07 * cos(5 * a); const x = 520 + r * 1.35 * k * cos(a), y = 420 + r * 0.8 * k * sin(a); a ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
+  g.fillStyle = '#1f2d3a'; g.font = '700 58px Pretendard, sans-serif'; const v = [1012, 1009, 1015, 1006, 1018, 1003, 1011, 1014]; let i = 0; for (let y = 135; y < Hh - 20; y += 105) for (let x = 80; x < W - 120; x += 320) g.fillText(String(v[(i++) % v.length]), x + (y % 2 ? 0 : 150), y);
+}
+
 export const SCENES = {
+  // 물이 가득 찬 직육면체 수조(가로 1.0 m, 높이 1.0 m, 세로 0.5 m)
+  'tank': one(p => { const w = 2.6, h = 2.6, d = 1.3, x = w / 2, z = d / 2;
+    const water = mesh(p, new THREE.BoxGeometry(w - 0.08, h - 0.14, d - 0.08), H1.soft(0x8fcde9, 0.55), 0, h / 2 - 0.05, 0); water.renderOrder = 2; water.userData.noShadow = true;
+    const top = mesh(p, new THREE.BoxGeometry(w - 0.08, 0.02, d - 0.08), H1.soft(0xd9f2fc, 0.85), 0, h - 0.11, 0); top.renderOrder = 3; top.userData.noShadow = true;
+    const pane = mesh(p, new THREE.BoxGeometry(w, h, d), H1.soft(0xcfeaf6, 0.16), 0, h / 2, 0); pane.renderOrder = 4; pane.userData.noShadow = true;
+    const edge = H1.basic(0x4f8fae); for (const y of [0, h]) { for (const k of [-z, z]) line(p, [-x, y, k], [x, y, k], edge, 0.022); for (const k of [-x, x]) line(p, [k, y, -z], [k, y, z], edge, 0.022); }
+    for (const a of [-x, x]) for (const b of [-z, z]) line(p, [a, 0, b], [a, h, b], edge, 0.022);
+    box(p, w + 0.24, 0.16, d + 0.24, matte(0x8a5a35), 0, -0.1, 0, 0.03);
+    return { fl: [-x, 0, z], fr: [x, 0, z], bl: [-x, 0, -z], tr: [x, h, z] }; }, { elev: 0.34, turn: -0.5, view: [5.2, 4.6], look: [0, 1.25, 0], px: 220, ground: 0.2 }),
   'open': { bleed: true, elev: 0.075, turn: 0, px: 170, view: [11.6, 10.8], look: [0, 4.3, 0], ground: 0, build: p => {
     night(p, 0.5);
     skyBoard(p, 16, 15, 4.6, -9, { top: '#060d26', mid: '#132450', low: '#46639a', n: 520 });
@@ -66,13 +93,15 @@ export const SCENES = {
   'ammeter': one(p => H1.ammeter(p, 0, 0, 0, 1), { elev: 0.3, turn: -0.28, view: [6, 5], look: [0, 1.4, 0] }),
   'thermometer': flat(p => H1.liquidThermo(p, 0, 0, 0, 1), { view: [3, 5], look: [0, 2.2, 0] }),
   'cylinder': one(p => H1.gradCyl(p, 0, { r: 0.62, v0: 0, v1: 100, level: 58, unit: 0.042 }), { elev: 0.16, turn: 0, view: [4, 6], look: [0, 2.4, 0] }),
+  'lookLevel': look(true),
+  'lookDown': look(false),
   'cylRead': zoomCyl(17.6, 32.4, 25.0, 10),
   'cyl374': zoomCyl(28.6, 43.4, 37.4, 10),
   'cyl225': zoomCyl(17.6, 27.4, 22.5, 5),
   'cylPair': one(p => { const a = H1.gradCyl(p, -1.35, { r: 0.62, v0: 0, v1: 100, level: 50, unit: 0.048 }), b = H1.gradCyl(p, 1.35, { r: 0.62, v0: 0, v1: 100, level: 65, unit: 0.048 });
     const st = H1.lumpy(p, 1.35, 0.7, 0, 0.44, matte(0x8b8378, { roughness: 0.9 }), { amp: 0.16, f: 2.4, color: (n, u, v, w) => new THREE.Color(0x8b8378).multiplyScalar(1 + 0.5 * n + 0.35 * (noise(u * 9 + w * 3, v * 9) - 0.5)) }); st.scale.set(1, 1.12, 0.9); st.rotation.z = 0.35;
     return { aLevel: a.level, bLevel: b.level, a50: a.v50, b65: b.v65, aRim: a.levelR, bRim: b.levelR, stone: [1.35, 0.75, 0.5], aTop: a.top, bTop: b.top }; }, { elev: 0, turn: 0, view: [6, 6.6], look: [0, 2.8, 0], ground: 0, px: 200 }),
-  'rulerPencil': rulerShot(3.0, 14.35),
+  'rulerPencil': rulerShot(3.0, 14.35, { px: 320 }),
   'rulerCm': rulerShot(0, 6.74, { n: 9, u: 1.1, mm: false }),
   'rulerMm': rulerShot(0, 6.74, { n: 9, u: 1.1 }),
   'pencil': flat(p => { H1.pencilX(p, -3, 3, 0, { r: 0.24 }); return { tip: [3, 0, 0], eraser: [-2.85, 0, 0] }; }, { view: [6.6, 1.2], px: 200 }),
@@ -123,6 +152,7 @@ export const SCENES = {
   'buoy': one(p => H1.buoy(p), { elev: 0.12, turn: -0.14, view: [10, 8], look: [0, 3.0, 0], px: 180 }),
   'station': one(p => H1.station(p), { elev: 0.3, turn: -0.12, view: [10.4, 7], look: [0.2, 1.9, 0], px: 180 }),
   'seismo': one(p => H1.seismograph(p), { elev: 0.24, turn: -0.2, view: [8, 6], look: [0.1, 1.8, 0], px: 210 }),
+  'computerData': one(p => H1.computer(p, 0, 0, 0, 1, calcScreen), { elev: 0.22, turn: -0.3, view: [6, 5], look: [0, 1.6, 0] }),
   'computer': one(p => H1.computer(p, 0, 0, 0, 1, H1.weatherScreen), { elev: 0.22, turn: -0.3, view: [6, 5], look: [0, 1.6, 0] }),
   'analyst': one(p => { table(p, 0, 0.3, 6.4, 2.6, 1.5); H1.computer(p, 0.7, 1.5, 0.3, 0.8, H1.graphScreen);
     const q = H1.canvas(700, 420, (g, W, Hh) => H1.quakeTrace(g, W, Hh, { rows: 2 })); const pp = H1.art(p, q, 1.6, 0.96, -1.75, 1.52, 0.75); pp.rotation.set(-H, 0, 0.14);
