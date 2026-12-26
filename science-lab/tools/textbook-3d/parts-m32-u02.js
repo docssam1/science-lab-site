@@ -186,7 +186,7 @@ export const stalk = (p, a, b, sag = 0.14, r = 0.022) => sweep(p, [a, [(a[0] + b
 // 꼬투리. pts = 꼭지에서 끝까지. neck이면 씨 사이가 잘록하다.
 export function pod(p, pts, { w = 0.24, seeds = 6, neck = false, color = 0x72b040, up = [0, 0, 1], calyx = true, glow = 0 } = {}) {
   const base = col(color), c = col(0);
-  const prof = t => { const end = pow(max(0.0001, sin(PI * min(0.985, 0.035 + t * 0.95))), neck ? 0.3 : 0.42), u = min(0.999, max(0, (t - 0.07) / 0.86)) * seeds, b = pow(abs(sin(PI * u)), neck ? 0.8 : 0.55); return end * (neck ? 0.64 + 0.44 * b : 0.97 + 0.055 * b) * (t > 0.9 ? 1 - (t - 0.9) * 6.5 : 1); };
+  const prof = t => { const end = pow(max(0.0001, sin(PI * min(0.985, 0.035 + t * 0.95))), neck ? 0.3 : 0.42), u = min(0.999, max(0, (t - 0.07) / 0.86)) * seeds, b = pow(abs(sin(PI * u)), neck ? 0.8 : 0.55); return end * (neck ? 0.78 + 0.28 * b : 0.97 + 0.055 * b) * (t > 0.9 ? 1 - (t - 0.9) * 6.5 : 1); };
   sweep(p, pts, t => [w * prof(t), w * (neck ? 0.66 : 0.62) * prof(t)], flesh(0xffffff, { vertexColors: true, roughness: 0.4, clearcoat: 0.5, emissive: col(color).multiplyScalar(glow) }), { n: 200, m: 36, up, cap: 0.5, color: (t, a) => c.copy(base).offsetHSL(0, 0, 0.045 * sin(a) + 0.02 * noise(t * 30, a * 4) - 0.012 - (abs(cos(a)) > 0.985 ? 0.1 : 0)) });
   const cv = new THREE.CatmullRomCurve3(pts.map(V), false, 'centripetal'), end = cv.getPointAt(1), dir = cv.getTangentAt(1), bs = cv.getPointAt(0), bd = cv.getTangentAt(0);
   sweep(p, [end.toArray(), end.clone().addScaledVector(dir, w * 0.45).add(V([0, w * 0.1, 0])).toArray()], t => 0.035 * (1 - t) + 0.004, flesh(col(color).multiplyScalar(0.7)), { n: 14, m: 8, up });

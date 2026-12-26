@@ -15,14 +15,15 @@ export function podOpen(p) {
   G.openPod(p, 0, 0.62, 0, [{}, { wrinkled: true, sd: 5 }, { color: GRN }, {}, {}, { color: GRN, wrinkled: true, sd: 9 }, {}], { L: 5.6, w: 0.56 });
   return { pod: [-2.8, 0.7, 0], seeds: [0, 0.75, 0] };
 }
-function bowlOf(p, x, z, R, sd, c = 0xe9e2d2, n = 90, wr = 0.3) {
+function bowlOf(p, x, z, R, sd, c = 0xe9e2d2, n = 90, wr = 0.3, yr = 0.72) {
   const g = grp(p, x, 0, z);
   lathe(g, [[0, 0.04], [R * 0.45, 0], [R * 0.52, 0.1], [R * 0.8, 0.28], [R * 0.98, 0.62], [R * 1.05, 0.9], [R * 1.0, 0.95], [R * 0.93, 0.86], [R * 0.85, 0.55], [R * 0.6, 0.3], [0, 0.22]], new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.3, clearcoat: 0.7, side: THREE.DoubleSide }), 0, 0, 0);
   torus(g, R * 1.01, 0.03, flesh(0x2f6b4a), 0, 0.93, 0).rotation.x = H;
   const pr = R * 0.115;
-  for (let i = 0; i < n; i++) { const a = i * 2.39996 + sd, f = sqrt((i + 0.5) / n), k = f * (R * 0.74), y = 0.5 + 0.24 * f ** 3 + (i % 3) * 0.17 * (1 - 0.6 * f) + 0.05 * seed(i + sd); const q = seed(i * 3.1 + sd); G.pea(g, k * cos(a), y, k * sin(a), pr, { color: seed(i * 7.7 + sd) < 0.72 ? YEL : GRN, wrinkled: q < wr, sd: i + sd, turn: i, hilum: false }); }
+  for (let i = 0; i < n; i++) { const a = i * 2.39996 + sd, f = sqrt((i + 0.5) / n), k = f * (R * 0.74), y = 0.5 + 0.24 * f ** 3 + (i % 3) * 0.17 * (1 - 0.6 * f) + 0.05 * seed(i + sd); const q = seed(i * 3.1 + sd); G.pea(g, k * cos(a), y, k * sin(a), pr, { color: seed(i * 7.7 + sd) < yr ? YEL : GRN, wrinkled: q < wr, sd: i + sd, turn: i, hilum: false }); }
   return g;
 }
+export function peaBowlShape(p) { bowlOf(p, 0, 0, 2.4, 11, 0xe9e2d2, 130, 0.27, 1.01); return { peas: [0, 1.2, 0] }; }
 export function peaBowl(p) { bowlOf(p, 0, 0, 2.4, 3, 0xe9e2d2, 130); return { bowl: [-2.4, 0.9, 0], peas: [0, 1.2, 0] }; }
 
 // ── 일곱 가지 대립 형질. a = 왼쪽, b = 오른쪽

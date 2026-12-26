@@ -25,8 +25,8 @@ function looseSet(g, x, z, rx, rz, k = 1) {
   list.forEach(([c, len, sd], i) => G.thread(g, c, x + at[i][0] * rx, z + at[i][1] * rz, rx * 0.52, rz * 0.46, len, sd + Math.round(x * 3), { y: 0.14, r: 0.062 }));
 }
 
-export function mitosis(p, kind, isPlant = false) {
-  const cell = () => isPlant ? G.plant(p, 0, 0, 3.35, 2.95) : G.animal(p, 0, 0, kind === 'telo' ? 4.3 : 3.7, kind === 'telo' ? 2.75 : 3.05, kind === 'telo' ? { pinch: 0.3 } : {});
+export function mitosis(p, kind, isPlant = false, pinching = false) {
+  const cell = () => isPlant ? G.plant(p, 0, 0, 3.35, 2.95) : G.animal(p, 0, 0, kind === 'telo' ? 4.3 : 3.7, kind === 'telo' ? 2.75 : 3.05, kind === 'telo' ? { pinch: 0.3 } : pinching ? { pinch: 0.14 } : {});
   cell();
   const out = { membrane: [isPlant ? -3.45 : -3.6, 0.1, isPlant ? -1.6 : -1.0], cyto: [-2.4, 0.05, 1.9] };
   if (kind === 'inter') {
@@ -217,18 +217,21 @@ export function cleave(p, n) {
   for (const [r, t, c] of [[2.18, 0.04, 0x9db8b6], [2.04, 0.012, 0xbcd0ce]]) torus(p, r, t, flesh(c), 0, 0, 0).userData.noShadow = true;
   return { cell: [list[0][0], list[0][1], 1.2], film: [1.55, 1.53, 0], top: [0, 2.18, 0], bottom: [0, -2.18, 0] };
 }
-// 고무찰흙 모형: 랩으로 싼 1 · 2 · 4 · 8 덩어리
-export function clay(p) {
-  const out = {};
-  [1, 2, 4, 8].forEach((n, i) => {
-    const g = grp(p, -7.5 + i * 5, 2.18, 0);
-    cells(g, n, matte([0xd4874f, 0xd4874f, 0xd4874f, 0xd4874f][i], { roughness: 0.82 }), { bump: 0.012, gap: 0.03 });
-    const wrap = ball(g, 0, 0, 0, 2.12, 2.12, 2.12, new THREE.MeshPhysicalMaterial({ color: 0xeaf6f8, roughness: 0.04, transparent: true, opacity: 0.13, depthWrite: false, clearcoat: 1 })); wrap.userData.noShadow = true; wrap.renderOrder = 5;
-    const film = glass(0xeef8fb, 0.55);
-    for (let k = 0; k < 7; k++) { const a = k * 0.9 - 2.4, m = tube(g, N(9, j => { const u = -1.2 + 2.2 * j / 8, rr = 2.13 + 0.015 * sin(j * 3 + k); return [rr * cos(u) * sin(a + 0.12 * sin(j * 1.7 + k)), rr * sin(u), rr * cos(u) * cos(a + 0.12 * sin(j * 1.7 + k))]; }), 0.008 + 0.004 * (k % 3), film); m.userData.noShadow = true; }
-    lathe(g, [[0.34, 2.06], [0.14, 2.2], [0.09, 2.34], [0.16, 2.5], [0.34, 2.66], [0.3, 2.68], [0.02, 2.42]], new THREE.MeshPhysicalMaterial({ color: 0xdcedf0, roughness: 0.05, transparent: true, opacity: 0.42, side: THREE.DoubleSide, clearcoat: 1 }), 0, 0, 0, 14).userData.noShadow = true;
-    out['n' + n] = [-7.5 + i * 5, 0, 0];
-  });
-  W.scale(p, 11.2, 0); out.scale = [11.2, 0.9, 0];
-  return out;
+// 저울에 올린 고무찰흙 한 덩어리(랩)
+export function clayScale(p) {
+  W.scale(p, 0, 0);
+  const g = grp(p, 0, 0.77 + 2.12 * 0.62, -0.05); g.scale.setScalar(0.62);
+  cells(g, 1, matte(0xd4874f, { roughness: 0.82 }), { bump: 0.012, gap: 0.03 });
+  const wrap = ball(g, 0, 0, 0, 2.12, 2.12, 2.12, new THREE.MeshPhysicalMaterial({ color: 0xeaf6f8, roughness: 0.04, transparent: true, opacity: 0.13, depthWrite: false, clearcoat: 1 })); wrap.userData.noShadow = true; wrap.renderOrder = 5;
+  return { clay: [0, 2.1, 1.1], plate: [1.4, 0.77, 0.6] };
+}
+// 고무찰흙 모형: 랩으로 싼 덩어리(n = 1 · 2 · 4 · 8)
+export function clayOne(p, n) {
+  const g = grp(p, 0, 2.18, 0);
+  cells(g, n, matte(0xd4874f, { roughness: 0.82 }), { bump: 0.012, gap: 0.03 });
+  const wrap = ball(g, 0, 0, 0, 2.12, 2.12, 2.12, new THREE.MeshPhysicalMaterial({ color: 0xeaf6f8, roughness: 0.04, transparent: true, opacity: 0.13, depthWrite: false, clearcoat: 1 })); wrap.userData.noShadow = true; wrap.renderOrder = 5;
+  const film = glass(0xeef8fb, 0.55);
+  for (let k = 0; k < 7; k++) { const a = k * 0.9 - 2.4, m = tube(g, N(9, j => { const u = -1.2 + 2.2 * j / 8, rr = 2.13 + 0.015 * sin(j * 3 + k); return [rr * cos(u) * sin(a + 0.12 * sin(j * 1.7 + k)), rr * sin(u), rr * cos(u) * cos(a + 0.12 * sin(j * 1.7 + k))]; }), 0.008 + 0.004 * (k % 3), film); m.userData.noShadow = true; }
+  lathe(g, [[0.34, 2.06], [0.14, 2.2], [0.09, 2.34], [0.16, 2.5], [0.34, 2.66], [0.3, 2.68], [0.02, 2.42]], new THREE.MeshPhysicalMaterial({ color: 0xdcedf0, roughness: 0.05, transparent: true, opacity: 0.42, side: THREE.DoubleSide, clearcoat: 1 }), 0, 0, 0, 14).userData.noShadow = true;
+  return { lump: [0, 2.18, 2.1] };
 }
