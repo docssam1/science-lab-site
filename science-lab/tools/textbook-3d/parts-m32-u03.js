@@ -192,7 +192,7 @@ export function rtFood(p) {
   fly(p, 0.88, 0.44, 0.34, 1.7, 0.6); fly(p, 1.75, 0.16, 0.7, 1.5, 2.6); fly(p, 0.35, 1.3, 0.2, 1.4, -0.4); germ(p, -0.75, 1.55, 0.4, 0.075); germ(p, -1.35, 1.68, 0.1, 0.055);
   return { water: [-1.1, 1.05, 0], food: [1.05, 0.35, 0.35] };
 }
-export function rtMosquito(p) { base(p, 3.6, 2.4, 0xcfd8c4); hand(p, 1.45, 0.45, 0.1, { s: 1.25, rot: [-H + 0.0, 0, H], curl: 0.15, sleeve: 0x2f6b4a }); mosquito(p, 0.0, 0.93, 0.12, { s: 0.92, turn: 0.35 }); return { bug: [0, 1.7, 0.1] }; }
+export function rtMosquito(p) { base(p, 5.3, 2.4, 0xcfd8c4, { x: 0.8 }); hand(p, 1.45, 0.45, 0.1, { s: 1.25, rot: [-H + 0.0, 0, H], curl: 0.15, sleeve: 0x2f6b4a }); mosquito(p, 0.0, 0.93, 0.12, { s: 0.92, turn: 0.35 }); return { bug: [0, 1.7, 0.1] }; }
 
 // ── 비 내리는 세 장면
 function field(p, { c = 0x8db45c, soil = 0xa8784a } = {}) { box(p, 7.2, 0.5, 4.4, matte(soil), 0, -0.3, 0, 0.04); box(p, 7.2, 0.1, 4.4, matte(c, { roughness: 1 }), 0, -0.05, 0, 0.03); }
@@ -840,17 +840,22 @@ export function openCity(p) {
   p.parent.background = skyTex();
   const zc = -0.5, park = (x, z) => Math.hypot((x + 1.0) / 3.7, (z - 2.0) / 2.15);
   const hw = (x, z) => {
-    const r = park(x, z) * (1 + 0.05 * fbm(x * 0.9, z * 0.9)); let y = 0;
-    if (r < 1) y = r > 0.82 ? -0.24 : r > 0.66 ? -0.48 : r > 0.5 ? -0.72 : -0.9 + 0.04 * fbm(x * 2, z * 2);
+    const r = park(x, z); let y = 0;
+    if (r < 1) y = r > 0.82 ? -0.24 : r > 0.66 ? -0.48 : r > 0.5 ? -0.72 : -0.9;
     const sz = abs(z - (-2.9 + 0.22 * sin(x * 0.45))); if (sz < 1.25) y = min(y, mix(-0.95, 0.0, ss(0.6, 1.25, sz)));
     return y;
   };
   const h = (x, z) => hw(x, z + zc);
   const g = grp(p, 0, 0, zc);
-  land(g, { w: 19, d: 21, n: 340, h, base: -1.6,
-    color: (x, z, y, sl) => { const wz = z + zc, r = park(x, wz), sz = abs(wz - (-2.9 + 0.22 * sin(x * 0.45))); if (sz < 1.05) return y < -0.5 ? 0x8a7a58 : 0x6f9a48; if (r < 1 && sl > 0.9) return 0x8e8268; if (r < 1) return r > 0.5 ? (Math.abs(y + 0.48) < 0.05 ? 0x86b052 : 0xcabf9f) : 0x8f8a68; if (r < 1.12) return 0xd9cfb2; if (wz > 4.55) return wz > 4.75 ? 0xc9c2ae : 0x9a948a; if (wz < -5.0 && wz > -5.9) return 0x767a80; if (wz < -5.9) return 0xc4bfae; return 0x84ad54; },
-    water: (x, z) => { const wz = z + zc, sz = abs(wz - (-2.9 + 0.22 * sin(x * 0.45))); if (sz < 1.2) return -0.3; if (park(x, wz) < 0.62) return -0.66; return -10; },
+  land(g, { w: 19, d: 21, n: 340, h: (x, z) => (park(x, z + zc) < 1.03 ? -1.05 : h(x, z)), base: -1.6,
+    color: (x, z, y, sl) => { const wz = z + zc, r = park(x, wz), sz = abs(wz - (-2.9 + 0.22 * sin(x * 0.45))); if (sz < 1.05) return y < -0.5 ? 0x8a7a58 : 0x6f9a48; if (r < 1.03) return 0x8f8a68; if (r < 1.12) return 0xd9cfb2; if (wz > 4.55) return wz > 4.75 ? 0xc9c2ae : 0x9a948a; if (wz < -5.0 && wz > -5.9) return 0x767a80; if (wz < -5.9) return 0xc4bfae; return 0x84ad54; },
+    water: (x, z) => { const wz = z + zc, sz = abs(wz - (-2.9 + 0.22 * sin(x * 0.45))); if (sz < 1.2) return -0.3; if (park(x, wz) < 0.662) return -0.66; return -10; },
     wcolor: (x, z, dep) => (z + zc < -1.4 ? new THREE.Color(0x7f9c96).lerp(new THREE.Color(0xb6cfd4), 0.35 * ss(0.55, 0.8, noise(x * 1.6, z * 7))) : new THREE.Color(0x74aec4).lerp(new THREE.Color(0xd4ecf4), 0.5 * ss(0.55, 0.8, noise(x * 1.8 + z, z * 6)))) });
+  // 저류 공원의 둥근 계단: 매끈한 타원 고리(단)와 벽
+  const oval = (geo, col, y) => { const m = matte(col).clone(); m.side = THREE.DoubleSide; const o = new THREE.Mesh(geo, m); o.scale.set(3.7, 1, 2.15); o.position.set(-1.0, y, 2.0); o.receiveShadow = true; p.add(o); };
+  const flat = (a, b, col, y) => oval(new THREE.RingGeometry(a, b, 160).rotateX(-PI / 2), col, y);
+  for (const [a, b, col, y] of [[0.992, 1.12, 0xd9cfb2, 0.006], [0.82, 1.0, 0xcabf9f, -0.24], [0.66, 0.82, 0x86b052, -0.48], [0.5, 0.66, 0xcabf9f, -0.72], [0.001, 0.5, 0x8f8a68, -0.9]]) flat(a, b, col, y);
+  for (const [r, y] of [[1.0, -0.12], [0.82, -0.36], [0.66, -0.6], [0.5, -0.81]]) oval(new THREE.CylinderGeometry(r, r, y === -0.81 ? 0.18 : 0.24, 160, 1, true), 0xa3977a, y);
   // 저류 공원: 계단, 나무 데크, 갈대, 돌
   for (let i = 0; i < 4; i++) box(p, 1.25, 0.24, 0.3, matte(0xd8d2c2), -3.0, -0.12 - i * 0.22, 3.98 - i * 0.29, 0.03);
   const deck = grp(p, 0.55, -0.56, 2.15); deck.rotation.y = -0.2; box(deck, 2.1, 0.09, 0.75, matte(0xa8723f), 0, 0, 0, 0.02); for (let i = 0; i < 12; i++) box(deck, 0.015, 0.005, 0.75, matte(0x6b4526), -1.0 + i * 0.18, 0.048, 0, 0.001); for (const a of [-0.95, 0, 0.95]) for (const b of [-0.33, 0.33]) { cyl(deck, 0.04, 0.04, 0.5, matte(0x8a5a30), a, 0.17, b, 12); cyl(deck, 0.05, 0.05, 0.3, matte(0x6b4526), a, -0.18, b, 12); } for (const b of [-0.33, 0.33]) line(deck, [-0.95, 0.4, b], [0.95, 0.4, b], matte(0x8a5a30), 0.03);
@@ -870,7 +875,7 @@ export function openCity(p) {
   evacSign(p, 3.55, 0, 4.95, -0.18);
   // 하천 둔치와 다리
   for (let i = 0; i < 34; i++) { const x = -6.8 + 13.6 * seed(i * 3 + 2), k = i % 2 ? 1 : -1; pebble(p, x, -0.24, -2.9 + 0.22 * sin(x * 0.45) + k * (0.85 + 0.08 * seed(i)), 0.09 + 0.08 * seed(i + 1), 0xa9a293); }
-  const br = grp(p, 2.2, 0, -2.75); box(br, 1.25, 0.16, 3.0, matte(0xd8d2c2), 0, 0.14, 0, 0.04); for (const z of [-0.75, 0.75]) box(br, 0.9, 1.0, 0.24, matte(0xbdb6a8), 0, -0.45, z, 0.04); for (const k of [-0.58, 0.58]) { line(br, [k, 0.72, -1.45], [k, 0.72, 1.45], metal(0x50585e), 0.045); for (let i = 0; i <= 8; i++) line(br, [k, 0.2, -1.45 + i * 0.362], [k, 0.72, -1.45 + i * 0.362], metal(0x50585e), 0.025); }
+  const br = grp(p, 2.2, 0, -2.75); br.rotation.y = 0.62; N(17, i => { const t = (i - 8) / 8, y = 0.14 + 0.42 * (1 - t * t), b = box(br, 1.0, 0.11, 0.225, matte(i % 2 ? 0xb9834d : 0xa8723f), 0, y, t * 1.75, 0.012); b.rotation.x = Math.atan(0.48 * t); }); for (const k of [-0.52, 0.52]) { const top = [], mid = []; N(9, i => { const t = (i - 4) / 4, y = 0.16 + 0.42 * (1 - t * t), z = t * 1.75; line(br, [k, y, z], [k, y + 0.5, z], matte(0x6b4526), 0.045); top.push([k, y + 0.52, z]); mid.push([k, y + 0.26, z]); }); tube(br, top, 0.06, matte(0x6b4526), { curve: 'catmullrom', n: 60 }); tube(br, mid, 0.032, matte(0x8a5a30), { curve: 'catmullrom', n: 60 }); }
   // 길, 도시
   for (let i = 0; i < 16; i++) box(p, 0.42, 0.012, 0.06, matte(0xf1e6b8), -6.4 + i * 0.85, 0.008, -5.45, 0.002);
   const cg = grp(p, -1.9, 0.01, -5.3); const c1 = box(cg, 0.9, 0.3, 0.45, paint(0x2f7aa8), 0, 0.26, 0, 0.12); box(cg, 0.48, 0.24, 0.42, paint(0x9fc4d8, { metalness: 0.3 }), -0.04, 0.5, 0, 0.09); for (const a of [-0.28, 0.28]) for (const k of [-0.22, 0.22]) torus(cg, 0.09, 0.045, matte(0x222427), a, 0.12, k);
