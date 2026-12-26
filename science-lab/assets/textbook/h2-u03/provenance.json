@@ -1,0 +1,25 @@
+{
+ "ph-mosquito": {
+  "file": "ph-mosquito.jpg",
+  "name": "모기(암컷)",
+  "taxon": "Aedes infirmatus",
+  "grade": "research",
+  "observed_on": "2020-01-16",
+  "photo_id": "59965852",
+  "license": "CC0",
+  "author": "glmory",
+  "observation": "https://www.inaturalist.org/observations/7080ca54-6e26-490e-9f48-ef19b059cf4a",
+  "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/59965852/original.jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1.0,
+   0.87
+  ],
+  "size": [
+   1100,
+   902
+  ],
+  "sha256": "dff14709377d831c63a69fff2dafc837147a161cbb2d44d27aef0c37a976a19d"
+ }
+}
