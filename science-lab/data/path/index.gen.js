@@ -1609,7 +1609,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "하루의 날씨와 오랜 세월의 기후는 어떻게 만들어지고, 왜 변할까?",
   "cover": "assets/textbook/m31-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "대기권의 구조",
    "복사 평형",
