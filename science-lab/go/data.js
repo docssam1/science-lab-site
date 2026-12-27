@@ -312,4 +312,45 @@ export const GO = {
     ],
     book: 's32-u02',
   },
+  's51-u03-1': {
+    unit: '5학년 1학기 · 용해와 용액', title: '녹기 전과 녹은 뒤, 얼마나 녹을까?',
+    labs: [
+      { kind: 'v2', lab: 'dissolve-weigh', title: '녹기 전과 녹은 뒤의 무게 재기' },
+      { kind: 'v2', lab: 'spoon-limit', title: '어떤 가루가 가장 많이 녹을까?' },
+    ],
+    videos: [
+      { id: '0cVdXTSoVvw', title: '각설탕, 물에 넣어도 안 녹는다?', by: 'YTN 사이언스' },
+    ],
+    book: 's51-u03',
+  },
+  's51-u03-2': {
+    unit: '5학년 1학기 · 용해와 용액', title: '진하기가 다른 용액',
+    labs: [
+      { kind: 'v2', lab: 'sugar-shade', title: '황설탕물의 진하기 견주기' },
+      { kind: 'v2', lab: 'quail-float', title: '메추리알 띄우기' },
+    ],
+    videos: [
+      { id: 'zT1ws_gmdKE', title: '사해 바다에 누워서 책 보기, 진짜 가능할까?', by: 'EBS 세계테마기행' },
+    ],
+    book: 's51-u03',
+  },
+  's51-u04-1': {
+    unit: '5학년 1학기 · 우리 몸의 구조와 기능', title: '몸을 움직이고 음식물 소화하기',
+    labs: [
+      { kind: 'v2', lab: 'arm-bag', title: '팔 모형 움직이기' },
+      { kind: 'v2', lab: 'food-path', title: '음식물이 지나가는 길' },
+    ],
+    videos: [
+      { id: '-F-ZDxwEKhE', title: '[핫클립] 긴밀하게 영향을 주고받는 뼈와 근육', by: 'YTN 사이언스' },
+    ],
+    book: 's51-u04',
+  },
+  's51-u04-2': {
+    unit: '5학년 1학기 · 우리 몸의 구조와 기능', title: '숨 쉬고 혈액 보내기',
+    labs: [
+      { kind: 'v2', lab: 'lung-bottle', title: '숨 쉬는 폐 모형' },
+      { kind: 'v2', lab: 'heart-pump', title: '펌프로 심장이 하는 일 알아보기' },
+    ],
+    book: 's51-u04',
+  },
 };
