@@ -590,4 +590,40 @@ export const GO = {
     ],
     book: 's62-u02',
   },
+  's62-u03-1': {
+    unit: '6학년 2학기 · 전기의 이용', title: '전구에 불 켜기',
+    labs: [
+      { kind: 'v2', lab: 'bulb-wire', title: '전선을 이어 전구에 불 켜기' },
+      { kind: 'v2', lab: 'conductor-test', title: '불이 켜지는 물체 찾기' },
+    ],
+    videos: [
+      { id: 'zCqWaYw-CsQ', title: '[핫클립] 사람의 몸은 전기가 통하는 전도체일까?', by: 'YTN 사이언스' },
+    ],
+    book: 's62-u03',
+  },
+  's62-u03-2': {
+    unit: '6학년 2학기 · 전기의 이용', title: '전지의 수와 여러 가지 부품',
+    labs: [
+      { kind: 'v2', lab: 'batt-parts', title: '전지를 하나 더 잇고 부품 바꾸기' },
+    ],
+    book: 's62-u03',
+  },
+  's62-u03-3': {
+    unit: '6학년 2학기 · 전기의 이용', title: '전자석의 세기와 극',
+    labs: [
+      { kind: 'v2', lab: 'emag-clips', title: '전자석에 붙은 클립 세기' },
+      { kind: 'v2', lab: 'emag-poles', title: '나침반으로 전자석의 극 찾기' },
+    ],
+    book: 's62-u03',
+  },
+  's62-u04-1': {
+    unit: '6학년 2학기 · 과학과 나의 진로', title: '제빵사의 과학',
+    labs: [
+      { kind: 'v2', lab: 'dough-temp', title: '반죽이 가장 잘 부푸는 온도 찾기' },
+    ],
+    videos: [
+      { id: 'IijNlvDxiiM', title: '[핫클립] 효모의 모습을 눈으로 직접 볼 수는 없을까?', by: 'YTN 사이언스' },
+    ],
+    book: 's62-u04',
+  },
 };
