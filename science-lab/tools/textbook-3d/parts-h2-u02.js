@@ -13,7 +13,7 @@ const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.widt
 export const rock = (p, x, y, z, s, hex = 0x8d867c, sd = 1, flat = 0.75) => { const g = new THREE.IcosahedronGeometry(1, 12), a = g.attributes.position, col = [], v = new THREE.Vector3(); for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); v.multiplyScalar(1 + 0.5 * fbm(v.x * 1.6 + sd, v.y * 1.6 + v.z * 1.3) + 0.14 * fbm(v.x * 5 + sd, v.z * 5 + v.y * 4)); a.setXYZ(i, v.x, v.y * flat, v.z); const c = C(hex).multiplyScalar(0.86 + 0.34 * noise(v.x * 6 + sd, v.y * 6 + v.z * 5)); col.push(c.r, c.g, c.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); const m = mesh(p, g, matte(0xffffff, { vertexColors: true, roughness: 0.95 }), x, y, z); m.scale.setScalar(s); m.rotation.y = sd * 2.3; return m; };
 
 // ── 적도 태평양 단면. mode: normal, elnino, lanina. 왼쪽 서(인도네시아), 오른쪽 동(남아메리카)
-const DEPTH = { normal: [1.95, 1.6, 0.95, 0.42], elnino: [1.3, 1.34, 1.28, 1.12], lanina: [2.45, 1.85, 0.72, 0.16] };
+const DEPTH = { normal: [1.95, 1.6, 0.95, 0.42], elnino: [1.3, 1.34, 1.28, 1.12], lanina: [2.9, 2.1, 0.45, 0.04] };
 export function pacific(p, mode) {
   const X0 = -7, X1 = 7, D = 3.6, B = -3.4, zf = D / 2;
   const [d0, d1, d2, d3] = DEPTH[mode];

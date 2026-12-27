@@ -30,7 +30,7 @@ function t1Relation() {
   g += img('org-rabbit', 322, 116, 66, 58).g + L(356, 192, '토끼', { size: 15 });
   g += arrow(120, 66, 204, 40, { color: INK, width: 3 }) + tag(158, 36, '㉠', { size: 18 });
   g += arrow(204, 92, 120, 118, { color: INK, width: 3 }) + tag(166, 124, '㉡', { size: 18 });
-  g += arrow(284, 152, 322, 152, { color: INK, width: 3 }) + tag(303, 130, '㉢', { size: 18 });
+  g += arrow(303, 152, 322, 152, { color: INK, width: 3, h: 9 }) + arrow(303, 152, 284, 152, { color: INK, width: 3, h: 9, halo: false }) + tag(303, 130, '㉢', { size: 18 });
   return svg(400, 200, g);
 }
 
@@ -214,7 +214,7 @@ function i2Budget() {
     g += t16(x + 113, 20, title, { w: 800 });
     g += arrow(x + 24, 34, x + 24, 172, { color: SUN, width: 8 }) + T(x + 28, 62, '태양', { size: 15, anchor: 'start' }) + T(x + 28, 80, '흡수 70', { size: 15, anchor: 'start' });
     g += arrow(x + 204, 110, x + 204, 34, { color: IR, width: 8 }) + T(x + 198, 56, '우주 70', { size: 15, anchor: 'end' });
-    g += arrow(x + 90, 170, x + 90, 100, { color: IR, width: 8 + (up - 114) * 0.6 }) + T(x + 90, 186 + 8, `지표→대기 ${up}`, { size: 15, anchor: 'middle' });
+    g += arrow(x + 90, 170, x + 90, 100, { color: IR, width: 8 + (up - 114) * 0.6 }) + T(x + 90, 186 + 8, `지표 복사 ${up}`, { size: 15, anchor: 'middle' });
     g += arrow(x + 144, 100, x + 144, 170, { color: '#e06a4d', width: 7 + (down - 94) * 0.6 }) + T(x + 140, 96, `대기→지표 ${down}`, { size: 15 });
     return g;
   };
@@ -223,9 +223,9 @@ function i2Budget() {
 
 function i3Scen() {
   const G = plot({ x: 46, y: 30, w: 270, h: 160, xr: [2000, 2100], yr: [0, 5], xt: [2000, 2050, 2100], yt: [0, 1, 2, 3, 4, 5], xlab: '연도', ylab: '기온 상승(℃)' });
-  const sc = [['SSP5-8.5', [1.0, 1.55, 2.4, 3.4, 4.4], '#a3241b', ''], ['SSP2-4.5', [1.0, 1.5, 2.0, 2.45, 2.7], '#d9822b', '9 4'], ['SSP1-2.6', [1.0, 1.55, 1.75, 1.85, 1.8], '#2e7d32', '3 3'], ['SSP1-1.9', [1.0, 1.5, 1.6, 1.5, 1.4], '#1f56ad', '12 3 3 3']];
+  const sc = [['SSP5-8.5', [0.85, 1.35, 2.4, 3.4, 4.4], '#a3241b', ''], ['SSP2-4.5', [0.85, 1.35, 2.0, 2.4, 2.7], '#d9822b', '9 4'], ['SSP1-2.6', [0.85, 1.35, 1.7, 1.8, 1.8], '#2e7d32', '3 3'], ['SSP1-1.9', [0.85, 1.35, 1.6, 1.5, 1.4], '#1f56ad', '12 3 3 3']];
   let g = G.g;
-  for (const [n, v, c, d] of sc) g += smooth([2000, 2025, 2050, 2075, 2100].map((t, i) => [G.X(t), G.Y(v[i])]), { stroke: c, width: 3, dash: d });
+  for (const [n, v, c, d] of sc) g += smooth([2000, 2025, 2050, 2070, 2090].map((t, i) => [G.X(t), G.Y(v[i])]), { stroke: c, width: 3, dash: d });
   const lab = [['SSP5-8.5 · 4.4', 4.4, '#a3241b'], ['SSP2-4.5 · 2.7', 2.75, '#a85c10'], ['SSP1-2.6 · 1.8', 2.0, '#2e7d32'], ['SSP1-1.9 · 1.4', 1.2, '#1f56ad']];
   for (const [t, y, c] of lab) g += t16(322, G.Y(y) + 5, t, { anchor: 'start', size: 15, fill: c, w: 800 });
   return svg(440, 232, g);
@@ -309,7 +309,7 @@ function d2Anom() {
   const X = l => (l - lon[0]) / (lon[1] - lon[0]) * w, Y = a => (lat[0] - a) / (lat[0] - lat[1]) * h;
   let g = `<svg x="0" y="0" width="${w}" height="${r1(h)}" viewBox="${r1(vx * 100)} ${r1(vy * 100)} ${r1(vw * 100)} ${r1(vh * 100)}" preserveAspectRatio="none"><image href="../assets/textbook/m21-u02/world-base.webp" x="0" y="0" width="${s.w * 100}" height="${s.h * 100}" preserveAspectRatio="none"/></svg>`;
   const blob = (l, a, rl, ra, fill) => ellipse(X(l), Y(a), X(l + rl) - X(l), Y(a - ra) - Y(a), fill);
-  g += blob(232, 0, 48, 13, 'rgba(250,196,110,.85)') + blob(240, 0, 38, 9, 'rgba(240,134,62,.9)') + blob(250, 0, 27, 5.5, 'rgba(206,52,36,.95)') + blob(140, 4, 17, 11, 'rgba(150,190,235,.85)') + blob(137, 4, 9, 6, 'rgba(88,140,210,.9)');
+  g += blob(232, 0, 48, 13, 'rgba(250,196,110,.85)') + blob(240, 0, 38, 9, 'rgba(240,134,62,.9)') + blob(250, 0, 27, 5.5, 'rgba(206,52,36,.95)') + blob(140, 4, 17, 11, 'rgba(150,190,235,.85)');
   g += line(0, Y(0), w, Y(0), { stroke: '#333', width: 1.1, dash: '6 5' }) + T(X(172), Y(0) - 6, '적도', { size: S });
   g += rect(0, 0, w, h, 'none', '#6b6150', 1.2);
   g += T(X(121), Y(-15), '인도네시아', { size: 15, anchor: 'start' }) + T(X(290), Y(-15), '페루', { size: 15, anchor: 'end' });
@@ -335,8 +335,8 @@ function x2Stop() {
   const p = a => a.map(([x, y]) => [G.X(x), G.Y(y)]);
   let g = G.g + line(G.X(4), 26, G.X(4), 202, { stroke: '#8a8272', width: 1.4, dash: '5 4' });
   g += path(P(p([[0, 3], [2, 4.4], [4, 6], [4.05, 0.15], [10, 0.15]])), { stroke: '#1f1b14', width: 3 });
-  g += smooth(p([[0, 3.8], [2, 5.2], [4, 7.4], [6, 7.2], [8, 7.0], [10, 6.8]]), { stroke: '#8a4a00', dash: '9 5' });
-  g += smooth(p([[0, 2], [2, 3.3], [4, 5.2], [6, 5.9], [8, 6.0], [10, 6.0]]), { stroke: '#c92f27', dash: '3 4' });
+  g += path(P(p([[0, 3.8], [2, 5.4], [4, 7.4]])), { stroke: '#8a4a00', width: 2.8, dash: '9 5' }) + smooth(p([[4, 7.4], [6, 6.8], [8, 6.45], [10, 6.2]]), { stroke: '#8a4a00', dash: '9 5' });
+  g += path(P(p([[0, 2], [2, 3.5], [4, 5.2]])), { stroke: '#c92f27', width: 2.8, dash: '3 4' }) + smooth(p([[4, 5.2], [6, 5.35], [8, 5.35], [10, 5.3]]), { stroke: '#c92f27', dash: '3 4' });
   g += L(G.X(8), G.Y(7.9), '농도', { fill: '#8a4a00' }) + L(G.X(8), G.Y(5.0), '기온', { fill: '#c92f27' }) + L(G.X(7.4), G.Y(1.0), '배출') + L(G.X(4) + 2, 222, '배출을 0으로', { size: 15 }) + t16(300, 244, '시간', { anchor: 'end' });
   return svg(320, 252, g);
 }
@@ -673,15 +673,16 @@ function e1Arrows() {
   g += sunDisc(34, 40, 13) + t16(80, 46, '빛', { w: 800, size: 18 });
   g += cloud(36, 112, 0.72) + t16(82, 118, '공기', { w: 800, size: 18 });
   g += `<path d="M34 160c8 10 12 16 12 21a12 12 0 0 1-24 0c0-5 4-11 12-21z" fill="#7cc1ee" stroke="#1f6fc0" stroke-width="1.3"/>` + t16(80, 186, '물', { w: 800, size: 18 });
-  g += img('org-grass', 336, 10, 62, 52).g + t16(424, 44, '식물', { w: 800 });
-  g += img('org-rabbit', 336, 84, 60, 52).g + t16(424, 118, '토끼', { w: 800 });
-  g += img('org-fox', 334, 160, 70, 50).g + t16(426, 192, '여우', { w: 800 });
+  g += img('org-grass', 336, 10, 62, 42).g + t16(424, 40, '식물', { w: 800 });
+  g += img('org-rabbit', 336, 90, 60, 42).g + t16(424, 118, '토끼', { w: 800 });
+  g += img('org-fox', 334, 170, 70, 42).g + t16(426, 198, '여우', { w: 800 });
+  const two = (x, y1, y2) => arrow(x, (y1 + y2) / 2, x, y1, { width: 2.6, h: 9 }) + arrow(x, (y1 + y2) / 2, x, y2, { width: 2.6, h: 9, halo: false });
   const a = (x1, y1, x2, y2) => arrow(x1, y1, x2, y2, { width: 3 });
   g += a(122, 30, 324, 30) + L(223, 22, '(다)');
   g += a(324, 54, 122, 104) + L(214, 68, '(라)');
   g += a(324, 186, 122, 186) + L(223, 178, '(가)');
-  g += a(362, 64, 362, 82) + L(316, 80, '(나)');
-  g += a(362, 140, 362, 158) + a(362, 158, 362, 138) + L(316, 156, '(마)');
+  g += two(366, 54, 88) + L(316, 80, '(나)');
+  g += two(366, 134, 168) + L(316, 156, '(마)');
   return svg(460, 224, g);
 }
 function e1Pyr() { return svg(340, 130, energyPyr([['생산자', '2000', 210], ['1차 소비자', '300', 136], ['2차 소비자', '30', 72]], { cx: 222, H0: 128 })); }
