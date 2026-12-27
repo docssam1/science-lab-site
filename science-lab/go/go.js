@@ -1,6 +1,6 @@
 // 교재 QR → 개념 하나의 3D 체험 실험 · 영상 · 모의실험.
 // 미리보기 단추를 누르면 카드가 뒤집히듯 돌아 그 내용이 앞으로 나온다. 한 번에 하나만 크게 보인다.
-import { GO } from './data.js?v=4';
+import { GO } from './data.js?v=5';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const el = document.getElementById('go');
@@ -11,6 +11,33 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function mountV2(host, lab) {
   const { mountLabOf } = await import('../v2/mounts.js?v=3');
   await mountLabOf(lab)(host, { kind: lab, rows: [], onRecord: () => {} });
+}
+
+// 지금 할 일 한 줄: 고르기 → 실험 단추 → 표에 적기. 다음에 누를 곳을 반짝여 알려 준다.
+function guide(host, [pick, act]) {
+  const bar = document.createElement('div');
+  bar.className = 'go-task';
+  bar.innerHTML = `<ol class="go-steps"><li>고르기</li><li>실험하기</li><li>표에 적기</li></ol><p aria-live="polite"></p>`;
+  host.prepend(bar);
+  const run = () => host.querySelector('.lab3d-btns .btn.primary');
+  const note = () => [...host.querySelectorAll('.lab3d-btns .btn')].find((b) => b.textContent.includes('표에 적기'));
+  const say = [pick, act, '끝까지 지켜본 뒤 「표에 적기」를 눌러요.'];
+  let at = 0;
+  const set = (i, text) => {
+    at = i; bar.querySelector('p').textContent = text || say[i];
+    bar.querySelectorAll('li').forEach((li, k) => { if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); li.classList.toggle('done', k < i); });
+    host.querySelectorAll('.go-next').forEach((x) => x.classList.remove('go-next'));
+    const next = i === 0 ? [...host.querySelectorAll('.modes')] : [i === 1 ? run() : note()];
+    next.forEach((x) => x?.classList.add('go-next'));
+  };
+  host.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.closest('.modes')) set(1);
+    else if (b === run()) set(2);
+    else if (b === note() && at === 2) set(0, '적었어요. 다른 것을 골라 한 번 더 하고 비교해요.');
+  });
+  host.addEventListener('pointerdown', (e) => { if (e.target.closest('button') === run()) set(2); });   // 누르고 있는 실험 단추
+  set(0);
 }
 
 const thumb = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
@@ -25,7 +52,7 @@ function cards(g) {
       enter(panel) {
         if (panel.dataset.on) return; panel.dataset.on = '1';
         const host = panel.querySelector('.go-lab');
-        mountV2(host, l.lab).catch((e) => { console.error(e); host.textContent = '이 기기에서는 실험 화면을 열 수 없어요.'; });
+        mountV2(host, l.lab).then(() => l.guide && guide(host, l.guide)).catch((e) => { console.error(e); host.textContent = '이 기기에서는 실험 화면을 열 수 없어요.'; });
       },
     })),
     ...(g.videos || []).map((v) => {
