@@ -55,7 +55,7 @@ export const meterDial = (name, x, y, w, h, { frac, labels, minor = 50, unit, si
   const at = a => [x0 + (s.at[a][0] - f[0]) * W * k, y0 + (s.at[a][1] - f[1]) * H * k];
   const pv = at('pivot'), z = at('zero'), fl = at('full'), R = Math.hypot(z[0] - pv[0], z[1] - pv[1]), a0 = Math.atan2(pv[1] - z[1], z[0] - pv[0]) * 180 / Math.PI, a1 = Math.atan2(pv[1] - fl[1], fl[0] - pv[0]) * 180 / Math.PI;
   const deg = t => a0 + (a1 - a0) * t;
-  let o = `<svg x="${r1(x0)}" y="${r1(y0)}" width="${r1(bw * k)}" height="${r1(bh * k)}" viewBox="${r1(f[0] * W)} ${r1(f[1] * H)} ${r1(bw)} ${r1(bh)}"><image href="../assets/textbook/m22-u03/${name}.webp" width="${r1(W)}" height="${r1(H)}"/></svg>`;
+  let o = `<svg x="${r1(x0)}" y="${r1(y0)}" width="${r1(bw * k)}" height="${r1(bh * k)}" viewBox="${r1(f[0] * W)} ${r1(f[1] * H)} ${r1(bw)} ${r1(bh)}"><image href="https://docssam1.github.io/science-lab-assets/textbook/m22-u03/${name}.webp" width="${r1(W)}" height="${r1(H)}"/></svg>`;
   const major = labels.length - 1, per = minor / major;
   for (let i = 0; i <= minor; i++) { const big = i % per === 0, mid = !big && i % (per / 2) === 0; const [p, q] = [P(pv[0], pv[1], R * 0.9, deg(i / minor)), P(pv[0], pv[1], R * (big ? 1.07 : mid ? 1.03 : 1), deg(i / minor))]; o += line(...p, ...q, { w: big ? 1.3 : 0.6 }); }
   labels.forEach((l, i) => { const p = P(pv[0], pv[1], R * 1.21, deg(i / major)); o += T(p[0], p[1] + size * 0.35, l, { size, w: 700 }); });

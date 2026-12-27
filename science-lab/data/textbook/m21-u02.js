@@ -530,7 +530,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm21-u02', sem: '2-1', no: 2, title: '지권의 변화', domain: '지구와 우주', strand: 'earth',
   question: '우리가 밟고 있는 땅은 왜 지금의 모습이 되었을까?',
-  photo: { src: '../assets/textbook/m21-u02/open.webp', alt: '화산, 지층 절벽, 화강암 바위산과 강이 보이는 야외 풍경', cap: '땅의 모습에는 긴 시간의 변화가 담겨 있다.' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m21-u02/open.webp', alt: '화산, 지층 절벽, 화강암 바위산과 강이 보이는 야외 풍경', cap: '땅의 모습에는 긴 시간의 변화가 담겨 있다.' },
   standards: [
     { code: '9과09-01', text: '지구계의 구성 요소를 알고, 지권의 층상 구조와 그 특징을 조사⋅발표할 수 있다.' },
     { code: '9과09-02', text: '조암 광물의 주요 특성을 관찰하고, 암석과 광물의 활용 방안 및 자원으로서 가치에 대해 조사할 수 있다.' },

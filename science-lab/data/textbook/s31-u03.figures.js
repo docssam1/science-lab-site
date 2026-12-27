@@ -1,5 +1,5 @@
 // 3-1 3단원 「식물의 생활」 교재 그림.
-// 사진(ph-…)은 CC0 실물 사진(출처 assets/textbook/s31-u03/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d). 이름표와 글자만 여기서 얹는다.
+// 사진(ph-…)은 CC0 실물 사진(출처 science-lab-assets 저장소의 textbook/s31-u03/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d). 이름표와 글자만 여기서 얹는다.
 import { C, svg, txt, tag, shots } from '../../textbook/figures.js';
 import { SHOTS } from './s31-u03.shots.js';
 
@@ -9,7 +9,7 @@ const label = (x, y, t, o = {}) => txt(x, y, t, { size: 11.5, w: 700, fill: C.in
 const mark = (x, y, t) => txt(x, y, t, { size: 11.5, w: 700, fill: C.ink, anchor: 'start' });
 const lead = ([x, y], tx, ty, color = C.ink) => `<path d="M${x} ${y}L${tx} ${ty}" stroke="${color}" stroke-width=".9" fill="none"/><circle cx="${x}" cy="${y}" r="1.8" fill="${color}"/>`;
 let uid = 0;
-const photo = (name, x, y, w, h, r = 5) => { const id = `p3p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="../assets/textbook/s31-u03/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
+const photo = (name, x, y, w, h, r = 5) => { const id = `p3p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="https://docssam1.github.io/science-lab-assets/textbook/s31-u03/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
 const row = (list, { w = 480, h = 118, gap = 8, size = 11.5, sub = 10.2 } = {}) => { const n = list.length, cw = (w - gap * (n - 1)) / n; return svg(w, h, list.map(([name, a, b], i) => { const x = i * (cw + gap), foot = b ? 34 : 21, isP = name.startsWith('ph-'); return panel(x, 0, cw, h) + (isP ? photo(name, x, 0, cw, h - foot, 5) : put.fit(name, x + 7, 6, cw - 14, h - foot - 10).g) + txt(x + cw / 2, h - (b ? 19 : 7), a, { size, w: 700, fill: C.ink }) + (b ? txt(x + cw / 2, h - 6, b, { size: sub, w: 500, fill: C.soft }) : ''); }).join('')); };
 const pair = (a, b, { w = 300, h = 140, ma = '(가)', mb = '(나)' } = {}) => { const cw = (w - 8) / 2; return svg(w, h, [[a, ma, 0], [b, mb, cw + 8]].map(([n, m, x]) => panel(x, 0, cw, h) + (n.startsWith('ph-') ? photo(n, x, 21, cw, h - 21, 4) : put.fit(n, x + 6, 20, cw - 12, h - 27).g) + mark(x + 7, 15, m)).join('')); };
 const four = (names, { w = 300, h = 122, marks = '㉠㉡㉢㉣' } = {}) => { const n = names.length, cw = (w - 6 * (n - 1)) / n; return svg(w, h, names.map((name, i) => { const x = i * (cw + 6); return panel(x, 0, cw, h) + (name.startsWith('ph-') ? photo(name, x, 24, cw, h - 24, 4) : put.fit(name, x + 4, 24, cw - 8, h - 30).g) + tag(x + 13, 12, marks[i]); }).join('')); };

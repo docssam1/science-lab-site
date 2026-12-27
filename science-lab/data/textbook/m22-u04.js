@@ -405,7 +405,7 @@ const L3 = {
 export const book = {
   stage: 'middle', id: 'm22-u04', sem: '2-2', no: 4, title: '별과 우주', domain: '지구와 우주', strand: 'earth',
   question: '멀리 있는 별의 거리와 밝기는 어떻게 알 수 있고, 우주는 어떻게 변하고 있을까?',
-  photo: { src: '../assets/textbook/m22-u04/open.webp', alt: '산꼭대기 천문대의 돔 위로 은하수가 뻗은 밤하늘', cap: '산꼭대기 천문대와 은하수' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m22-u04/open.webp', alt: '산꼭대기 천문대의 돔 위로 은하수가 뻗은 밤하늘', cap: '산꼭대기 천문대와 은하수' },
   standards: [
     { code: '9과15-01', text: '연주시차를 이용하여 별까지의 거리를 구할 수 있고, 별의 등급과 밝기의 관계 및 표면 온도와 색의 관계를 설명할 수 있다.' },
     { code: '9과15-02', text: '우리은하의 구조와 크기를 이해하고, 성운과 성단의 특징을 비교할 수 있다.' },

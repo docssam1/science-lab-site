@@ -362,7 +362,7 @@ const L3 = {
 export const book = {
   stage: 'middle', short: true, high: true, id: 'h2-u03', sem: '통합과학2', no: 3, title: '과학과 미래 사회', domain: '통합', strand: 'soc',
   question: '과학기술은 미래 사회의 문제를 어떻게 풀고, 우리는 무엇을 함께 정해야 할까?',
-  photo: { src: '../assets/textbook/h2-u03/open.webp', alt: '저녁의 연구실에서 로봇 팔이 시험관을 옮기고 창밖 도시에 작은 불빛이 이어진 모습', cap: '연구실의 로봇 팔과 센서가 이어진 도시의 저녁' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/h2-u03/open.webp', alt: '저녁의 연구실에서 로봇 팔이 시험관을 옮기고 창밖 도시에 작은 불빛이 이어진 모습', cap: '연구실의 로봇 팔과 센서가 이어진 도시의 저녁' },
   standards: [
     { code: '10통과2-03-01', text: '감염병의 진단, 추적 등을 사례로 과학의 유용성을 설명하고, 미래 사회 문제 해결에서 과학의 필요성에 대해 논증할 수 있다.' },
     { code: '10통과2-03-02', text: '빅데이터를 과학기술사회에서 사용하고 있는 사례를 조사하고, 빅데이터 활용의 장점과 문제점을 추론할 수 있다.' },

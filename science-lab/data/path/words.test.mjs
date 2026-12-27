@@ -1,4 +1,5 @@
 // 독쌤의 과학사전 낱말 검사. 실행: node --test data/path/words.test.mjs
+import { local } from '../../tools/assets.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -60,7 +61,7 @@ test('s, u, math 값이 실제로 있다', () => {
 });
 
 test('pic 파일이 있다', () => {
-  bad(each(w => w.pic && !existsSync(root + w.pic) ? [w.pic] : []));
+  bad(each(w => w.pic && !existsSync(local(w.pic, new URL('../../', import.meta.url))) ? [w.pic] : []));
 });
 
 test('near의 낱말이 사전이나 원고 낱말에 있다', () => {

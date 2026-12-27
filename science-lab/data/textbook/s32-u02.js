@@ -4,7 +4,7 @@
 export const book = {
   id: 's32-u02', sem: '3-2', no: 2, title: '지구와 바다', domain: '지구와 우주',
   question: '지구의 겉면과 바닷가는 어떤 모습일까요?',
-  photo: { src: '../assets/textbook/s32-u02/opener.webp', alt: '절벽과 모래사장, 갯벌이 있는 바닷가', cap: '절벽, 모래사장, 갯벌이 함께 있는 바닷가' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s32-u02/opener.webp', alt: '절벽과 모래사장, 갯벌이 있는 바닷가', cap: '절벽, 모래사장, 갯벌이 함께 있는 바닷가' },
   talk: [
     ['소윤', '지난번에 바닷가에 갔더니 아침에 있던 바닷물이 낮에는 멀리 가 있었어.'],
     ['준호', '바닷물이 어디로 간 걸까? 물이 빠진 자리에는 뭐가 있었어?'],

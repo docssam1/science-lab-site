@@ -515,7 +515,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm31-u02', sem: '3-1', no: 2, title: '날씨와 기후변화', domain: '지구와 우주', strand: 'earth',
   question: '하루의 날씨와 오랜 세월의 기후는 어떻게 만들어지고, 왜 변할까?',
-  photo: { src: '../assets/textbook/m31-u02/open.webp', alt: '넓은 들판 위로 다가오는 적란운과 한쪽의 맑은 하늘', cap: '다가오는 비구름과 맑은 하늘' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m31-u02/open.webp', alt: '넓은 들판 위로 다가오는 적란운과 한쪽의 맑은 하늘', cap: '다가오는 비구름과 맑은 하늘' },
   standards: [
     { code: '9과17-01', text: '지구 대기권을 4개 권역으로 구분하며, 온실효과와 지구온난화를 복사 평형의 관점으로 설명할 수 있다.' },
     { code: '9과17-02', text: '대기 대순환에서 위도별 바람의 특성을 파악하고, 대기 대순환의 역할을 설명할 수 있다.' },

@@ -662,7 +662,7 @@ const L4 = {
 export const book = {
   stage: 'middle', high: true, id: 'h2-u02', sem: '통합과학2', no: 2, title: '환경과 에너지', domain: '통합', strand: 'earth',
   question: '우리가 쓰는 에너지는 어디에서 오고, 지구의 생태계와 기후를 어떻게 바꿀까?',
-  photo: { src: '../assets/textbook/h2-u02/open.webp', alt: '바닷가 언덕의 풍력 발전기와 지붕의 태양 전지판, 갯벌의 새 떼, 먼 바다의 구름', cap: '햇빛과 바람, 바다와 생물이 만나는 바닷가 마을' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/h2-u02/open.webp', alt: '바닷가 언덕의 풍력 발전기와 지붕의 태양 전지판, 갯벌의 새 떼, 먼 바다의 구름', cap: '햇빛과 바람, 바다와 생물이 만나는 바닷가 마을' },
   standards: [
     { code: '10통과2-02-01', text: '생태계 구성요소를 이해하고 생물과 환경 사이의 상호 관계를 설명할 수 있다.' },
     { code: '10통과2-02-02', text: '먹이 관계와 생태 피라미드를 중심으로 생태계 평형이 유지되는 과정을 이해하고, 환경의 변화가 생태계에 미칠 수 있는 영향에 대해 협력적으로 소통할 수 있다.' },

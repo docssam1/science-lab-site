@@ -326,7 +326,7 @@ const d3Foil = () => {
 };
 
 // ── 04 힘과 운동
-const ball = (x, y, r = 8) => { const c = SHOTS.ball.at.center; const k = r * 2 / 1.55, w = SHOTS.ball.w * k, h = SHOTS.ball.h * k; return `<image href="../assets/textbook/m12-u01/ball.webp" x="${r1(x - c[0] * w)}" y="${r1(y - c[1] * h)}" width="${r1(w)}" height="${r1(h)}"/>`; };
+const ball = (x, y, r = 8) => { const c = SHOTS.ball.at.center; const k = r * 2 / 1.55, w = SHOTS.ball.w * k, h = SHOTS.ball.h * k; return `<image href="https://docssam1.github.io/science-lab-assets/textbook/m12-u01/ball.webp" x="${r1(x - c[0] * w)}" y="${r1(y - c[1] * h)}" width="${r1(w)}" height="${r1(h)}"/>`; };
 const n4Strobe = () => {
   let o = line(150, 6, 150, 164, { c: C.line }) + line(6, 85, 294, 85, { c: C.line });
   const row = (xs, x0, y0, k) => LS(x0 + 4, y0 + 16, k, { size: 13 }) + xs.map(x => ball(x0 + x, y0 + 45, 7)).join('') + motion(x0 + 50, y0 + 68, x0 + 102, y0 + 68);
@@ -384,7 +384,7 @@ const d4Desk = () => {
   return svg(300, 188, o);
 };
 const d4Coaster = () => {
-  const car = (x, y, a) => { const s = SHOTS.car, w = s.w * 20, h = s.h * 20; return `<g transform="translate(${x} ${y}) rotate(${a})"><image href="../assets/textbook/m12-u01/car.webp" x="${-w / 2}" y="${-h}" width="${w}" height="${h}"/></g>`; };
+  const car = (x, y, a) => { const s = SHOTS.car, w = s.w * 20, h = s.h * 20; return `<g transform="translate(${x} ${y}) rotate(${a})"><image href="https://docssam1.github.io/science-lab-assets/textbook/m12-u01/car.webp" x="${-w / 2}" y="${-h}" width="${w}" height="${h}"/></g>`; };
   let o = `<path d="M8 40L96 150Q108 164 126 164H176Q194 164 206 150L292 60" fill="none" stroke="#8a7a5a" stroke-width="5" stroke-linecap="round"/>`;
   o += car(46, 86, 51.3) + car(250, 103, -46.3) + motion(78, 80, 108, 118) + motion(202, 108, 232, 76);
   o += L(38, 128, 'P', { size: 14 }) + L(266, 130, 'R', { size: 14 });

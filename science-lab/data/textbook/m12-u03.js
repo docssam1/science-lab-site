@@ -511,7 +511,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm12-u03', sem: '1-2', no: 3, title: '태양계', domain: '지구와 우주', strand: 'earth',
   question: '태양계의 천체는 어떤 특징이 있고, 지구와 달의 운동은 하늘에서 어떻게 보일까?',
-  photo: { src: '../assets/textbook/m12-u03/open.webp', alt: '태양과 태양에서 가까운 차례로 놓인 여덟 행성, 긴 꼬리를 끄는 혜성', cap: '태양과 태양계의 천체 (크기와 거리의 비율은 줄이거나 늘려 그렸다)' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m12-u03/open.webp', alt: '태양과 태양에서 가까운 차례로 놓인 여덟 행성, 긴 꼬리를 끄는 혜성', cap: '태양과 태양계의 천체 (크기와 거리의 비율은 줄이거나 늘려 그렸다)' },
   standards: [
     { code: '9과07-01', text: '태양계를 구성하는 천체의 특징을 알고, 행성을 목성형 행성과 지구형 행성으로 구분할 수 있다.' },
     { code: '9과07-02', text: '태양의 표면과 대기에서 일어나는 현상을 알고, 태양의 활동이 지구에 미치는 영향을 추론할 수 있다.' },

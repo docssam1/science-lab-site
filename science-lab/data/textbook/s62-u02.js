@@ -4,7 +4,7 @@
 export const book = {
   id: 's62-u02', sem: '6-2', no: 2, title: '물질의 연소', domain: '물질',
   question: '타고 난 초는 어디로 갔을까요?',
-  photo: { src: '../assets/textbook/s62-u02/opener.webp', alt: '어두운 저녁, 길이가 서로 다른 초 세 자루가 타며 주변을 밝히는 모습', cap: '타면서 점점 짧아지는 초' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s62-u02/opener.webp', alt: '어두운 저녁, 길이가 서로 다른 초 세 자루가 타며 주변을 밝히는 모습', cap: '타면서 점점 짧아지는 초' },
   talk: [
     ['소윤', '생일 초를 켜 두었더니 금방 짧아졌어.'],
     ['준호', '녹은 촛농보다 줄어든 초가 훨씬 많은 것 같아.'],

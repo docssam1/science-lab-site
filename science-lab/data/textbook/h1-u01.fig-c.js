@@ -44,7 +44,7 @@ const l1Gps = () => {
 };
 const rulerClip = (x, y, w, h) => {
   const s = SHOTS.ruler, W = 1000, H = W * s.h / s.w, vw = 0.27 * W, vh = vw * h / w;
-  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${r1(W * 0.04)} ${r1(H / 2 - vh / 2)} ${r1(vw)} ${r1(vh)}"><image href="../assets/textbook/h1-u01/ruler.webp" x="0" y="0" width="${W}" height="${r1(H)}" preserveAspectRatio="none"/></svg>`;
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${r1(W * 0.04)} ${r1(H / 2 - vh / 2)} ${r1(vw)} ${r1(vh)}"><image href="https://docssam1.github.io/science-lab-assets/textbook/h1-u01/ruler.webp" x="0" y="0" width="${W}" height="${r1(H)}" preserveAspectRatio="none"/></svg>`;
 };
 const l2Tools = () => {
   const P = [['stopwatch', '시간', '초시계', 66], ['ruler', '길이', '자', 20], ['balance', '질량', '전자저울', 58], ['ammeter', '전류', '전류계', 66], ['thermometer', '온도', '온도계', 70]];

@@ -4,7 +4,7 @@
 export const book = {
   id: 's42-u03', sem: '4-2', no: 3, title: '여러 가지 기체', domain: '물질',
   question: '눈에 보이지 않는 기체에도 무게가 있고, 크기가 달라질까요?',
-  photo: { src: '../assets/textbook/s42-u03/opener.webp', alt: '기체를 모으는 장치와 풍선, 과자 봉지, 탄산음료가 놓인 책상', cap: '우리 둘레의 여러 가지 기체' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s42-u03/opener.webp', alt: '기체를 모으는 장치와 풍선, 과자 봉지, 탄산음료가 놓인 책상', cap: '우리 둘레의 여러 가지 기체' },
   talk: [
     ['지민', '자전거 바퀴에 바람을 넣으면 바퀴가 단단해져.'],
     ['민서', '바람은 눈에도 안 보이는데 바퀴가 더 무거워졌을까?'],

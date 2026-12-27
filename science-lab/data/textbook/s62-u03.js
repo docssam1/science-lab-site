@@ -4,7 +4,7 @@
 export const book = {
   id: 's62-u03', sem: '6-2', no: 3, title: '전기의 이용', domain: '운동과 에너지',
   question: '스위치를 누르면 왜 불이 켜질까요?',
-  photo: { src: '../assets/textbook/s62-u03/opener.webp', alt: '전지와 전선, 전구를 이어 전구에 불이 켜진 모습', cap: '전지와 전선으로 불을 켠 전구' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s62-u03/opener.webp', alt: '전지와 전선, 전구를 이어 전구에 불이 켜진 모습', cap: '전지와 전선으로 불을 켠 전구' },
   talk: [
     ['지민', '손전등이 안 켜져서 전지를 새것으로 바꾸었는데도 그대로야.'],
     ['민서', '전지를 거꾸로 넣은 것은 아닐까? 어디가 끊어졌을 수도 있어.'],

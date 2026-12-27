@@ -29,7 +29,7 @@ export const curve = (x1, y1, cx, cy, x2, y2, { c = C.ink, w = 1.8, dash = '' } 
 export const lead = (x, y, tx, ty) => line(tx, ty, x, y, { c: '#fff', w: 3 }) + line(tx, ty, x, y, { w: 0.9 }) + dot(x, y, 2.2);
 export const sun = (x, y, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f6c445" stroke="#b8860b" stroke-width="1"/>` + Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return line(x + Math.cos(a) * (r + 2.5), y + Math.sin(a) * (r + 2.5), x + Math.cos(a) * (r + 6.5), y + Math.sin(a) * (r + 6.5), { c: '#b8860b', w: 1.5 }); }).join('');
 // 3D 사진의 일부만 잘라 칸에 놓는다. f = [왼, 위, 오른, 아래] (0~1)
-export const crop = (name, f, x, y, w, h) => { const s = SHOTS[name]; if (!s) throw new Error('3D 그림이 없어요: ' + name); const W = s.w * 100, H = s.h * 100; return `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" viewBox="${r1(f[0] * W)} ${r1(f[1] * H)} ${r1((f[2] - f[0]) * W)} ${r1((f[3] - f[1]) * H)}"><image href="../assets/textbook/m22-u01/${name}.webp" width="${r1(W)}" height="${r1(H)}"/></svg>`; };
+export const crop = (name, f, x, y, w, h) => { const s = SHOTS[name]; if (!s) throw new Error('3D 그림이 없어요: ' + name); const W = s.w * 100, H = s.h * 100; return `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" viewBox="${r1(f[0] * W)} ${r1(f[1] * H)} ${r1((f[2] - f[0]) * W)} ${r1((f[3] - f[1]) * H)}"><image href="https://docssam1.github.io/science-lab-assets/textbook/m22-u01/${name}.webp" width="${r1(W)}" height="${r1(H)}"/></svg>`; };
 // 점들을 부드럽게 잇는다(단조 보간: 점 사이에서 값이 튀지 않고 극값이 점에 놓인다)
 export function smooth(pts, n = 14) {
   const x = pts.map(p => p[0]), y = pts.map(p => p[1]), N = pts.length, d = x.slice(1).map((v, i) => (y[i + 1] - y[i]) / (v - x[i]));

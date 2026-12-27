@@ -702,7 +702,7 @@ const L4 = {
 export const book = {
   stage: 'middle', high: true, id: 'h1-u03', sem: '통합과학1', no: 3, title: '시스템과 상호작용', domain: '통합', strand: 'earth',
   question: '지구와 물체, 세포는 무엇을 주고받으며 하나의 시스템을 이룰까?',
-  photo: { src: '../assets/textbook/h1-u03/open.webp', alt: '연기를 뿜는 화산섬 해안과 파도, 바닷새, 절벽의 폭포', cap: '지권·수권·기권·생물권이 만나는 화산섬' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/h1-u03/open.webp', alt: '연기를 뿜는 화산섬 해안과 파도, 바닷새, 절벽의 폭포', cap: '지권·수권·기권·생물권이 만나는 화산섬' },
   standards: [
     { code: '10통과1-03-01', text: '지구시스템은 태양계라는 시스템의 구성요소임을 알고, 지구시스템을 구성하는 권역들 간의 물질 순환과 에너지 흐름의 결과로 나타나는 현상을 논증할 수 있다.' },
     { code: '10통과1-03-02', text: '지권의 변화를 판구조론 관점에서 해석하고, 에너지 흐름의 결과로 발생하는 지권의 변화가 지구시스템에 미치는 영향을 추론할 수 있다.' },

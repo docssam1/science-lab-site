@@ -1,5 +1,5 @@
 // 3-1 2단원 「동물의 생활」 교재 그림.
-// 사진(ph-…)은 CC0 실물 사진(출처 assets/textbook/s31-u02/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d/s31-u02.scenes.js). 이름표와 글자만 여기서 얹는다.
+// 사진(ph-…)은 CC0 실물 사진(출처 science-lab-assets 저장소의 textbook/s31-u02/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d/s31-u02.scenes.js). 이름표와 글자만 여기서 얹는다.
 import { C, svg, txt, tag, shots } from '../../textbook/figures.js';
 import { SHOTS } from './s31-u02.shots.js';
 
@@ -10,7 +10,7 @@ const label = (x, y, t, o = {}) => txt(x, y, t, { size: 11.5, w: 700, fill: C.in
 const lead = ([x, y], tx, ty, color = C.ink) => `<path d="M${x} ${y}L${tx} ${ty}" stroke="${color}" stroke-width=".9" fill="none"/><circle cx="${x}" cy="${y}" r="1.9" fill="${color}"/>`;
 let uid = 0;
 // 사진을 네모 칸에 꽉 채운다
-const photo = (name, x, y, w, h, r = 5) => { const id = `s31p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="../assets/textbook/s31-u02/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
+const photo = (name, x, y, w, h, r = 5) => { const id = `s31p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="https://docssam1.github.io/science-lab-assets/textbook/s31-u02/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
 const pic = (n, x, y, w, h) => n.startsWith('ph-') ? photo(n, x, y, w, h) : put.fit(n, x, y, w, h).g;
 // 한 줄 카드. [[그림, 이름, 설명]]
 const row = (list, { w = 480, h = 118, gap = 8, size = 11.5, sub = 11.5 } = {}) => { const n = list.length, cw = (w - gap * (n - 1)) / n; return svg(w, h, list.map(([name, a, b], i) => { const x = i * (cw + gap), foot = b ? 36 : a ? 21 : 0, isP = name.startsWith('ph-'); return panel(x, 0, cw, h) + (isP ? photo(name, x, 0, cw, h - foot) : put.fit(name, x + 6, 5, cw - 12, h - foot - 8).g) + (a ? txt(x + cw / 2, h - (b ? 21 : 6), a, { size, w: 700, fill: C.ink }) : '') + (b ? txt(x + cw / 2, h - 6, b, { size: sub, w: 500, fill: C.soft }) : ''); }).join('')); };

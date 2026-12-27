@@ -635,7 +635,7 @@ const L4 = {
 export const book = {
   stage: 'middle', high: true, id: 'h1-u02', sem: '통합과학1', no: 2, title: '물질과 규칙성', domain: '통합', strand: 'chem',
   question: '지구와 내 몸을 이루는 원소는 어디에서 와서 어떻게 물질이 되었을까?',
-  photo: { src: '../assets/textbook/h1-u02/open.webp', alt: '붉은 성운 아래의 바위산과 풀, 바닷가', cap: '별에서 온 재료로 이루어진 땅과 생명' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/h1-u02/open.webp', alt: '붉은 성운 아래의 바위산과 풀, 바닷가', cap: '별에서 온 재료로 이루어진 땅과 생명' },
   standards: [
     { code: '10통과1-02-01', text: '천체에서 방출되는 빛의 스펙트럼을 분석하여 우주 초기에 형성된 원소와 천체의 구성 물질을 추론할 수 있다.' },
     { code: '10통과1-02-02', text: '우주 초기의 원소들로부터 태양계의 재료이면서 생명체를 구성하는 원소들이 형성되는 과정을 통해 지구와 생명의 역사가 우주 역사의 일부분임을 해석할 수 있다.' },

@@ -1,4 +1,5 @@
 // 중등 교재 자료 검사: node --test science-lab/textbook/middle.test.mjs   (한 단원만: UNIT=m12-u01 node --test …)
+import { local } from '../tools/assets.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -46,6 +47,6 @@ for (const id of units) {
     for (const f of [...text.matchAll(/"(?:fig|resultFig|figBelow)":"(\w+)"/g)].map(m => m[1])) { assert.ok(FIG[f], f); assert.match(FIG[f](), /^<svg[\s\S]+<\/svg>$/); assert.doesNotMatch(FIG[f](), /NaN|undefined/, f); }
     const all = text + Object.values(FIG).map(f => f()).join('');
     assert.doesNotMatch(all, /안쌤|줄기과학|오투|하이탑|한끝|우공비/); assert.doesNotMatch(all, /모형 값|모형 그림|가상|나만의|실제와 다를 수/);
-    assert.ok(fs.existsSync(new URL('../v2/' + book.photo.src, import.meta.url)), '여는 그림');
+    assert.ok(fs.existsSync(local(book.photo.src, new URL('../v2/', import.meta.url))), '여는 그림');
   });
 }

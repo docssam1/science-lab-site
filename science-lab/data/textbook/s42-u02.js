@@ -4,7 +4,7 @@
 export const book = {
   id: 's42-u02', sem: '4-2', no: 2, title: '생물과 환경', domain: '생명',
   question: '한곳에 사는 생물들은 서로 어떻게 이어져 있을까요?',
-  photo: { src: '../assets/textbook/s42-u02/ph-opener.jpg', alt: '풀이 자란 물가에 서 있는 왜가리', cap: '물가에서 먹이를 찾는 왜가리' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s42-u02/ph-opener.jpg', alt: '풀이 자란 물가에 서 있는 왜가리', cap: '물가에서 먹이를 찾는 왜가리' },
   talk: [
     ['지민', '물가에 왜가리가 서 있어. 왜가리는 물에서 무엇을 잡아먹을까?'],
     ['준호', '물이 더러워져서 물고기가 사라지면 왜가리는 어떻게 될까?'],

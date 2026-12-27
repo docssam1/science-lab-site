@@ -324,7 +324,7 @@ const L2 = {
 export const book = {
   stage: 'middle', id: 'm22-u01', sem: '2-2', no: 1, title: '식물과 에너지', domain: '생명', strand: 'bio',
   question: '식물은 빛을 받아 무엇을 만들고, 만든 것은 어떻게 쓸까?',
-  photo: { src: '../assets/textbook/m22-u01/open.webp', alt: '아침 햇빛이 드는 온실에서 아이가 토마토 줄 사이 길에 서서 잎을 살펴보는 모습', cap: '아침 햇빛이 드는 온실의 토마토' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m22-u01/open.webp', alt: '아침 햇빛이 드는 온실에서 아이가 토마토 줄 사이 길에 서서 잎을 살펴보는 모습', cap: '아침 햇빛이 드는 온실의 토마토' },
   standards: [
     { code: '9과12-01', text: '광합성 과정을 이해하고, 환경 요인과 광합성의 관계를 탐구하는 실험을 설계할 수 있다.' },
     { code: '9과12-02', text: '식물의 호흡과 광합성의 관계를 이해하고, 호흡과 광합성 과정에서 출입하는 에너지와 물질의 변화를 분석할 수 있다.' },

@@ -1,6 +1,6 @@
 // 독쌤의 과학사전 중요 낱말: 물리, 화학, 고1로 이어지는 낱말, 대회 낱말. 검사: node --test data/path/words.test.mjs
 // lv = 처음 배우는 때, u = 배우는 단원(차례대로), pic = 뜻을 보여 주는 우리 그림.
-const T = 'assets/textbook/';
+const T = 'https://docssam1.github.io/science-lab-assets/textbook/';
 
 export const WORDS = [
 // ───────── 물리: 초등

@@ -1,6 +1,7 @@
 // 교재 단원을 A4 PDF로 만들고 함께 검사한다: node science-lab/tools/textbook-check/pdf.mjs <단원> <저장 폴더> [student,teacher,answers]
 // 문항 쪽은 단마다 실제로 쓴 높이도 재어, 두 단 평균이 78%에 못 미치는 쪽을 「빈 곳이 많은 쪽」으로 알려 준다.
 // 칸 밖으로 넘친 표, 넘친 쪽(over)·못 불러온 그림(broken)·오류·쪽마다 찬 정도(fill, %)·쓰면 안 되는 말·그림 속 작은 글자(6.5pt 아래)를 알려 준다.
+import { serveAssets } from '../assets.mjs';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process';
 const require = createRequire(import.meta.url); let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const [unit, out = '.', modes = 'student,teacher,answers'] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
@@ -9,7 +10,7 @@ const server = http.createServer((q, r) => { let f = path.join(site, decodeURICo
 const port = await new Promise(ok => server.on('listening', () => ok(server.address().port)));
 const b = await pw.chromium.launch(); let bad = 0;
 await Promise.all(modes.split(',').map(async mode => {
-  const p = await b.newPage({ viewport: { width: 1000, height: 900 } }), errs = [];
+  const p = await b.newPage({ viewport: { width: 1000, height: 900 } }), errs = []; await serveAssets(p);
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (['error', 'warning'].includes(m.type())) errs.push(m.text().slice(0, 200)); });
   await p.goto(`http://localhost:${port}/science-lab/textbook/?unit=${unit}&mode=${mode}`); await p.waitForFunction(() => window.__tb?.ready, null, { timeout: 60000 }).catch(() => {});
   const info = await p.evaluate(() => ({ ...window.__tb, broken: [...document.images].filter(i => !i.complete || !i.naturalWidth).length, fill: [...document.querySelectorAll('.tb-page')].map(pg => { const b = pg.querySelector('.tb-body'), r = b.getBoundingClientRect(); let max = 0; const skip = ['tb-concept-grid', 'tb-main', 'tb-qcols', 'tb-acols', 'tb-acol', 'tb-open']; b.querySelectorAll('*').forEach(e => { const q = e.getBoundingClientRect(); if (q.height && q.bottom > max && !e.closest('.tb-rail') && !skip.some(c => e.classList.contains(c))) max = q.bottom; }); return pg.dataset.no + ':' + Math.round(100 * (max - r.top) / r.height); }).join(' ') }));

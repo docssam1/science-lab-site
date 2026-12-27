@@ -55,7 +55,7 @@ export const img = (name, x, y, w, h) => put.fit(name, x, y, w, h);
 // 3D 그림의 일부분만 잘라 보여 준다(box = [x0,y0,x1,y1], 그림 안 0~1 자리)
 export const crop = (name, x, y, w, h, [u0, v0, u1, v1]) => {
   const s = SHOTS[name], sw = s.w * (u1 - u0), sh = s.h * (v1 - v0), k = Math.min(w / sw, h / sh), W = sw * k, H = sh * k, x0 = x + (w - W) / 2, y0 = y + (h - H) / 2;
-  const g = `<svg x="${r1(x0)}" y="${r1(y0)}" width="${r1(W)}" height="${r1(H)}" viewBox="${r1(u0 * s.w * 100)} ${r1(v0 * s.h * 100)} ${r1(sw * 100)} ${r1(sh * 100)}" overflow="hidden"><image href="../assets/textbook/h2-u02/${name}.webp" x="0" y="0" width="${r1(s.w * 100)}" height="${r1(s.h * 100)}"/></svg>`;
+  const g = `<svg x="${r1(x0)}" y="${r1(y0)}" width="${r1(W)}" height="${r1(H)}" viewBox="${r1(u0 * s.w * 100)} ${r1(v0 * s.h * 100)} ${r1(sw * 100)} ${r1(sh * 100)}" overflow="hidden"><image href="https://docssam1.github.io/science-lab-assets/textbook/h2-u02/${name}.webp" x="0" y="0" width="${r1(s.w * 100)}" height="${r1(s.h * 100)}"/></svg>`;
   return { g, at: a => { const p = s.at[a]; if (!p) throw new Error(name + '에 자리가 없어요: ' + a); return [r1(x0 + (p[0] - u0) / (u1 - u0) * W), r1(y0 + (p[1] - v0) / (v1 - v0) * H)]; } };
 };
 // 검류계 바늘: pivot에서 tip(0) / left / right

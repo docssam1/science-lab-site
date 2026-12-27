@@ -4,7 +4,7 @@
 export const book = {
   id: 's62-u01', sem: '6-2', no: 1, title: '계절의 변화', domain: '지구와 우주',
   question: '여름에는 덥고 겨울에는 추운 까닭은 무엇일까요?',
-  photo: { src: '../assets/textbook/s62-u01/opener.webp', alt: '같은 언덕과 나무의 여름 모습과 겨울 모습, 하늘에 떠 있는 태양의 높이가 다르다', cap: '같은 언덕의 여름 한낮과 겨울 한낮' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s62-u01/opener.webp', alt: '같은 언덕과 나무의 여름 모습과 겨울 모습, 하늘에 떠 있는 태양의 높이가 다르다', cap: '같은 언덕의 여름 한낮과 겨울 한낮' },
   talk: [
     ['지민', '여름에는 저녁 7시가 넘어도 밖이 환해.'],
     ['민서', '겨울에는 점심때에도 그림자가 길게 생기더라.'],

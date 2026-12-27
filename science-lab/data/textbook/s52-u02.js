@@ -4,7 +4,7 @@
 export const book = {
   id: 's52-u02', sem: '5-2', no: 2, title: '열과 우리 생활', domain: '운동과 에너지',
   question: '열은 어디에서 어디로, 어떤 길로 움직일까요?',
-  photo: { src: '../assets/textbook/s52-u02/opener.webp', alt: '식탁에 놓인 김이 나는 국그릇, 온도계, 귀 체온계, 적외선 온도계, 얼음물 컵', cap: '따뜻한 국, 얼음물, 그리고 온도를 재는 도구' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s52-u02/opener.webp', alt: '식탁에 놓인 김이 나는 국그릇, 온도계, 귀 체온계, 적외선 온도계, 얼음물 컵', cap: '따뜻한 국, 얼음물, 그리고 온도를 재는 도구' },
   talk: [
     ['지민', '같은 방에 있는 쇠 손잡이는 차갑고 나무 문은 덜 차갑게 느껴져.'],
     ['민서', '그럼 쇠 손잡이의 온도가 더 낮은 걸까?'],

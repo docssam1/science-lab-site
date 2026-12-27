@@ -4,7 +4,7 @@
 export const book = {
   id: 's51-u03', sem: '5-1', no: 3, title: '용해와 용액', domain: '물질',
   question: '물에 녹아 보이지 않는 설탕은 어디로 갔을까요?',
-  photo: { src: '../assets/textbook/s51-u03/opener.webp', alt: '물이 든 비커 세 개와 소금, 설탕, 눈금실린더, 방울토마토와 메추리알', cap: '가루를 녹이고 진하기를 견주는 데 쓰는 물건' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s51-u03/opener.webp', alt: '물이 든 비커 세 개와 소금, 설탕, 눈금실린더, 방울토마토와 메추리알', cap: '가루를 녹이고 진하기를 견주는 데 쓰는 물건' },
   talk: [
     ['소윤', '미숫가루를 물에 탔더니 가루가 바닥에 가라앉았어.'],
     ['준호', '설탕은 물에 넣고 저으면 감쪽같이 안 보이는데, 없어진 걸까?'],

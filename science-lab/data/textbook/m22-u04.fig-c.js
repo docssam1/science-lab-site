@@ -21,7 +21,7 @@ export const A = (x1, y1, x2, y2, color = INK, width = 1.8) => {
 export const lead = (x1, y1, x2, y2) => L(x1, y1, x2, y2, { color: '#fff', w: 3.2 }) + L(x1, y1, x2, y2, { w: 1.1 }) + O(x2, y2, 2.6, INK, '#fff', 1);
 export const pos = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy - r * Math.sin(deg * Math.PI / 180)];
 export const arc = (cx, cy, r, a0, a1, o = {}) => { const [x0, y0] = pos(cx, cy, r, a0), [x1, y1] = pos(cx, cy, r, a1); return P(`M${r1(x0)} ${r1(y0)}A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 0 : 1} ${r1(x1)} ${r1(y1)}`, o); };
-export const image = (name, x, y, w, h) => `<image href="../assets/textbook/m22-u04/${name}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>`;
+export const image = (name, x, y, w, h) => `<image href="https://docssam1.github.io/science-lab-assets/textbook/m22-u04/${name}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>`;
 // 왼쪽 위 (x, y)에 너비 w로 놓는 3D 그림. at(자리)로 이름표 좌표를 얻는다.
 export const pic = (name, x, y, w) => { const s = SHOTS[name], h = w * s.h / s.w; return { g: image(name, x, y, w, h), h, at: a => [r1(x + s.at[a][0] * w), r1(y + s.at[a][1] * h)] }; };
 export const sun = (x, y, r) => O(x, y, r, SUN, '#b97a0c', 1.2);

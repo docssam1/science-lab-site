@@ -72,7 +72,7 @@ let cid = 0;
 export const map = (name, { x = 0, y = 0, w, h, lonW, lonE, latMid, fade = 0.45 }) => {
   const [file, a, b, s, n, f] = EXT[name], kx = w / (lonE - lonW), ky = kx * f, latN = latMid + h / ky / 2;
   const p = (lon, lat) => [r1(x + (lon - lonW) * kx), r1(y + (latN - lat) * ky)];
-  const g = `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="hidden"><image href="../assets/textbook/${file}" x="${r1((a - lonW) * kx)}" y="${r1((latN - n) * ky)}" width="${r1((b - a) * kx)}" height="${r1((n - s) * ky)}" preserveAspectRatio="none"/></svg>`
+  const g = `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="hidden"><image href="https://docssam1.github.io/science-lab-assets/textbook/${file}" x="${r1((a - lonW) * kx)}" y="${r1((latN - n) * ky)}" width="${r1((b - a) * kx)}" height="${r1((n - s) * ky)}" preserveAspectRatio="none"/></svg>`
     + rect(x, y, w, h, `rgba(255,255,255,${fade})`, '#6b6150', 1.4);
   return { g, p, latN, latS: latN - h / ky };
 };

@@ -4,7 +4,7 @@
 export const book = {
   id: 's41-u02', sem: '4-1', no: 2, title: '물의 상태 변화', domain: '물질',
   question: '얼음이 녹고, 물이 마르고, 컵에 물방울이 맺힐 때 물에는 어떤 일이 일어날까요?',
-  photo: { src: '../assets/textbook/s41-u02/opener.webp', alt: '겉면에 물방울이 맺힌 얼음물 컵, 접시 위에서 녹는 얼음, 김이 나는 주전자', cap: '얼음물, 녹는 얼음, 김이 나는 주전자' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s41-u02/opener.webp', alt: '겉면에 물방울이 맺힌 얼음물 컵, 접시 위에서 녹는 얼음, 김이 나는 주전자', cap: '얼음물, 녹는 얼음, 김이 나는 주전자' },
   talk: [
     ['소윤', '컵에 구멍도 없는데 왜 바깥이 젖었지?'],
     ['준호', '빨래의 물은 마르면 어디로 가는 걸까?'],

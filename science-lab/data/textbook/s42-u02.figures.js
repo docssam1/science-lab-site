@@ -1,5 +1,5 @@
 // 4-2 2단원 「생물과 환경」 교재 그림.
-// 사진(ph-…)은 CC0 실물 사진(출처 assets/textbook/s42-u02/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d). 이름표, 화살표, 글자만 여기서 얹는다.
+// 사진(ph-…)은 CC0 실물 사진(출처 science-lab-assets 저장소의 textbook/s42-u02/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d). 이름표, 화살표, 글자만 여기서 얹는다.
 import { C, svg, txt, tag, shots } from '../../textbook/figures.js';
 import { SHOTS } from './s42-u02.shots.js';
 
@@ -10,7 +10,7 @@ const label = (x, y, t, o = {}) => txt(x, y, t, { size: 11.5, w: 700, fill: C.in
 const mark = (x, y, t) => txt(x, y, t, { size: 11.5, w: 700, fill: C.ink, anchor: 'start' });
 const lead = ([x, y], tx, ty) => `<path d="M${x} ${y}L${tx} ${ty}" stroke="${C.ink}" stroke-width=".9" fill="none"/><circle cx="${x}" cy="${y}" r="1.9" fill="${C.ink}" stroke="#fff" stroke-width=".7"/>`;
 let uid = 0;
-const photo = (name, x, y, w, h, r = 5) => { const id = `u22p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="../assets/textbook/s42-u02/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
+const photo = (name, x, y, w, h, r = 5) => { const id = `u22p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="https://docssam1.github.io/science-lab-assets/textbook/s42-u02/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
 const pic = (n, x, y, w, h) => n.startsWith('ph-') ? photo(n, x, y, w, h) : put.fit(n, x, y, w, h).g;
 // 한 줄 카드. [[그림, 이름, 설명]]
 const row = (list, { w = 480, h = 118, gap = 8, size = 11.5, sub = 10.2 } = {}) => { const n = list.length, cw = (w - gap * (n - 1)) / n; return svg(w, h, list.map(([name, a, b], i) => { const x = i * (cw + gap), foot = (a ? 20 : 4) + (b ? 13 : 0), isP = name.startsWith('ph-'); return panel(x, 0, cw, h) + pic(name, x + (isP ? 3 : 2), isP ? 3 : 2, cw - (isP ? 6 : 4), h - foot - (isP ? 3 : 2)) + (a ? label(x + cw / 2, h - foot + 14, a, { size }) : '') + (b ? label(x + cw / 2, h - 6, b, { size: sub, w: 500 }) : ''); }).join('')); };

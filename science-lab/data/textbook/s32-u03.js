@@ -4,7 +4,7 @@
 export const book = {
   id: 's32-u03', sem: '3-2', no: 3, title: '소리의 성질', domain: '운동과 에너지',
   question: '소리는 어떻게 생기고, 어떻게 우리 귀까지 올까요?',
-  photo: { src: '../assets/textbook/s32-u03/opener.webp', alt: '교실에서 실로폰, 작은북, 팬파이프, 트라이앵글로 소리를 내는 아이들', cap: '여러 가지 물체로 소리를 내는 교실' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s32-u03/opener.webp', alt: '교실에서 실로폰, 작은북, 팬파이프, 트라이앵글로 소리를 내는 아이들', cap: '여러 가지 물체로 소리를 내는 교실' },
   talk: [
     ['소윤', '작은북을 치면 손바닥이 간질간질해.'],
     ['준호', '북에서 난 소리가 어떻게 교실 끝까지 가는 걸까?'],

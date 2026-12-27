@@ -541,7 +541,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm11-u02', sem: '1-1', no: 2, title: '생물의 구성과 다양성', domain: '생명', strand: 'bio',
   question: '생물의 몸은 무엇으로 이루어지며, 지구에는 왜 이렇게 다양한 생물이 살까?',
-  photo: { src: '../assets/textbook/m11-u02/open.webp', alt: '나무와 고사리, 이끼, 버섯이 자라고 잠자리와 개구리, 붕어가 사는 숲 가장자리의 연못', cap: '여러 생물이 함께 살아가는 숲과 연못' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m11-u02/open.webp', alt: '나무와 고사리, 이끼, 버섯이 자라고 잠자리와 개구리, 붕어가 사는 숲 가장자리의 연못', cap: '여러 생물이 함께 살아가는 숲과 연못' },
   standards: [
     { code: '9과02-01', text: '세포는 생명 활동이 일어나는 기본 단위임을 이해하고, 세포의 구조와 기능의 관계를 추론할 수 있다.' },
     { code: '9과02-02', text: '생물의 유기적 구성 단계를 이해하고, 동물과 식물을 비교하여 분석할 수 있다.' },

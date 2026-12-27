@@ -386,7 +386,7 @@ const L3 = {
 export const book = {
   stage: 'middle', id: 'm31-u03', sem: '3-1', no: 3, title: '수권과 해수의 순환', domain: '지구와 우주', strand: 'earth',
   question: '지구의 물은 어디에 얼마나 있고, 바닷물은 어떻게 흐르며 기후에 어떤 영향을 줄까?',
-  photo: { src: '../assets/textbook/m31-u03/open.webp', alt: '맑은 동해 바닷가의 절벽과 수평선, 물속이 비쳐 보이는 모습', cap: '동해의 맑은 바닷가' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m31-u03/open.webp', alt: '맑은 동해 바닷가의 절벽과 수평선, 물속이 비쳐 보이는 모습', cap: '동해의 맑은 바닷가' },
   standards: [
     { code: '9과18-01', text: '수권에서 해수, 담수, 빙하의 분포와 활용 사례를 조사하고, 자원으로서 물의 가치에 대해 토론할 수 있다.' },
     { code: '9과18-02', text: '해수의 수온과 염분의 분포 및 변화를 해석하여 해수의 특성을 설명할 수 있다.' },

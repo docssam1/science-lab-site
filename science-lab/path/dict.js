@@ -102,7 +102,7 @@ function entryHtml(e, all, { link, backHref }) {
     <header class="dc-head ${e.pic ? 'has-pic' : ''}">
       <div><p class="dc-kind">${[strandName(e.s), e.lv === '대회' ? '대회' : e.u[0] ? `${unitInfo(e.u[0])?.label}부터` : ''].filter(Boolean).join(', ')}</p>
         <h2 tabindex="-1">${esc(e.w)}</h2>${e.h || e.en ? `<p class="dc-alt">${e.h ? `<span lang="ko-Hani">${esc(e.h)}</span>` : ''}${e.en ? `<span lang="en">${esc(e.en)}</span>` : ''}</p>` : ''}</div>
-      ${e.pic ? `<figure><img src="../${esc(e.pic)}" alt="${esc(e.w)}을 보여 주는 그림"></figure>` : ''}
+      ${e.pic ? `<figure><img src="${e.pic.startsWith('https:') ? '' : '../'}${esc(e.pic)}" alt="${esc(e.w)}을 보여 주는 그림"></figure>` : ''}
     </header>
     <p class="dc-easy">${fmt(e.easy)}</p>
     ${row('교과서 뜻', e.mid && `<p class="dc-mid">${fmt(e.mid)}</p>`)}

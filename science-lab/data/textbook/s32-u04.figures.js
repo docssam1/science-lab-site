@@ -1,4 +1,4 @@
-// 3-2 4단원 교재 그림. 3D로 찍은 그림(assets/textbook/s32-u04) 위에 이름표를 얹는다.
+// 3-2 4단원 교재 그림. 3D로 찍은 그림(science-lab-assets 저장소의 textbook/s32-u04) 위에 이름표를 얹는다.
 import { C, svg, txt, tag, shots } from '../../textbook/figures.js';
 import { SHOTS } from './s32-u04.shots.js';
 const put = shots('s32-u04', SHOTS);

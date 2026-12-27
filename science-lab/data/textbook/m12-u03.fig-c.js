@@ -38,7 +38,7 @@ export const arcA = (cx, cy, r, a0, a1, color = INK, w = 1.8) => {
 };
 export const clipC = (x, y, r, body) => { const id = nid(); return `<clipPath id="${id}"><circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}"/></clipPath><g clip-path="url(#${id})">${body}</g>`; };
 export const clipR = (x, y, w, h, body, rx = 6) => { const id = nid(); return `<clipPath id="${id}">${R(x, y, w, h, '#000', rx)}</clipPath><g clip-path="url(#${id})">${body}</g>`; };
-export const image = (name, x, y, w, h) => `<image href="../assets/textbook/m12-u03/${name}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>`;
+export const image = (name, x, y, w, h) => `<image href="https://docssam1.github.io/science-lab-assets/textbook/m12-u03/${name}.webp" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>`;
 // 가운데(cx, cy)에 너비 w로 놓는 3D 그림. at(자리)로 이름표 좌표를 얻는다.
 export const pic = (name, cx, cy, w) => {
   const s = SHOTS[name], h = w * s.h / s.w, x = cx - w / 2, y = cy - h / 2;
@@ -66,7 +66,7 @@ export const star = (x, y, r = 3.4, fill = '#fff') => { let d = ''; for (let i =
 export const horizon = (x, y, w, h) => { const id = nid(), s = SHOTS['trail-south'], ih = w * s.h / s.w, top = y - 12;
   // 어두운 땅·나무만 남기고 하늘과 별 자취는 투명하게
   return `<filter id="${id}f" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .02 0 0 0 0 .027 0 0 0 0 .05 0 0 -22 0 2.7"/></filter><clipPath id="${id}c"><rect x="${x}" y="${top}" width="${w}" height="${y + h - top}"/></clipPath>`
-    + `<g clip-path="url(#${id}c)"><image href="../assets/textbook/m12-u03/trail-south.webp" x="${x}" y="${r1(y + h - ih * 0.93)}" width="${w}" height="${r1(ih)}" filter="url(#${id}f)"/></g>`; };
+    + `<g clip-path="url(#${id}c)"><image href="https://docssam1.github.io/science-lab-assets/textbook/m12-u03/trail-south.webp" x="${x}" y="${r1(y + h - ih * 0.93)}" width="${w}" height="${r1(ih)}" filter="url(#${id}f)"/></g>`; };
 
 export const SIGNS = ['양', '황소', '쌍둥이', '게', '사자', '처녀', '천칭', '전갈', '궁수', '염소', '물병', '물고기'];
 export const MONTH = [5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4]; // 태양이 그 별자리를 지나는 달

@@ -504,7 +504,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm31-u01', sem: '3-1', no: 1, title: '화학 반응의 규칙성', domain: '물질', strand: 'chem',
   question: '마그네슘이 타서 재가 될 때, 원자는 사라졌을까, 어디에 가 있을까?',
-  photo: { src: '../assets/textbook/m31-u01/open.webp', alt: '밤하늘에 터진 불꽃이 강물에 비친 모습', cap: '불꽃놀이의 빛과 색은 화학 반응에서 나온다' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m31-u01/open.webp', alt: '밤하늘에 터진 불꽃이 강물에 비친 모습', cap: '불꽃놀이의 빛과 색은 화학 반응에서 나온다' },
   standards: [
     { code: '9과16-01', text: '물리 변화와 화학 변화의 의미를 알고, 화학 변화에서 새로운 물질이 생성됨을 관찰할 수 있다.' },
     { code: '9과16-02', text: '간단한 화학 반응을 화학 반응식으로 표현하고, 화학 반응식에서 계수의 비를 입자 수의 비로 해석할 수 있다.' },

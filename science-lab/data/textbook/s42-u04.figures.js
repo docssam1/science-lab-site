@@ -1,5 +1,5 @@
 // 4-2 4단원 「기후변화와 우리 생활」 교재 그림.
-// 사진(ph-…)은 CC0 실물 사진(출처 assets/textbook/s42-u04/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d). 이름표와 글자만 여기서 얹는다.
+// 사진(ph-…)은 CC0 실물 사진(출처 science-lab-assets 저장소의 textbook/s42-u04/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d). 이름표와 글자만 여기서 얹는다.
 import { C, svg, txt, tag, shots } from '../../textbook/figures.js';
 import { SHOTS } from './s42-u04.shots.js';
 
@@ -10,7 +10,7 @@ const label = (x, y, t, o = {}) => txt(x, y, t, { size: 11.5, w: 700, fill: C.in
 const mark = (x, y, t) => txt(x, y, t, { size: 11.5, w: 700, fill: C.ink, anchor: 'start' });
 const lead = ([x, y], tx, ty, color = C.ink) => `<path d="M${x} ${y}L${tx} ${ty}" stroke="${color}" stroke-width=".9" fill="none"/><circle cx="${x}" cy="${y}" r="1.7" fill="${color}"/>`;
 let uid = 0;
-const photo = (name, x, y, w, h, r = 5) => { const id = `c4p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="../assets/textbook/s42-u04/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
+const photo = (name, x, y, w, h, r = 5) => { const id = `c4p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="https://docssam1.github.io/science-lab-assets/textbook/s42-u04/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
 // 한 줄 카드. [[그림, 이름, 설명]]
 const row = (list, { w = 480, h = 118, gap = 8, size = 11.5, sub = 10.4, cols = list.length } = {}) => {
   const rows = Math.ceil(list.length / cols), cw = (w - gap * (cols - 1)) / cols;

@@ -316,7 +316,7 @@ const L3 = {
 export const book = {
   stage: 'middle', short: true, high: true, id: 'h1-u01', sem: '통합과학1', no: 1, title: '과학의 기초', domain: '통합', strand: 'phy',
   question: '원자에서 은하까지, 눈으로 볼 수 없는 것을 어떻게 재고 알아낼까?',
-  photo: { src: '../assets/textbook/h1-u01/open.webp', alt: '밤하늘 아래 천문대 돔에서 레이저가 하늘로 뻗고 앞쪽 책상에 자와 저울, 현미경이 놓인 장면', cap: '하늘과 책상 위에서 쓰는 측정 도구' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/h1-u01/open.webp', alt: '밤하늘 아래 천문대 돔에서 레이저가 하늘로 뻗고 앞쪽 책상에 자와 저울, 현미경이 놓인 장면', cap: '하늘과 책상 위에서 쓰는 측정 도구' },
   standards: [
     { code: '10통과1-01-01', text: '자연을 시간과 공간에서 기술할 수 있음을 알고, 길이와 시간 측정의 현대적 방법과 다양한 규모의 측정 사례를 조사할 수 있다.' },
     { code: '10통과1-01-02', text: '과학 탐구에서 중요한 기본량의 의미를 알고, 자연 현상을 기술하는 데 단위가 가지는 의미와 적용사례를 설명할 수 있다.' },

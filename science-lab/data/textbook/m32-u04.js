@@ -124,7 +124,7 @@ const L1 = {
 export const book = {
   stage: 'middle', short: true, id: 'm32-u04', sem: '3-2', no: 4, title: '과학과 나의 미래', domain: '과학과 사회', strand: 'soc',
   question: '내가 하고 싶은 일에는 어떤 과학이 숨어 있을까?',
-  photo: { src: '../assets/textbook/m32-u04/open.webp', alt: '색 조명이 비추는 공연 무대와 조명을 조절하는 조작대', cap: '빛을 섞어 무대를 꾸미는 조명 조작' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m32-u04/open.webp', alt: '색 조명이 비추는 공연 무대와 조명을 조절하는 조작대', cap: '빛을 섞어 무대를 꾸미는 조명 조작' },
   standards: [
     { code: '9과23-01', text: '과학과 관련된 직업의 종류와 하는 일을 조사하고, 과학기술의 발달로 생기는 미래 사회의 직업 변화를 예상할 수 있다.' },
     { code: '9과23-02', text: '자신의 진로와 관련 있는 과학 분야를 조사하고, 진로 선택을 위하여 필요한 과학 학습을 계획할 수 있다.' },

@@ -253,7 +253,7 @@ const L2 = {
 export const book = {
   stage: 'middle', short: true, id: 'm11-u01', sem: '1-1', no: 1, title: '과학과 인류의 지속가능한 삶', domain: '과학과 사회', strand: 'soc',
   question: '과학은 우리의 물음에 어떻게 답하고, 미래를 위해 무엇을 할 수 있을까?',
-  photo: { src: '../assets/textbook/m11-u01/open.webp', alt: '학교 옥상의 텃밭과 태양 전지판, 빗물 저금통, 실험대가 있는 풍경', cap: '학교 옥상에 만든 지속가능 실험 정원' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m11-u01/open.webp', alt: '학교 옥상의 텃밭과 태양 전지판, 빗물 저금통, 실험대가 있는 풍경', cap: '학교 옥상에 만든 지속가능 실험 정원' },
   standards: [
     { code: '9과01-01', text: '과학적 탐구 방법을 이해하고, 일상생활의 문제에 대한 과학적 해결 방안을 제안할 수 있다.' },
     { code: '9과01-02', text: '과학의 발전이 인류 문명에 미친 영향을 이해하고, 인공지능 등 첨단 과학기술이 가져올 미래 사회의 변화를 조사하여 발표할 수 있다.' },

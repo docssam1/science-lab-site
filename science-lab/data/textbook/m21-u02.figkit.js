@@ -28,7 +28,7 @@ export const lead = (x1, y1, p) => line(x1, y1, p[0], p[1], { c: '#fff', w: 2.8 
 let clipSeq = 0;
 export const cover = (name, x, y, w, h, { rx = 8, ax = 0.5, ay = 0.5 } = {}) => {
   const s = SHOTS[name], k = Math.max(w / s.w, h / s.h), iw = s.w * k, ih = s.h * k, ix = x - (iw - w) * ax, iy = y - (ih - h) * ay, id = 'm21u2c' + (++clipSeq);
-  return { g: `<clipPath id="${id}"><rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}"/></clipPath><image clip-path="url(#${id})" href="../assets/textbook/m21-u02/${name}.webp" x="${r1(ix)}" y="${r1(iy)}" width="${r1(iw)}" height="${r1(ih)}"/>`,
+  return { g: `<clipPath id="${id}"><rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}"/></clipPath><image clip-path="url(#${id})" href="https://docssam1.github.io/science-lab-assets/textbook/m21-u02/${name}.webp" x="${r1(ix)}" y="${r1(iy)}" width="${r1(iw)}" height="${r1(ih)}"/>`,
     at: a => [r1(ix + s.at[a][0] * iw), r1(iy + s.at[a][1] * ih)] };
 };
 // 세계 지도 사진의 한 부분(경도·위도 범위)을 칸에 그린다. 경도는 −20°~340° 기준. P(lon,lat) → 화면 좌표
@@ -39,7 +39,7 @@ export const map = (name, x, y, w, { lon = [-20, 340], lat = [80, -70] } = {}) =
   const vx = fx(lon[0]) * 1000 * s.w, vw = (fx(lon[1]) - fx(lon[0])) * 1000 * s.w, vy = fy(lat[0]) * 1000 * s.h, vh = (fy(lat[1]) - fy(lat[0])) * 1000 * s.h;
   const h = w * vh / vw;
   const P = (l, a) => [r1(x + (norm(l) - lon[0]) / (lon[1] - lon[0]) * w), r1(y + (lat[0] - a) / (lat[0] - lat[1]) * h)];
-  return { h: r1(h), P, g: `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" viewBox="${r1(vx)} ${r1(vy)} ${r1(vw)} ${r1(vh)}" preserveAspectRatio="none"><image href="../assets/textbook/m21-u02/${name}.webp" x="0" y="0" width="${s.w * 1000}" height="${s.h * 1000}" preserveAspectRatio="none"/></svg>` + rect(x, y, w, h, 'none', `stroke="${C.line}" stroke-width="1"`) };
+  return { h: r1(h), P, g: `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" viewBox="${r1(vx)} ${r1(vy)} ${r1(vw)} ${r1(vh)}" preserveAspectRatio="none"><image href="https://docssam1.github.io/science-lab-assets/textbook/m21-u02/${name}.webp" x="0" y="0" width="${s.w * 1000}" height="${s.h * 1000}" preserveAspectRatio="none"/></svg>` + rect(x, y, w, h, 'none', `stroke="${C.line}" stroke-width="1"`) };
 };
 // 화산 세모, 지진 점
 export const volcano = (x, y, r = 5) => `<path d="M${r1(x)} ${r1(y - r)}L${r1(x + r)} ${r1(y + r * 0.75)}L${r1(x - r)} ${r1(y + r * 0.75)}z" fill="#e0561f" stroke="#4d1806" stroke-width="1.1"/>`;

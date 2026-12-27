@@ -565,7 +565,7 @@ export async function mount(el, { params, go, state }) {
         <p class="mp-fine">지원 자격과 일정은 해마다 공고에서 확인해요.</p>`;
     } else {
       const unitTitle = i.kind === 'high' ? G.unitInfo(i.unit).title : '';
-      body = `${i.cover ? `<img class="mp-cover" src="../${esc(i.cover)}" alt="" width="320" height="180">` : ''}
+      body = `${i.cover ? `<img class="mp-cover" src="${i.cover.startsWith('https:') ? '' : '../'}${esc(i.cover)}" alt="" width="320" height="180">` : ''}
         <p class="mp-sem">${i.kind === 'high' ? `${esc(i.sem)} 「${esc(unitTitle)}」` : `${G.colLabel(G.column(sel))} ${esc(i.sem)}`}</p>
         <h2 tabindex="-1">${esc(i.title)}</h2>
         ${i.question ? `<p class="mp-q">${esc(i.question)}</p>` : ''}

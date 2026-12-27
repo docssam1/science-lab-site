@@ -116,7 +116,7 @@ export const shots = (unit, S) => {
   const put = (name, x, y, k) => {
   const s = get(name);
   const w = s.w * k, h = s.h * k, x0 = x - s.at.c[0] * w, y0 = y - s.at.c[1] * h, r = v => +v.toFixed(1);
-  return { g: `<image href="../assets/textbook/${unit}/${name}.webp" x="${r(x0)}" y="${r(y0)}" width="${r(w)}" height="${r(h)}"/>`,
+  return { g: `<image href="https://docssam1.github.io/science-lab-assets/textbook/${unit}/${name}.webp" x="${r(x0)}" y="${r(y0)}" width="${r(w)}" height="${r(h)}"/>`,
     has: a => !!s.at[a], at: a => { if (!s.at[a]) throw new Error(name + '에 자리가 없어요: ' + a); return [r(x0 + s.at[a][0] * w), r(y0 + s.at[a][1] * h)]; } };
   };
   put.fit = (name, x, y, w, h) => { const s = get(name), k = Math.min(w / s.w, h / s.h); return put(name, x + (w - s.w * k) / 2 + s.at.c[0] * s.w * k, y + (h - s.h * k) / 2 + s.at.c[1] * s.h * k, k); };

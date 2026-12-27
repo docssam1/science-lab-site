@@ -4,7 +4,7 @@
 export const book = {
   id: 's51-u01', sem: '5-1', no: 1, title: '지층과 화석', domain: '지구와 우주',
   question: '층층이 쌓인 암석과 그 속의 화석은 어떤 옛이야기를 알려 줄까요?',
-  photo: { src: '../assets/textbook/s51-u01/opener.webp', alt: '바닷가에서 층층이 쌓인 절벽을 바라보는 두 아이', cap: '바닷가 절벽에 드러난 지층' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s51-u01/opener.webp', alt: '바닷가에서 층층이 쌓인 절벽을 바라보는 두 아이', cap: '바닷가 절벽에 드러난 지층' },
   talk: [
     ['소윤', '바닷가 절벽에 줄무늬가 겹겹이 있어. 누가 칠해 놓은 것 같아.'],
     ['준호', '저 줄무늬는 얼마나 오래 걸려 생겼을까?'],

@@ -456,7 +456,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm31-u04', sem: '3-1', no: 4, title: '운동과 에너지', domain: '운동과 에너지', strand: 'phy',
   question: '물체의 운동을 어떻게 나타내고, 운동하는 동안 에너지는 어떻게 바뀔까?',
-  photo: { src: '../assets/textbook/m31-u04/open.webp', alt: '놀이공원의 롤러코스터가 가장 높은 곳을 넘어 내려가기 시작하는 모습', cap: '높은 곳에서 내려오기 시작하는 롤러코스터' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m31-u04/open.webp', alt: '놀이공원의 롤러코스터가 가장 높은 곳을 넘어 내려가기 시작하는 모습', cap: '높은 곳에서 내려오기 시작하는 롤러코스터' },
   standards: [
     { code: '9과19-01', text: '직선상에서 움직이는 물체의 운동을 그래프로 나타내고 해석할 수 있다.' },
     { code: '9과19-02', text: '자유 낙하하는 물체의 운동에서 시간에 따른 속력의 변화가 일정함을 분석할 수 있다.' },

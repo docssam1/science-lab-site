@@ -628,7 +628,7 @@ const L4 = {
 export const book = {
   stage: 'middle', high: true, id: 'h2-u01', sem: '통합과학2', no: 1, title: '변화와 다양성', domain: '통합', strand: 'chem',
   question: '지구와 생명, 그리고 우리 곁의 물질은 어떻게 변해 왔을까?',
-  photo: { src: '../assets/textbook/h2-u01/open.webp', alt: '삼엽충과 앵무조개가 헤엄치는 고생대 바다와 층리가 드러난 절벽', cap: '지층에 남은 옛 바다' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/h2-u01/open.webp', alt: '삼엽충과 앵무조개가 헤엄치는 고생대 바다와 층리가 드러난 절벽', cap: '지층에 남은 옛 바다' },
   standards: [
     { code: '10통과2-01-01', text: '지질시대를 통해 지구 환경이 끊임없이 변화해 왔으며 이러한 환경 변화가 생물다양성에 미치는 영향을 추론할 수 있다.' },
     { code: '10통과2-01-02', text: '변이의 발생과 자연선택 과정을 통해 생물의 진화가 일어나고, 진화의 과정을 통해 생물다양성이 형성되었음을 추론할 수 있다.' },

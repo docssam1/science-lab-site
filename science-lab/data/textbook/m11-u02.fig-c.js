@@ -30,7 +30,7 @@ export const card = (x, y, w, h, fill = C.tint, stroke = 'none') => `<rect x="${
 let seq = 0;
 const image = (dir, file, x, y, w, h, { r = 6, round = false, pos = 'xMidYMid' } = {}) => {
   const id = `m2p${++seq}`, clip = round ? `<circle cx="${x + w / 2}" cy="${y + h / 2}" r="${Math.min(w, h) / 2}"/>` : `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
-  return `<clipPath id="${id}">${clip}</clipPath><image href="../assets/textbook/${dir}/${file}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${pos} slice" clip-path="url(#${id})"/>`;
+  return `<clipPath id="${id}">${clip}</clipPath><image href="https://docssam1.github.io/science-lab-assets/textbook/${dir}/${file}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${pos} slice" clip-path="url(#${id})"/>`;
 };
 export const photo = (name, x, y, w, h, o) => image('m11-u02', `ph-${name}`, x, y, w, h, o);
 export const photoX = (name, x, y, w, h, o) => image('m11-u02-fig', `ph-${name}`, x, y, w, h, o);
@@ -46,9 +46,9 @@ const l1Unit = () => {
   const q = [262, 62], leaf = pl.at('leaf');
   return svg(480, 130, card(2, 2, 214, 126) + card(222, 2, 256, 126, '#e9f1ea') + a.g + p.g + h.g + pl.g
     + `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="none" stroke="${INK}" stroke-width="1.1"/>` + line(q[0] + 4, q[1] - 2, 288, 40, { dash: '3 2' }) + line(q[0] + 4, q[1] + 2, 288, 84, { dash: '3 2' })
-    + ringImg(`<image href="../assets/textbook/m11-u02/epithelium.webp" x="250" y="30" width="134" height="80"/>`, 286, 34, 58)
+    + ringImg(`<image href="https://docssam1.github.io/science-lab-assets/textbook/m11-u02/epithelium.webp" x="250" y="30" width="134" height="80"/>`, 286, 34, 58)
     + `<circle cx="${leaf[0]}" cy="${leaf[1]}" r="4" fill="none" stroke="${INK}" stroke-width="1.1"/>` + line(leaf[0] + 3, leaf[1] - 3, 428, 37, { dash: '3 2' }) + line(leaf[0] + 3, leaf[1] + 3, 428, 89, { dash: '3 2' })
-    + ringImg(`<image href="../assets/textbook/m11-u02/leaf-section.webp" x="392" y="30" width="118" height="72"/>`, 416, 34, 58)
+    + ringImg(`<image href="https://docssam1.github.io/science-lab-assets/textbook/m11-u02/leaf-section.webp" x="392" y="30" width="118" height="72"/>`, 416, 34, 58)
     + T(109, 15, '세포 하나가 곧 한 생물') + T(350, 15, '많은 세포로 이루어진 생물')
     + T(57, 122, '아메바') + T(161, 122, '짚신벌레') + T(254, 122, '사람') + T(315, 110, '피부의 세포', { size: 11 }) + T(387, 122, '식물') + T(445, 110, '잎의 세포', { size: 11 }));
 };

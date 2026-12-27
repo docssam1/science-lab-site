@@ -5,7 +5,7 @@ import { ball } from './parts-water.js';
 const { grp, box, cyl, lathe, torus, tube, line, paint, matte, metal, mesh } = P;
 export const PI = Math.PI, D = PI / 180, TILT = 23.5;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const bmp = await createImageBitmap(await (await fetch(new URL('../../assets/textbook/s62-u01/earth-map.jpg', import.meta.url))).blob(), { imageOrientation: 'flipY' });
+const bmp = await createImageBitmap(await (await fetch('https://docssam1.github.io/science-lab-assets/textbook/s62-u01/earth-map.jpg')).blob(), { imageOrientation: 'flipY' });
 const MAP = new THREE.Texture(bmp); MAP.flipY = false; MAP.colorSpace = THREE.NoColorSpace; MAP.anisotropy = 8; MAP.generateMipmaps = true; MAP.minFilter = THREE.LinearMipmapLinearFilter; MAP.needsUpdate = true;
 export const noShadow = o => (o.traverse(m => { m.userData.noShadow = true; }), o);
 export const flatMat = (c, o = {}) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, ...o });

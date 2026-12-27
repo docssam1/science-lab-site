@@ -5,7 +5,7 @@
 export const book = {
   id: 's51-u02', sem: '5-1', no: 2, title: '빛의 성질', domain: '운동과 에너지',
   question: '빛은 어디에서 와서 어떤 길로 우리 눈까지 올까요?',
-  photo: { src: '../assets/textbook/s51-u02/open.webp', alt: '거울 앞의 오리 인형, 막대가 담긴 물그릇, 돋보기와 손전등', cap: '거울, 물, 돋보기에서 만나는 빛' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s51-u02/open.webp', alt: '거울 앞의 오리 인형, 막대가 담긴 물그릇, 돋보기와 손전등', cap: '거울, 물, 돋보기에서 만나는 빛' },
   talk: [
     ['소윤', '불을 끄니까 책상 위의 책이 하나도 안 보여.'],
     ['준호', '눈을 아주 크게 뜨면 보이지 않을까?'],

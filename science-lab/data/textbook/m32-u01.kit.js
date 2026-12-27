@@ -58,7 +58,7 @@ export const crop = (name, [u0, v0, u1, v1], x, y, w, h) => {
   const s = SHOTS[name], cw = (u1 - u0) * s.w, ch = (v1 - v0) * s.h, k = Math.min(w / cw, h / ch);
   const ow = cw * k, oh = ch * k, x0 = x + (w - ow) / 2, y0 = y + (h - oh) / 2, id = 'm32u1c' + (++cid);
   return {
-    g: `<defs><clipPath id="${id}"><rect x="${r1(x0)}" y="${r1(y0)}" width="${r1(ow)}" height="${r1(oh)}"/></clipPath></defs><g clip-path="url(#${id})"><image href="../assets/textbook/m32-u01/${name}.webp" x="${r1(x0 - u0 * s.w * k)}" y="${r1(y0 - v0 * s.h * k)}" width="${r1(s.w * k)}" height="${r1(s.h * k)}"/></g>`,
+    g: `<defs><clipPath id="${id}"><rect x="${r1(x0)}" y="${r1(y0)}" width="${r1(ow)}" height="${r1(oh)}"/></clipPath></defs><g clip-path="url(#${id})"><image href="https://docssam1.github.io/science-lab-assets/textbook/m32-u01/${name}.webp" x="${r1(x0 - u0 * s.w * k)}" y="${r1(y0 - v0 * s.h * k)}" width="${r1(s.w * k)}" height="${r1(s.h * k)}"/></g>`,
     at: a => [r1(x0 + (s.at[a][0] - u0) * s.w * k), r1(y0 + (s.at[a][1] - v0) * s.h * k)],
   };
 };

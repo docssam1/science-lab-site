@@ -407,7 +407,7 @@ const others = list => byType(list.filter(i => !i.rubric));
 export const book = {
   stage: 'middle', id: 'm11-u04', sem: '1-1', no: 4, title: '물질의 상태 변화', domain: '물질', strand: 'chem',
   question: '물질을 이루는 입자는 상태가 바뀔 때 어떻게 달라지고, 열은 어디로 옮겨 갈까?',
-  photo: { src: '../assets/textbook/m11-u04/open.webp', alt: '녹는 얼음 조각, 팥빙수 가게, 양초 만들기 좌판, 솜사탕 수레가 있는 여름 장터', cap: '여러 가지 상태 변화를 볼 수 있는 여름 장터' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m11-u04/open.webp', alt: '녹는 얼음 조각, 팥빙수 가게, 양초 만들기 좌판, 솜사탕 수레가 있는 여름 장터', cap: '여러 가지 상태 변화를 볼 수 있는 여름 장터' },
   standards: [
     { code: '9과04-01', text: '확산 및 증발 현상을 관찰하여 물질을 구성하는 입자가 운동하고 있음을 추론할 수 있다.' },
     { code: '9과04-02', text: '물질의 세 가지 상태의 특징을 설명하고, 이를 입자 모형으로 표현할 수 있다.' },

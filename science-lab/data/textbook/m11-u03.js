@@ -422,7 +422,7 @@ const L3 = {
 export const book = {
   stage: 'middle', id: 'm11-u03', sem: '1-1', no: 3, title: '열', domain: '운동과 에너지', strand: 'phy',
   question: '뜨거운 국은 왜 식고, 여름과 겨울에 다리 이음매의 틈은 왜 달라질까?',
-  photo: { src: '../assets/textbook/m11-u03/open.webp', alt: '겨울 저녁 호숫가 야영장에서 아이가 모닥불을 쬐고 있고, 삼각대에 건 냄비와 텐트, 탁자 위 보온병과 냄비, 난로, 호수 건너 아치 다리가 보인다', cap: '겨울 저녁의 야영장' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m11-u03/open.webp', alt: '겨울 저녁 호숫가 야영장에서 아이가 모닥불을 쬐고 있고, 삼각대에 건 냄비와 텐트, 탁자 위 보온병과 냄비, 난로, 호수 건너 아치 다리가 보인다', cap: '겨울 저녁의 야영장' },
   standards: [
     { code: '9과03-01', text: '온도와 열평형 과정을 물질을 구성하는 입자들의 배치나 움직임 등으로 설명할 수 있다.' },
     { code: '9과03-02', text: '열은 전도, 대류, 복사로 전달됨을 알고, 열전달 과정을 모형 등을 사용하여 다양하게 표현할 수 있다.' },

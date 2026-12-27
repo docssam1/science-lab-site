@@ -484,7 +484,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm21-u03', sem: '2-1', no: 3, title: '빛과 파동', domain: '운동과 에너지', strand: 'phy',
   question: '호수에 비친 무대, 색이 바뀌는 조명, 멀리까지 퍼지는 음악. 빛과 소리는 어떻게 우리에게 올까?',
-  photo: { src: '../assets/textbook/m21-u03/open.webp', alt: '호숫가에서 열린 저녁 음악회', cap: '빛과 소리가 만나는 호숫가 음악회' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m21-u03/open.webp', alt: '호숫가에서 열린 저녁 음악회', cap: '빛과 소리가 만나는 호숫가 음악회' },
   standards: [
     { code: '9과10-01', text: '빛의 반사와 굴절의 원리를 이해하고, 물체를 보는 과정을 빛의 경로를 이용하여 표현할 수 있다.' },
     { code: '9과10-02', text: '평면거울에서 상이 생기는 원리를 설명하고, 일상생활에서 사용되는 거울과 렌즈의 종류를 분류하고 상의 특징을 비교할 수 있다.' },

@@ -1,4 +1,4 @@
-// 1-2 3단원 「태양계」 그림: 개념 그림(fig-c)과 탐구·유형·문항 그림(fig-q)을 합친다. 3D 사진은 assets/textbook/m12-u03/.
+// 1-2 3단원 「태양계」 그림: 개념 그림(fig-c)과 탐구·유형·문항 그림(fig-q)을 합친다. 3D 사진은 science-lab-assets 저장소의 textbook/m12-u03/.
 import { FIGC } from './m12-u03.fig-c.js';
 import { FIGQ } from './m12-u03.fig-q.js';
 

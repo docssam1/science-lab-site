@@ -41,7 +41,7 @@ const graph = ({ x0, y0, x1, y1, xa, xb, ya, yb, xt = [], yt = [], xname = '', y
 // 확대 창: 3D 그림의 (fx,fy) 둘레를 sw(그림 폭의 비율)만큼 잘라 x,y,w,h 칸에 보인다.
 const zoom = (name, fx, fy, sw, x, y, w, h) => {
   const s = SHOTS[name], W = 1000, H = W * s.h / s.w, vw = sw * W, vh = vw * h / w;
-  return `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" viewBox="${r1(fx * W - vw / 2)} ${r1(fy * H - vh / 2)} ${r1(vw)} ${r1(vh)}"><image href="../assets/textbook/h1-u01/${name}.webp" x="0" y="0" width="${W}" height="${r1(H)}" preserveAspectRatio="none"/></svg>`;
+  return `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" viewBox="${r1(fx * W - vw / 2)} ${r1(fy * H - vh / 2)} ${r1(vw)} ${r1(vh)}"><image href="https://docssam1.github.io/science-lab-assets/textbook/h1-u01/${name}.webp" x="0" y="0" width="${W}" height="${r1(H)}" preserveAspectRatio="none"/></svg>`;
 };
 
 // ── 01 시간과 공간의 규모

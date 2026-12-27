@@ -1,12 +1,12 @@
 // 3-2 2단원 「지구와 바다」 교재 그림.
-// 사진(ph-…)은 CC0 실물 사진(출처 assets/textbook/s32-u02/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d).
+// 사진(ph-…)은 CC0 실물 사진(출처 science-lab-assets 저장소의 textbook/s32-u02/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d).
 // world-eq.jpg·world-ea.jpg 지도는 Natural Earth(퍼블릭 도메인) 땅 모양으로 그렸다. 이름표와 글자만 여기서 얹는다.
 import { C, svg, txt, tag, shots } from '../../textbook/figures.js';
 import { SHOTS } from './s32-u02.shots.js';
 
 const put = shots('s32-u02', SHOTS);
 const G = '#2f6b4a', GD = '#1e4631', RED = '#c8322b', SEA = '#4f9fd0', SAND = '#d9b46c';
-const DIR = '../assets/textbook/s32-u02/';
+const DIR = 'https://docssam1.github.io/science-lab-assets/textbook/s32-u02/';
 const panel = (x, y, w, h, fill = '#f7f2e7') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${fill}"/>`;
 const label = (x, y, t, o = {}) => txt(x, y, t, { size: 11.5, w: 700, fill: C.ink, ...o });
 const small = (x, y, t, o = {}) => txt(x, y, t, { size: 11.5, w: 500, fill: C.soft, ...o });

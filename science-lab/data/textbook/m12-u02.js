@@ -494,7 +494,7 @@ const top = [
 export const book = {
   stage: 'middle', id: 'm12-u02', sem: '1-2', no: 2, title: '기체의 성질', domain: '물질', strand: 'chem',
   question: '보이지 않는 기체는 어떻게 벽을 밀고, 누르거나 데우면 부피는 어떻게 달라질까?',
-  photo: { src: '../assets/textbook/m12-u02/open.webp', alt: '열기구와 풍선, 공기를 넣은 놀이 기구, 자전거 바퀴에 공기를 넣는 아이들이 있는 들판', cap: '들판의 놀이마당에서 볼 수 있는 여러 가지 기체' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m12-u02/open.webp', alt: '열기구와 풍선, 공기를 넣은 놀이 기구, 자전거 바퀴에 공기를 넣는 아이들이 있는 들판', cap: '들판의 놀이마당에서 볼 수 있는 여러 가지 기체' },
   standards: [
     { code: '9과06-01', text: '압력의 의미를 알고, 기체의 압력을 입자의 운동으로 설명할 수 있다.' },
     { code: '9과06-02', text: '기체의 압력과 부피 관계를 실험 결과로부터 알아내고, 이를 입자 모형으로 해석할 수 있다.' },

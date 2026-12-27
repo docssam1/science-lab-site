@@ -4,7 +4,7 @@
 export const book = {
   id: 's42-u04', sem: '4-2', no: 4, title: '기후변화와 우리 생활', domain: '과학과 사회',
   question: '달라지는 기후 속에서 우리는 무엇을 할 수 있을까요?',
-  photo: { src: '../assets/textbook/s42-u04/opener.webp', alt: '풍력 발전기와 태양광 판이 있는 바닷가 마을', cap: '바람과 햇빛으로 전기를 만드는 바닷가 마을' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s42-u04/opener.webp', alt: '풍력 발전기와 태양광 판이 있는 바닷가 마을', cap: '바람과 햇빛으로 전기를 만드는 바닷가 마을' },
   talk: [
     ['소윤', '올여름은 예전보다 훨씬 더웠다고 어른들이 말씀하셨어.'],
     ['준호', '하루 더운 것만으로 기후가 달라졌다고 할 수 있을까?'],

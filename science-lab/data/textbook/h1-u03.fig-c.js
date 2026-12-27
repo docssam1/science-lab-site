@@ -223,7 +223,7 @@ function l2Cannon() {
 function l2Effect() {
   let o = '';
   const cell = (i, name, inner) => { const x = i * 97 + 1; return box(x, 22, 91, 118, { fill: '#f4f8fd', c: '#b7c6da', sw: 1, rx: 10 }) + inner(x) + T(x + 45.5, 159, name, { size: 12.5 }); };
-  const crop = (x, y, w, h, name, fx, fy, fw, fh) => { const s = SHOTS[name]; return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${r1(fx * s.w * 100)} ${r1(fy * s.h * 100)} ${r1(fw * s.w * 100)} ${r1(fh * s.h * 100)}" preserveAspectRatio="xMidYMid slice"><image href="../assets/textbook/h1-u03/${name}.webp" x="0" y="0" width="${s.w * 100}" height="${s.h * 100}"/></svg>`; };
+  const crop = (x, y, w, h, name, fx, fy, fw, fh) => { const s = SHOTS[name]; return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${r1(fx * s.w * 100)} ${r1(fy * s.h * 100)} ${r1(fw * s.w * 100)} ${r1(fh * s.h * 100)}" preserveAspectRatio="xMidYMid slice"><image href="https://docssam1.github.io/science-lab-assets/textbook/h1-u03/${name}.webp" x="0" y="0" width="${s.w * 100}" height="${s.h * 100}"/></svg>`; };
   const down = (x, y, len = 34) => A(x, y, x, y + len, { c: RED, w: 3, head: 9, halo: true });
   o += cell(0, '대기를 붙잡음', x => img('globe-atmo', x + 8, 40, 76, 76).g + A(x + 45, 24, x + 45, 46, { c: RED, w: 2.6, head: 8, halo: true }) + A(x + 45, 138, x + 45, 112, { c: RED, w: 2.6, head: 8, halo: true }) + A(x + 3, 78, x + 25, 78, { c: RED, w: 2.6, head: 8, halo: true }) + A(x + 89, 78, x + 67, 78, { c: RED, w: 2.6, head: 8, halo: true }));
   o += cell(1, '비와 강물', x => crop(x + 4, 27, 83, 108, 'water-land', 0.53, 0.08, 0.38, 0.84) + down(x + 16, 46));

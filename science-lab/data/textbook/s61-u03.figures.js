@@ -1,5 +1,5 @@
 // 6-1 3단원 「식물의 구조와 기능」 교재 그림.
-// 사진(ph-…)은 CC0 실물 사진(출처 assets/textbook/s61-u03/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d). 이름표와 글자만 여기서 얹는다.
+// 사진(ph-…)은 CC0 실물 사진(출처 science-lab-assets 저장소의 textbook/s61-u03/provenance.json), 나머지는 3D로 찍은 그림(tools/textbook-3d). 이름표와 글자만 여기서 얹는다.
 import { C, svg, txt, tag, arrow, shots } from '../../textbook/figures.js';
 import { SHOTS } from './s61-u03.shots.js';
 
@@ -10,7 +10,7 @@ const soft = (x, y, t, o = {}) => label(x, y, t, { size: 10.5, w: 500, fill: C.s
 const lead = ([x, y], tx, ty, color = C.ink) => `<path d="M${x} ${y}L${tx} ${ty}" stroke="${color}" stroke-width=".9" fill="none"/><circle cx="${x}" cy="${y}" r="1.9" fill="${color}" stroke="#fff" stroke-width=".6"/>`;
 let uid = 0;
 const LINE = '#c9bda5';
-const photo = (name, x, y, w, h, r = 5) => { const id = `s613p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="../assets/textbook/s61-u03/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
+const photo = (name, x, y, w, h, r = 5) => { const id = `s613p${++uid}`; return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="https://docssam1.github.io/science-lab-assets/textbook/s61-u03/${name}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
 const pic = (n, x, y, w, h, r) => n.startsWith('ph-') ? photo(n, x, y, w, h, r) : put.fit(n, x, y, w, h).g;
 // 한 줄 카드. [[그림, 이름, 설명]]
 const row = (list, { w = 480, h = 120, gap = 8, size = 11.5, sub = 10.4 } = {}) => { const n = list.length, cw = (w - gap * (n - 1)) / n; return svg(w, h, list.map(([name, a, b], i) => { const x = i * (cw + gap), foot = b ? 34 : 21, isP = name.startsWith('ph-'); return panel(x, 0, cw, h) + (isP ? photo(name, x, 0, cw, h - foot) : put.fit(name, x + 6, 6, cw - 12, h - foot - 9).g) + label(x + cw / 2, h - (b ? 19 : 7), a, { size }) + (b ? soft(x + cw / 2, h - 5, b, { size: sub }) : ''); }).join('')); };

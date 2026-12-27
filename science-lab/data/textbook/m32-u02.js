@@ -579,7 +579,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm32-u02', sem: '3-2', no: 2, title: '생식과 유전', domain: '생명', strand: 'bio',
   question: '몸은 어떻게 자라고, 부모의 특징은 어떻게 자녀에게 전해질까?',
-  photo: { src: '../assets/textbook/m32-u02/open.webp', alt: '수도원 뜰의 지지대를 감고 자란 완두에 보라 꽃과 흰 꽃, 꼬투리가 달려 있다', cap: '완두를 기르며 유전의 규칙을 찾아낸 뜰' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m32-u02/open.webp', alt: '수도원 뜰의 지지대를 감고 자란 완두에 보라 꽃과 흰 꽃, 꼬투리가 달려 있다', cap: '완두를 기르며 유전의 규칙을 찾아낸 뜰' },
   standards: [
     { code: '9과21-01', text: '개체의 생장에 세포분열이 필요한 이유를 세포의 표면적과 부피의 관계로 추론할 수 있다.' },
     { code: '9과21-02', text: '염색체와 유전자의 관계를 이해하고, 체세포분열과 생식세포 형성과정의 특징을 염색체 행동을 중심으로 해석할 수 있다.' },

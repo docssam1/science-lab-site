@@ -4,7 +4,7 @@
 export const book = {
   id: 's41-u04', sem: '4-1', no: 4, title: '다양한 생물과 우리 생활', domain: '생명',
   question: '동물도 식물도 아닌 생물은 어디에서 어떻게 살아갈까요?',
-  photo: { src: '../assets/textbook/s41-u04/ph-opener.jpg', alt: '이끼 낀 나무줄기에 돋아난 느타리', cap: '쓰러진 나무줄기에 돋아난 느타리' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s41-u04/ph-opener.jpg', alt: '이끼 낀 나무줄기에 돋아난 느타리', cap: '쓰러진 나무줄기에 돋아난 느타리' },
   talk: [
     ['소윤', '비가 온 뒤 나무 밑동에 버섯이 잔뜩 돋았어.'],
     ['준호', '버섯은 잎도 꽃도 없는데 식물일까?'],

@@ -428,7 +428,7 @@ const others = list => byType(list.filter(i => !i.rubric));
 export const book = {
   stage: 'middle', id: 'm21-u01', sem: '2-1', no: 1, title: '물질의 특성', domain: '물질', strand: 'chem',
   question: '겉모습이 비슷한 물질을 무엇으로 구별하고, 섞인 물질은 어떻게 나눌까?',
-  photo: { src: '../assets/textbook/m21-u01/open.webp', alt: '소줏고리, 금속 좌판, 나무토막과 못이 든 물통, 풍선 수레가 있는 장터', cap: '여러 가지 물질의 특성을 이용하는 장터' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m21-u01/open.webp', alt: '소줏고리, 금속 좌판, 나무토막과 못이 든 물통, 풍선 수레가 있는 장터', cap: '여러 가지 물질의 특성을 이용하는 장터' },
   standards: [
     { code: '9과08-01', text: '물질의 특성의 의미를 알고, 실험을 통해 밀도, 용해도, 녹는점, 끓는점 등을 설명할 수 있다.' },
     { code: '9과08-02', text: '물질의 특성을 근거로 우리 주변의 물질을 순물질과 혼합물로 분류할 수 있다.' },

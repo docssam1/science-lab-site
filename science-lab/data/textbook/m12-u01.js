@@ -523,7 +523,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm12-u01', sem: '1-2', no: 1, title: '힘의 작용', domain: '운동과 에너지', strand: 'phy',
   question: '물체에 작용하는 힘을 어떻게 나타내고, 그 힘은 운동을 어떻게 바꿀까?',
-  photo: { src: '../assets/textbook/m12-u01/open.webp', alt: '암벽 오르기 벽, 튜브와 공이 뜬 물놀이장, 트램펄린, 양궁장이 있는 야외 체육 공원', cap: '여러 가지 힘이 함께 작용하는 체육 공원' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m12-u01/open.webp', alt: '암벽 오르기 벽, 튜브와 공이 뜬 물놀이장, 트램펄린, 양궁장이 있는 야외 체육 공원', cap: '여러 가지 힘이 함께 작용하는 체육 공원' },
   standards: [
     { code: '9과05-01', text: '물체에 작용하는 힘을 화살표를 이용하여 나타내고, 힘의 평형을 이루는 조건을 설명할 수 있다.' },
     { code: '9과05-02', text: '중력, 탄성력, 마찰력, 부력을 이해하고, 각 힘의 특징을 크기와 방향으로 설명할 수 있다.' },

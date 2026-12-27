@@ -307,7 +307,7 @@ function d2Anom() {
   const lon = [120, 292], lat = [28, -28], w = 440, fx = l => tx + (l + 20) / 360 * (bx - tx), fy = a => ty + (80 - a) / 150 * (by - ty);
   const vx = fx(lon[0]) * s.w, vw = (fx(lon[1]) - fx(lon[0])) * s.w, vy = fy(lat[0]) * s.h, vh = (fy(lat[1]) - fy(lat[0])) * s.h, h = w * vh / vw;
   const X = l => (l - lon[0]) / (lon[1] - lon[0]) * w, Y = a => (lat[0] - a) / (lat[0] - lat[1]) * h;
-  let g = `<svg x="0" y="0" width="${w}" height="${r1(h)}" viewBox="${r1(vx * 100)} ${r1(vy * 100)} ${r1(vw * 100)} ${r1(vh * 100)}" preserveAspectRatio="none"><image href="../assets/textbook/m21-u02/world-base.webp" x="0" y="0" width="${s.w * 100}" height="${s.h * 100}" preserveAspectRatio="none"/></svg>`;
+  let g = `<svg x="0" y="0" width="${w}" height="${r1(h)}" viewBox="${r1(vx * 100)} ${r1(vy * 100)} ${r1(vw * 100)} ${r1(vh * 100)}" preserveAspectRatio="none"><image href="https://docssam1.github.io/science-lab-assets/textbook/m21-u02/world-base.webp" x="0" y="0" width="${s.w * 100}" height="${s.h * 100}" preserveAspectRatio="none"/></svg>`;
   const blob = (l, a, rl, ra, fill) => ellipse(X(l), Y(a), X(l + rl) - X(l), Y(a - ra) - Y(a), fill);
   g += blob(232, 0, 48, 13, 'rgba(250,196,110,.85)') + blob(240, 0, 38, 9, 'rgba(240,134,62,.9)') + blob(250, 0, 27, 5.5, 'rgba(206,52,36,.95)') + blob(140, 4, 17, 11, 'rgba(150,190,235,.85)');
   g += line(0, Y(0), w, Y(0), { stroke: '#333', width: 1.1, dash: '6 5' }) + T(X(172), Y(0) - 6, '적도', { size: S });

@@ -4,7 +4,7 @@
 export const book = {
   id: 's61-u01', sem: '6-1', no: 1, title: '산과 염기', domain: '물질',
   question: '색이 비슷한 용액들은 무엇으로 나눌 수 있을까요?',
-  photo: { src: '../assets/textbook/s61-u01/opener.webp', alt: '여러 색의 용액이 든 시험관, 붉은 양배추, 보안경, 리트머스 종이가 놓인 실험 책상', cap: '붉은 양배추 지시약이 여러 색으로 변한 실험 책상' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s61-u01/opener.webp', alt: '여러 색의 용액이 든 시험관, 붉은 양배추, 보안경, 리트머스 종이가 놓인 실험 책상', cap: '붉은 양배추 지시약이 여러 색으로 변한 실험 책상' },
   talk: [
     ['소윤', '컵에 든 두 액체가 모두 물처럼 투명해. 눈으로는 구별이 안 돼.'],
     ['준호', '냄새도 거의 없어. 맛을 보면 알 수 있지 않을까?'],

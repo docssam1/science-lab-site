@@ -218,7 +218,7 @@ const L2 = {
 export const book = {
   stage: 'middle', short: true, id: 'm32-u03', sem: '3-2', no: 3, title: '재해·재난과 안전', domain: '과학과 사회', strand: 'soc',
   question: '과학 원리를 알면 재해·재난의 피해를 어떻게 줄일 수 있을까?',
-  photo: { src: '../assets/textbook/m32-u03/open.webp', alt: '비 온 뒤 하천 옆 도시의 빗물 저류 공원과 대피 표지판', cap: '빗물을 모아 두는 저류 공원과 대피 표지' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m32-u03/open.webp', alt: '비 온 뒤 하천 옆 도시의 빗물 저류 공원과 대피 표지판', cap: '빗물을 모아 두는 저류 공원과 대피 표지' },
   standards: [
     { code: '9과22-01', text: '재해⋅재난 사례와 관련된 자료를 조사하고, 그 발생 원인과 피해에 대해 과학적으로 분석할 수 있다.' },
     { code: '9과22-02', text: '과학적 원리를 이용하여 재해⋅재난에 대한 대비 및 대처 방안을 세울 수 있다.' },

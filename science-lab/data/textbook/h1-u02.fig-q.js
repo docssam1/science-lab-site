@@ -622,7 +622,7 @@ const e17Items = () => {
 // LED 한 개만 보이게 자른다
 const e18Led = () => {
   const s0 = SHOTS.useLed, h = 130, w = h * s0.w / s0.h;
-  return svg(160, 140, `<svg x="37" y="5" width="86" height="${h}" viewBox="0 0 ${R(w * 0.46)} ${h}" overflow="hidden"><image href="../assets/textbook/h1-u02/useLed.webp" x="0" y="0" width="${R(w)}" height="${h}"/></svg>`);
+  return svg(160, 140, `<svg x="37" y="5" width="86" height="${h}" viewBox="0 0 ${R(w * 0.46)} ${h}" overflow="hidden"><image href="https://docssam1.github.io/science-lab-assets/textbook/h1-u02/useLed.webp" x="0" y="0" width="${R(w)}" height="${h}"/></svg>`);
 };
 const e19Ions = () => svg(260, 92, ionBall(130, 46, 30, '#f4c07a', 'Mg' + sup('2+'), 15) + ionBall(62, 46, 37, '#a8d8a0', 'F' + sup('−'), 17) + ionBall(198, 46, 37, '#a8d8a0', 'F' + sup('−'), 17));
 const e20Body = () => {

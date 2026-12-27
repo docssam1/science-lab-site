@@ -2,7 +2,7 @@
 export const book = {
   id: 's61-u03', sem: '6-1', no: 3, title: '식물의 구조와 기능', domain: '생명',
   question: '식물의 몸은 어떻게 생겼고, 부분마다 어떤 일을 할까요?',
-  photo: { src: '../assets/textbook/s61-u03/ph-opener.jpg', alt: '줄기 끝에 노란 꽃을 피우고 넓은 잎을 단 해바라기', cap: '해바라기. 뿌리는 땅속에 있고, 줄기에 잎과 꽃이 달려 있어요.' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s61-u03/ph-opener.jpg', alt: '줄기 끝에 노란 꽃을 피우고 넓은 잎을 단 해바라기', cap: '해바라기. 뿌리는 땅속에 있고, 줄기에 잎과 꽃이 달려 있어요.' },
   talk: [
     ['소윤', '해바라기는 밥을 먹지 않는데 어떻게 저렇게 크게 자랄까?'],
     ['준호', '흙에 있는 걸 뿌리로 다 먹는 게 아닐까?'],

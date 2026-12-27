@@ -517,7 +517,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm22-u03', sem: '2-2', no: 3, title: '전기와 자기', domain: '운동과 에너지', strand: 'phy',
   question: '전기를 띤 물체와 전류는 어떤 힘을 만들고, 그 힘은 어떻게 쓰일까?',
-  photo: { src: '../assets/textbook/m22-u03/open.webp', alt: '해 질 무렵 충전기에 이어진 전기 버스와 켜진 가로등이 있는 차고', cap: '전기로 달리고 전기로 밝히는 저녁' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m22-u03/open.webp', alt: '해 질 무렵 충전기에 이어진 전기 버스와 켜진 가로등이 있는 차고', cap: '전기로 달리고 전기로 밝히는 저녁' },
   standards: [
     { code: '9과14-01', text: '마찰 전기, 정전기 유도 현상을 관찰하고, 이를 전기력과 원자 모형을 이용하여 설명할 수 있다.' },
     { code: '9과14-02', text: '전기 회로에서 전류를 모형으로 설명하고, 실험을 통해 저항, 전류, 전압 사이의 관계를 이끌어낼 수 있다.' },

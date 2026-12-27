@@ -4,7 +4,7 @@
 export const book = {
   id: 's32-u04', sem: '3-2', no: 4, title: '감염병과 건강한 생활', domain: '과학과 사회',
   question: '감염병은 어떤 길로 퍼지고, 우리는 어떻게 몸을 지킬까요?',
-  photo: { src: '../assets/textbook/s32-u04/opener.webp', alt: '교실에서 손을 씻고 저마다 자기 컵을 쓰는 아이들', cap: '손을 씻고 자기 컵을 쓰는 우리 교실' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s32-u04/opener.webp', alt: '교실에서 손을 씻고 저마다 자기 컵을 쓰는 아이들', cap: '손을 씻고 자기 컵을 쓰는 우리 교실' },
   talk: [
     ['소윤', '내가 감기에 걸렸는데, 며칠 뒤 동생도 콜록거렸어.'],
     ['준호', '병이 어떻게 동생한테 건너갔을까?'],

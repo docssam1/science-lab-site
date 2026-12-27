@@ -4,7 +4,7 @@
 export const book = {
   id: 's61-u02', sem: '6-1', no: 2, title: '물체의 운동', domain: '운동과 에너지',
   question: '누가 더 빠른지 어떻게 정확하게 말할 수 있을까요?',
-  photo: { src: '../assets/textbook/s61-u02/opener.webp', alt: '자동차와 버스, 자전거, 사람이 오가는 거리', cap: '여러 가지가 움직이는 학교 앞 거리' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s61-u02/opener.webp', alt: '자동차와 버스, 자전거, 사람이 오가는 거리', cap: '여러 가지가 움직이는 학교 앞 거리' },
   talk: [
     ['소윤', '버스 창밖을 보니 자전거가 금방 뒤로 사라졌어.'],
     ['준호', '버스가 자전거보다 얼마나 빠른지 수로 말할 수 있을까?'],

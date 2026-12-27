@@ -537,7 +537,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm21-u04', sem: '2-1', no: 4, title: '물질의 구성', domain: '물질', strand: 'chem',
   question: '물질은 무엇으로 이루어져 있으며, 그 가장 작은 알갱이는 어떻게 나타낼까?',
-  photo: { src: '../assets/textbook/m21-u04/open.webp', alt: '헬륨 풍선과 색 조명, 분수대, 불꽃놀이가 있는 여름밤 과학 축제 광장', cap: '여러 가지 물질이 함께 있는 과학 축제 광장' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m21-u04/open.webp', alt: '헬륨 풍선과 색 조명, 분수대, 불꽃놀이가 있는 여름밤 과학 축제 광장', cap: '여러 가지 물질이 함께 있는 과학 축제 광장' },
   standards: [
     { code: '9과11-01', text: '원소와 화합물의 정의를 알고, 원소와 화합물을 화학식으로 표현할 수 있다.' },
     { code: '9과11-02', text: '원소를 구성하는 입자인 원자는 양성자, 중성자, 전자로 구성되며, 양성자의 수에 따라 원소의 종류가 달라짐을 입자 모형을 활용하여 설명할 수 있다.' },

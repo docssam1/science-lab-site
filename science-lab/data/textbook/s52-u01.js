@@ -4,7 +4,7 @@
 export const book = {
   id: 's52-u01', sem: '5-2', no: 1, title: '혼합물의 분리', domain: '물질',
   question: '섞여 있는 물질에서 필요한 것만 어떻게 골라낼까요?',
-  photo: { src: '../assets/textbook/s52-u01/opener.webp', alt: '책상 위의 거름 장치, 분별 깔때기, 체와 여러 가지 알갱이', cap: '혼합물을 분리하는 여러 가지 도구' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s52-u01/opener.webp', alt: '책상 위의 거름 장치, 분별 깔때기, 체와 여러 가지 알갱이', cap: '혼합물을 분리하는 여러 가지 도구' },
   talk: [
     ['민서', '잡곡을 쏟았더니 콩, 팥, 좁쌀이 다 섞였어.'],
     ['지민', '하나씩 손으로 고르면 저녁까지 걸리겠는데.'],

@@ -4,7 +4,7 @@
 export const book = {
   id: 's61-u04', sem: '6-1', no: 4, title: '지구의 운동', domain: '지구와 우주',
   question: '태양과 별은 왜 움직여 보이고, 계절마다 보이는 별자리는 왜 달라질까요?',
-  photo: { src: '../assets/textbook/s61-u04/opener.webp', alt: '남쪽을 향해 선 두 아이의 오른쪽 지평선에 태양이 지고, 왼쪽 하늘에 별이 보이는 모습', cap: '태양이 서쪽으로 지고 동쪽부터 별이 나타나는 저녁 하늘' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s61-u04/opener.webp', alt: '남쪽을 향해 선 두 아이의 오른쪽 지평선에 태양이 지고, 왼쪽 하늘에 별이 보이는 모습', cap: '태양이 서쪽으로 지고 동쪽부터 별이 나타나는 저녁 하늘' },
   talk: [
     ['민서', '아침에는 교실 동쪽 창으로 햇빛이 들어왔는데, 오후에는 서쪽 창이 환해.'],
     ['지민', '태양이 하루 동안 움직인 걸까? 밤에 별도 자리를 옮기는 것 같았어.'],

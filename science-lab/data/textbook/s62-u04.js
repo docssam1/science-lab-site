@@ -4,7 +4,7 @@
 export const book = {
   id: 's62-u04', sem: '6-2', no: 4, title: '과학과 나의 진로', domain: '과학과 사회',
   question: '내가 하고 싶은 일에는 어떤 과학이 들어 있을까요?',
-  photo: { src: '../assets/textbook/s62-u04/opener.webp', alt: '아이들이 여러 직업의 도구를 책상에 펼쳐 놓고 이야기하는 모습', cap: '여러 직업에서 쓰는 도구' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s62-u04/opener.webp', alt: '아이들이 여러 직업의 도구를 책상에 펼쳐 놓고 이야기하는 모습', cap: '여러 직업에서 쓰는 도구' },
   talk: [
     ['준호', '나는 축구 선수가 될 거니까 과학은 별로 안 쓸 것 같아.'],
     ['소윤', '그런데 축구 선수도 달린 거리와 심장 박동을 재면서 훈련한대.'],

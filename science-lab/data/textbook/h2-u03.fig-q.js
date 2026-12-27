@@ -5,7 +5,7 @@ import { put, img, G, OR, GRID, r1, L, LS, LE, H, line, rect, card, dot, tri, A,
 const PC = '#2f6b4a';
 const GA = '#c0392b', NA = '#2366a8'; // 두 곡선의 색(글자로도 구별한다)
 // 3D 그림의 일부만 잘라 쓴다(자리는 0~1).
-const crop = (name, iw, ih, [x0, y0, x1, y1], x, y, w, h) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${r1(x0 * iw)} ${r1(y0 * ih)} ${r1((x1 - x0) * iw)} ${r1((y1 - y0) * ih)}" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="../assets/textbook/h2-u03/${name}.webp" width="${iw}" height="${ih}"/></svg>`;
+const crop = (name, iw, ih, [x0, y0, x1, y1], x, y, w, h) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${r1(x0 * iw)} ${r1(y0 * ih)} ${r1((x1 - x0) * iw)} ${r1((y1 - y0) * ih)}" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="https://docssam1.github.io/science-lab-assets/textbook/h2-u03/${name}.webp" width="${iw}" height="${ih}"/></svg>`;
 
 // ── 탐구 1: 탐지 조각과 서열의 짝
 function i1Dna() {
@@ -329,7 +329,7 @@ function eGerm() {
 // ── 평가: 감염병이 옮는 길
 function eRoutes() {
   const c = img('cough', 2, 4, 114, 92), p = img('pump', 122, 4, 114, 92);
-  let o = c.g + p.g + `<svg x="244" y="4" width="112" height="92" viewBox="0 0 1100 902" preserveAspectRatio="xMidYMid slice"><image href="../assets/textbook/h2-u03/ph-mosquito.jpg" width="1100" height="902"/></svg>`;
+  let o = c.g + p.g + `<svg x="244" y="4" width="112" height="92" viewBox="0 0 1100 902" preserveAspectRatio="xMidYMid slice"><image href="https://docssam1.github.io/science-lab-assets/textbook/h2-u03/ph-mosquito.jpg" width="1100" height="902"/></svg>`;
   o += L(59, 115, 'A 침방울', { size: 13 }) + L(179, 115, 'B 오염된 물', { size: 13 }) + L(300, 115, 'C 모기', { size: 13 });
   return svg(360, 120, o);
 }

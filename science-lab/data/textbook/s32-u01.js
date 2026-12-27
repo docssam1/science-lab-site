@@ -3,7 +3,7 @@
 export const book = {
   id: 's32-u01', sem: '3-2', no: 1, title: '물체와 물질', domain: '물질',
   question: '우리 둘레의 물체는 무엇으로 만들어졌고, 어떤 상태일까요?',
-  photo: { src: '../assets/textbook/s32-u01/opener.webp', alt: '탁자 위에 놓인 바구니, 유리컵, 냄비, 장갑, 나무토막, 풍선 같은 여러 물체', cap: '우리 둘레의 여러 가지 물체' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s32-u01/opener.webp', alt: '탁자 위에 놓인 바구니, 유리컵, 냄비, 장갑, 나무토막, 풍선 같은 여러 물체', cap: '우리 둘레의 여러 가지 물체' },
   talk: [
     ['소윤', '컵은 유리로도, 플라스틱으로도, 종이로도 만들어.'],
     ['준호', '같은 컵인데 왜 다른 것으로 만들까?'],

@@ -1,5 +1,5 @@
 // 3-1 3단원 「식물의 생활」 교재 원고
-const A = '../assets/textbook/s31-u03/';
+const A = 'https://docssam1.github.io/science-lab-assets/textbook/s31-u03/';
 
 export const book = {
   id: 's31-u03', sem: '3-1', no: 3, title: '식물의 생활', domain: '생명',

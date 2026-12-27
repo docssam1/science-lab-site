@@ -38,7 +38,7 @@ export const cover = (name, x, y, w, h, fx = 0.5, fy = 0.5) => {
   const s = SHOTS[name]; if (!s) throw new Error('3D 그림이 없어요: ' + name);
   const k = Math.max(w / s.w, h / s.h), iw = s.w * k, ih = s.h * k, ox = (w - iw) * fx, oy = (h - ih) * fy;
   const at = a => [r1(x + ox + s.at[a][0] * iw), r1(y + oy + s.at[a][1] * ih)];
-  return { g: `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" viewBox="0 0 ${r1(w)} ${r1(h)}" overflow="hidden"><image href="../assets/textbook/h2-u01/${name}.webp" x="${r1(ox)}" y="${r1(oy)}" width="${r1(iw)}" height="${r1(ih)}"/></svg>`, at };
+  return { g: `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" viewBox="0 0 ${r1(w)} ${r1(h)}" overflow="hidden"><image href="https://docssam1.github.io/science-lab-assets/textbook/h2-u01/${name}.webp" x="${r1(ox)}" y="${r1(oy)}" width="${r1(iw)}" height="${r1(ih)}"/></svg>`, at };
 };
 export const frame = (x, y, w, h, o = {}) => rect(x, y, w, h, 'none', { stroke: C.line, sw: 1, rx: 3, ...o });
 

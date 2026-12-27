@@ -4,7 +4,7 @@
 export const book = {
   id: 's41-u03', sem: '4-1', no: 3, title: '땅의 변화', domain: '지구와 우주',
   question: '산과 강, 우리가 딛고 선 땅은 늘 같은 모습일까요?',
-  photo: { src: '../assets/textbook/s41-u03/opener.webp', alt: '용암이 흐르는 화산과 굽이쳐 흐르는 강, 강가의 마을', cap: '화산과 강, 그 곁의 마을' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s41-u03/opener.webp', alt: '용암이 흐르는 화산과 굽이쳐 흐르는 강, 강가의 마을', cap: '화산과 강, 그 곁의 마을' },
   talk: [
     ['소윤', '비가 그친 뒤 운동장에 도랑처럼 파인 길이 생겼어.'],
     ['준호', '강가에 있던 모래는 어디에서 왔을까?'],

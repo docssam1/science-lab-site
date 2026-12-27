@@ -4,7 +4,7 @@
 export const book = {
   id: 's31-u04', sem: '3-1', no: 4, title: '생물의 한살이', domain: '생명',
   question: '작은 알과 씨는 어떻게 자라서 다시 알과 씨를 남길까요?',
-  photo: { src: '../assets/textbook/s31-u04/ph-opener.jpg', alt: '보라색 꽃에 앉은 배추흰나비', cap: '꽃에 앉아 꿀을 빠는 배추흰나비' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s31-u04/ph-opener.jpg', alt: '보라색 꽃에 앉은 배추흰나비', cap: '꽃에 앉아 꿀을 빠는 배추흰나비' },
   talk: [
     ['지민', '배춧잎에 노란 알이 붙어 있어.'],
     ['민서', '이렇게 작은 알이 어떻게 나비가 될까?'],

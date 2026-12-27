@@ -4,7 +4,7 @@
 export const book = {
   id: 's52-u04', sem: '5-2', no: 4, title: '자원과 에너지', domain: '과학과 사회',
   question: '우리가 쓰는 자원과 에너지는 어디에서 오고, 어떻게 써야 오래 쓸 수 있을까요?',
-  photo: { src: '../assets/textbook/s52-u04/opener.webp', alt: '풍력 발전기와 태양 전지판, 댐이 있는 바닷가 마을', cap: '바람, 햇빛, 흐르는 물로 전기를 만드는 마을' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s52-u04/opener.webp', alt: '풍력 발전기와 태양 전지판, 댐이 있는 바닷가 마을', cap: '바람, 햇빛, 흐르는 물로 전기를 만드는 마을' },
   talk: [
     ['민서', '휴대 전화 하나를 만드는 데에도 여러 가지 자원이 들어간대.'],
     ['지민', '자원을 계속 캐내서 쓰면 언젠가 다 없어지는 것 아니야?'],

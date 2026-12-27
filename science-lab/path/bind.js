@@ -112,7 +112,7 @@ const OBJECTS = {
   's51-u01': 'fos-ammo', 's51-u02': 'lighthouse', 's51-u03': 'weigh-before', 's51-u04': 'o-kidney', 's52-u01': 'filter', 's52-u02': 'icebox', 's52-u03': 'ship', 's52-u04': 're-dam',
   's61-u01': 'make1', 's61-u02': 'cyclist', 's61-u03': 'celery-dye', 's61-u04': 'globe-spin', 's62-u01': 'angbu', 's62-u02': 'twoFlames', 's62-u03': 'motor-run', 's62-u04': 'bk-weigh',
 };
-export const coverObject = id => (OBJECTS[id] ? `../assets/textbook/${id}/${OBJECTS[id]}.webp` : '');
+export const coverObject = id => (OBJECTS[id] ? `https://docssam1.github.io/science-lab-assets/textbook/${id}/${OBJECTS[id]}.webp` : '');
 
 export function coverHtml(cfg, ids, { vol = 0, vols = 1 } = {}) {
   const n = bookNames(cfg, ids), pic = coverObject(ids[0] || ''), shown = ids.length > 6 ? ids.slice(0, 5) : ids;

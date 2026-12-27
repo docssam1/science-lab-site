@@ -1,4 +1,5 @@
 // 새 인쇄 교재 자료 검사: node --test science-lab/textbook/textbook.test.mjs
+import { local } from '../tools/assets.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -28,7 +29,7 @@ for (const id of units) {
     for (const f of used) { assert.ok(FIG[f], f); assert.match(FIG[f](), /^<svg[\s\S]+<\/svg>$/); assert.doesNotMatch(FIG[f](), /NaN|undefined/, f); }
   });
   test(`${id} 사진 파일이 있고 다른 책 이름이 없다`, () => {
-    assert.ok(fs.existsSync(new URL('../v2/' + book.photo.src, import.meta.url)));
+    assert.ok(fs.existsSync(local(book.photo.src, new URL('../v2/', import.meta.url))));
     assert.doesNotMatch(text, /안쌤|줄기과학|오투|한끝|우공비/);
     assert.doesNotMatch(text + Object.values(FIG).map(f => f()).join(''), /모형 값|모형 그림|가상|나만의|실제와 다를 수/, '만든 사람의 말이 교재에 들어 있다');
   });

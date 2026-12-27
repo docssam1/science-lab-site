@@ -1,4 +1,5 @@
 // node --test path/words.test.mjs
+import { local } from '../tools/assets.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -71,7 +72,7 @@ test('실제 자료: 빈 뜻 없음, 열쇠 겹침 없음, 함께 볼 낱말·�
   const major = all.filter(e => e.major);
   const missing = major.flatMap(e => e.near.filter(n => !names.has(n)).map(n => `${e.w}→${n}`));
   if (missing.length) console.log('# 사전에 없는 함께 볼 낱말', missing.length, missing.slice(0, 10).join(' '));
-  const noPic = major.filter(e => e.pic && !fs.existsSync(new URL(`../${e.pic}`, import.meta.url))).map(e => `${e.w}:${e.pic}`);
+  const noPic = major.filter(e => e.pic && !fs.existsSync(local(e.pic, new URL('../', import.meta.url)))).map(e => `${e.w}:${e.pic}`);
   if (noPic.length) console.log('# 없는 그림', noPic.join(' '));
   console.log(`# 낱말 ${all.length} (중요 ${major.length}, 그림 ${major.filter(e => e.pic).length})`);
 });

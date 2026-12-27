@@ -48,7 +48,7 @@ const EXT = { mapPacific: [105, 260, -5, 65, 1.25], mapKorea: [117, 144, 27, 50,
 export const map = (name, { x = 0, y = 0, w, h, lonW, lonE, latMid }) => {
   const [a, b, s, n, f] = EXT[name], kx = w / (lonE - lonW), ky = kx * f, latN = latMid + h / ky / 2;
   const p = (lon, lat) => [r1(x + (lon - lonW) * kx), r1(y + (latN - lat) * ky)];
-  const g = `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="hidden"><image href="../assets/textbook/m31-u03/${name}.webp" x="${r1((a - lonW) * kx)}" y="${r1((latN - n) * ky)}" width="${r1((b - a) * kx)}" height="${r1((n - s) * ky)}" preserveAspectRatio="none"/></svg>` + rect(x, y, w, h, 'none', '#6b6150', 1.2);
+  const g = `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="hidden"><image href="https://docssam1.github.io/science-lab-assets/textbook/m31-u03/${name}.webp" x="${r1((a - lonW) * kx)}" y="${r1((latN - n) * ky)}" width="${r1((b - a) * kx)}" height="${r1((n - s) * ky)}" preserveAspectRatio="none"/></svg>` + rect(x, y, w, h, 'none', '#6b6150', 1.2);
   return { g, p, pts: list => list.map(q => p(q[0], q[1])), latN, latS: latN - h / ky };
 };
 

@@ -4,7 +4,7 @@
 export const book = {
   id: 's42-u01', sem: '4-2', no: 1, title: '밤하늘 관찰', domain: '지구와 우주',
   question: '밤하늘에서 빛나는 달, 행성, 별은 서로 어떻게 다를까요?',
-  photo: { src: '../assets/textbook/s42-u01/opener.webp', alt: '보름달이 뜬 밤에 두 아이가 망원경으로 하늘을 보는 모습', cap: '보름달이 뜬 밤의 하늘 관찰' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s42-u01/opener.webp', alt: '보름달이 뜬 밤에 두 아이가 망원경으로 하늘을 보는 모습', cap: '보름달이 뜬 밤의 하늘 관찰' },
   talk: [
     ['지민', '어제는 달이 손톱 모양이었는데 오늘은 조금 더 커 보여.'],
     ['민서', '달 옆에서 아주 밝게 빛나는 것도 별일까?'],

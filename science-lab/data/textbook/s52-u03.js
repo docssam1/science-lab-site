@@ -4,7 +4,7 @@
 export const book = {
   id: 's52-u03', sem: '5-2', no: 3, title: '날씨와 우리 생활', domain: '지구와 우주',
   question: '날씨는 무엇으로 나타내고, 바람은 왜 불까요?',
-  photo: { src: '../assets/textbook/s52-u03/opener.webp', alt: '맑은 하늘과 비구름이 함께 보이는 바닷가 마을', cap: '바다와 산이 있는 마을의 하늘' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s52-u03/opener.webp', alt: '맑은 하늘과 비구름이 함께 보이는 바닷가 마을', cap: '바다와 산이 있는 마을의 하늘' },
   talk: [
     ['지민', '아침에는 풀잎이 젖어 있고 강가는 뿌옇게 흐렸어.'],
     ['민서', '비도 안 왔는데 물방울은 어디에서 온 걸까?'],

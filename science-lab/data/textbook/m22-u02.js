@@ -518,7 +518,7 @@ const L4 = {
 export const book = {
   stage: 'middle', id: 'm22-u02', sem: '2-2', no: 2, title: '동물과 에너지', domain: '생명', strand: 'bio',
   question: '먹은 음식과 들이마신 공기는 어떻게 우리가 쓰는 에너지가 될까?',
-  photo: { src: '../assets/textbook/m22-u02/open.webp', alt: '운동장을 달리는 아이의 윗몸에 소화계, 심장과 혈관, 폐, 콩팥이 비쳐 보인다', cap: '달리는 동안 몸속 네 기관계가 함께 일한다' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m22-u02/open.webp', alt: '운동장을 달리는 아이의 윗몸에 소화계, 심장과 혈관, 폐, 콩팥이 비쳐 보인다', cap: '달리는 동안 몸속 네 기관계가 함께 일한다' },
   standards: [
     { code: '9과13-01', text: '소화계의 구조와 기능을 이해하고, 소화 과정을 소화 효소의 작용과 관련지어 추론할 수 있다.' },
     { code: '9과13-02', text: '순환계의 구조와 기능을 이해하고, 혈액의 순환 경로를 종합하여 발표할 수 있다.' },

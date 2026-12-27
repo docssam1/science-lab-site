@@ -305,7 +305,7 @@ export function sunSurface(g, cx, cy, R) {
 }
 
 // ── 바다·땅·구름이 있는 지구 겉면 (땅 모양: 계절 단원의 지도, Natural Earth)
-const MAPIMG = await createImageBitmap(await (await fetch(new URL('../../assets/textbook/s62-u01/earth-map.jpg', import.meta.url))).blob());
+const MAPIMG = await createImageBitmap(await (await fetch('https://docssam1.github.io/science-lab-assets/textbook/s62-u01/earth-map.jpg')).blob());
 let EARTHTEX = null;
 function earthTex() {
   if (EARTHTEX) return EARTHTEX;

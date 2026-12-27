@@ -4,7 +4,7 @@
 export const book = {
   id: 's51-u04', sem: '5-1', no: 4, title: '우리 몸의 구조와 기능', domain: '생명',
   question: '몸을 움직이고 먹고 숨 쉴 때, 몸속에서는 어떤 일이 일어날까요?',
-  photo: { src: '../assets/textbook/s51-u04/opener.webp', alt: '뼈, 소화·호흡 기관, 순환·배설 기관을 비춰 본 세 사람의 몸', cap: '같은 몸 안의 뼈, 기관, 혈관' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s51-u04/opener.webp', alt: '뼈, 소화·호흡 기관, 순환·배설 기관을 비춰 본 세 사람의 몸', cap: '같은 몸 안의 뼈, 기관, 혈관' },
   talk: [
     ['민서', '달리기를 했더니 심장이 쿵쿵 뛰고 숨이 차.'],
     ['준호', '다리를 움직였는데 왜 심장이랑 폐까지 바빠지는 걸까?'],

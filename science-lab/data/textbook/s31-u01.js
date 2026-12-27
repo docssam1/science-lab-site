@@ -4,7 +4,7 @@
 export const book = {
   id: 's31-u01', sem: '3-1', no: 1, title: '힘과 우리 생활', domain: '운동과 에너지',
   question: '밀고 당기고, 무게를 재고, 도구를 쓰면 무엇이 달라질까요?',
-  photo: { src: '../assets/textbook/s31-u01/opener.webp', alt: '놀이터에서 아이들이 시소를 타고 상자를 실은 수레를 미는 모습', cap: '놀이터에서 만나는 힘' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s31-u01/opener.webp', alt: '놀이터에서 아이들이 시소를 타고 상자를 실은 수레를 미는 모습', cap: '놀이터에서 만나는 힘' },
   talk: [
     ['민서', '상자를 실은 수레는 밀기가 힘들어.'],
     ['지민', '시소를 타면 왜 내 쪽만 자꾸 올라갈까?'],

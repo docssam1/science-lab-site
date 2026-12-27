@@ -4,7 +4,7 @@
 export const book = {
   id: 's31-u02', sem: '3-1', no: 2, title: '동물의 생활', domain: '생명',
   question: '동물은 생김새가 왜 저마다 다를까요?',
-  photo: { src: '../assets/textbook/s31-u02/ph-chipmunk.jpg', alt: '나무줄기에 앉아 있는 다람쥐', cap: '나무줄기를 꼭 붙잡고 있는 다람쥐' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/s31-u02/ph-chipmunk.jpg', alt: '나무줄기에 앉아 있는 다람쥐', cap: '나무줄기를 꼭 붙잡고 있는 다람쥐' },
   talk: [
     ['소윤', '공원에서 개미랑 참새랑 달팽이를 봤어.'],
     ['준호', '셋은 다리 수가 다 달라. 어떻게 나눌 수 있을까?'],

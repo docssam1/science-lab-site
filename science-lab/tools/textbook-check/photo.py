@@ -34,7 +34,7 @@ elif cmd == 'get':
         if l.startswith(x['who'] + '\t'): who = l.split('\t')[1]; break
     im = ImageOps.exif_transpose(Image.open(f)).convert('RGB'); W, H = im.size; im = im.crop((int(c[0] * W), int(c[1] * H), int(c[2] * W), int(c[3] * H)))
     if im.width > mw: im = im.resize((mw, round(im.height * mw / im.width)), Image.LANCZOS)
-    A = f'{LAB}/assets/textbook/{unit}/'; os.makedirs(A, exist_ok=True); p = A + f'ph-{name}.jpg'; im.save(p, quality=86, optimize=True)
+    A = f"{os.environ.get('SCI_ASSETS') or LAB + '/../../science-lab-assets'}/textbook/{unit}/"; os.makedirs(A, exist_ok=True); p = A + f'ph-{name}.jpg'; im.save(p, quality=86, optimize=True)
     P = A + 'provenance.json'; r = json.load(open(P)) if os.path.exists(P) else {}
     r[f'ph-{name}'] = dict(file=f'ph-{name}.jpg', name=ko, taxon=x['taxon'], grade='research', observed_on=x['date'], photo_id=pid, license='CC0', author=who, observation='https://www.inaturalist.org/observations/' + x['obs'], source=f"{B}/{pid}/original.{x['ext']}", crop=c, size=im.size, sha256=hashlib.sha256(open(p, 'rb').read()).hexdigest())
     json.dump(r, open(P, 'w'), ensure_ascii=False, indent=1)

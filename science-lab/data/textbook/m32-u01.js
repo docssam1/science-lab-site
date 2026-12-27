@@ -416,7 +416,7 @@ const L3 = {
 export const book = {
   stage: 'middle', id: 'm32-u01', sem: '3-2', no: 1, title: '자극과 반응', domain: '생명', strand: 'bio',
   question: '날아오는 공을 보고 방망이를 휘두르기까지, 우리 몸속에서는 어떤 일이 일어날까?',
-  photo: { src: '../assets/textbook/m32-u01/open.webp', alt: '야구 타자가 날아오는 공을 바라보며 방망이를 휘두르려 한다', cap: '공을 보고 방망이를 휘두르는 짧은 순간에도 감각 기관, 신경, 근육이 함께 일한다' },
+  photo: { src: 'https://docssam1.github.io/science-lab-assets/textbook/m32-u01/open.webp', alt: '야구 타자가 날아오는 공을 바라보며 방망이를 휘두르려 한다', cap: '공을 보고 방망이를 휘두르는 짧은 순간에도 감각 기관, 신경, 근육이 함께 일한다' },
   standards: [
     { code: '9과20-01', text: '감각기관의 구조와 기능을 이해하고, 실험을 통해 자극이 뇌로 전달되는 과정을 추론할 수 있다.' },
     { code: '9과20-02', text: '뉴런과 신경계의 구조와 기능을 이해하고, 자극에서 반응이 일어나기까지의 과정을 모형으로 설명할 수 있다.' },
