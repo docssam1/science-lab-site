@@ -1,0 +1,15 @@
+/* 3-2 물체와 물질 · 지구와 바다 — 손으로 해 보는 3D 실험 */
+.lab3d--mag.lab3d--mag-mat-float canvas { height: clamp(340px, 50dvh, 480px); }
+.lab3d--mag.lab3d--mag-mat-bend canvas { height: clamp(330px, 46dvh, 500px); }
+.lab3d--mag.lab3d--mag-state-shape canvas { height: clamp(360px, 52dvh, 480px); }
+.lab3d--mag.lab3d--mag-state-air canvas { height: clamp(380px, 56dvh, 500px); }
+.lab3d--mag.lab3d--mag-earth-map canvas { height: clamp(210px, 28dvh, 290px); }
+.lab3d--mag.lab3d--mag-sea-evap canvas { height: clamp(300px, 42dvh, 440px); }
+.lab3d--mag.lab3d--mag-sea-tide canvas { height: clamp(330px, 46dvh, 460px); }
+@media (min-width: 600px) {
+  .lab3d--mag.lab3d--mag-mat-float canvas, .lab3d--mag.lab3d--mag-mat-bend canvas, .lab3d--mag.lab3d--mag-state-shape canvas, .lab3d--mag.lab3d--mag-state-air canvas, .lab3d--mag.lab3d--mag-sea-evap canvas, .lab3d--mag.lab3d--mag-sea-tide canvas { height: min(480px, 82dvh); }
+  .lab3d--mag.lab3d--mag-earth-map canvas { height: min(440px, 72dvh); }
+}
+.lab3d--mag-state-shape + .mg-table td, .lab3d--mag-state-shape + .mg-table th { padding-left: 6px; padding-right: 6px; font-size: 14px; }
+.lab3d--mag-mat-float .mg-choices .btn, .lab3d--mag-state-air .mg-choices .btn { padding: 0 4px; }
+.s321-graph { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; background: #fff; }

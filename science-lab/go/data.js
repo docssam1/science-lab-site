@@ -278,4 +278,38 @@ export const GO = {
     ],
     book: 's32-u04',
   },
+  's32-u01-1': {
+    unit: '3학년 2학기 · 물체와 물질', title: '네 가지 물질을 견줘요',
+    labs: [
+      { kind: 'v2', lab: 'mat-float', title: '네 막대를 물에 넣기' },
+      { kind: 'v2', lab: 'mat-bend', title: '네 막대에 추 올리기' },
+    ],
+    book: 's32-u01',
+  },
+  's32-u01-2': {
+    unit: '3학년 2학기 · 물체와 물질', title: '고체, 액체, 공기를 알아봐요',
+    labs: [
+      { kind: 'v2', lab: 'state-shape', title: '나무토막과 주스 옮겨 담기' },
+      { kind: 'v2', lab: 'state-air', title: '컵을 물속에 눌러 보기' },
+    ],
+    book: 's32-u01',
+  },
+  's32-u02-1': {
+    unit: '3학년 2학기 · 지구와 바다', title: '바다를 세고, 바닷물을 끓여요',
+    labs: [
+      { kind: 'v2', lab: 'earth-map', title: '지도 칸을 색칠해 세기' },
+      { kind: 'v2', lab: 'sea-evap', title: '바닷물과 수돗물 끓이기' },
+    ],
+    videos: [
+      { id: 'nSfRz_9t_to', title: '[과학다반사] 이보다 짠내나는 실험은 없다! 바닷물과 땀으로 소금 만들기!', by: 'YTN 사이언스' },
+    ],
+    book: 's32-u02',
+  },
+  's32-u02-2': {
+    unit: '3학년 2학기 · 지구와 바다', title: '밀물과 썰물을 지켜봐요',
+    labs: [
+      { kind: 'v2', lab: 'sea-tide', title: '하루 동안 바닷가 물 높이 재기' },
+    ],
+    book: 's32-u02',
+  },
 };
