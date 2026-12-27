@@ -1,0 +1,16 @@
+/* 4-2 여러 가지 기체 · 기후변화 — 손으로 해 보는 3D 실험 */
+.lab3d--mag-gasweigh canvas { height: clamp(350px, 52dvh, 470px); }
+.lab3d--mag-syringe canvas { height: clamp(350px, 52dvh, 470px); }
+.lab3d--mag-oxygen canvas { height: clamp(300px, 44dvh, 440px); }
+.lab3d--mag-incense canvas { height: clamp(350px, 52dvh, 470px); }
+.lab3d--mag-searise canvas { height: clamp(300px, 40dvh, 460px); }
+.lab3d--mag-lowcarbon canvas { height: clamp(310px, 42dvh, 460px); }
+@media (min-width: 600px) { .lab3d--mag-lowcarbon canvas { height: min(460px, 82dvh); } }
+@media (min-width: 600px) { .lab3d--mag-oxygen canvas, .lab3d--mag-searise canvas { height: min(460px, 82dvh); } }
+.lab3d--mag .lab3d-btns .btn.hold { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.lab3d--mag .mg-choices .btn { font-size: 16px; line-height: 1.3; word-break: keep-all; }
+.lab3d--mag .lab3d-btns .btn[hidden] { display: none; }
+/* 오른쪽 끝의 병을 가리킬 때는 안내 글을 손가락 왼쪽에 둔다 */
+.lab3d--mag-oxygen:has([data-act="toss"]:not([hidden])) .mg-hand b { left: auto; right: 16px; }
+.lab3d--mag-searise + .mg-table td:nth-child(-n+2), .lab3d--mag-searise + .mg-table th:nth-child(-n+2) { white-space: nowrap; padding-left: 6px; padding-right: 6px; }
+.lab3d--mag-lowcarbon + .mg-table td, .lab3d--mag-lowcarbon + .mg-table th { padding-left: 8px; padding-right: 8px; }
