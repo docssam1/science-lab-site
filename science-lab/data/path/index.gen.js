@@ -275,7 +275,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "지구와 생명, 그리고 우리 곁의 물질은 어떻게 변해 왔을까?",
   "cover": "assets/textbook/h2-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "화석의 이용",
    "지질시대의 환경과 생물",
