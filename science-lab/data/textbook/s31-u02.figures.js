@@ -30,6 +30,7 @@ export const FIG = {
   // ── 01 관찰과 분류
   around: () => row([['ph-sparrow', '참새', '나무와 지붕'], ['ph-ant', '일본왕개미', '화단의 흙'], ['ph-snail', '달팽이', '축축한 담장 밑'], ['ph-pondfrog', '참개구리', '연못 둘레']], { h: 126 }),
   tools: () => row([['loupe', '돋보기'], ['viewbox', '확대경 관찰 통'], ['note', '관찰 기록장']], { h: 104 }),
+  sortCards: () => row([['ph-sparrow', '참새'], ['ph-swallowtail', '호랑나비'], ['ph-ant', '개미'], ['ph-snail', '달팽이'], ['ph-crucian', '붕어'], ['ph-treefrog', '청개구리'], ['ph-snake', '누룩뱀'], ['ph-chipmunk', '다람쥐']], { h: 76, gap: 5, size: 10.5 }),
   antParts: () => { const p = antAt(90, 0, 300); return svg(480, 200, `${p.g}${[['antenna', 424, 40, '더듬이', 'start'], ['head', 424, 130, '머리', 'start'], ['chest', 56, 30, '가슴', 'end'], ['belly', 56, 86, '배', 'end'], ['leg', 56, 160, '다리', 'end']].map(([k, x, y, t, a]) => lead(p.at(k), x + (a === 'start' ? -4 : 4), y - 4) + label(x, y, t, { anchor: a, size: 12 })).join('')}`); },
   antQ: () => { const p = antAt(0, 0, 252); return svg(300, 170, `${p.g}${[['antenna', 278, 30, '㉠'], ['leg', 278, 126, '㉡']].map(([k, x, y, t]) => lead(p.at(k), x - 10, y) + tag(x, y, t)).join('')}`); },
   covers: () => row([['ph-magpie', '까치', '깃털'], ['ph-waterdeer', '고라니', '털'], ['ph-snake', '누룩뱀', '비늘'], ['ph-treefrog', '청개구리', '매끈한 피부']], { h: 128 }),

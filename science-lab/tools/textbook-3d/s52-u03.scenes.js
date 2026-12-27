@@ -120,6 +120,11 @@ export const SCENES = {
   'coast-day': coast(false),
   'coast-night': coast(true),
   'model': one(p => { tray(p, -1.45, true); tray(p, 1.45, false); lamp(p); thermometer(p, -2.45, 0.95, 0.4, 0.95); thermometer(p, 2.45, 0.95, 0.4, 0.95); return { sand: [-1.4, 0.48, 0.5], water: [1.4, 0.44, 0.5], lamp: [0, 2.9, 0.0], th: [-2.45, 1.45, 0.45], th2: [2.45, 1.45, 0.45], sandAir: [-1.45, 1.15, 0], waterAir: [1.45, 1.15, 0] }; }, { elev: 0.3, turn: 0, view: [7.6, 5.2], look: [0, 1.5, 0] }),
+  'model-smoke': one(p => { tray(p, -1.45, true); tray(p, 1.45, false); lamp(p); thermometer(p, -2.45, 0.95, 0.4, 0.95); thermometer(p, 2.45, 0.95, 0.4, 0.95);
+    cyl(p, 0.2, 0.24, 0.12, paint(0x8a5a33), 0.12, 0.06, 0.65); line(p, [0.12, 0.1, 0.65], [0.12, 0.92, 0.65], matte(0x7a4a2a), 0.028); ball(p, 0.12, 0.94, 0.65, 0.05, 0.05, 0.05, new THREE.MeshBasicMaterial({ color: 0xff6a2a, toneMapped: false }));
+    const way = [[0.12, 1.02], [-0.05, 1.22], [-0.35, 1.3], [-0.75, 1.32], [-1.15, 1.42], [-1.4, 1.65], [-1.48, 1.95], [-1.42, 2.3]];
+    N(64, i => { const t = i / 63 * (way.length - 1), k = Math.min(way.length - 2, Math.floor(t)), f = t - k, x = way[k][0] + (way[k + 1][0] - way[k][0]) * f, y = way[k][1] + (way[k + 1][1] - way[k][1]) * f; puffAt(p, x + (seed(i) - 0.5) * 0.07, y + (seed(i + 5) - 0.5) * 0.09, 0.65, 0.2 + i * 0.006, 0.5 - i * 0.004, 0x6f777e); });
+    return { sand: [-1.4, 0.48, 0.5], water: [1.4, 0.44, 0.5], lamp: [0, 2.9, 0.0], th: [-2.45, 1.45, 0.45], smoke: [-0.74, 1.36, 0.65], incense: [0.14, 0.6, 0.68] }; }, { elev: 0.3, turn: 0, view: [7.6, 5.2], look: [0, 1.5, 0] }),
   'town-sun': one(p => { town(p, false); return { sky: [-0.4, 3.0, 0] }; }, townOpt),
   'town-rain': one(p => { town(p, true); return { sky: [0, 3.5, 0] }; }, townOpt),
   'cheugugi': one(p => { W.cheugugi(p); return { pot: [0.45, 2.7, 0.2], base: [0.8, 0.9, 0.7] }; }, { elev: 0.3, turn: -0.45, view: [4.2, 4.8], look: [0, 1.7, 0] }),

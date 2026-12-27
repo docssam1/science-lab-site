@@ -55,7 +55,6 @@ export const FIG = {
   kidney: () => { const p = put.fit('o-kidney', 44, 2, 132, 120); return svg(214, 128, `${p.g}${side(p, 'kidney', 38, 24, '콩팥')}${side(p, 'vessel', 180, 40, '혈관')}${side(p, 'ureter', 180, 104, '오줌관')}`); },
   // ── 운동과 건강
   exercise: () => row([['ex-rest', '① 운동 전'], ['ex-rope', '② 운동 직후'], ['pulse', '맥박 재기'], ['thermo', '체온 재기']], { h: 114, size: 14.5 }),
-  habits: () => row([['h-wash', '손 씻기'], ['h-veg', '골고루 먹기'], ['h-water', '물 마시기'], ['ex-run', '꾸준히 운동']], { h: 110, size: 15 }),
   pathQ: () => svg(170, 234, put.fit('all', 15, 2, 140, 228).g),
   // ── 융합·만들기
   vesalius: () => svg(480, 310, put.fit('vesalius', 20, 4, 440, 302).g),

@@ -37,6 +37,18 @@ const germ = (p, kind) => {
 const germWater = p => germ(p, 'water');
 const germDry = p => germ(p, 'dry');
 const germWet = p => germ(p, 'wet');
+// 앞이 열린 냉장고 칸 속에 둔 젖은 솜 접시
+const germCold = p => {
+  const shell = paint(0xf6f8fa, { roughness: 0.28 }), inner = matte(0xd9eef7);
+  box(p, 3.9, 0.3, 3.3, shell, 0, -0.55, 0, 0.1); box(p, 3.9, 0.3, 3.3, shell, 0, 2.35, 0, 0.1);
+  for (const k of [-1, 1]) box(p, 0.24, 2.9, 3.3, shell, k * 1.83, 0.9, 0, 0.08);
+  box(p, 3.5, 2.7, 0.1, inner, 0, 0.9, -1.56, 0.02);
+  box(p, 3.42, 0.08, 3.0, glass(0xbfe4f2, 0.45), 0, -0.1, 0, 0.02);
+  box(p, 0.8, 0.14, 0.16, paint(0x9fc3cf), 0, 2.12, -1.45, 0.04);
+  const door = grp(p, 1.95, 0, 1.65); door.rotation.y = 0.55; box(door, 0.2, 3.2, 3.1, shell, 0.02, 0.9, 1.5, 0.08); for (const y of [0.15, 1.35]) { box(door, 0.34, 0.08, 2.5, inner, -0.22, y - 0.1, 1.5, 0.02); box(door, 0.07, 0.34, 2.5, glass(0xbfe4f2, 0.45), -0.37, y + 0.08, 1.5, 0.02); }
+  const g = grp(p, -0.05, -0.04, 0.05); germ(g, 'wet');
+  return {};
+};
 const potBoxed = p => { F.pot(p, 0, 0, 1.0); const g = grp(p, 0, 0, 0); g.rotation.y = -0.35; const c = matte(0xc99b62); box(g, 2.2, 3.6, 2.0, c, 0, 1.8, 0, 0.06); box(g, 2.22, 0.05, 0.4, matte(0xe7d3ad), 0, 3.63, 0, 0.01); return {}; };
 const potOne = (p, kind) => {
   F.pot(p, 0, 0, 1.0);
@@ -106,6 +118,7 @@ export const SCENES = {
   'germ-water': one(germWater, { elev: 0.62, view: [4.6, 3.4], look: [0, 0.2, 0] }),
   'germ-dry': one(germDry, { elev: 0.62, view: [4.6, 3.4], look: [0, 0.2, 0] }),
   'germ-wet': one(germWet, { elev: 0.62, view: [4.6, 3.4], look: [0, 0.2, 0] }),
+  'germ-cold': one(germCold, { elev: 0.34, turn: -0.3, view: [11, 9], look: [0.6, 0.6, 0.9], ground: 0 }),
   'pot-boxed': one(potBoxed, { view: [5.4, 5], look: [0, 1.7, 0] }),
   'pot-good': one(potGood, { view: [5.4, 5], look: [0, 1.7, 0] }),
   'pot-dry': one(potDry, { view: [5.4, 5], look: [0, 1.7, 0] }),
