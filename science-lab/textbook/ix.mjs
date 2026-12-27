@@ -14,6 +14,6 @@ export function indexOf(unitId, book) {
   book.lessons.forEach(L => { const l = 'L' + Number(L.no); add('C', l, quick(L)); add('T', l, L.types.flatMap(t => t.tries)); add('Q', l, L.inquiry.flatMap(q => q.items)); add('N', l, L.drill); add('D', l, L.deep); });
   if (book.step) add('H', 'S', book.step.items);
   add('R', 'S', book.steam.items); add('E', 'S', book.exam); add('X', 'S', book.top);
-  if (book.mock) add('M', 'S', book.mock.items); // 모평형
+  if (book.mock) add('M', 'S', book.mock.items); // 수능형
   return rows;
 }

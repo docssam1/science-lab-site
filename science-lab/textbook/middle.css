@@ -89,10 +89,10 @@
 /* 교사용: 괄호 안 답이 길면 다음 줄로 넘긴다(잘리지 않게) */
 .is-middle.is-teacher .tb-paren { white-space: normal; }
 
-/* 모평형(모의평가·학력평가 자료 해석 형식) 표시 */
+/* 수능형(모의평가·학력평가 자료 해석 형식) 표시 */
 .tb-tag-mock { background: #1f4b3f; }
 .md-mock-note { font-weight: 600; }
-/* 모평형 쪽은 한 단에 두 문항이 들어가게 조금 촘촘히 짠다(실제 시험지처럼 답 고르기는 한 줄). */
+/* 수능형 쪽은 한 단에 두 문항이 들어가게 조금 촘촘히 짠다(실제 시험지처럼 답 고르기는 한 줄). */
 .is-middle .tb-q:has(.tb-tag-mock) { font-size: 9.2pt; }
 .tb-q:has(.tb-tag-mock) .tb-qt { line-height: 1.48; margin-bottom: 1mm !important; }
 .tb-q:has(.tb-tag-mock) .tb-fig { zoom: .84; margin: 0 auto 1mm; }

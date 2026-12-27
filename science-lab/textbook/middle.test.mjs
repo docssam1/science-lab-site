@@ -9,13 +9,13 @@ for (const id of units) {
   if (!fs.existsSync(new URL(id + '.figures.js', dir))) { test(`${id} 그림 파일이 있다`, () => assert.fail(id + '.figures.js 없음')); continue; }
   const { book } = await import(new URL(id + '.js', dir));
   const { FIG } = await import(new URL(id + '.figures.js', dir));
-  // 모평형 문항(<단원>.mock.js)이 있으면 함께 검사한다. 난이도 비율 검사에서는 뺀다.
+  // 수능형 문항(<단원>.mock.js)이 있으면 함께 검사한다. 난이도 비율 검사에서는 뺀다.
   const mock = fs.existsSync(new URL(id + '.mock.js', dir)) ? await import(new URL(id + '.mock.js', dir)) : null;
   if (mock) { book.mock = mock.MOCK; Object.assign(FIG, mock.FIG); }
   const rows = indexOf(id, book), text = JSON.stringify(book);
-  if (mock) test(`${id} 모평형: 표시 말 · 보기 5개 · 정답 하나 · 해설 · 정답 자리`, () => {
+  if (mock) test(`${id} 수능형: 표시 말 · 보기 5개 · 정답 하나 · 해설 · 정답 자리`, () => {
     const M = book.mock, n = [0, 0, 0, 0, 0];
-    assert.ok(['모평형', '학평형'].includes(M.label)); assert.ok(M.note && M.toc && M.items.length >= 6);
+    assert.ok(['수능형'].includes(M.label)); assert.ok(M.note && M.toc && M.items.length >= 6);
     for (const it of M.items) { assert.equal(it.choices?.length, 5, it.q); assert.equal(new Set(it.choices).size, 5, it.q); assert.ok(Number.isInteger(it.a) && it.a >= 0 && it.a < 5, it.q); assert.ok(it.why, it.q); assert.ok(it.fig || it.table || it.bogi, '자료나 보기가 있어야 한다 ' + it.q); n[it.a]++; }
     assert.ok(Math.max(...n) <= Math.ceil(M.items.length * 0.3), '정답 자리 ' + n);
   });

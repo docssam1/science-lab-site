@@ -151,7 +151,7 @@ export function build() {
   T.ends.exam = T.pages.length;
   T.mark('top'); flowPages('top', B.top.map((it, i) => any(it, i + 1)));
   T.ends.top = T.pages.length;
-  // 모평형: 모의평가·학력평가의 자료 해석 형식으로 새로 만든 문항. 학생용에도 표시를 붙인다.
+  // 수능형: 모의평가·학력평가의 자료 해석 형식으로 새로 만든 문항. 학생용에도 표시를 붙인다.
   if (B.mock) {
     const M = B.mock, tagged = (it, i) => item(it, i + 1).replace('</div><div class="tb-qbody">', `<span class="tb-tag tb-tag-mock">${T.esc(M.label)}</span></div><div class="tb-qbody">`);
     T.mark('mock'); flowPages('mock', M.items.map(tagged), { top: `<div class="md-score"><span class="md-mock-note">${T.esc(M.note)}</span></div>` });

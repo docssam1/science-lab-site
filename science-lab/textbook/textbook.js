@@ -20,7 +20,7 @@ const pad = n => String(n).padStart(2, '0');
 
 const SECTIONS = {
   open: ['단원 열기', 'key'], concept: ['개념 익히기', 'key'], check: ['개념 다지기', 'green'], essay: ['서술형 잡기', 'violet'],
-  inq: ['탐구 활동', 'rose'], type: ['유형 익히기', 'green'], drill: ['내신 다지기', 'violet'], deep: ['실력 높이기', 'blue'], step: ['고등으로 한 걸음', 'rose'], exam: ['대단원 평가', 'navy'], top: ['도전 문제', 'violet'], mock: ['모평형 문제', 'rose'],
+  inq: ['탐구 활동', 'rose'], type: ['유형 익히기', 'green'], drill: ['내신 다지기', 'violet'], deep: ['실력 높이기', 'blue'], step: ['고등으로 한 걸음', 'rose'], exam: ['대단원 평가', 'navy'], top: ['도전 문제', 'violet'], mock: ['수능형 문제', 'rose'],
   steam: ['융합 읽기', 'blue'], make: ['창의 탐구', 'rose'], summary: ['단원 정리', 'navy'], answers: ['정답과 해설', 'ink'],
 };
 
@@ -327,7 +327,7 @@ async function main() {
   document.title = `${book.sem} ${book.no}단원 ${book.title} · 지필드 과학`;
   document.body.dataset.mode = mode;
   await Promise.all([...document.fonts].map(f => f.load().catch(() => {}))); // 높이를 재기 전에 글꼴을 모두 불러온다
-  // 모평형 문제는 단원마다 따로 둔 파일(<단원>.mock.js)에서 가져온다. 없으면 그 쪽이 안 생긴다.
+  // 수능형 문제는 단원마다 따로 둔 파일(<단원>.mock.js)에서 가져온다. 없으면 그 쪽이 안 생긴다.
   const mock = book.stage === 'middle' ? await import(`../data/textbook/${unit}.mock.js?v=${V}`).catch(() => null) : null;
   if (mock) { book.mock = mock.MOCK; Object.assign(FIG, mock.FIG); SECTIONS.mock[0] = `${book.mock.label} 문제`; }
   const middle = book.stage === 'middle' ? await import(`./middle.js?v=${V}`) : null;
