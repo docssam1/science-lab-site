@@ -35,7 +35,13 @@ import { mountGasOxygen } from './lab-gas-oxygen.js';
 import { mountGasIncense } from './lab-gas-incense.js';
 import { mountSeaRise } from './lab-sea-rise.js';
 import { mountLowCarbon } from './lab-low-carbon.js';
-export const LABS = { inquiry: mountInquiry, plant: mountPlant, animal: mountAnimal, force: mountForce, life: mountLife, 'ring-tower': mountRingTower, freeze: mountFreeze, hill: mountHill3D, pond: mountPond3D, volcano: mountVolcano3D, humidifier: mountHumidifier, shadow: mountShadow, quake: mountQuake, cycle: mountCycle, splash: mountSplash, heat: mountHeat, sun: mountSun, snow: mountSnow, bread: mountBread, bubble: mountBubble, 'mag-stick': mountMagStick, 'mag-clips': mountMagClips, 'mag-push': mountMagPush, 'mag-compass': mountMagCompass, crater: mountCrater, moonphase: mountMoonPhase, planets: mountPlanets, foodweb: mountFoodWeb, nutrient: mountNutrient, river: mountRiver, 'gas-weigh': mountGasWeigh, 'gas-syringe': mountGasSyringe, 'gas-oxygen': mountGasOxygen, 'gas-incense': mountGasIncense, 'sea-rise': mountSeaRise, 'low-carbon': mountLowCarbon };
+import { mountPushCart } from './lab-s311-cart.js';
+import { mountLevelBoard } from './lab-s311-level.js';
+import { mountBeadScale } from './lab-s311-beads.js';
+import { mountRampPull } from './lab-s311-ramp.js';
+import { mountAnimalSort } from './lab-s311-sort.js';
+import { mountAnimalHome } from './lab-s311-home.js';
+export const LABS = { inquiry: mountInquiry, plant: mountPlant, animal: mountAnimal, force: mountForce, life: mountLife, 'ring-tower': mountRingTower, freeze: mountFreeze, hill: mountHill3D, pond: mountPond3D, volcano: mountVolcano3D, humidifier: mountHumidifier, shadow: mountShadow, quake: mountQuake, cycle: mountCycle, splash: mountSplash, heat: mountHeat, sun: mountSun, snow: mountSnow, bread: mountBread, bubble: mountBubble, 'mag-stick': mountMagStick, 'mag-clips': mountMagClips, 'mag-push': mountMagPush, 'mag-compass': mountMagCompass, crater: mountCrater, moonphase: mountMoonPhase, planets: mountPlanets, foodweb: mountFoodWeb, nutrient: mountNutrient, river: mountRiver, 'gas-weigh': mountGasWeigh, 'gas-syringe': mountGasSyringe, 'gas-oxygen': mountGasOxygen, 'gas-incense': mountGasIncense, 'sea-rise': mountSeaRise, 'low-carbon': mountLowCarbon, 'push-cart': mountPushCart, 'level-board': mountLevelBoard, 'bead-scale': mountBeadScale, 'ramp-pull': mountRampPull, 'animal-sort': mountAnimalSort, 'animal-home': mountAnimalHome };
 // 3D 실험실(캔버스가 있는 것)에는 「전체 화면」 단추를 붙인다. 실험실 파일은 건드리지 않고 마운트 뒤에 끼운다.
 export const mountLabOf = (kind) => {
   const f = LABS[kind] || mountRingTower;
