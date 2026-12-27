@@ -35,7 +35,7 @@ const slabBox = (x, y, w, h, key, shots) => {
   return s;
 };
 const t1Strata = () => svg(420, 120,
-  slabBox(2, 2, 164, 116, '(가)', ['fos-trilo', 'fos-coral']) + slabBox(170, 2, 84, 116, '(나)', ['fos-fern']) + slabBox(258, 2, 160, 116, '(다)', ['fos-numm', 'fos-mammoth']));
+  slabBox(2, 2, 196, 116, '(가)', ['fos-trilo', 'fos-coral']) + slabBox(204, 2, 105, 116, '(나)', ['fos-fern']) + slabBox(313, 2, 105, 116, '(다)', ['fos-numm']));
 const rangeAxis = (X, y, ticks) => arw(X(ticks[0][0]) - 6, y, X(0) + 14, y, { w: 1.3, head: 6, half: 3 }) + ticks.map(([v, t]) => line(X(v), y - 3, X(v), y + 3) + L(X(v), y + 17, t, N)).join('');
 const bars = (X, list, y0, step, h = 16) => list.map(([k, a, b, col], i) => rect(X(a), y0 + i * step, X(b) - X(a), h, col, { stroke: C.ink, sw: 0.9, rx: 3 }) + lab((X(a) + X(b)) / 2, y0 + i * step + h - 3.5, k)).join('');
 const t2Range = () => {
