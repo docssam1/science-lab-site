@@ -119,13 +119,13 @@ function ownPages() {
     ${num(['나의 예상과 그렇게 생각한 까닭'], 3)}${lines(3, `예) ${E.predict}`, true)}
     ${num(['바꿀 것 · 같게 할 것 · 잴 것', '바꾸는 것은 한 가지만'], 4)}
     <table class="tb-table wb-table wb-vars"><tbody>${['바꿀 것', '같게 할 것', '잴 것 (셀 것)'].map((n, i) => `<tr><th>${n}</th><td>${ans(`예) ${E.vars[i]}`)}</td></tr>`).join('')}</tbody></table>
-    ${num(['준비물'], 5)}${lines(2)}`, 'c-blue');
+    ${num(['준비물'], 5)}${lines(2)}`);
   page('나의 탐구', crumb('나', '내가 정한 탐구'), `
     ${num(['실험 순서', '다른 사람이 따라 할 수 있게'], 6)}${lines(4)}
     ${num(['결과 표', '세 번 해 보고 적어요'], 7)}<table class="tb-table wb-table"><thead><tr><th>바꾼 것</th><th>1회</th><th>2회</th><th>3회</th></tr></thead><tbody>${'<tr><th></th><td></td><td></td><td></td></tr>'.repeat(3)}</tbody></table>
     ${num(['그래프로 나타내기', '아래에 바꾼 것, 왼쪽에 잰 수'], 8)}${graph()}
     ${num(['알게 된 점', '결과 표를 보고 써요'], 9)}${lines(3)}
-    ${num(['더 해 보고 싶은 것'], 10)}${lines(2)}`, 'c-blue');
+    ${num(['더 해 보고 싶은 것'], 10)}${lines(2)}`);
 }
 function lastPage() {
   page('마무리', `<span>탐구를 마치며</span>`, `

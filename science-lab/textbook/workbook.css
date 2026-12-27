@@ -94,8 +94,8 @@
 .wb-kit li { display: flex; align-items: center; gap: 1.8mm; margin-bottom: 1.4mm; }
 .wb-kit.row { display: flex; flex-wrap: wrap; gap: 1.6mm 4.4mm; font-size: 10pt; }
 .wb-kit.row li { margin: 0; }
-.wb-safe { border-radius: 2mm; background: #f8e9e1; border-left: 1.4mm solid #b4512e; padding: 2mm 2.6mm; font-size: 8.8pt; line-height: 1.5; }
-.wb-safe b { display: block; color: #8a3a1d; font-weight: 800; }
+.wb-safe { border-radius: 2mm; background: #f8f0da; border-left: 1.4mm solid #8f6712; padding: 2mm 2.6mm; font-size: 8.8pt; line-height: 1.5; }
+.wb-safe b { display: block; color: #6d4d08; font-weight: 800; }
 .wb-safe p { margin: .4mm 0 0; }
 .wb-safe.wide { margin-top: 2.4mm; font-size: 9.6pt; }
 .wb-page .tb-rail-tip b, .wb-page .tb-rail h5 { font-weight: 800; }
@@ -130,7 +130,7 @@
 .wb-flow b { display: flex; align-items: center; gap: 2.2mm; padding: 2mm 3.4mm; background: var(--sec-t); font-size: 12pt; font-weight: 800; }
 .wb-flow b::before { content: counter(f); width: 6.4mm; height: 6.4mm; border-radius: 1.8mm; background: var(--sec); color: #fff; font-size: 9.4pt; display: grid; place-items: center; }
 .wb-flow p { margin: 0; padding: 3.4mm 3.4mm 4.6mm; font-size: 10.4pt; line-height: 1.6; }
-.wb-safety { border-radius: 0 2.4mm 2.4mm 0; border-left: 1.8mm solid #b4512e; background: #f8e9e1; padding: 2.4mm 4.4mm; }
+.wb-safety { border-radius: 0 2.4mm 2.4mm 0; border-left: 1.8mm solid #8f6712; background: #f8f0da; padding: 2.4mm 4.4mm; }
 .wb-safety ul { margin: 0; padding-left: 4.4mm; font-size: 11pt; line-height: 2.1; font-weight: 700; }
 
 /* 표지 */
