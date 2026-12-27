@@ -1,6 +1,6 @@
 // 교재 QR → 개념 하나의 3D 체험 실험 · 영상 · 모의실험.
 // 미리보기 단추를 누르면 카드가 뒤집히듯 돌아 그 내용이 앞으로 나온다. 한 번에 하나만 크게 보인다.
-import { GO } from './data.js?v=13';
+import { GO } from './data.js?v=14';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const el = document.getElementById('go');
@@ -9,7 +9,7 @@ const G = GO[key];
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 async function mountV2(host, lab) {
-  const { mountLabOf } = await import('../v2/mounts.js?v=11');
+  const { mountLabOf } = await import('../v2/mounts.js?v=12');
   await mountLabOf(lab)(host, { kind: lab, rows: [], onRecord: () => {} });
 }
 
