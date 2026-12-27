@@ -1,5 +1,6 @@
 // 「나침반 따라 돌기」 — 나침반 8개(또는 1개)에 막대자석을 올려놓고 끌고 돌린다.
 // 바늘은 자석의 두 극(N에서 나가고 S로 들어가는 힘)과 지구의 북쪽을 더한 방향을 따라 돈다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onFloor, shadows, proxy, deskMat, makeMagnet, drop, clamp, reduced } from './lab-mag-common.js';
 
 const LEN = 2.0, HGT = 0.34, DEP = 0.46, MY = 0.66, POLE = 0.82;   // 자석 · 떠 있는 높이 · 가운데에서 극까지
@@ -167,5 +168,20 @@ export async function mountMagCompass(el, opts = {}) {
   }
   stage._cleanups.push(() => el.removeEventListener('click', onClick));
   buildCompasses(); setOn(false);
+  // 자동 모드: 자석이 없을 때 → 올려놓고 돌리기 → 나침반 1개로 가까이 보기.
+  const count = (k) => { many = k; el.querySelectorAll('[data-many]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.many) === k))); buildCompasses(); };
+  const auto = autoRun(el, {
+    host: el.querySelector('.mg-task'), say: tip,
+    script: async ({ say, wait, tween }) => {
+      rows = []; table(rows); targetAng = null;
+      count(8); setOn(false); say('자석이 없을 때 바늘의 N극은 모두 북쪽을 가리켜요.'); await wait(2200); note();
+      setOn(true); hint(null); say('자석을 올려놓았어요. 바늘이 어떻게 되는지 보세요.'); await wait(2600); note();
+      say('자석을 천천히 반 바퀴 돌려요.'); await tween(2400, (u) => turn(Math.PI * u)); say('자석을 돌리니 바늘도 따라 돌았어요.'); await wait(2200); note();
+      count(1); setOn(true); hint(null); say('이번에는 나침반 1개로 자세히 봐요.'); await wait(2600); note();
+      say('반대 극이 가까이 오게 돌려요.'); await tween(2000, (u) => turn(Math.PI / 2 + Math.PI * u)); await wait(2600); note();
+      say('바늘도 자석이라서 자석의 극에 끌려 돌아가요. 자석의 N극에는 바늘의 S극이 끌려와요.');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

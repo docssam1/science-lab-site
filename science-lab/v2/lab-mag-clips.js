@@ -1,5 +1,6 @@
 // 「어디에 가장 많이 붙을까」 — 클립이 흩어진 쟁반에 막대자석을 끌어 내렸다가 들어 올린다.
 // 클립은 양쪽 끝(극)에 많이 붙고 가운데에는 붙지 않는다. N극 쪽 · 가운데 · S극 쪽으로 센다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onWall, shadows, proxy, deskMat, makeMagnet, clamp, reduced } from './lab-mag-common.js';
 
 const LEN = 3.0, HGT = 0.5, DEP = 0.62;
@@ -164,5 +165,27 @@ export async function mountMagClips(el, opts = {}) {
   }
   stage._cleanups.push(() => el.removeEventListener('click', onClick));
   place(); reset();
+  // 자동 모드: 세 번 내렸다가 들어 올려 양쪽 끝과 가운데의 클립 수를 센다.
+  const auto = autoRun(el, {
+    host: el.querySelector('.mg-task'), say: tip,
+    script: async ({ say, wait, tween }) => {
+      reset();
+      const at = [0, -0.6, 0.6];
+      for (let i = 0; i < at.length; i++) {
+        const x = at[i]; hint(null);
+        say(`${i + 1}번째: 자석을 클립에 내려요.`);
+        const sx = pos.x, sy = pos.y;
+        await tween(700, (u) => move(sx + (x - sx) * u, sy + (HOME.y - sy) * u));
+        await tween(1200, (u) => move(x, HOME.y + (LOW - HOME.y) * u));
+        await tween(900, (u) => move(x + 0.3 * Math.sin(u * Math.PI * 2), LOW));
+        say('천천히 들어 올려요. 클립이 어디에 많이 붙었을까요?');
+        await tween(1500, (u) => move(x, LOW + (HOME.y - LOW) * u));
+        await wait(2600);
+        if (i < at.length - 1) { say('클립을 털어 내고 한 번 더 해요.'); shake(); await wait(1200); }
+      }
+      say('세 번 모두 양쪽 끝(극)에 많이 붙고 가운데에는 거의 붙지 않았어요.');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }
