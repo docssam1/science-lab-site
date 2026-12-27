@@ -235,4 +235,47 @@ export const GO = {
     ],
     book: 's31-u04',
   },
+  's32-u03-1': {
+    unit: '3학년 2학기 · 소리의 성질', title: '북을 치고, 자를 튕겨요',
+    labs: [
+      { kind: 'v2', lab: 'drum-hit', title: '북을 살살, 세게 치기' },
+      { kind: 'v2', lab: 'ruler-pitch', title: '자를 튕겨 높낮이 견주기' },
+    ],
+    videos: [
+      { id: 'FDpDVEFz-iM', title: '[핫클립] 소리는 어떻게 생겨나는 것일까?', by: 'YTN 사이언스' },
+    ],
+    book: 's32-u03',
+  },
+  's32-u03-2': {
+    unit: '3학년 2학기 · 소리의 성질', title: '책상과 실로 소리를 들어요',
+    labs: [
+      { kind: 'v2', lab: 'desk-ear', title: '책상에 귀 대고 듣기' },
+      { kind: 'v2', lab: 'string-phone', title: '실 전화기로 말하기' },
+    ],
+    videos: [
+      { id: 'tYC9qM0HMMk', title: '[톡 쏘는 과학 사이다] 응답하라! 종이컵 전화기', by: 'YTN 사이언스' },
+    ],
+    book: 's32-u03',
+  },
+  's32-u04-1': {
+    unit: '3학년 2학기 · 감염병과 건강한 생활', title: '반짝이 손이 퍼져요',
+    labs: [
+      { kind: 'v2', lab: 'glitter-shake', title: '반짝이 손으로 악수하기' },
+    ],
+    videos: [
+      { id: 'bkwa4ry4B6w', title: '씻지 않은 손은 얼마나 더러울까? [핫클립]', by: 'YTN 사이언스' },
+    ],
+    book: 's32-u04',
+  },
+  's32-u04-2': {
+    unit: '3학년 2학기 · 감염병과 건강한 생활', title: '손을 씻고, 기침을 가려요',
+    labs: [
+      { kind: 'v2', lab: 'hand-wash', title: '구석구석 손 씻기' },
+      { kind: 'v2', lab: 'cough-cover', title: '기침 가리고 손잡이 잡기' },
+    ],
+    videos: [
+      { id: 'bYfuzbziaBU', title: '[질병청 실험맨] 손씻기, 이렇게 하면 세균 걱정 끝!?', by: '질병관리청' },
+    ],
+    book: 's32-u04',
+  },
 };
