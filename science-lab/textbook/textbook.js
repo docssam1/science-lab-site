@@ -117,6 +117,7 @@ function quickHtml(list) {
   }).join('')}</ol></section>`;
 }
 function railItem(r) {
+  if (r.qr) return `<div class="tb-rail-qr"><img src="../assets/qr/${esc(r.qr)}.svg" alt="더 보기 QR"><b>${esc(r.text || '3D 실험과 영상')}</b><small>휴대폰 카메라로 비춰요</small></div>`;
   if (r.word) return `<div class="tb-rail-word"><b>${esc(r.word)}</b>${r.hanja ? `<small>${esc(r.hanja)}</small>` : ''}<p>${fmt(r.mean)}</p></div>`;
   if (r.plus) return `<div class="tb-rail-plus"><b>${esc(r.plus)}</b><p>${fmt(r.text)}</p></div>`;
   if (r.tip) return `<div class="tb-rail-tip"><span class="tb-face"><img src="../assets/docssam-${r.mood === 'praise' ? 'B3-praise' : r.mood === 'surprised' ? 'B1-surprised' : 'B2-thinking'}.webp" alt=""></span><b>독쌤 한마디</b><p>${fmt(r.tip)}</p></div>`;

@@ -124,6 +124,10 @@ body[data-mode="teacher"] .tb-blank b { color: var(--red); font-family: var(--ha
 .tb-rail-link span { display: flex; gap: 1.4mm; align-items: baseline; }
 .tb-rail-link i { font-style: normal; flex: none; font-weight: 700; color: #fff; background: var(--sec); border-radius: 1mm; padding: 0 1.4mm; font-size: 7.4pt; }
 
+.tb-rail-qr { text-align: center; background: #fff; border: .25mm solid #c9bda2; border-radius: 2.4mm; padding: 2mm 2mm 1.6mm; }
+.tb-rail-qr img { width: 19mm; height: 19mm; display: block; margin: 0 auto 1mm; }
+.tb-rail-qr b { display: block; font-size: 7.6pt; line-height: 1.35; word-break: keep-all; }
+.tb-rail-qr small { display: block; font-size: 6.6pt; color: var(--faint); margin-top: .4mm; }
 .tb-rail-memo { flex: 1; min-height: 20mm; background: #fff; border-radius: 2.4mm; border: .25mm dashed #c9bda2; padding: 2mm 3mm; }
 .tb-rail-memo b { font-size: 7.8pt; font-weight: 700; color: var(--faint); }
 /* 탐구 상자 */
