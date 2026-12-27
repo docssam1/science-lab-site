@@ -1,0 +1,16 @@
+/* 5-2 혼합물의 분리 · 열과 우리 생활 — 손으로 해 보는 3D 실험 */
+.lab3d--mag.lab3d--mag-grain-sieve canvas { height: clamp(350px, 48dvh, 470px); }
+.lab3d--mag.lab3d--mag-oil-funnel canvas { height: clamp(420px, 60dvh, 520px); }
+.lab3d--mag.lab3d--mag-salt-filter canvas { height: clamp(380px, 55dvh, 490px); }
+.lab3d--mag.lab3d--mag-salt-dry canvas { height: clamp(300px, 44dvh, 440px); }
+.lab3d--mag.lab3d--mag-two-beakers canvas { height: clamp(360px, 52dvh, 470px); }
+.lab3d--mag.lab3d--mag-hand-temp canvas { height: clamp(340px, 50dvh, 470px); }
+.lab3d--mag.lab3d--mag-plate-race canvas { height: clamp(340px, 48dvh, 460px); }
+.lab3d--mag.lab3d--mag-dye-flow canvas { height: clamp(350px, 50dvh, 470px); }
+@media (min-width: 600px) {
+  .lab3d--mag.lab3d--mag-grain-sieve canvas, .lab3d--mag.lab3d--mag-oil-funnel canvas, .lab3d--mag.lab3d--mag-salt-filter canvas, .lab3d--mag.lab3d--mag-salt-dry canvas,
+  .lab3d--mag.lab3d--mag-two-beakers canvas, .lab3d--mag.lab3d--mag-hand-temp canvas, .lab3d--mag.lab3d--mag-plate-race canvas, .lab3d--mag.lab3d--mag-dye-flow canvas { height: min(480px, 82dvh); }
+}
+.lab3d--mag-grain-sieve + .mg-table td, .lab3d--mag-grain-sieve + .mg-table th { padding-left: 5px; padding-right: 5px; font-size: 14px; }
+.lab3d--mag-two-beakers + .mg-table td, .lab3d--mag-two-beakers + .mg-table th { padding-left: 6px; padding-right: 6px; font-size: 14px; }
+.lab3d--mag-salt-dry + .mg-table td, .lab3d--mag-salt-dry + .mg-table th { padding-left: 6px; padding-right: 6px; font-size: 14px; }
