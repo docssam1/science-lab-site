@@ -19,7 +19,11 @@ import { mountForce } from './lab-force.js';
 import { mountAnimal } from './lab-animal.js';
 import {mountInquiry} from './lab-inquiry.js';
 import { mountPlant } from './lab-plant.js';
-export const LABS = { inquiry: mountInquiry, plant: mountPlant, animal: mountAnimal, force: mountForce, life: mountLife, 'ring-tower': mountRingTower, freeze: mountFreeze, hill: mountHill3D, pond: mountPond3D, volcano: mountVolcano3D, humidifier: mountHumidifier, shadow: mountShadow, quake: mountQuake, cycle: mountCycle, splash: mountSplash, heat: mountHeat, sun: mountSun, snow: mountSnow, bread: mountBread, bubble: mountBubble };
+import { mountMagStick } from './lab-mag-stick.js';
+import { mountMagClips } from './lab-mag-clips.js';
+import { mountMagPush } from './lab-mag-push.js';
+import { mountMagCompass } from './lab-mag-compass.js';
+export const LABS = { inquiry: mountInquiry, plant: mountPlant, animal: mountAnimal, force: mountForce, life: mountLife, 'ring-tower': mountRingTower, freeze: mountFreeze, hill: mountHill3D, pond: mountPond3D, volcano: mountVolcano3D, humidifier: mountHumidifier, shadow: mountShadow, quake: mountQuake, cycle: mountCycle, splash: mountSplash, heat: mountHeat, sun: mountSun, snow: mountSnow, bread: mountBread, bubble: mountBubble, 'mag-stick': mountMagStick, 'mag-clips': mountMagClips, 'mag-push': mountMagPush, 'mag-compass': mountMagCompass };
 // 3D 실험실(캔버스가 있는 것)에는 「전체 화면」 단추를 붙인다. 실험실 파일은 건드리지 않고 마운트 뒤에 끼운다.
 export const mountLabOf = (kind) => {
   const f = LABS[kind] || mountRingTower;

@@ -1,5 +1,5 @@
-// 교재 QR → 개념 하나의 3D 실험 · 영상 · 모의실험.
-import { GO } from './data.js?v=1';
+// 교재 QR → 개념 하나의 3D 체험 실험 · 영상 · 모의실험.
+import { GO } from './data.js?v=2';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const el = document.getElementById('go');
@@ -7,7 +7,7 @@ const key = decodeURIComponent(location.search.slice(1).split('&')[0] || '');
 const G = GO[key];
 
 async function mountV2(host, lab) {
-  const { mountLabOf } = await import('../v2/mounts.js');
+  const { mountLabOf } = await import('../v2/mounts.js?v=2');
   await mountLabOf(lab)(host, { kind: lab, rows: [], onRecord: () => {} });
 }
 
@@ -22,6 +22,6 @@ if (!G) {
   <a class="go-back" href="../textbook/?unit=${encodeURIComponent(G.book)}&mode=student">교재 보기</a>`;
   G.labs.forEach((l, i) => {
     const host = document.getElementById(`lab${i}`);
-    (l.kind === 'v2' ? mountV2(host, l.lab) : import('./view3d.js?v=1').then((m) => m.mountModel(host, { ...l, alt: l.title }))).catch((e) => { console.error(e); host.textContent = '이 기기에서는 실험 화면을 열 수 없어요.'; });
+    mountV2(host, l.lab).catch((e) => { console.error(e); host.textContent = '이 기기에서는 실험 화면을 열 수 없어요.'; });
   });
 }

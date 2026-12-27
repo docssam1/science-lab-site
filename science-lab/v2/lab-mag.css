@@ -1,0 +1,21 @@
+/* 4-1 자석의 이용 — 손으로 해 보는 3D 실험 */
+.lab3d--mag canvas { height: clamp(340px, 54dvh, 460px); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.lab3d--mag canvas.mg-dragging { cursor: grabbing !important; }
+.lab3d--mag-stick canvas { height: clamp(320px, 46dvh, 460px); }
+.lab3d--mag-clips canvas { height: clamp(300px, 40dvh, 420px); }
+.lab3d--mag-push canvas { height: clamp(360px, 54dvh, 480px); }
+.lab3d--mag-compass canvas { height: clamp(350px, 47dvh, 500px); }
+@media (min-width: 600px) { .lab3d--mag canvas { height: min(460px, 82dvh); } .lab3d--mag-clips canvas { height: min(420px, 82dvh); } }
+.lab3d--mag .mg-chips { margin: 0; padding: 10px 10px 8px; gap: 6px; }
+.lab3d--mag .mg-chips button { min-height: 40px; padding: 0 12px; font-size: 15px; }
+.lab3d--mag .lab3d-read .lab-read { min-width: 0; margin-bottom: 0; }
+.lab3d--mag .lab3d-read .lab-read b { font-size: 19px; line-height: 1.35; font-variant-numeric: tabular-nums; word-break: keep-all; }
+.lab3d--mag .lab3d-tip { min-height: 3.1em; line-height: 1.55; word-break: keep-all; color: var(--ink, inherit); }
+.lab3d--mag .lab3d-btns .btn { flex: 1 1 40%; min-width: 0; padding: 0 8px; }
+.lab3d--mag .lab3d-btns .btn[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.lab3d--mag .lab3d-btns .btn:disabled { opacity: .45; cursor: default; }
+.lab3d--mag .lab3d-btns .btn.mg-need { outline: 3px solid #f0a020; outline-offset: 1px; }
+.mg-table td, .mg-table th { word-break: keep-all; }
+.full-land .mg-chips { padding-left: 0; padding-right: 0; }
+/* 세로 화면 전체 화면: 아래 조작판이 자석을 가리면 끌 수가 없으므로, 3D는 조작판 위쪽까지만 */
+@media (orientation: portrait), (max-width: 700px) { html .full-land.full-land:has(.lab3d--mag):has(.fl-panel:not(.min)) > canvas { height: calc(100% - 42dvh - 14px) !important; } }
