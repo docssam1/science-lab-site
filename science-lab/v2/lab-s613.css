@@ -1,0 +1,23 @@
+/* 6-1 식물의 구조와 기능 · 지구의 운동 — 손으로 해 보는 3D 실험 */
+.lab3d--mag.lab3d--mag-onion canvas { height: clamp(340px, 50dvh, 470px); }
+.lab3d--mag.lab3d--mag-stemdye canvas { height: clamp(350px, 52dvh, 480px); }
+.lab3d--mag.lab3d--mag-starch canvas { height: clamp(340px, 50dvh, 470px); }
+.lab3d--mag.lab3d--mag-leafbag canvas { height: clamp(350px, 52dvh, 480px); }
+.lab3d--mag.lab3d--mag-sunpath canvas { height: clamp(330px, 48dvh, 460px); }
+.lab3d--mag.lab3d--mag-chair canvas { height: clamp(380px, 56dvh, 500px); }
+.lab3d--mag.lab3d--mag-season canvas { height: clamp(320px, 41dvh, 400px); }
+@media (min-width: 600px) {
+  .lab3d--mag.lab3d--mag-onion canvas, .lab3d--mag.lab3d--mag-stemdye canvas, .lab3d--mag.lab3d--mag-starch canvas, .lab3d--mag.lab3d--mag-leafbag canvas,
+  .lab3d--mag.lab3d--mag-sunpath canvas, .lab3d--mag.lab3d--mag-chair canvas, .lab3d--mag.lab3d--mag-season canvas { height: min(480px, 82dvh); }
+}
+.lab3d--mag .mg-choices .btn { padding: 0 6px; }
+.lab3d--mag .lab3d-btns .btn.wide { flex-basis: 100%; }
+
+.lab3d--mag-stemdye + .mg-table td:first-child { white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+
+/* 넓은 화면에서는 오른쪽 칸이 좁아 단계 이름이 꺾이지 않게 줄인다 */
+:is(.lab3d--mag-onion, .lab3d--mag-stemdye, .lab3d--mag-starch, .lab3d--mag-leafbag, .lab3d--mag-sunpath, .lab3d--mag-chair, .lab3d--mag-season) .mg-steps li { white-space: nowrap; }
+@media (min-width: 600px) {
+  :is(.lab3d--mag-onion, .lab3d--mag-stemdye, .lab3d--mag-starch, .lab3d--mag-leafbag, .lab3d--mag-sunpath, .lab3d--mag-chair, .lab3d--mag-season) .mg-steps { gap: 3px; flex-wrap: wrap; }
+  :is(.lab3d--mag-onion, .lab3d--mag-stemdye, .lab3d--mag-starch, .lab3d--mag-leafbag, .lab3d--mag-sunpath, .lab3d--mag-chair, .lab3d--mag-season) .mg-steps li { flex: 1 1 auto; font-size: 12px; gap: 3px; padding: 0 6px 0 3px; }
+}
