@@ -1,0 +1,24 @@
+/* 6-2 계절의 변화 · 물질의 연소 — 손으로 해 보는 3D 실험 */
+.lab3d--mag.lab3d--mag-sun-gauge canvas { height: clamp(340px, 50dvh, 470px); }
+.lab3d--mag.lab3d--mag-sun-day canvas { height: clamp(320px, 46dvh, 460px); }
+.lab3d--mag.lab3d--mag-light-angle canvas { height: clamp(340px, 50dvh, 480px); }
+.lab3d--mag.lab3d--mag-globe-tilt canvas { height: clamp(300px, 42dvh, 450px); }
+.lab3d--mag.lab3d--mag-candle-jars canvas { height: clamp(360px, 52dvh, 490px); }
+.lab3d--mag.lab3d--mag-match-heat canvas { height: clamp(340px, 48dvh, 470px); }
+.lab3d--mag.lab3d--mag-candle-products canvas { height: clamp(360px, 52dvh, 490px); }
+.lab3d--mag.lab3d--mag-candle-weigh canvas { height: clamp(320px, 44dvh, 420px); }
+@media (min-width: 600px) {
+  .lab3d--mag.lab3d--mag-sun-gauge canvas, .lab3d--mag.lab3d--mag-sun-day canvas, .lab3d--mag.lab3d--mag-light-angle canvas, .lab3d--mag.lab3d--mag-globe-tilt canvas,
+  .lab3d--mag.lab3d--mag-candle-jars canvas, .lab3d--mag.lab3d--mag-match-heat canvas, .lab3d--mag.lab3d--mag-candle-products canvas, .lab3d--mag.lab3d--mag-candle-weigh canvas { height: min(480px, 82dvh); }
+}
+.s621-safe { margin: 10px 12px 0; padding: 8px 12px; border-radius: 10px; background: #fff3e2; color: #8a4b08; font-size: 14px; font-weight: 700; word-break: keep-all; }
+.s621-extra { display: block; padding: 0 12px 4px; }
+.s621-extra[hidden] { display: none; }
+.s621-extra svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; touch-action: manipulation; }
+.s621-extra circle[data-t] { cursor: pointer; }
+.s621-extra circle[data-t]:focus { outline: none; }
+.s621-extra circle[data-t]:focus-visible { stroke: #f0a020; stroke-width: 4; }
+.lab3d--mag + .mg-table td, .lab3d--mag + .mg-table th { padding-left: 6px; padding-right: 6px; }
+.lab3d--mag-light-angle canvas.mg-dragging { cursor: crosshair !important; }
+.lab3d--mag-sun-day .lab3d-read { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.lab3d--mag.lab3d--mag-sun-day .lab3d-read .lab-read b { font-size: 16px; white-space: nowrap; }

@@ -555,4 +555,39 @@ export const GO = {
     ],
     book: 's61-u04',
   },
+  's62-u01-1': {
+    unit: '6학년 2학기 · 계절의 변화', title: '하루 동안 태양의 높이',
+    labs: [
+      { kind: 'v2', lab: 'sun-gauge', title: '태양 고도 재기' },
+      { kind: 'v2', lab: 'sun-day', title: '하루 동안 고도·그림자·기온' },
+    ],
+    book: 's62-u01',
+  },
+  's62-u01-2': {
+    unit: '6학년 2학기 · 계절의 변화', title: '계절이 변하는 까닭',
+    labs: [
+      { kind: 'v2', lab: 'light-angle', title: '빛의 각도와 밝기' },
+      { kind: 'v2', lab: 'globe-tilt', title: '지구본의 자전축 기울이기' },
+    ],
+    book: 's62-u01',
+  },
+  's62-u02-1': {
+    unit: '6학년 2학기 · 물질의 연소', title: '물질의 변화와 연소',
+    labs: [
+      { kind: 'v2', lab: 'candle-jars', title: '어느 촛불이 먼저 꺼질까' },
+      { kind: 'v2', lab: 'match-heat', title: '성냥 머리와 나무' },
+    ],
+    videos: [
+      { id: 'YnY1ZeVHryU', title: '연소의 3요소', by: 'YTN 사이언스' },
+    ],
+    book: 's62-u02',
+  },
+  's62-u02-2': {
+    unit: '6학년 2학기 · 물질의 연소', title: '연소한 뒤에 생기는 물질',
+    labs: [
+      { kind: 'v2', lab: 'candle-products', title: '초가 타면 생기는 물질' },
+      { kind: 'v2', lab: 'candle-weigh', title: '타는 초의 무게' },
+    ],
+    book: 's62-u02',
+  },
 };
