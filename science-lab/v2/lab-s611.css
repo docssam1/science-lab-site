@@ -1,0 +1,27 @@
+/* 6-1 산과 염기 · 물체의 운동 — QR 3D 실험 */
+.lab3d--mag[class*="lab3d--mag-s61"] canvas { height: clamp(330px, 50dvh, 470px); }
+@media (min-width: 600px) { .lab3d--mag[class*="lab3d--mag-s61"] canvas { height: min(470px, 82dvh); } }
+/* 선택 단추는 모든 차례에서 쓸 수 있다 */
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-task .mg-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-task .mg-choices[hidden] { display: none; }
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-choices .btn { flex: 1 1 40%; min-height: 48px; padding: 4px 6px; font-size: 15px; line-height: 1.25; word-break: keep-all; animation: none; }
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-choices .btn.q { flex: 1 1 calc(25% - 6px); min-height: 46px; padding: 4px 2px; font-size: 14px; border-width: 1.5px; }
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-choices .btn.call { animation: mg-call 1.6s ease-in-out infinite; }
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-choices .btn[aria-pressed="true"] { background: #243184; color: #fff; }
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-choices .btn:disabled { opacity: .4; animation: none; }
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-choices .btn.done:not([aria-pressed="true"]) { background: #e7ecfb; }
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-choices .btn.done::after { content: " ✓"; }
+.lab3d--mag[class*="lab3d--mag-s61"] .mg-task .lab3d-tip { font-size: 17px; }
+.lab3d--mag[class*="lab3d--mag-s61"] .lab3d-read { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+.lab3d--mag[class*="lab3d--mag-s61"] .lab3d-read:empty { display: none; }
+.lab3d--mag[class*="lab3d--mag-s61"] .lab3d-btns .btn[hidden] { display: none; }
+.lab3d--mag[class*="lab3d--mag-s61"] .lab3d-btns .btn.big { flex: 1 1 100%; min-height: 58px; font-size: 19px; touch-action: manipulation; }
+.lab3d--mag[class*="lab3d--mag-s61"] + .mg-table th, .lab3d--mag[class*="lab3d--mag-s61"] + .mg-table td { padding: 5px 4px; font-size: 13px; line-height: 1.35; word-break: keep-all; }
+.lab3d--mag.lab3d--mag-s612-race canvas { height: clamp(340px, 47dvh, 480px); }
+@media (min-width: 600px) { .lab3d--mag.lab3d--mag-s612-race canvas { height: min(500px, 82dvh); } }
+.lab3d--mag.lab3d--mag-s612-moved canvas { height: clamp(320px, 46dvh, 460px); }
+@media (min-width: 600px) { .lab3d--mag.lab3d--mag-s612-moved canvas { height: min(440px, 82dvh); } }
+.lab3d--mag.lab3d--mag-s612-car canvas { height: clamp(270px, 34dvh, 420px); }
+@media (min-width: 600px) { .lab3d--mag.lab3d--mag-s612-car canvas { height: min(440px, 82dvh); } }
+.lab3d--mag.lab3d--mag-s612-brake canvas { height: clamp(240px, 30dvh, 420px); }
+@media (min-width: 600px) { .lab3d--mag.lab3d--mag-s612-brake canvas { height: min(440px, 82dvh); } }
