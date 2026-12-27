@@ -1,0 +1,20 @@
+/* 3-2 소리의 성질 · 감염병과 건강한 생활 — 손으로 해 보는 3D 실험 */
+.lab3d--mag-drumhit canvas { height: clamp(340px, 48dvh, 460px); }
+.lab3d--mag-rulerpitch canvas { height: clamp(280px, 35dvh, 440px); }
+.lab3d--mag-deskear canvas, .lab3d--mag-stringphone canvas { height: clamp(270px, 33dvh, 440px); }
+.lab3d--mag-glittershake canvas { height: clamp(340px, 46dvh, 480px); }
+.lab3d--mag-handwash canvas { height: clamp(360px, 50dvh, 480px); }
+.lab3d--mag-coughcover canvas { height: clamp(300px, 41dvh, 470px); }
+@media (min-width: 600px) {
+  .lab3d--mag-drumhit canvas, .lab3d--mag-rulerpitch canvas, .lab3d--mag-deskear canvas, .lab3d--mag-stringphone canvas,
+  .lab3d--mag-glittershake canvas, .lab3d--mag-handwash canvas, .lab3d--mag-coughcover canvas { height: min(460px, 82dvh); }
+}
+.lab3d--mag .mg-choices .btn small { display: block; font-size: 13px; }
+.mg-table.s323-first td:first-child, .mg-table.s323-first th:first-child { white-space: nowrap; }
+.lab3d--mag .s323-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 8px 10px 0; list-style: none; }
+.lab3d--mag .s323-chips li { flex: 1 1 28%; min-width: 0; min-height: 36px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; border-radius: 10px; border: 2px solid #f0a020; background: #fff7e6; color: #7a4a00; font-size: 14px; font-weight: 800; word-break: keep-all; }
+.lab3d--mag .s323-chips li.ok { border-color: #1f7a45; background: #e9f7ee; color: #14592f; }
+.lab3d--mag .s323-chips[hidden] { display: none; }
+.lab3d--mag .lab3d-btns .btn[data-act="sound"][aria-pressed="true"] { background: #fff; color: #243184; border-color: #c9d4ee; }
+.lab3d--mag .lab3d-btns .btn.s323-len { flex: 1 1 28%; }
+.lab3d--mag .lab3d-btns .btn.s323-go { flex: 1 1 100%; min-height: 54px; font-size: 18px; background: #243184; border-color: #243184; color: #fff; }
