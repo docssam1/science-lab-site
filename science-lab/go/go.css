@@ -70,3 +70,18 @@ body.go{margin:0;background:#f2f6fd;color:#1b2340;font-family:Pretendard,system-
   .go .go-lab .lab3d:has(>.mg-chips)>canvas{grid-row:2/span 5}
   .go .go-lab .full-land .lab3d,.go .go-lab.full-land .lab3d{display:block}
 }
+
+/* 지금 할 일 — 차례와 한 줄 안내. 다음에 누를 곳은 테두리가 반짝인다 */
+.go .go-task { margin: 0 0 10px; }
+.go .go-steps { display: flex; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; counter-reset: gs; }
+.go .go-steps li { flex: 1 1 0; min-width: 0; counter-increment: gs; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 4px; border-radius: 999px; background: #e6ecfa; color: #5f698f; font-size: 13px; font-weight: 700; }
+.go .go-steps li::before { content: counter(gs); flex: 0 0 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 12px; font-weight: 800; }
+.go .go-steps li.done::before { content: "✓"; color: #243184; }
+.go .go-steps li[aria-current] { background: #243184; color: #fff; }
+.go .go-steps li[aria-current]::before { color: #243184; }
+.go .go-task p { margin: 0; min-height: 1.5em; font-size: 18px; font-weight: 800; line-height: 1.45; color: #141b5d; text-wrap: balance; }
+.go .go-next { border-radius: 16px; outline: 3px solid #f0a020; outline-offset: 2px; animation: go-call 1.6s ease-in-out infinite; }
+@keyframes go-call { 50% { outline-color: rgba(240, 160, 32, .25); } }
+@media (prefers-reduced-motion: reduce) { .go .go-next { animation: none; } }
+/* 실험 아래의 제작 설명 글은 교재에서 들어온 아이에게 보이지 않는다 */
+.go .go-lab .lab3d ~ p { display: none; }
