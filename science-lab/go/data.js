@@ -118,4 +118,47 @@ export const GO = {
     ],
     book: 's42-u02',
   },
+  's42-u03-1': {
+    unit: '4학년 2학기 · 여러 가지 기체', title: '기체의 무게와 부피',
+    labs: [
+      { kind: 'v2', lab: 'gas-weigh', title: '공기를 더 넣으면 무거워질까' },
+      { kind: 'v2', lab: 'gas-syringe', title: '공기와 물 주사기 누르기' },
+    ],
+    videos: [
+      { id: 'FOvRFadkhPE', title: '[별별실험실] 공기의 힘이 이렇게 세다고? 기압', by: 'YTN 사이언스' },
+    ],
+    book: 's42-u03',
+  },
+  's42-u03-2': {
+    unit: '4학년 2학기 · 여러 가지 기체', title: '여러 가지 기체와 이용',
+    labs: [
+      { kind: 'v2', lab: 'gas-oxygen', title: '산소 모으기' },
+      { kind: 'v2', lab: 'gas-incense', title: '향불로 산소 찾기' },
+    ],
+    videos: [
+      { id: '4PKizsx3LHI', title: '우리 생활에 밀접한 기체들', by: 'YTN 사이언스' },
+    ],
+    book: 's42-u03',
+  },
+  's42-u04-1': {
+    unit: '4학년 2학기 · 기후변화와 우리 생활', title: '기후변화와 그 영향',
+    labs: [
+      { kind: 'v2', lab: 'sea-rise', title: '바닷물이 높아지면 어디가 잠길까' },
+    ],
+    videos: [
+      { id: '5bclZiXWBYo', title: '[날씨학개론] 기후변화로 해수면 상승…물에 잠기는 도시들', by: 'YTN 사이언스' },
+    ],
+    book: 's42-u04',
+  },
+  's42-u04-2': {
+    unit: '4학년 2학기 · 기후변화와 우리 생활', title: '기후변화에 대응하기',
+    labs: [
+      { kind: 'v2', lab: 'low-carbon', title: '나의 하루와 온실가스' },
+    ],
+    videos: [
+      { id: 'DJxmOrLw_yQ', title: '당신의 \'탄소 발자국\' 오늘 얼마나?', by: 'YTN 사이언스' },
+      { id: 'Q_27dQO0c_Q', title: '[핫클립] 일상 속 탄소 발자국을 줄이기 위해', by: 'YTN 사이언스' },
+    ],
+    book: 's42-u04',
+  },
 };

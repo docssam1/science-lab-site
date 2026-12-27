@@ -29,7 +29,13 @@ import { mountPlanets } from './lab-planets.js';
 import { mountFoodWeb } from './lab-foodweb.js';
 import { mountNutrient } from './lab-nutrient.js';
 import { mountRiver } from './lab-river.js';
-export const LABS = { inquiry: mountInquiry, plant: mountPlant, animal: mountAnimal, force: mountForce, life: mountLife, 'ring-tower': mountRingTower, freeze: mountFreeze, hill: mountHill3D, pond: mountPond3D, volcano: mountVolcano3D, humidifier: mountHumidifier, shadow: mountShadow, quake: mountQuake, cycle: mountCycle, splash: mountSplash, heat: mountHeat, sun: mountSun, snow: mountSnow, bread: mountBread, bubble: mountBubble, 'mag-stick': mountMagStick, 'mag-clips': mountMagClips, 'mag-push': mountMagPush, 'mag-compass': mountMagCompass, crater: mountCrater, moonphase: mountMoonPhase, planets: mountPlanets, foodweb: mountFoodWeb, nutrient: mountNutrient, river: mountRiver };
+import { mountGasWeigh } from './lab-gas-weigh.js';
+import { mountGasSyringe } from './lab-gas-syringe.js';
+import { mountGasOxygen } from './lab-gas-oxygen.js';
+import { mountGasIncense } from './lab-gas-incense.js';
+import { mountSeaRise } from './lab-sea-rise.js';
+import { mountLowCarbon } from './lab-low-carbon.js';
+export const LABS = { inquiry: mountInquiry, plant: mountPlant, animal: mountAnimal, force: mountForce, life: mountLife, 'ring-tower': mountRingTower, freeze: mountFreeze, hill: mountHill3D, pond: mountPond3D, volcano: mountVolcano3D, humidifier: mountHumidifier, shadow: mountShadow, quake: mountQuake, cycle: mountCycle, splash: mountSplash, heat: mountHeat, sun: mountSun, snow: mountSnow, bread: mountBread, bubble: mountBubble, 'mag-stick': mountMagStick, 'mag-clips': mountMagClips, 'mag-push': mountMagPush, 'mag-compass': mountMagCompass, crater: mountCrater, moonphase: mountMoonPhase, planets: mountPlanets, foodweb: mountFoodWeb, nutrient: mountNutrient, river: mountRiver, 'gas-weigh': mountGasWeigh, 'gas-syringe': mountGasSyringe, 'gas-oxygen': mountGasOxygen, 'gas-incense': mountGasIncense, 'sea-rise': mountSeaRise, 'low-carbon': mountLowCarbon };
 // 3D 실험실(캔버스가 있는 것)에는 「전체 화면」 단추를 붙인다. 실험실 파일은 건드리지 않고 마운트 뒤에 끼운다.
 export const mountLabOf = (kind) => {
   const f = LABS[kind] || mountRingTower;
