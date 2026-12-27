@@ -198,4 +198,41 @@ export const GO = {
     ],
     book: 's31-u02',
   },
+  's31-u03-1': {
+    unit: '3학년 1학기 · 식물의 생활', title: '잎맥 본뜨기와 잎 분류하기',
+    labs: [
+      { kind: 'v2', lab: 'veinrub', title: '잎맥 본뜨기' },
+      { kind: 'v2', lab: 'leafsort', title: '잎 분류하기' },
+    ],
+    book: 's31-u03',
+  },
+  's31-u03-2': {
+    unit: '3학년 1학기 · 식물의 생활', title: '부레옥잠과 연못 식물',
+    labs: [
+      { kind: 'v2', lab: 'petiole', title: '부레옥잠 잎자루 속 보기' },
+      { kind: 'v2', lab: 'pondplant', title: '연못에 식물 심기' },
+    ],
+    videos: [
+      { id: 'rVL0Mt9yl_w', title: '[핫클립] 부유 식물 부레옥잠, 물에 뜨는 이유', by: 'YTN 사이언스' },
+    ],
+    book: 's31-u03',
+  },
+  's31-u04-1': {
+    unit: '3학년 1학기 · 생물의 한살이', title: '배추흰나비의 한살이',
+    labs: [
+      { kind: 'v2', lab: 'cabbage', title: '배추흰나비 키우기' },
+    ],
+    videos: [
+      { id: 'aRTSJDUoE4I', title: '배추흰나비', by: 'YTN' },
+    ],
+    book: 's31-u04',
+  },
+  's31-u04-2': {
+    unit: '3학년 1학기 · 생물의 한살이', title: '강낭콩이 싹트고 자라는 조건',
+    labs: [
+      { kind: 'v2', lab: 'germ', title: '씨가 싹트는 조건' },
+      { kind: 'v2', lab: 'beangrow', title: '물과 햇빛과 식물의 자람' },
+    ],
+    book: 's31-u04',
+  },
 };

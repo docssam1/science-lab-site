@@ -75,7 +75,11 @@ function handHint(el, THREE, stage, canvas) {
     // 잡을 곳에 잠깐 머문 뒤 가져갈 쪽으로 조금만 간다 — 끝까지 가면 그쪽 물체를 잡으라는 것처럼 보인다
     const u = reduced() ? 0 : clamp(((ms % 2200) / 2200 - 0.4) / 0.5, 0, 1), e = u * u * (3 - 2 * u) * (now.far ?? 0.55);
     const from = xy(now.from(), a), to = xy(now.to(), z);
-    h.style.transform = `translate(${from[0] + (to[0] - from[0]) * e - 20}px, ${from[1] + (to[1] - from[1]) * e - 8}px)`;
+    const x = from[0] + (to[0] - from[0]) * e - 20;
+    h.style.transform = `translate(${x}px, ${from[1] + (to[1] - from[1]) * e - 8}px)`;
+    // 안내 글이 그림 칸 오른쪽을 넘지 않게 왼쪽으로 당긴다
+    const tag = h.querySelector('b');
+    tag.style.left = `${Math.min(34, canvas.offsetLeft + canvas.clientWidth - 6 - x - tag.offsetWidth)}px`;
     raf = requestAnimationFrame(tick);
   };
   stage._cleanups.push(() => { now = null; cancelAnimationFrame(raf); });

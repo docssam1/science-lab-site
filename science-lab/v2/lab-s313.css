@@ -1,0 +1,23 @@
+/* 3-1 식물의 생활 · 생물의 한살이 QR 실험 (lab-mag.css 위에 덧씌우는 것만) */
+.lab3d--mag.lab3d--mag-veinrub canvas { height: clamp(420px, 62dvh, 520px); }
+.lab3d--mag.lab3d--mag-leafsort canvas { height: clamp(440px, 66dvh, 560px); }
+.lab3d--mag.lab3d--mag-petiole canvas { height: clamp(400px, 60dvh, 500px); }
+.lab3d--mag.lab3d--mag-pondplant canvas { height: clamp(360px, 52dvh, 440px); }
+.lab3d--mag-pondplant + .mg-table td:first-child, .lab3d--mag-pondplant + .mg-table th:first-child { white-space: nowrap; }
+.lab3d--mag.lab3d--mag-cabbage canvas { height: clamp(420px, 62dvh, 520px); }
+.lab3d--mag.lab3d--mag-germ canvas { height: clamp(430px, 64dvh, 540px); }
+.lab3d--mag.lab3d--mag-beangrow canvas { height: clamp(380px, 54dvh, 450px); }
+@media (min-width: 600px) {
+  .lab3d--mag.lab3d--mag-veinrub canvas, .lab3d--mag.lab3d--mag-leafsort canvas, .lab3d--mag.lab3d--mag-petiole canvas, .lab3d--mag.lab3d--mag-pondplant canvas,
+  .lab3d--mag.lab3d--mag-cabbage canvas, .lab3d--mag.lab3d--mag-germ canvas, .lab3d--mag.lab3d--mag-beangrow canvas { height: min(520px, 82dvh); }
+}
+.lab3d--mag .mg-choices.s313-three .btn { font-size: 16px; padding: 0 4px; }
+.lab3d--mag .mg-choices .btn small { display: block; font-size: 13px; font-weight: 700; opacity: .8; }
+.lab3d--mag .lab3d-btns:empty { display: none; }
+.lab3d--mag .lab3d-btns [hidden] { display: none; }
+.lab3d--mag .lab3d-btns .btn.s313-go { flex: 1 1 100%; min-height: 56px; font-size: 18px; background: #243184; border-color: #243184; color: #fff; }
+.lab3d--mag .lab3d-btns .btn.s313-go:disabled { background: #fff; color: #243184; }
+.lab3d--mag-veinrub + .mg-table td:first-child, .lab3d--mag-veinrub + .mg-table th:first-child { white-space: nowrap; }
+.lab3d--mag-cabbage + .mg-table td:first-child, .lab3d--mag-cabbage + .mg-table th:first-child { white-space: nowrap; }
+.lab3d--mag-germ + .mg-table td:first-child, .lab3d--mag-germ + .mg-table th:first-child { white-space: nowrap; }
+.lab3d--mag-beangrow + .mg-table td:first-child, .lab3d--mag-beangrow + .mg-table th:first-child { white-space: nowrap; }
