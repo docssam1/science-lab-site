@@ -20,7 +20,6 @@ export const GO = {
       { id: 'fI24_1itvho', title: '자석을 반으로 자르면 어떻게 될까?', by: 'YTN 사이언스' },
       { id: 'HQfP0iuEsIM', title: '초전도체 자기부상 실험', by: 'YTN 사이언스' },
     ],
-    links: [{ url: 'https://phet.colorado.edu/ko/simulations/magnet-and-compass', title: '자석과 나침반 모의실험', by: 'PhET · 콜로라도 대학교' }],
     book: 's41-u01',
   },
 };
