@@ -517,4 +517,42 @@ export const GO = {
     ],
     book: 's61-u02',
   },
+  's61-u03-1': {
+    unit: '6학년 1학기 · 식물의 구조와 기능', title: '세포와 줄기 속 통로',
+    labs: [
+      { kind: 'v2', lab: 'onion-scope', title: '양파 껍질을 현미경으로 보기' },
+      { kind: 'v2', lab: 'stem-dye', title: '줄기에서 물이 올라가는 길' },
+    ],
+    book: 's61-u03',
+  },
+  's61-u03-2': {
+    unit: '6학년 1학기 · 식물의 구조와 기능', title: '잎에서 일어나는 일',
+    labs: [
+      { kind: 'v2', lab: 'leaf-starch', title: '빛을 받은 잎의 녹말 확인하기' },
+      { kind: 'v2', lab: 'leaf-bag', title: '잎에서 빠져나가는 물 관찰하기' },
+    ],
+    videos: [
+      { id: 'CBSFdHHh_XI', title: '[핫클립] 식물이 광합성으로 어떻게 녹말을 만들어낼까?', by: 'YTN 사이언스' },
+    ],
+    book: 's61-u03',
+  },
+  's61-u04-1': {
+    unit: '6학년 1학기 · 지구의 운동', title: '태양의 위치와 지구의 자전',
+    labs: [
+      { kind: 'v2', lab: 'sun-path', title: '하루 동안 태양의 위치' },
+      { kind: 'v2', lab: 'chair-spin', title: '회전의자로 알아보는 자전' },
+    ],
+    book: 's61-u04',
+  },
+  's61-u04-2': {
+    unit: '6학년 1학기 · 지구의 운동', title: '계절마다 달라지는 별자리',
+    labs: [
+      { kind: 'v2', lab: 'season-sky', title: '계절별 별자리 관찰하기' },
+    ],
+    videos: [
+      { id: 'lIO36ZVPJNM', title: '[별별이야기] 보석처럼 밝게 빛나는 \'겨울철 별자리\'', by: 'YTN 사이언스' },
+      { id: 'yh5CdKKbIw8', title: '[궁금한 S] 천문학의 오해와 진실…천동설과 지동설', by: 'YTN 사이언스' },
+    ],
+    book: 's61-u04',
+  },
 };
