@@ -473,4 +473,48 @@ export const GO = {
     ],
     book: 's52-u02',
   },
+  's61-u01-1': {
+    unit: '6학년 1학기 · 산과 염기', title: '지시약으로 용액 나누기',
+    labs: [
+      { kind: 'v2', lab: 's611-litmus', title: '리트머스 종이와 페놀프탈레인' },
+      { kind: 'v2', lab: 's611-redcab', title: '붉은 양배추 지시약' },
+    ],
+    videos: [
+      { id: 'IMYFC9YxJZ8', title: '양배추 지시약으로 산성과 염기성 구분하기', by: 'YTN 사이언스' },
+    ],
+    book: 's61-u01',
+  },
+  's61-u01-2': {
+    unit: '6학년 1학기 · 산과 염기', title: '산성 용액과 염기성 용액의 성질',
+    labs: [
+      { kind: 'v2', lab: 's611-tweezer', title: '물질을 넣으면 어떻게 될까요?' },
+      { kind: 'v2', lab: 's611-neutral', title: '섞으면 색이 어떻게 변할까요?' },
+    ],
+    videos: [
+      { id: 'PuK46r-yKeU', title: '산성과 염기성의 성질을 이용한 과학 실험', by: 'YTN 사이언스' },
+    ],
+    book: 's61-u01',
+  },
+  's61-u02-1': {
+    unit: '6학년 1학기 · 물체의 운동', title: '운동과 빠르기',
+    labs: [
+      { kind: 'v2', lab: 's612-moved', title: '무엇이 운동했을까요?' },
+      { kind: 'v2', lab: 's612-race', title: '10초 동안 누가 멀리 갈까요?' },
+    ],
+    videos: [
+      { id: 'hTqhHE9pkJI', title: '우린 얼마나 빨라질 수 있을까? 속력의 과학', by: 'YTN 사이언스' },
+    ],
+    book: 's61-u02',
+  },
+  's61-u02-2': {
+    unit: '6학년 1학기 · 물체의 운동', title: '속력과 교통안전',
+    labs: [
+      { kind: 'v2', lab: 's612-car', title: '종이 자동차의 속력 재기' },
+      { kind: 'v2', lab: 's612-brake', title: '브레이크! 어디에서 설까요?' },
+    ],
+    videos: [
+      { id: 'YyX0cLKKdIY', title: '빙판길 제동거리 최대 8배, 시속 30km 넘으면 위험', by: 'YTN' },
+    ],
+    book: 's61-u02',
+  },
 };
