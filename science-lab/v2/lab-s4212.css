@@ -1,0 +1,22 @@
+/* 4-2 밤하늘 관찰 · 생물과 환경 QR 실험 (lab-mag.css 위에 덧씌우는 것만) */
+.lab3d--mag.lab3d--mag-crater canvas { height: clamp(330px, 48dvh, 420px); }
+.lab3d--mag.lab3d--mag-moonphase canvas { height: clamp(340px, 52dvh, 460px); }
+.lab3d--mag.lab3d--mag-planets canvas { height: clamp(440px, 66dvh, 560px); }
+.lab3d--mag.lab3d--mag-foodweb canvas { height: clamp(430px, 64dvh, 560px); }
+.lab3d--mag.lab3d--mag-nutrient canvas { height: clamp(430px, 62dvh, 540px); }
+.lab3d--mag.lab3d--mag-river canvas { height: clamp(450px, 66dvh, 560px); }
+@media (min-width: 600px) {
+  .lab3d--mag.lab3d--mag-crater canvas, .lab3d--mag.lab3d--mag-moonphase canvas { height: min(460px, 82dvh); }
+  .lab3d--mag.lab3d--mag-planets canvas, .lab3d--mag.lab3d--mag-foodweb canvas, .lab3d--mag.lab3d--mag-nutrient canvas, .lab3d--mag.lab3d--mag-river canvas { height: min(520px, 82dvh); }
+}
+.lab3d--mag.lab3d--mag-moonphase canvas, .lab3d--mag-planets canvas { background: #0b1433; }
+.lab3d--mag .lab3d-btns .btn.s42-third { flex: 1 1 30%; }
+.lab3d--mag .mg-choices .btn { line-height: 1.3; word-break: keep-all; }
+.lab3d--mag .mg-choices.s42-three .btn { font-size: 16px; padding: 0 4px; }
+.lab3d--mag .lab3d-btns:empty { display: none; }
+.lab3d--mag .lab3d-read .lab-read b.s42-long { font-size: 16px; }
+.lab3d--mag-foodweb + .mg-table td:first-child, .lab3d--mag-foodweb + .mg-table th:first-child { white-space: nowrap; }
+.lab3d--mag-nutrient + .mg-table td:nth-child(2), .lab3d--mag-nutrient + .mg-table th:nth-child(2) { white-space: nowrap; }
+.lab3d--mag.lab3d--mag-river .mg-hand b { left: auto; right: -6px; top: auto; bottom: 48px; }
+.lab3d--mag.lab3d--mag-river .lab-read b { font-size: 15px; line-height: 1.35; }
+.lab3d--mag.lab3d--mag-planets .mg-hand b { left: -12px; top: auto; bottom: 46px; }

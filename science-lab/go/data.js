@@ -78,4 +78,44 @@ export const GO = {
     ],
     book: 's41-u04',
   },
+  's42-u01-1': {
+    unit: '4학년 2학기 · 밤하늘 관찰', title: '달의 구덩이와 모양 변화',
+    labs: [
+      { kind: 'v2', lab: 'crater', title: '구슬을 떨어뜨려 구덩이 만들기' },
+      { kind: 'v2', lab: 'moonphase', title: '날짜를 넘기며 달 모양 보기' },
+    ],
+    videos: [
+      { id: 'DCbNOUIOJoI', title: '[별별실험실] 우주의 아름다운 동반자, 지구와 달', by: 'YTN 사이언스' },
+    ],
+    book: 's42-u01',
+  },
+  's42-u01-2': {
+    unit: '4학년 2학기 · 밤하늘 관찰', title: '태양계 행성',
+    labs: [
+      { kind: 'v2', lab: 'planets', title: '행성을 차례대로 놓고 크기 비교하기' },
+    ],
+    videos: [
+      { id: 'hjhSYLaZ2BQ', title: '태양계 행성 중 가장 큰 목성, 지구보다 부피가 1,300배 크다?', by: 'YTN 사이언스' },
+    ],
+    book: 's42-u01',
+  },
+  's42-u02-1': {
+    unit: '4학년 2학기 · 생물과 환경', title: '생물의 양분과 먹이 관계',
+    labs: [
+      { kind: 'v2', lab: 'foodweb', title: '실로 먹이 관계 잇기' },
+      { kind: 'v2', lab: 'nutrient', title: '양분을 얻는 방법으로 나누기' },
+    ],
+    book: 's42-u02',
+  },
+  's42-u02-2': {
+    unit: '4학년 2학기 · 생물과 환경', title: '강물과 사는 동물',
+    labs: [
+      { kind: 'v2', lab: 'river', title: '뜰채로 강 속 동물 살펴보기' },
+    ],
+    videos: [
+      { id: 'sTHVC5hSnek', title: '강물 속 작은 생명 탐사기, 다슬기의 비밀 [현장답사 걸어보고서]', by: 'YTN 사이언스' },
+      { id: 'GUItP8CA1fU', title: '죽음의 하천에서 자연 하천으로 변신한 탄천', by: 'YTN 사이언스' },
+    ],
+    book: 's42-u02',
+  },
 };
