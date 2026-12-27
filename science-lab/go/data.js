@@ -353,4 +353,47 @@ export const GO = {
     ],
     book: 's51-u04',
   },
+  's51-u01-1': {
+    unit: '5학년 1학기 · 지층과 화석', title: '지층과 퇴적암',
+    labs: [
+      { kind: 'v2', lab: 'strata-pour', title: '층은 어떤 차례로 쌓일까요?' },
+      { kind: 'v2', lab: 'rock-lens', title: '이암, 사암, 역암 관찰하기' },
+    ],
+    book: 's51-u01',
+  },
+  's51-u01-2': {
+    unit: '5학년 1학기 · 지층과 화석', title: '화석',
+    labs: [
+      { kind: 'v2', lab: 'fossil-mold', title: '화석 모형 만들기' },
+      { kind: 'v2', lab: 'fossil-env', title: '화석으로 옛날 환경 알아내기' },
+    ],
+    videos: [
+      { id: 'uBSMmOJcfho', title: '[핫클립] 공룡의 생태 환경을 알 수 있는 발바닥 화석', by: 'YTN 사이언스' },
+      { id: 'F7A4mv2xtqM', title: '화석을 통해 알아보는 한반도의 역사', by: 'YTN 사이언스' },
+    ],
+    book: 's51-u01',
+  },
+  's51-u02-1': {
+    unit: '5학년 1학기 · 빛의 성질', title: '빛의 직진과 거울',
+    labs: [
+      { kind: 'v2', lab: 'light-holes', title: '구멍 뚫린 판 세 개를 빛이 지나가요' },
+      { kind: 'v2', lab: 'light-mirror', title: '평면거울에 빛 비추기' },
+    ],
+    videos: [
+      { id: '5LLQtTXjxJ8', title: '[교과서 속 숨은과학찾기] 빛의 반사와 굴절', by: 'YTN 사이언스' },
+    ],
+    book: 's51-u02',
+  },
+  's51-u02-2': {
+    unit: '5학년 1학기 · 빛의 성질', title: '꺾이는 빛과 렌즈',
+    labs: [
+      { kind: 'v2', lab: 'light-water', title: '빛이 물을 만나면?' },
+      { kind: 'v2', lab: 'light-lens', title: '나란한 빛과 두 렌즈' },
+    ],
+    videos: [
+      { id: 'sFiT6c287Tk', title: '간단한 실험으로 알아보는 빛의 굴절', by: 'YTN 사이언스' },
+      { id: 'qdGhpe2JxYo', title: '[핫클립] 물 돋보기는 볼록렌즈만큼 잘 보일까?', by: 'YTN 사이언스' },
+    ],
+    book: 's51-u02',
+  },
 };
