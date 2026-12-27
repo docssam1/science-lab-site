@@ -63,6 +63,7 @@ body.go{margin:0;background:#f2f6fd;color:#1b2340;font-family:Pretendard,system-
 @media (min-width:1080px){
   .go .go-lab .lab3d{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:repeat(4,auto) 1fr}
   .go .go-lab .lab3d>*{grid-column:2;min-width:0}
+  .go .go-lab .lab3d>.mg-hand{grid-column:auto;grid-row:auto}   /* 손가락 그림은 칸이 아니라 틀 전체를 기준으로 놓는다 */
   .go .go-lab .lab3d>canvas,.go .go-lab .lab3d>.rt2-svg{grid-column:1;grid-row:1/span 5;width:100%;height:clamp(380px,calc(100dvh - 290px),560px)}
   .go .go-lab .lab3d:has(>.mg-chips){grid-template-rows:repeat(5,auto) 1fr}
   .go .go-lab .lab3d>.mg-chips{grid-column:1/-1;grid-row:1}

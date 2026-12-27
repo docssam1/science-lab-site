@@ -13,12 +13,13 @@ function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; l
 export async function mountMagClips(el, opts = {}) {
   const lab = await openMagLab(el, {
     name: 'clips', aria: '클립이 흩어진 쟁반과 막대자석. 자석을 손가락으로 끌어 내렸다가 들어 올려요.',
+    steps: ['클립에 대기', '들어 올리기', '세어 보기'],
     cells: [['n', 'N극 쪽'], ['mid', '가운데'], ['s', 'S극 쪽']],
     buttons: '<button type="button" class="btn primary" data-act="shake">클립 털어 내기</button><button type="button" class="btn" data-act="reset">처음부터</button>',
     head: ['번째', 'N극 쪽', '가운데', 'S극 쪽'],
   });
   if (!lab) return {};
-  const { THREE, P, stage, read, tip, table } = lab;
+  const { THREE, P, stage, read, tip, table, step, hint } = lab;
   const root = stage.root;
   stage.setView({ theta: 0, phi: 0.92, frame: [[-2.65, 0, -1.1], [2.65, 2.35, 1.1]] });
   deskMat(lab, root, 6.8, 3.6);
@@ -103,6 +104,7 @@ export async function mountMagClips(el, opts = {}) {
   function lift() {
     if (pos.y < UP_Y || !dipped || !stuck().length) return;
     dipped = false; const c = count();
+    step(2); hint(null);
     rows.push([`${rows.length + 1}번째`, `${c.n}개`, `${c.mid}개`, `${c.s}개`]); table(rows); opts.onRecord?.(rows);
     tip(`N극 쪽 ${c.n}개, 가운데 ${c.mid}개, S극 쪽 ${c.s}개! 양쪽 끝(극)에 많이 붙어요.`);
   }
@@ -110,7 +112,7 @@ export async function mountMagClips(el, opts = {}) {
     const nx = clamp(x, -1.15, 1.15), ny = clamp(y, LOW, HIGH);
     const steps = Math.max(1, Math.ceil(Math.hypot(nx - pos.x, ny - pos.y) / 0.1)), sx = (nx - pos.x) / steps, sy = (ny - pos.y) / steps;
     for (let i = 0; i < steps; i++) { pos.x += sx; pos.y += sy; pickUp(); }
-    if (pos.y >= UP_Y) lift(); else if (pos.y <= PICK_Y) tip(touched ? '착착! 이제 위로 들어 올려요.' : '조금 더 옆으로 옮겨 끝 쪽을 클립에 대 보세요.');
+    if (pos.y >= UP_Y) lift(); else if (pos.y <= PICK_Y) step(1), tip(touched ? '착착! 이제 위로 들어 올려요.' : '조금 더 옆으로 옮겨 끝 쪽을 클립에 대 보세요.');
     place(); show();
   }
   // 털어 내기: 매달린 클립이 쟁반으로 떨어진다
@@ -125,11 +127,13 @@ export async function mountMagClips(el, opts = {}) {
     }
     // 털 때는 자석을 위로 — 내려와 있으면 곧바로 다시 붙어 버린다
     pos.y = Math.max(pos.y, HOME.y); place(); touched = false; dipped = false; show();
+    step(0); hint(null);
     tip('쟁반으로 떨어졌어요. 다시 내려놓았다가 들어 올려 보세요.');
   }
   function reset() {
     shake(); rows = []; table(rows); pos.x = HOME.x; pos.y = HOME.y; place(); show();
-    tip('자석을 손가락으로 잡고 아래로 끌어 클립에 댄 다음, 위로 들어 올려요.');
+    hint({ from: () => mag.group, to: () => tray, far: 0.8, label: '아래로 끌어요' });
+    tip('자석을 잡고 아래로 끌어 클립에 대요.');
   }
 
   stage.update = (dt) => {
@@ -150,7 +154,7 @@ export async function mountMagClips(el, opts = {}) {
   const grab = new THREE.Vector3();
   dragger(el, lab, {
     pick: (ray) => (ray.intersectObject(mag.group, true).length ? {} : null),
-    down: (h, ray) => { const p = onWall(THREE, ray, 0); if (p) { h.dx = pos.x - p.x; h.dy = pos.y - p.y; } },
+    down: (h, ray) => { hint(null); const p = onWall(THREE, ray, 0); if (p) { h.dx = pos.x - p.x; h.dy = pos.y - p.y; } },
     move: (h, ray) => { if (h.dx === undefined) return; const p = onWall(THREE, ray, 0, grab); if (p) move(p.x + h.dx, p.y + h.dy); },
   });
   el.addEventListener('click', onClick);

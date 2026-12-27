@@ -2,7 +2,7 @@
 // 무대 열기, 손가락으로 물체 끌기(카메라 돌리기·화면 스크롤과 안 싸우게), 막대자석·책상 만들기.
 // 모형은 교재 그림과 같은 부품(tools/textbook-3d/parts.js)을 쓴다.
 
-const CSS = new URL('./lab-mag.css?v=1', import.meta.url).href;
+const CSS = new URL('./lab-mag.css?v=2', import.meta.url).href;
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const reduced = () => !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -13,7 +13,8 @@ function addCss() {
 }
 
 // el 안에 실험실 틀을 만들고 무대를 연다. 3D를 열 수 없으면 null.
-export async function openMagLab(el, { name, aria, top = '', cells = [], buttons = '', head = [] }) {
+// steps: 「지금 할 일」 차례 이름, choices: 그 차례에서 바로 누르는 큰 단추(첫 차례에만 보인다).
+export async function openMagLab(el, { name, aria, top = '', steps = [], choices = '', cells = [], buttons = '', head = [] }) {
   addCss();
   let mods = null;
   try {
@@ -24,9 +25,11 @@ export async function openMagLab(el, { name, aria, top = '', cells = [], buttons
   const fail = () => { el.innerHTML = '<div class="lab3d"><p class="lab3d-tip">이 기기에서는 3D 실험을 열 수 없어요. 다른 브라우저에서 열어 주세요.</p></div>'; return null; };
   if (!mods) return fail();
   const [E, THREE, P, KIT] = mods;
-  el.innerHTML = `<div class="lab3d lab3d--mag lab3d--mag-${name}">${top}<canvas aria-label="${esc(aria)}"></canvas>
+  el.innerHTML = `<div class="lab3d lab3d--mag lab3d--mag-${name}">${top}
+    <div class="mg-task" data-step="0"><ol class="mg-steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+      <p class="lab3d-tip" data-tip aria-live="polite"></p>${choices ? `<div class="mg-choices">${choices}</div>` : ''}</div>
+    <canvas aria-label="${esc(aria)}"></canvas><span class="mg-hand" aria-hidden="true" hidden>${HAND}<b></b></span>
     <div class="lab3d-read">${cells.map(([k, label]) => `<p class="lab-read"><span>${label}</span><b data-read="${k}">?</b></p>`).join('')}</div>
-    <p class="lab3d-tip" data-tip aria-live="polite"></p>
     <div class="lab3d-btns">${buttons}</div></div>
     <table class="lab-table mg-table"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody></tbody></table>`;
   const canvas = el.querySelector('canvas');
@@ -43,7 +46,43 @@ export async function openMagLab(el, { name, aria, top = '', cells = [], buttons
     if (body) body.innerHTML = rows.length ? rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${head.length}" class="empty">아직 기록이 없어요.</td></tr>`;
   };
   table([]);
-  return { THREE, P, KIT, stage, canvas, dispose, $, read, tip, table };
+  // 지금 차례를 색으로 표시
+  const step = (i) => {
+    const task = el.querySelector('.mg-task'); if (task) task.dataset.step = String(i);
+    el.querySelectorAll('.mg-steps li').forEach((li, k) => { if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); li.classList.toggle('done', k < i); });
+  };
+  const hint = handHint(el, THREE, stage, canvas);
+  step(0);
+  return { THREE, P, KIT, stage, canvas, dispose, $, read, tip, table, step, hint };
+}
+
+const HAND = '<svg viewBox="0 0 24 24" width="44" height="44"><path d="M9 12V4.5a1.6 1.6 0 0 1 3.2 0V10a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1a1.4 1.4 0 0 1 2.8 0v3.5c0 3.6-2.7 6.5-6.3 6.5h-1.5c-1.9 0-3.4-.8-4.5-2.2L4.6 15a1.6 1.6 0 0 1 2.4-2.1L9 15z" fill="#fff" stroke="#141b5d" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+// 손가락 그림이 잡을 물체에서 가져갈 곳까지 되풀이해 움직여 보인다. hint(null)이면 치운다.
+function handHint(el, THREE, stage, canvas) {
+  const a = new THREE.Vector3(), z = new THREE.Vector3();
+  let now = null, raf = 0;
+  const hand = () => el.querySelector('.mg-hand');
+  const xy = (obj, v) => {
+    if (obj.isObject3D) obj.getWorldPosition(v); else v.copy(obj);
+    v.project(stage.camera);
+    return [canvas.offsetLeft + ((v.x + 1) / 2) * canvas.clientWidth, canvas.offsetTop + ((1 - v.y) / 2) * canvas.clientHeight];
+  };
+  const tick = (ms) => {
+    const h = hand(); if (!now || !h) { raf = 0; return; }
+    // 전체 화면으로 캔버스가 옮겨 가면 손가락도 따라간다
+    if (h.parentNode !== canvas.parentNode) canvas.parentNode.insertBefore(h, canvas.nextSibling);
+    // 잡을 곳에 잠깐 머문 뒤 가져갈 쪽으로 조금만 간다 — 끝까지 가면 그쪽 물체를 잡으라는 것처럼 보인다
+    const u = reduced() ? 0 : clamp(((ms % 2200) / 2200 - 0.4) / 0.5, 0, 1), e = u * u * (3 - 2 * u) * (now.far ?? 0.55);
+    const from = xy(now.from(), a), to = xy(now.to(), z);
+    h.style.transform = `translate(${from[0] + (to[0] - from[0]) * e - 20}px, ${from[1] + (to[1] - from[1]) * e - 8}px)`;
+    raf = requestAnimationFrame(tick);
+  };
+  stage._cleanups.push(() => { now = null; cancelAnimationFrame(raf); });
+  return (next) => {
+    now = next; const h = hand(); if (!h) return;
+    h.hidden = !next; if (next) { h.querySelector('b').textContent = next.label; if (!raf) raf = requestAnimationFrame(tick); }
+  };
 }
 
 // 손가락·마우스로 물체 끌기. pick(ray)가 무언가를 돌려주면 그 손가락은 카메라를 돌리지 않고 화면도 스크롤하지 않는다.

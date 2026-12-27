@@ -25,13 +25,15 @@ export async function mountMagCompass(el, opts = {}) {
   const lab = await openMagLab(el, {
     name: 'compass', aria: '나침반과 막대자석. 자석을 손가락으로 끌고 손잡이로 돌리면 나침반 바늘이 따라 돌아요.',
     top: '<div class="modes mg-chips" role="group" aria-label="나침반 수"><button type="button" data-many="8" aria-pressed="true">나침반 8개</button><button type="button" data-many="1" aria-pressed="false">나침반 1개</button></div>',
+    steps: ['자석 올려놓기', '끌고 돌리기', '관찰 적기'],
+    choices: '<button type="button" class="btn" data-act="magnet">자석 올려놓기</button>',
     cells: [['magnet', '자석'], ['a', '북쪽 바늘'], ['b', '돌아간 바늘']],
     buttons: `<button type="button" class="btn primary" data-act="magnet">자석 올려놓기</button><button type="button" class="btn" data-act="note">관찰 적기</button>
       <button type="button" class="btn" data-act="left" aria-label="자석을 왼쪽으로 돌리기">↺ 돌리기</button><button type="button" class="btn" data-act="right" aria-label="자석을 오른쪽으로 돌리기">↻ 돌리기</button>`,
     head: ['나침반', '자석', '바늘의 N극'],
   });
   if (!lab) return {};
-  const { THREE, P, stage, $, read, tip, table } = lab;
+  const { THREE, P, stage, $, read, tip, table, step, hint } = lab;
   const root = stage.root;
   stage.setView({ theta: 0, phi: 0.42, frame: [[-3.2, 0, -3.4], [3.2, 0.9, 3.4]] });
   deskMat(lab, root, 7.2, 7.8);
@@ -102,10 +104,11 @@ export async function mountMagCompass(el, opts = {}) {
   }
   function setOn(next) {
     on = next; if (on) Object.assign(m, many === 1 ? { x: 0, z: 1.35, ang: Math.PI / 2 } : { x: 0, z: 0, ang: 0 });   // 1개: S극이 나침반 쪽
-    $('[data-act="magnet"]').textContent = on ? '자석 치우기' : '자석 올려놓기';
+    $('.lab3d-btns [data-act="magnet"]').textContent = on ? '자석 치우기' : '자석 올려놓기';
     el.querySelectorAll('[data-act="left"],[data-act="right"]').forEach((b) => { b.disabled = !on; });
     place();
-    tip(on ? '자석을 끌어 보고, 노란 손잡이를 잡아 돌려 봐요. 바늘이 어디를 가리키나요?' : '자석이 없으면 바늘의 N극(빨강)은 모두 북쪽을 가리켜요. 「자석 올려놓기」를 눌러 봐요.');
+    step(on ? 1 : 0); hint(on ? { from: () => mag.group, to: () => new THREE.Vector3(1.5, MY, m.z + 0.7), label: '자석을 끌어요' } : null);
+    tip(on ? '자석을 끌어 봐요. 노란 손잡이를 잡으면 돌아가요.' : '바늘의 N극(빨강)은 모두 북쪽이에요. 「자석 올려놓기」를 눌러 봐요.');
   }
   const move = (x, z) => { m.x = clamp(x, -2.6, 2.6); m.z = clamp(z, -2.9, 2.9); place(); };
   const turn = (a) => { m.ang = Math.atan2(Math.sin(a), Math.cos(a)); place(); };
@@ -117,6 +120,7 @@ export async function mountMagCompass(el, opts = {}) {
       const ux = Math.cos(m.ang), uz = -Math.sin(m.ang), nDir = dirName((Math.atan2(-ux, uz) * 180) / Math.PI);
       row = ['8개', `N극이 ${nDir}쪽`, `${compasses.filter((c) => Math.abs(wrap(c.goal)) > 22.5).length}개가 돌아감`];
     }
+    step(on ? 2 : 0); hint(null); tip(on ? '표에 적었어요. 자석을 돌리거나 옮겨서 또 적어 봐요.' : '표에 적었어요. 이제 자석을 올려놓아 봐요.');
     rows.push(row); table(rows); opts.onRecord?.(rows);
   }
 
@@ -145,7 +149,7 @@ export async function mountMagCompass(el, opts = {}) {
       if (ray.intersectObject(grip, false).length) return { kind: 'turn' };
       return ray.intersectObject(mag.group, true).length ? { kind: 'move' } : null;
     },
-    down: (h, ray) => { const p = onFloor(THREE, ray, MY, grab); if (p) { h.dx = m.x - p.x; h.dz = m.z - p.z; h.off = m.ang - Math.atan2(-(p.z - m.z), p.x - m.x); } targetAng = null; },
+    down: (h, ray) => { hint(null); const p = onFloor(THREE, ray, MY, grab); if (p) { h.dx = m.x - p.x; h.dz = m.z - p.z; h.off = m.ang - Math.atan2(-(p.z - m.z), p.x - m.x); } targetAng = null; },
     move: (h, ray) => {
       const p = onFloor(THREE, ray, MY, grab); if (!p || h.dx === undefined) return;
       if (h.kind === 'turn') turn(Math.atan2(-(p.z - m.z), p.x - m.x) + h.off); else move(p.x + h.dx, p.z + h.dz);

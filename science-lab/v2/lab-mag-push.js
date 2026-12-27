@@ -12,13 +12,14 @@ const K = 3.0, FRICTION = 1.1, DRAG = 3.4;   // 힘 = K/(틈+0.25)². 마찰보�
 export async function mountMagPush(el, opts = {}) {
   const lab = await openMagLab(el, {
     name: 'push', aria: '둥근 연필 위의 막대자석과 손에 든 막대자석. 손 자석을 손가락으로 끌어 가까이 가져가요.',
+    steps: ['예상하기', '자석 끌기', '결과 보기'],
+    choices: '<button type="button" class="btn" data-guess="push" aria-pressed="false">밀려날 것 같아</button><button type="button" class="btn" data-guess="pull" aria-pressed="false">끌려올 것 같아</button>',
     cells: [['face', '마주 보는 극'], ['guess', '내 예상'], ['force', '힘']],
-    buttons: `<button type="button" class="btn" data-guess="push" aria-pressed="false">밀려날 것 같아</button><button type="button" class="btn" data-guess="pull" aria-pressed="false">끌려올 것 같아</button>
-      <button type="button" class="btn" data-act="flip">손 자석 뒤집기</button><button type="button" class="btn" data-act="again">다시 해 보기</button>`,
+    buttons: `<button type="button" class="btn" data-act="flip">손 자석 뒤집기</button><button type="button" class="btn" data-act="again">다시 해 보기</button>`,
     head: ['마주 보는 극', '내 예상', '결과'],
   });
   if (!lab) return {};
-  const { THREE, P, stage, read, tip, table } = lab;
+  const { THREE, P, stage, read, tip, table, step, hint } = lab;
   const world = new THREE.Group(); stage.root.add(world);       // 긴 쪽 = world의 x. 세로 화면에서는 world를 돌려 위아래로 놓는다
   deskMat(lab, world, 8.9, 3.3, { x: 0.15 });
 
@@ -72,6 +73,7 @@ export async function mountMagPush(el, opts = {}) {
   function note() {
     if (noted) return; noted = true;
     const res = same() ? '밀려났어요' : '끌려왔어요', hit = (guess === 'push') === same();
+    step(2); hint(null);
     rows.push([`N — ${handLetter} (${same() ? '같은 극' : '다른 극'})`, word(guess), `${res} ${hit ? '(예상과 같아요)' : '(예상과 달라요)'}`]); table(rows); opts.onRecord?.(rows);
     tip(same() ? '같은 극끼리는 닿기 전에 밀어 내요. 연필이 데굴데굴! 「손 자석 뒤집기」를 눌러 보세요.' : '착! 다른 극끼리는 끌어당겨 붙어요. 그대로 끌면 따라와요.');
     el.dataset.state = same() ? 'pushed' : 'pulled';
@@ -80,7 +82,8 @@ export async function mountMagPush(el, opts = {}) {
     guess = null; attached = false; noted = false; v = 0; tx = T0; hx = H0;
     for (const p of pencils) { p.g.position.x = p.x0; p.g.rotation.z = 0; }
     press(); read('face', `N — ${handLetter}`); read('guess', '?'); force(); place(); el.dataset.state = 'guess';
-    tip(`N극과 ${handLetter}극이 마주 봐요. 손 자석을 가까이 가져가면 연필 위 자석은 어떻게 될까요?`);
+    step(0); hint(null);
+    tip(`N극과 ${handLetter}극이 마주 봐요. 가까이 가져가면 어떻게 될까요?`);
   }
   const press = () => el.querySelectorAll('[data-guess]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.guess === guess)));
 
@@ -124,7 +127,7 @@ export async function mountMagPush(el, opts = {}) {
     pick: (ray) => (hand && ray.intersectObject(hand.group, true).length ? {} : null),
     down: (h, ray) => {
       if (!guess) { tip('먼저 「밀려날 것 같아」나 「끌려올 것 같아」를 눌러요.'); el.querySelectorAll('[data-guess]').forEach((b) => b.classList.add('mg-need')); h.locked = true; return; }
-      const p = onFloor(THREE, ray, MY, grab); if (p) h.dx = hx - world.worldToLocal(local.copy(p)).x;
+      hint(null); const p = onFloor(THREE, ray, MY, grab); if (p) h.dx = hx - world.worldToLocal(local.copy(p)).x;
     },
     move: (h, ray) => { if (h.locked || h.dx === undefined) return; const p = onFloor(THREE, ray, MY, grab); if (p) moveHand(world.worldToLocal(local.copy(p)).x + h.dx); },
   });
@@ -135,7 +138,7 @@ export async function mountMagPush(el, opts = {}) {
       if (noted) reset();
       guess = b.dataset.guess; press(); read('guess', guess === 'push' ? '밀려요' : '끌려와요');
       el.querySelectorAll('.mg-need').forEach((x) => x.classList.remove('mg-need'));
-      el.dataset.state = 'go'; tip('이제 손 자석을 손가락으로 끌어 천천히 가까이 가져가요.');
+      el.dataset.state = 'go'; step(1); hint({ from: () => hand.group, to: () => table1.group, label: '손 자석을 끌어요' }); tip('고리 안의 손 자석을 잡고 천천히 가까이 끌어요.');
     } else if (b.dataset.act === 'flip') {
       handLetter = handLetter === 'N' ? 'S' : 'N'; buildHand(); reset();
       if (!reduced()) { spinFrom = Math.PI; }

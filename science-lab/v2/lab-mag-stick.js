@@ -83,13 +83,14 @@ export async function mountMagStick(el, opts = {}) {
   const lab = await openMagLab(el, {
     name: 'stick', aria: '책상 위 물체와 막대자석. 자석을 손가락으로 끌어 물체에 가까이 가져가요.',
     top: `<div class="modes mg-chips" role="group" aria-label="물체 고르기">${STUFF.map((s) => `<button type="button" data-obj="${s.id}" aria-pressed="false">${s.name}</button>`).join('')}</div>`,
+    steps: ['예상하기', '자석 끌기', '결과 보기'],
+    choices: '<button type="button" class="btn" data-guess="yes" aria-pressed="false">붙을 것 같아</button><button type="button" class="btn" data-guess="no" aria-pressed="false">안 붙을 것 같아</button>',
     cells: [['obj', '고른 물체'], ['guess', '내 예상'], ['result', '결과']],
-    buttons: `<button type="button" class="btn" data-guess="yes" aria-pressed="false">붙을 것 같아</button><button type="button" class="btn" data-guess="no" aria-pressed="false">안 붙을 것 같아</button>
-      <button type="button" class="btn" data-act="again">다시 해 보기</button><button type="button" class="btn" data-act="clear">표 지우기</button>`,
+    buttons: `<button type="button" class="btn" data-act="again">다시 해 보기</button><button type="button" class="btn" data-act="clear">표 지우기</button>`,
     head: ['물체', '내 예상', '결과'],
   });
   if (!lab) return {};
-  const { THREE, P, stage, $, read, tip, table } = lab;
+  const { THREE, P, stage, $, read, tip, table, step, hint } = lab;
   const root = stage.root;
   stage.setView({ theta: 0, phi: 0.98, frame: [[-2.25, 0, -1.4], [2.25, 2.85, 3.2]] });
   deskMat(lab, root, 6.4, 6.0, { z: 0.6 });
@@ -117,7 +118,8 @@ export async function mountMagStick(el, opts = {}) {
     Object.assign(pos, { x: HOME.x, z: HOME.z, y: MY }); mag.group.rotation.set(0, -Math.PI / 2, 0); mag.spin(Math.PI / 2); place(); ring.visible = false;
     press('obj', item.id); press('guess', '');
     read('obj', item.name); read('guess', '?'); read('result', '?');
-    tip(`${item.name}에 자석이 붙을까요? 먼저 예상을 눌러요.`);
+    step(0); hint(null);
+    tip(`${item.name}에 자석이 붙을까요?`);
     el.dataset.state = 'guess';
   }
 
@@ -131,6 +133,7 @@ export async function mountMagStick(el, opts = {}) {
     if (part === 'handle') tip('플라스틱 손잡이는 안 붙어요. 이제 반대쪽 철 날에도 대 보세요.');
     else if (part === 'blade') tip(seen.has('scissorshandle') ? '가위는 철로 된 날만 붙고, 플라스틱 손잡이는 안 붙어요.' : '날이 착 붙었어요! 「다시 해 보기」를 눌러 손잡이에도 대 보세요.');
     else tip(stuckNow ? `착! ${item.name}${josa(item.name)} 끌려와 붙어서 함께 들려요.` : `${item.name}${josa(item.name, '은', '는')} 꿈쩍하지 않아요. 자석을 떼어도 제자리에 있어요.`);
+    step(2); hint(null);
     el.dataset.state = stuckNow ? 'stuck' : 'no';
     if (rows.size >= STUFF.length + 1) tip('모두 해 봤어요! 표를 보면 자석에 붙는 것은 철로 된 것이에요.');
     opts.onRecord?.([...rows.values()]);
@@ -229,7 +232,7 @@ export async function mountMagStick(el, opts = {}) {
     pick: (ray) => (ray.intersectObject(mag.group, true).length ? { kind: 'mag' } : null),
     down: (h, ray) => {
       if (!guess) { tip('먼저 「붙을 것 같아」나 「안 붙을 것 같아」를 눌러요.'); $('[data-guess="yes"]').classList.add('mg-need'); $('[data-guess="no"]').classList.add('mg-need'); h.locked = true; return; }
-      h.y = pos.y; const p = onFloor(THREE, ray, h.y); if (p) { h.dx = pos.x - p.x; h.dz = pos.z - p.z; }
+      hint(null); h.y = pos.y; const p = onFloor(THREE, ray, h.y); if (p) { h.dx = pos.x - p.x; h.dz = pos.z - p.z; }
     },
     move: (h, ray) => {
       if (h.locked || h.dx === undefined) return;
@@ -247,7 +250,8 @@ export async function mountMagStick(el, opts = {}) {
       guess = b.dataset.guess; press('guess', guess); read('guess', guess === 'yes' ? '붙어요' : '안 붙어요');
       el.querySelectorAll('.mg-need').forEach((x) => x.classList.remove('mg-need'));
       ring.visible = true; el.dataset.state = 'go';
-      tip('이제 자석을 손가락으로 끌어 물체에 가까이 가져가요.');
+      step(1); hint({ from: () => mag.group, to: () => obj.g, label: '자석을 끌어요' });
+      tip('자석을 잡고 물체까지 끌어요.');
     } else if (b.dataset.act === 'again') reset();
     else if (b.dataset.act === 'clear') { rows = new Map(); redraw(); reset(); }
   }

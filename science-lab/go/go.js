@@ -1,6 +1,6 @@
 // 교재 QR → 개념 하나의 3D 체험 실험 · 영상 · 모의실험.
 // 미리보기 단추를 누르면 카드가 뒤집히듯 돌아 그 내용이 앞으로 나온다. 한 번에 하나만 크게 보인다.
-import { GO } from './data.js?v=3';
+import { GO } from './data.js?v=4';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const el = document.getElementById('go');
@@ -9,7 +9,7 @@ const G = GO[key];
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 async function mountV2(host, lab) {
-  const { mountLabOf } = await import('../v2/mounts.js?v=2');
+  const { mountLabOf } = await import('../v2/mounts.js?v=3');
   await mountLabOf(lab)(host, { kind: lab, rows: [], onRecord: () => {} });
 }
 
@@ -21,7 +21,7 @@ function cards(g) {
   return [
     ...g.labs.map((l) => ({
       tag: '실험', title: l.title, pic: `../assets/go/${l.lab}.webp`,
-      html: `<p class="go-ask">${esc(l.ask)}</p><div class="go-lab"></div>`,
+      html: `${l.ask ? `<p class="go-ask">${esc(l.ask)}</p>` : ''}<div class="go-lab"></div>`,
       enter(panel) {
         if (panel.dataset.on) return; panel.dataset.on = '1';
         const host = panel.querySelector('.go-lab');

@@ -19,3 +19,27 @@
 .full-land .mg-chips { padding-left: 0; padding-right: 0; }
 /* 세로 화면 전체 화면: 아래 조작판이 자석을 가리면 끌 수가 없으므로, 3D는 조작판 위쪽까지만 */
 @media (orientation: portrait), (max-width: 700px) { html .full-land.full-land:has(.lab3d--mag):has(.fl-panel:not(.min)) > canvas { height: calc(100% - 42dvh - 14px) !important; } }
+
+/* 지금 할 일 — 차례 · 큰 안내 · 큰 선택 단추 */
+.lab3d--mag { position: relative; }
+.mg-task { padding: 10px 12px; }
+.mg-steps { display: flex; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; counter-reset: mg; }
+.mg-steps li { flex: 1 1 0; min-width: 0; counter-increment: mg; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 4px; border-radius: 999px; background: #eef2fb; color: #5f698f; font-size: 13px; font-weight: 700; text-align: center; }
+.mg-steps li::before { content: counter(mg); flex: 0 0 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 12px; font-weight: 800; }
+.mg-steps li.done::before { content: "✓"; color: #243184; }
+.mg-steps li[aria-current] { background: #243184; color: #fff; }
+.mg-steps li[aria-current]::before { color: #243184; }
+.lab3d--mag .mg-task .lab3d-tip { margin: 0; min-height: 2.9em; font-size: 18px; font-weight: 800; line-height: 1.45; color: #141b5d; text-wrap: balance; }
+.mg-choices { display: flex; gap: 8px; margin-top: 8px; }
+.mg-task:not([data-step="0"]) .mg-choices { display: none; }
+.lab3d--mag .mg-choices .btn { flex: 1 1 0; min-width: 0; min-height: 56px; padding: 0 8px; font-size: 18px; border: 2px solid #243184; border-radius: 14px; background: #fff; color: #243184; animation: mg-call 1.6s ease-in-out infinite; }
+.lab3d--mag .mg-choices .btn.mg-need { outline: 3px solid #f0a020; outline-offset: 1px; }
+@keyframes mg-call { 50% { box-shadow: 0 0 0 5px rgba(36, 49, 132, .16); } }
+.lab3d--mag-compass:has(.mg-task[data-step="0"]) .lab3d-btns [data-act="magnet"] { display: none; }
+/* 손가락 안내: 잡을 곳에서 가져갈 곳으로 움직인다. 누르기는 막지 않는다 */
+.mg-hand { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; filter: drop-shadow(0 3px 5px rgba(20, 27, 93, .35)); }
+.mg-hand[hidden] { display: none; }
+.mg-hand svg { display: block; }
+.mg-hand b { position: absolute; left: 34px; top: 34px; white-space: nowrap; padding: 5px 10px; border-radius: 999px; background: #243184; color: #fff; font-size: 14px; font-weight: 800; }
+.full-land .mg-hand { z-index: 5; }
+@media (prefers-reduced-motion: reduce) { .lab3d--mag .mg-choices .btn { animation: none; } }
