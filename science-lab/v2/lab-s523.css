@@ -1,0 +1,16 @@
+/* 5-2 날씨와 우리 생활 · 자원과 에너지 — 손으로 해 보는 3D 실험 */
+.lab3d--mag-dewcup canvas { height: clamp(310px, 42dvh, 450px); }
+.lab3d--mag-bottlefog canvas { height: clamp(330px, 46dvh, 470px); }
+.lab3d--mag-sandwater canvas { height: clamp(300px, 40dvh, 450px); }
+.lab3d--mag-seabreeze canvas { height: clamp(300px, 40dvh, 450px); }
+.lab3d--mag-gostones canvas { height: clamp(270px, 36dvh, 450px); }
+.lab3d--mag-petsort canvas { height: clamp(300px, 40dvh, 460px); }
+.lab3d--mag-icehouse canvas { height: clamp(280px, 37dvh, 450px); }
+.lab3d--mag-village canvas { height: clamp(320px, 43dvh, 470px); }
+.lab3d--mag .lab3d-btns .mg-pair { flex: 1 1 100%; display: flex; gap: 6px; }
+.lab3d--mag .lab3d-btns .mg-pair .btn { flex: 1 1 0; min-height: 52px; }
+.lab3d--mag .lab3d-btns .mg-pair[hidden] { display: none; }
+.lab3d--mag-village .lab3d-read .lab-read b { font-size: 16px; }
+.lab3d--mag-village + .mg-table { font-size: 14px; }
+.lab3d--mag-village + .mg-table td, .lab3d--mag-village + .mg-table th { padding: 5px 3px; }
+.lab3d--mag-seabreeze + .mg-table td, .lab3d--mag-seabreeze + .mg-table th { padding: 5px 4px; }

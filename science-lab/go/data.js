@@ -396,4 +396,43 @@ export const GO = {
     ],
     book: 's51-u02',
   },
+  's52-u03-1': {
+    unit: '5학년 2학기 · 날씨와 우리 생활', title: '물방울이 맺혀요',
+    labs: [
+      { kind: 'v2', lab: 'dew-cup', title: '차가운 컵 겉면 관찰하기' },
+      { kind: 'v2', lab: 'bottle-fog', title: '병 속이 뿌옇게 되는 까닭' },
+    ],
+    book: 's52-u03',
+  },
+  's52-u03-2': {
+    unit: '5학년 2학기 · 날씨와 우리 생활', title: '바람은 왜 불까요',
+    labs: [
+      { kind: 'v2', lab: 'sand-water', title: '모래와 물 데우고 향 연기 보기' },
+      { kind: 'v2', lab: 'sea-breeze', title: '바닷가의 낮과 밤 바람' },
+    ],
+    book: 's52-u03',
+  },
+  's52-u04-1': {
+    unit: '5학년 2학기 · 자원과 에너지', title: '아껴 쓰고 나누어 버려요',
+    labs: [
+      { kind: 'v2', lab: 'go-stones', title: '바둑돌로 자원 쓰기' },
+      { kind: 'v2', lab: 'pet-sort', title: '페트병 분리배출하기' },
+    ],
+    videos: [
+      { id: 'mWonYcS1Tjw', title: '페트병에 붙어있는 라벨, 물에 담그면 분리된다?', by: 'YTN 사이언스' },
+    ],
+    book: 's52-u04',
+  },
+  's52-u04-2': {
+    unit: '5학년 2학기 · 자원과 에너지', title: '에너지를 알맞게 써요',
+    labs: [
+      { kind: 'v2', lab: 'ice-house', title: '창이 두 겹인 집 실험' },
+      { kind: 'v2', lab: 'power-village', title: '마을에 맞는 발전기 놓기' },
+    ],
+    videos: [
+      { id: 'Of07hQfiFaY', title: '[이지사이언스] 친환경 신재생에너지: 태양광, 풍력, 수력', by: 'YTN 사이언스' },
+      { id: 'fv_7n8Gzq_U', title: '\'그린 뉴딜\', 시화호 조력발전에서 답을 찾다', by: 'YTN' },
+    ],
+    book: 's52-u04',
+  },
 };

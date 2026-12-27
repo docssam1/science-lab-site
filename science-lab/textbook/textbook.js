@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const mode = ['student', 'teacher', 'answers'].includes(params.get('mode')) ? params.get('mode') : 'student';
-const V = '19';
+const V = '20';
 const teacher = mode === 'teacher';
 // 교재 만들기(path/book.js)가 여러 단원을 한 권으로 묶을 때만 쓰는 값. compose=1이 없으면 아무것도 달라지지 않는다.
 const compose = params.get('compose') === '1';
