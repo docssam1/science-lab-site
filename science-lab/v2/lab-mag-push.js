@@ -1,5 +1,6 @@
 // 「밀까, 당길까」 — 둥근 연필 위의 막대자석에 손에 든 막대자석을 끌어 가까이 가져간다.
 // 같은 극이면 닿기 전에 밀려 굴러가고(연필도 구른다), 다른 극이면 끌려와 착 붙는다. 가까울수록 힘이 세다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onFloor, shadows, proxy, deskMat, makeMagnet, drop, clamp, reduced } from './lab-mag-common.js';
 
 const LEN = 2.3, HGT = 0.5, DEP = 0.66, R = 0.15;            // 자석 · 연필 반지름
@@ -69,12 +70,12 @@ export async function mountMagPush(el, opts = {}) {
     const g = gap();
     read('force', attached ? '붙었어요' : g > FEEL ? '거의 없어요' : g > 0.75 ? '약해요' : '세요');
   }
-  const word = (g) => (g === 'push' ? '밀려날 것 같아' : '끌려올 것 같아');
+  const word = (g) => (g === 'push' ? '밀려날 것 같아' : g === 'pull' ? '끌려올 것 같아' : '—');   // 'skip': 자동 모드에서 예상을 안 누름
   function note() {
     if (noted) return; noted = true;
     const res = same() ? '밀려났어요' : '끌려왔어요', hit = (guess === 'push') === same();
     step(2); hint(null);
-    rows.push([`N — ${handLetter} (${same() ? '같은 극' : '다른 극'})`, word(guess), `${res} ${hit ? '(예상과 같아요)' : '(예상과 달라요)'}`]); table(rows); opts.onRecord?.(rows);
+    rows.push([`N — ${handLetter} (${same() ? '같은 극' : '다른 극'})`, word(guess), guess === 'push' || guess === 'pull' ? `${res} ${hit ? '(예상과 같아요)' : '(예상과 달라요)'}` : res]); table(rows); opts.onRecord?.(rows);
     tip(same() ? '같은 극끼리는 닿기 전에 밀어 내요. 연필이 데굴데굴! 「손 자석 뒤집기」를 눌러 보세요.' : '착! 다른 극끼리는 끌어당겨 붙어요. 그대로 끌면 따라와요.');
     el.dataset.state = same() ? 'pushed' : 'pulled';
   }
@@ -153,5 +154,28 @@ export async function mountMagPush(el, opts = {}) {
   };
   stage._cleanups.push(() => el.removeEventListener('click', onClick));
   buildHand(); layout(); reset();
+  // 자동 모드: 같은 극 → 다른 극 순서로 손 자석을 가까이 가져간다.
+  const auto = autoRun(el, {
+    host: el.querySelector('.mg-task'), say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      rows = []; table(rows);
+      for (const L of ['N', 'S']) {
+        handLetter = L; buildHand(); reset();
+        say(`N극과 ${L}극이 마주 봐요. 밀릴까요, 끌릴까요? 눌러서 예상해요.`);
+        await until(() => guess, 3500);
+        if (!guess) { guess = 'skip'; read('guess', '—'); }
+        step(1); hint(null); el.dataset.state = 'go';
+        say('손 자석을 천천히 가까이 가져가요.');
+        const to = same() ? 1.5 : 2.1;
+        await tween(2200, (u) => { if (!attached) moveHand(H0 + (to - H0) * u); });
+        await until(() => noted, 3000);
+        await wait(1200);
+        if (!same() && attached) { say('붙은 자석은 손 자석을 따라와요.'); const from = hx; await tween(1400, (u) => moveHand(from + 0.55 * u)); }
+        await wait(1800);
+      }
+      say('같은 극끼리는 밀어 내고, 다른 극끼리는 끌어당겨요.');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

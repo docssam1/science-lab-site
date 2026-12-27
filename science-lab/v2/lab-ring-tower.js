@@ -2,6 +2,8 @@
 // 모델(3D 장면과 같음): 이웃한 두 고리의 윗면 극이 서로 다르면 마주 보는 면이 같은 극 → 밀어 내서 뜬다.
 // 뜨는 간격은 위에 얹힌 고리가 많을수록 좁아진다(아래쪽 간격이 가장 좁다).
 
+import { autoRun } from './auto-run.js';
+
 const RING_H = 1;            // 고리 두께 = 1칸
 const GAP = 1.1;             // 위에 고리가 하나뿐일 때 뜨는 간격(칸)
 
@@ -324,6 +326,30 @@ export async function mountRingTower(el, opts = {}) {
     tip(`적었어요! 떠 있는 층 <b>${m.floating}곳</b>, 탑 높이 <b>${m.height}칸</b>.`);
     bring(recBtn.closest('.lab3d-btns'));   // 다음에 누를 번호 단추가 결과 카드에 밀려 화면 밖으로 가지 않게(탑은 화면 안에 남는 만큼만)
   });
+  // 자동 모드: 위에서부터 고리를 하나씩 뒤집고, 내려앉으면 표에 적는다(화면의 단추를 대신 누른다).
+  if (!battle) {
+    const auto = autoRun(el, {
+      host: el.querySelector('.lab3d-btns'), say: (s) => tip(s),
+      script: async ({ say, wait, until }) => {
+        if (compare) closeCompare();
+        for (const k of [n - 1, n - 2, 1]) {
+          say(`${k + 1}번 고리를 뒤집어 볼게요. 어디가 뜰까요?`);
+          await wait(900);
+          el.querySelector(`[data-flip="${k}"]`).click();
+          const go = card.hidden ? null : card.querySelector('[data-act=flip-sel]');
+          if (go) { say('어디가 뜰지 눌러서 예상해요.'); await until(() => card.querySelector('[data-pred][aria-pressed="true"]'), 5000); go.click(); }
+          await until(() => !flipping && !recBtn.disabled, 9000);
+          say('뜬 곳과 붙은 곳을 잘 보세요.');
+          await wait(2600);
+          recBtn.click();
+          await wait(3600);
+        }
+        say('같은 극이 마주 보면 뜨고, 다른 극이 마주 보면 붙어요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
+
   // 두 탑 비교: 적은 줄 두 개를 같은 눈금으로 나란히(기본은 마지막 두 줄, 표의 줄을 누르면 바꾼다)
   function buildCompare() {
     const g = new THREE.Group(), lab = (txt) => KIT.label(txt, { size: 0.26 });

@@ -1,5 +1,6 @@
 // 「붙을까, 안 붙을까」 — 물체를 고르고, 예상하고, 막대자석을 손가락으로 끌어 가져간다.
 // 철은 끌려와 붙어 함께 들리고, 철이 아닌 것은 꿈쩍하지 않는다. 가위는 날(철)만 붙고 플라스틱 손잡이는 안 붙는다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onFloor, shadows, proxy, deskMat, makeMagnet, drop, blob, clamp, reduced } from './lab-mag-common.js';
 
 export const STUFF = [
@@ -109,7 +110,7 @@ export async function mountMagStick(el, opts = {}) {
     ring.position.set(pos.x, 0.006, pos.z);
   };
   const press = (attr, val) => el.querySelectorAll(`[data-${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === val)));
-  const guessWord = (g) => (g === 'yes' ? '붙을 것 같아' : g === 'no' ? '안 붙을 것 같아' : '?');
+  const guessWord = (g) => (g === 'yes' ? '붙을 것 같아' : g === 'no' ? '안 붙을 것 같아' : '—');   // 'skip': 자동 모드에서 예상을 안 누름
   const redraw = () => table([...rows.values()]);
 
   function reset() {
@@ -128,7 +129,7 @@ export async function mountMagStick(el, opts = {}) {
     const key = item.id + part; if (seen.has(key)) return; seen.add(key);
     const name = part === 'blade' ? '가위 날' : part === 'handle' ? '가위 손잡이' : item.name;
     const word = stuckNow ? '붙어요' : '안 붙어요';
-    rows.set(key, [name, guessWord(guess), `${word} ${(guess === 'yes') === stuckNow ? '(예상과 같아요)' : '(예상과 달라요)'}`]); redraw();
+    rows.set(key, [name, guessWord(guess), guess === 'yes' || guess === 'no' ? `${word} ${(guess === 'yes') === stuckNow ? '(예상과 같아요)' : '(예상과 달라요)'}` : word]); redraw();
     read('result', part ? `${part === 'blade' ? '날' : '손잡이'}: ${word}` : word);
     if (part === 'handle') tip('플라스틱 손잡이는 안 붙어요. 이제 반대쪽 철 날에도 대 보세요.');
     else if (part === 'blade') tip(seen.has('scissorshandle') ? '가위는 철로 된 날만 붙고, 플라스틱 손잡이는 안 붙어요.' : '날이 착 붙었어요! 「다시 해 보기」를 눌러 손잡이에도 대 보세요.');
@@ -257,6 +258,29 @@ export async function mountMagStick(el, opts = {}) {
   }
   stage._cleanups.push(() => el.removeEventListener('click', onClick));
   reset();
+  // 자동 모드: 물체를 차례로 놓고, 예상할 틈을 준 뒤 자석을 대어 본다.
+  const auto = autoRun(el, {
+    host: el.querySelector('.mg-task'), say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      rows = new Map(); redraw();
+      for (const s of STUFF) for (const [part, x] of s.id === 'scissors' ? [['blade', 1.0], ['handle', -1.0]] : [['', 0]]) {
+        item = s; reset(); hint(null);
+        const name = part === 'blade' ? '가위 날' : part === 'handle' ? '가위 손잡이' : s.name;
+        say(`${name}${josa(name, '은', '는')} 자석에 붙을까요? 눌러서 예상해요.`);
+        await until(() => guess, 3500);
+        if (!guess) { guess = 'skip'; read('guess', '—'); }
+        step(1); hint(null); el.dataset.state = 'go';
+        say('자석 끝을 천천히 가까이 가져가요.');
+        const key = s.id + part;
+        await tween(400, (u) => moveMagnet(x * u, HOME.z));
+        await tween(1500, (u) => { if (!stuck && !seen.has(key)) moveMagnet(x, HOME.z + (-0.7 - HOME.z) * u); });
+        await until(() => seen.has(key), 2500);
+        await wait(1800);
+      }
+      say('다 해 봤어요. 표를 보면 자석에 붙는 것은 철로 된 것이에요.');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return [...rows.values()]; }, pause() {}, dispose: lab.dispose };
 }
 
