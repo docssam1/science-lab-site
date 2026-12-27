@@ -1,9 +1,9 @@
-// 독쌤의 실험노트(교재와 따로 인쇄하는 A4 워크북). 지면 부품은 교재(textbook.css)와 같은 것을 쓴다. 주소: textbook/workbook.html?unit=s41-u01&mode=student|teacher
+// G-Science 실험노트(교재와 따로 인쇄하는 A4 워크북). 지면 부품은 교재(textbook.css)와 같은 것을 쓴다. 주소: textbook/workbook.html?unit=s41-u01&mode=student|teacher
 // 탐구 제목·과정·그림은 교재 자료에서, 적는 칸은 data/workbook/<단원>.js에서 가져온다.
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const teacher = params.get('mode') === 'teacher';
-const V = '2';
+const V = '4';
 const $root = document.getElementById('tb');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ans = a => teacher ? `<em class="wb-a">${esc(a)}</em>` : '';
@@ -26,7 +26,7 @@ function page(tab, crumb, body, cls = '') {
   pages.push(`<section class="tb-page wb-page ${no % 2 ? 'odd' : 'even'} ${cls}" data-no="${no}">
     <header class="tb-head"><div class="tb-tab">${esc(tab)}</div><div class="tb-crumb">${crumb}</div><div class="tb-unit">${esc(book.sem)} · ${book.no}단원 ${esc(book.title)}</div></header>
     <div class="tb-body wb-body">${body}</div>
-    <footer class="tb-foot"><span class="tb-no">${no}</span><span class="tb-brand">지필드 과학 ${esc(book.sem)} · ${esc(W.title)}</span>${teacher ? '<span class="tb-ed">교사용</span>' : ''}</footer>
+    <footer class="tb-foot"><span class="tb-no">${no}</span><span class="tb-brand">${esc(W.title)} · ${esc(book.sem)}</span>${teacher ? '<span class="tb-ed">교사용</span>' : ''}</footer>
   </section>`);
 }
 const crumb = (no, title) => `<b>${no}</b><span>${esc(title)}</span>`;
@@ -34,8 +34,8 @@ const pad = n => String(n).padStart(2, '0');
 
 function cover() {
   pages.push(`<section class="tb-page wb-page wb-cover odd" data-no="1">
-    <div class="wb-cover-top"><span class="tb-tab">지필드 과학 ${esc(book.sem)}</span></div>
-    <h1><span>독쌤의</span> 실험노트</h1>
+    <div class="wb-cover-top"><span class="tb-tab">과학 ${esc(book.sem)}</span></div>
+    <h1><span>G-Science</span> 실험노트</h1>
     <p class="wb-unitname"><b>${book.no}</b><span>${esc(book.title)}</span></p>
     <figure class="wb-photo"><img src="${esc(book.photo.src)}" alt="${esc(book.photo.alt)}"></figure>
     <div class="wb-talk">${(book.talk || []).map(([n, t]) => `<div><b>${esc(n)}</b><p>${esc(t)}</p></div>`).join('')}</div>
@@ -145,7 +145,7 @@ async function main() {
   const srcLabs = new Map(book.lessons.flatMap(l => l.concept.flatMap(c => c.blocks.filter(b => b.lab).map(b => [b.lab.title, b.lab]))));
   // 탐구가 실린 쪽 옆단의 QR을 그대로 쓴다.
   for (const l of book.lessons) { const code = l.concept.flatMap(c => c.rail || []).find(r => r.qr)?.qr; for (const c of l.concept) for (const b of c.blocks) if (b.lab && code) QR.set(b.lab.title, code); }
-  document.title = `${book.sem} ${book.no}단원 ${book.title} · ${W.title} · 지필드 과학`;
+  document.title = `${book.sem} ${book.no}단원 ${book.title} · ${W.title}`;
   cover(); guide(); toc(4);
   // 탐구마다 펼친 두 쪽(왼쪽 짝수 쪽: 하기 전, 오른쪽: 결과)
   W.labs.forEach((L, i) => { const src = srcLabs.get(L.lab); if (!src) throw new Error(`교재에 없는 탐구: ${L.lab}`); labPages(L, i, src); });

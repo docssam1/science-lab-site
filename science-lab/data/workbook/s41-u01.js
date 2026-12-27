@@ -1,4 +1,4 @@
-// 4-1 1단원 「자석의 이용」 「독쌤의 실험노트」 — 교재와 따로 인쇄하는 책.
+// 4-1 1단원 「자석의 이용」 「G-Science 실험노트」 — 교재와 따로 인쇄하는 책.
 // 탐구 제목과 과정은 교재 자료(data/textbook/s41-u01.js)의 탐구에서 그대로 가져오고, 여기에는 적는 칸을 둔다.
 // '?답' = 아이가 쓰는 칸(교사용에만 답이 빨간 글씨로 나온다). 그림은 결과가 보이지 않는 「하기 전 모습」만 쓴다.
 import { C, svg, txt, shots } from '../../textbook/figures.js';
@@ -16,7 +16,7 @@ const withMagnet = () => svg(220, 100, `<circle cx="70" cy="50" r="40" fill="#ff
 const post = () => svg(160, 150, `<rect x="30" y="134" width="100" height="10" rx="3" fill="#d9b98a"/><rect x="76" y="10" width="8" height="126" rx="4" fill="#d9b98a"/>`);
 
 export const workbook = {
-  unit: 's41-u01', title: '독쌤의 실험노트', lead: '예상하고, 직접 해 보고, 본 대로 적어요.',
+  unit: 's41-u01', title: 'G-Science 실험노트', lead: '예상하고, 직접 해 보고, 본 대로 적어요.',
   labs: [
     {
       lab: '어떤 물체가 자석에 붙을까요?', short: '자석에 붙는 물체',

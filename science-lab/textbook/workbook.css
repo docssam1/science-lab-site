@@ -1,4 +1,4 @@
-/* 독쌤의 실험노트 — 교재 지면(textbook.css)의 쪽 틀·색 띠·옆단·탐구 상자를 그대로 쓰고, 쓰는 칸만 여기서 정한다. 아이가 연필로 쓰므로 칸을 넉넉히.
+/* G-Science 실험노트 — 교재 지면(textbook.css)의 쪽 틀·색 띠·옆단·탐구 상자를 그대로 쓰고, 쓰는 칸만 여기서 정한다. 아이가 연필로 쓰므로 칸을 넉넉히.
    글꼴은 굵기마다 따로인 TrueType(GF Sans = Pretendard에서 줄인 판). 가변 글꼴은 PDF에 조각 그림(Type 3)으로 박혀 뷰어에서 가늘고 흐리게 보인다. */
 @font-face { font-family: "GF Sans"; src: url("../assets/fonts/gf-sans/gf-sans-medium.woff2") format("woff2"); font-weight: 100 500; }
 @font-face { font-family: "GF Sans"; src: url("../assets/fonts/gf-sans/gf-sans-bold.woff2") format("woff2"); font-weight: 600 700; }
@@ -138,7 +138,7 @@
 .wb-cover-top { margin: 0 -15mm; padding: 0 15mm; height: 22mm; background: var(--sec-t); display: flex; align-items: flex-start; }
 .wb-cover-top .tb-tab { font-size: 13pt; height: 18mm; padding-top: 8mm; }
 .wb-cover h1 { margin: 9mm 0 0; font-size: 46pt; font-weight: 800; line-height: 1.12; letter-spacing: -.045em; }
-.wb-cover h1 span { display: block; font-size: 22pt; color: var(--sec); }
+.wb-cover h1 span { display: block; font-size: 40pt; color: var(--sec); letter-spacing: -.02em; }
 .wb-unitname { display: flex; align-items: center; gap: 3.4mm; margin: 4mm 0 0; font-size: 19pt; font-weight: 800; }
 .wb-unitname b { display: grid; place-items: center; width: 12mm; height: 12mm; border-radius: 3mm; background: var(--sec); color: #fff; font-size: 18pt; }
 .wb-photo { margin: 7mm 0 0; }
