@@ -1,0 +1,79 @@
+/* 실험 탐구 보고서 워크북 — 교재 지면(textbook.css)의 쪽 틀을 쓰고, 쓰는 칸만 여기서 정한다. 아이가 연필로 쓰므로 칸을 넉넉히. */
+.wb-body { display: flex; flex-direction: column; }
+.wb-body > * { flex: none; }
+.wb-body > .grow { flex: 1 1 auto; }
+.wb-h { display: flex; align-items: baseline; gap: 2.4mm; margin: 3mm 0 1.4mm; font-size: 11.6pt; font-weight: 700; color: var(--sec-d); }
+.wb-h::before { content: ""; align-self: center; width: 1.8mm; height: 4.4mm; border-radius: 1mm; background: var(--sec); }
+.wb-h small { font-size: 8.4pt; font-weight: 600; color: var(--soft); }
+.wb-meta { display: flex; align-items: flex-end; gap: 2mm; margin: 0 0 2mm; font-size: 8.8pt; font-weight: 600; color: var(--soft); }
+.wb-meta i { flex: 1; border-bottom: .25mm solid var(--faint); height: 5mm; margin-right: 3mm; }
+.wb-q { border: .5mm solid var(--sec); border-radius: 2.4mm; padding: 2.4mm 4mm 2.8mm; background: var(--sec-t); }
+.wb-q b { font-size: 8.4pt; color: var(--sec); }
+.wb-q h2 { margin: .4mm 0 0; font: 700 14.5pt/1.4 var(--serif); }
+.wb-kit { display: flex; flex-wrap: wrap; gap: 1.6mm 4mm; margin: 0; font-size: 10pt; }
+.wb-kit span, .wb-check span { display: inline-flex; align-items: center; gap: 1.6mm; }
+.wb-kit u, .wb-check u, .wb-steps u { flex: none; width: 3.8mm; height: 3.8mm; border: .3mm solid var(--soft); border-radius: .8mm; text-decoration: none; background: #fff; }
+.wb-safe { margin: 2.6mm 0 0; padding: 1.8mm 3mm; border-radius: 1.6mm; background: var(--tint); font-size: 9.4pt; }
+.wb-safe b { margin-right: 2.4mm; color: var(--red); }
+.wb-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; font: 400 10.6pt/1.55 var(--serif); }
+.wb-steps li { display: grid; grid-template-columns: 4mm 5mm 1fr; gap: 1.6mm; align-items: start; margin-bottom: 1.2mm; counter-increment: s; }
+.wb-steps u { margin-top: .8mm; }
+.wb-steps li::after { content: counter(s); grid-column: 2; grid-row: 1; font: 700 9pt/5mm var(--sans); color: var(--sec); text-align: center; }
+.wb-steps span { grid-column: 3; grid-row: 1; }
+.wb-fig { margin: 1.6mm auto 0; text-align: center; max-width: 100%; }
+.wb-fig svg { display: block; margin: 0 auto; max-width: 100%; max-height: 54mm; width: 160mm; height: auto; }
+.wb-fig.wb-kinds { width: 100%; }
+.wb-fig figcaption { font-size: 7.8pt; color: var(--faint); font-weight: 600; }
+.wb-ask { margin: 1mm 0 .6mm; font: 400 10.4pt/1.55 var(--serif); }
+.wb-ask i { display: inline-grid; place-items: center; width: 4.6mm; height: 4.6mm; margin-right: 1.6mm; border-radius: 50%; background: var(--sec); color: #fff; font: 700 8pt/1 var(--sans); font-style: normal; vertical-align: .3mm; }
+.wb-p { margin: 0 0 1.6mm; font: 400 10.4pt/1.6 var(--serif); }
+/* 쓰는 줄: 8.6mm 간격 */
+.wb-lines { position: relative; min-height: calc(var(--n) * 8.6mm); background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(8.6mm - .25mm), var(--line) calc(8.6mm - .25mm), var(--line) 8.6mm); overflow: hidden; }
+.wb-a { color: var(--red); font-style: normal; font-weight: 700; font-size: 9.6pt; line-height: 1.4; }
+.wb-lines .wb-a { display: block; padding: 2.4mm 1mm 0; }
+.wb-table { font-size: 9.8pt; margin: 0 0 1.6mm; }
+.wb-table td { height: 8.4mm; }
+.wb-draws { display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: 2.6mm; margin-bottom: 1.6mm; }
+.wb-draws > div { border: .3mm dashed var(--faint); border-radius: 2mm; padding: 1.4mm; text-align: center; }
+.wb-draws b { display: block; font-size: 8.8pt; }
+.wb-draws svg { display: block; width: 100%; height: auto; max-height: 36mm; margin: 0 auto; }
+.wb-learn { margin-top: 3mm; border: .4mm solid var(--sec); border-radius: 2.4mm; padding: 2mm 4mm 2.6mm; }
+.wb-learn b { font-size: 9pt; color: var(--sec); }
+.wb-learn p { margin: .6mm 0 0; font: 600 11.6pt/2.3 var(--serif); }
+.wb-blank { display: inline-block; min-width: calc(var(--n) * 1.25em); border-bottom: .35mm solid var(--ink); text-align: center; line-height: 1.5; margin: 0 .8mm; }
+.wb-check { display: flex; align-items: flex-end; gap: 4mm; margin: 3mm 0 0; font-size: 9.6pt; }
+.wb-check b { font-weight: 700; }
+.wb-check .w { margin-left: 2mm; color: var(--soft); }
+.wb-check i { flex: 1; border-bottom: .25mm solid var(--faint); height: 6mm; margin-left: -2mm; }
+.wb-box { border: .3mm dashed var(--faint); border-radius: 2.4mm; min-height: 30mm; margin-bottom: 1mm; }
+.wb-graph { min-height: 46mm; border-left: .5mm solid var(--ink); border-bottom: .5mm solid var(--ink); background: linear-gradient(var(--line) .25mm, transparent .25mm) 0 0 / 100% 6mm, linear-gradient(90deg, var(--line) .25mm, transparent .25mm) 0 0 / 6mm 100%; }
+.wb-make { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; }
+.wb-make > div { position: relative; border: .3mm solid var(--line); border-radius: 2mm; padding: 2mm 2.6mm; }
+.wb-make i { position: absolute; left: 2mm; top: 2mm; width: 5mm; height: 5mm; border-radius: 50%; background: var(--sec); color: #fff; font: 700 8.4pt/5mm var(--sans); font-style: normal; text-align: center; }
+.wb-make svg { display: block; width: 100%; height: auto; max-height: 25mm; margin: 0 auto; }
+.wb-make p { margin: 1mm 0 0; font: 400 9.4pt/1.45 var(--serif); }
+.wb-ideas { border-radius: 2.4mm; background: var(--tint); padding: 2.2mm 4mm; }
+.wb-ideas b { font-size: 9pt; color: var(--sec-d); }
+.wb-ideas p { margin: .4mm 0 0; font: 400 10pt/1.5 var(--serif); }
+.wb-vars th { width: 34mm; }
+.wb-vars td { text-align: left; height: 10mm; }
+.wb-toc td.t, .wb-self td.t { text-align: left; }
+.wb-toc td, .wb-toc th { height: 18.6mm; }
+.wb-self td { height: 12mm; }
+.wb-good td { text-align: left; font: 400 10pt/1.5 var(--serif); }
+.wb-good td:first-child { color: var(--soft); }
+.wb-flow { list-style: none; margin: 0 0 3mm; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; counter-reset: f; }
+.wb-flow li { counter-increment: f; border: .3mm solid var(--line); border-radius: 3mm; padding: 3mm 3.6mm; }
+.wb-flow b { display: flex; align-items: center; gap: 2mm; font-size: 12pt; }
+.wb-flow b::before { content: counter(f); width: 6mm; height: 6mm; border-radius: 50%; background: var(--sec); color: #fff; font-size: 9pt; display: grid; place-items: center; }
+.wb-flow p { margin: 1.6mm 0 0; font: 400 10pt/1.6 var(--serif); }
+.wb-safe-list { margin: 0; padding-left: 5mm; font: 400 10.4pt/1.8 var(--serif); }
+.wb-cover { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24mm 18mm 18mm; }
+.wb-cover .wb-kicker { margin: 0; font-weight: 700; color: var(--key); font-size: 12pt; }
+.wb-cover h1 { margin: 5mm 0 0; font: 700 34pt/1.25 var(--serif); }
+.wb-cover .wb-unitname { margin: 4mm 0 0; font-weight: 700; font-size: 15pt; color: var(--soft); }
+.wb-cover img { width: 100%; height: 118mm; object-fit: cover; border-radius: 6mm; margin: 12mm 0 0; }
+.wb-cover .wb-lead { margin: 9mm 0 0; font: 400 12.5pt/1.6 var(--serif); }
+.wb-name { margin-top: auto; display: flex; align-items: flex-end; gap: 3mm; width: 130mm; font-weight: 700; font-size: 11pt; }
+.wb-name i { flex: 1; border-bottom: .35mm solid var(--ink); height: 9mm; }
+@media print { .wb-cover { margin: 0; } }
