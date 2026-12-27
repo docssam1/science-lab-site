@@ -435,4 +435,42 @@ export const GO = {
     ],
     book: 's52-u04',
   },
+  's52-u01-1': {
+    unit: '5학년 2학기 · 혼합물의 분리', title: '알갱이 크기와 뜨는 성질로 나눠요',
+    labs: [
+      { kind: 'v2', lab: 'grain-sieve', title: '체로 콩, 팥, 좁쌀 나누기' },
+      { kind: 'v2', lab: 'oil-funnel', title: '물과 식용유 나누기' },
+    ],
+    book: 's52-u01',
+  },
+  's52-u01-2': {
+    unit: '5학년 2학기 · 혼합물의 분리', title: '녹이고, 거르고, 말려요',
+    labs: [
+      { kind: 'v2', lab: 'salt-filter', title: '소금과 모래 나누기' },
+      { kind: 'v2', lab: 'salt-dry', title: '소금물에서 소금 얻기' },
+    ],
+    videos: [
+      { id: 'nSfRz_9t_to', title: '[과학다반사] 이보다 짠내나는 실험은 없다! 바닷물과 땀으로 소금 만들기!', by: 'YTN 사이언스' },
+    ],
+    book: 's52-u01',
+  },
+  's52-u02-1': {
+    unit: '5학년 2학기 · 열과 우리 생활', title: '온도를 느끼고 재어 봐요',
+    labs: [
+      { kind: 'v2', lab: 'two-beakers', title: '두 온도는 어떻게 바뀔까요?' },
+      { kind: 'v2', lab: 'hand-temp', title: '손은 온도를 정확하게 알까요?' },
+    ],
+    book: 's52-u02',
+  },
+  's52-u02-2': {
+    unit: '5학년 2학기 · 열과 우리 생활', title: '열은 어떻게 이동할까요?',
+    labs: [
+      { kind: 'v2', lab: 'plate-race', title: '어느 판이 열을 빨리 전할까요?' },
+      { kind: 'v2', lab: 'dye-flow', title: '색소로 보는 물의 흐름' },
+    ],
+    videos: [
+      { id: 'wbaTPcBWwxc', title: '[핫클립] 찬물과 뜨거운 물이 섞이지 않는 이유는?', by: 'YTN 사이언스' },
+    ],
+    book: 's52-u02',
+  },
 };
