@@ -8,11 +8,12 @@ export function indexOf(unitId, book) {
   const add = (place, lesson, list) => list.forEach((it, i) => {
     const [topic, skill, level, scope = 'core'] = it.ix || [];
     const t = book.topics.find(x => x.id === topic);
-    rows.push({ id: `${unitId}-${lesson}-${place}${String(i + 1).padStart(2, '0')}`, unit: unitId, sem: book.sem, title: book.title, lesson, strand: book.strand, topic, topicName: t?.name, std: t?.std, skill, form: form(it), level, scope, hasFig: !!it.fig, hasTable: !!it.table });
+    rows.push({ id: `${unitId}-${lesson}-${place}${String(i + 1).padStart(2, '0')}`, unit: unitId, sem: book.sem, title: book.title, lesson, strand: book.strand, topic, topicName: t?.name, std: t?.std, skill, form: form(it), level, scope, hasFig: !!it.fig, hasTable: !!it.table, ...(place === 'M' && { exam: 'mock' }) });
   });
   const quick = L => L.concept.flatMap(p => p.blocks.filter(b => b.quick).flatMap(b => b.quick)).map(it => ({ ...it, ix: [it.t, 'concept', 1] }));
   book.lessons.forEach(L => { const l = 'L' + Number(L.no); add('C', l, quick(L)); add('T', l, L.types.flatMap(t => t.tries)); add('Q', l, L.inquiry.flatMap(q => q.items)); add('N', l, L.drill); add('D', l, L.deep); });
   if (book.step) add('H', 'S', book.step.items);
   add('R', 'S', book.steam.items); add('E', 'S', book.exam); add('X', 'S', book.top);
+  if (book.mock) add('M', 'S', book.mock.items); // 모평형
   return rows;
 }

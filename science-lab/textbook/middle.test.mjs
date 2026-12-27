@@ -9,8 +9,17 @@ for (const id of units) {
   if (!fs.existsSync(new URL(id + '.figures.js', dir))) { test(`${id} 그림 파일이 있다`, () => assert.fail(id + '.figures.js 없음')); continue; }
   const { book } = await import(new URL(id + '.js', dir));
   const { FIG } = await import(new URL(id + '.figures.js', dir));
+  // 모평형 문항(<단원>.mock.js)이 있으면 함께 검사한다. 난이도 비율 검사에서는 뺀다.
+  const mock = fs.existsSync(new URL(id + '.mock.js', dir)) ? await import(new URL(id + '.mock.js', dir)) : null;
+  if (mock) { book.mock = mock.MOCK; Object.assign(FIG, mock.FIG); }
   const rows = indexOf(id, book), text = JSON.stringify(book);
-  const items = [...book.lessons.flatMap(L => [...L.types.flatMap(t => t.tries), ...L.inquiry.flatMap(q => q.items), ...L.drill, ...L.deep]), ...(book.step?.items || []), ...book.steam.items, ...book.exam, ...book.top];
+  if (mock) test(`${id} 모평형: 표시 말 · 보기 5개 · 정답 하나 · 해설 · 정답 자리`, () => {
+    const M = book.mock, n = [0, 0, 0, 0, 0];
+    assert.ok(['모평형', '학평형'].includes(M.label)); assert.ok(M.note && M.toc && M.items.length >= 6);
+    for (const it of M.items) { assert.equal(it.choices?.length, 5, it.q); assert.equal(new Set(it.choices).size, 5, it.q); assert.ok(Number.isInteger(it.a) && it.a >= 0 && it.a < 5, it.q); assert.ok(it.why, it.q); assert.ok(it.fig || it.table || it.bogi, '자료나 보기가 있어야 한다 ' + it.q); n[it.a]++; }
+    assert.ok(Math.max(...n) <= Math.ceil(M.items.length * 0.3), '정답 자리 ' + n);
+  });
+  const items = [...book.lessons.flatMap(L => [...L.types.flatMap(t => t.tries), ...L.inquiry.flatMap(q => q.items), ...L.drill, ...L.deep]), ...(book.step?.items || []), ...book.steam.items, ...book.exam, ...book.top, ...(book.mock?.items || [])];
   test(`${id} 모든 문항에 정답·해설(또는 채점 요소)이 있다`, () => {
     for (const it of items) { assert.ok((it.a !== undefined && it.a !== '') || it.parts?.every(p => p[2]), it.q); assert.ok(it.rubric?.length || it.why, it.q); }
     for (const L of book.lessons) for (const b of L.concept.flatMap(p => p.blocks)) if (b.quick) for (const it of b.quick) { assert.ok(it.a !== undefined && it.a !== '', it.q); const n = (it.q.match(/\(\?\)/g) || []).length; if (n) assert.equal([].concat(it.a).length, n, it.q); }
@@ -24,7 +33,7 @@ for (const id of units) {
   });
   test(`${id} 난이도 비율이 설계 범위 안에 있다`, () => {
     if (book.short) return; // 짧은 단원(사회 영역)은 비율을 보지 않는다
-    const n = rows.filter(r => r.scope !== 'high' && !/-C\d/.test(r.id)), p = k => 100 * n.filter(r => k.includes(r.level)).length / n.length;
+    const n = rows.filter(r => r.scope !== 'high' && !/-C\d/.test(r.id) && r.exam !== 'mock'), p = k => 100 * n.filter(r => k.includes(r.level)).length / n.length;
     assert.ok(p([1, 2]) >= 35 && p([1, 2]) <= 55, '확인·기본 ' + p([1, 2]).toFixed()); assert.ok(p([3]) >= 25 && p([3]) <= 42, '실력 ' + p([3]).toFixed()); assert.ok(p([4]) >= 10 && p([4]) <= 24, '심화 ' + p([4]).toFixed()); assert.ok(p([5]) >= 2 && p([5]) <= 8, '도전 ' + p([5]).toFixed());
   });
   test(`${id} 객관식은 보기 5개, 정답 자리가 몰리지 않는다`, () => {

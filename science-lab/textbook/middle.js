@@ -105,7 +105,7 @@ export function build() {
     <div class="tb-open-top"><span class="tb-open-no">${B.no}</span><div><small>${B.high ? '고등' : '중학 과학'} ${T.esc(B.sem)} · ${T.esc(B.domain)}</small><h1>${T.esc(B.title)}</h1></div></div>
     <p class="tb-open-q">${T.fmt(B.question)}</p>
     <figure class="tb-photo"><img src="${T.esc(B.photo.src)}" alt="${T.esc(B.photo.alt)}"><figcaption>${T.esc(B.photo.cap)}</figcaption></figure>
-    <table class="tb-table md-toc"><thead><tr><th>차례</th><th>배울 내용</th><th>쪽</th></tr></thead><tbody>${B.plan.map(r => `<tr><th>${T.esc(r[0])}</th><td><b>${T.fmt(r[1])}</b><span>${T.fmt(r[2])}</span></td><td>${T.esc(r[3])}</td></tr>`).join('')}</tbody></table>
+    <table class="tb-table md-toc"><thead><tr><th>차례</th><th>배울 내용</th><th>쪽</th></tr></thead><tbody>${[...B.plan, ...(B.mock ? [['+', `${B.mock.label} 문제`, B.mock.toc, '{@mock~mock}']] : [])].map(r => `<tr><th>${T.esc(r[0])}</th><td><b>${T.fmt(r[1])}</b><span>${T.fmt(r[2])}</span></td><td>${T.esc(r[3])}</td></tr>`).join('')}</tbody></table>
   </div>`, { strip: false });
   T.page('open', `<div class="tb-open2">
     <h3 class="tb-h plain">배움의 연결</h3>
@@ -151,6 +151,12 @@ export function build() {
   T.ends.exam = T.pages.length;
   T.mark('top'); flowPages('top', B.top.map((it, i) => any(it, i + 1)));
   T.ends.top = T.pages.length;
+  // 모평형: 모의평가·학력평가의 자료 해석 형식으로 새로 만든 문항. 학생용에도 표시를 붙인다.
+  if (B.mock) {
+    const M = B.mock, tagged = (it, i) => item(it, i + 1).replace('</div><div class="tb-qbody">', `<span class="tb-tag tb-tag-mock">${T.esc(M.label)}</span></div><div class="tb-qbody">`);
+    T.mark('mock'); flowPages('mock', M.items.map(tagged), { top: `<div class="md-score"><span class="md-mock-note">${T.esc(M.note)}</span></div>` });
+    T.ends.mock = T.pages.length;
+  }
   T.fillPageNumbers();
 }
 
@@ -178,10 +184,11 @@ export function answers() {
     (want('type', L.no) ? L.types : []).forEach((t, i) => t.tries.forEach((it, k) => out.push(`<div class="tb-a md-a-type"><i>${i + 1}-${k + 1}</i><div><p class="tb-a-model"><em>답</em>${T.fmt(it.a)}</p><p>${T.fmt(it.why)}</p></div></div>`)));
     group('내신 다지기', L.drill, 'drill', L.no); group('실력 높이기', L.deep, 'deep', L.no);
   });
-  if (['step', 'steam', 'summary', 'exam', 'top'].some(k => want(k))) out.push(`<h2 class="tb-al"><b>+</b>단원 마무리</h2>`);
+  if (['step', 'steam', 'summary', 'exam', 'top', 'mock'].some(k => want(k))) out.push(`<h2 class="tb-al"><b>+</b>단원 마무리</h2>`);
   if (B.step) group(B.high ? '선택 과목으로 한 걸음' : '고등으로 한 걸음', B.step.items, 'step');
   group('융합 읽기', B.steam.items, 'steam');
   if (want('summary')) out.push(head('단원 정리') + `<div class="tb-a"><i>✎</i><div><p class="tb-a-model"><em>개념 지도</em>${T.fmt(B.summary.mapAnswers)}</p>${B.summary.fix.map((f, i) => `<p>${i + 1}. ${T.fmt(f.a)}</p>`).join('')}</div></div>`);
   group('대단원 평가', B.exam, 'exam'); group('도전 문제', B.top, 'top');
+  if (B.mock) group(`${B.mock.label} 문제`, B.mock.items, 'mock');
   return out;
 }
