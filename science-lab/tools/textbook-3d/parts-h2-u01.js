@@ -261,7 +261,7 @@ export function mesoLand(p, o) {
   pterosaur(p, -1.6, 4.05, -3.5, 0.6, -0.25);
   pterosaur(p, -3.3, 4.6, -6.5, 0.42, 0.3);
   curtain(p, -10, -0.3, -1.2, wl - 0.01, -2.5, 0x3f8fb4, 0.95, 0.95, 3);
-  { const wv = F.water(p, x => top(x, 1.7), wl, -10, -0.2, 4.2, { o: 0.18, color: 0x3fa0c8 }); wv.position.z = -0.4; wv.material.userData.plain = true; }
+  { const wv = F.water(p, x => top(x, -2.5), wl, -10, 0.4, 4.2, { o: 0.18, color: 0x3fa0c8, top: 0x78c0dc }); wv.position.z = -0.4; wv.material.userData.plain = true; }
   surface(p, -10, 0.45, -2.5, 1.7, wl + 0.01, { seedN: 9, o: 0.17 });
   return { sauropod: [0.85, gy(2.05, -3.4) + 2.25, -3.3], stegosaurus: [2.75, gy(2.75, 0.2) + 1.7, 0.2], theropod: [-0.2, gy(0.2, 1.5) + 1.0, 1.5], pterosaur: [-1.6, 4.05, -3.5], ammonite: [-2.45, 0.62, 1.2], conifer: [0.9, gy(0.9, -6.4) + 2.4, -6.4], cycad: [4.0, gy(4.0, 1.1) + 1.1, 1.1], ginkgo: [4.05, gy(4.4, -2.2) + 2.0, -2.2] };
 }
@@ -396,7 +396,7 @@ export function openSea(p, o) {
   curtain(p, -10, 10, -1.5, wl - 0.02, -5.6, 0x4a90b4, 0.35, 0.5);
   const haze = curtain(p, -10, 1.55, -1.5, wl - 0.02, -3.1, 0x4f9ac0, 0.34, 0.24);
   haze.renderOrder = 4;
-  curtain(p, 1.55, 7.4, -1.5, wl - 0.02, 0.35, 0x5aa8cc, 0.2, 0.12, 6);
+  { const veil = curtain(cliff, -2.22, 2.36, -1.2, wl + 0.28, 1.98, 0x5aa8cc, 0.2, 0.12, 6); veil.renderOrder = 6; }
   N(12, i => { const x = -7 + i * 0.75 + seed(i), z = -5 - seed(i + 2); A.boulder(p, x, f(x, z) + 0.2, z, 0.45 + 0.6 * seed(i + 5), 0x5f6f74); });
   [[-4.6, -4.2], [-3.7, -4.8], [-1.0, -4.4], [0.3, -4.6]].forEach(([x, z], i) => N(5, k => B.weed(p, x + 0.2 * (k - 2), f(x, z), z, 1.0 + 1.1 * seed(i * 7 + k), { c: 0x4f7560, w: 0.1, turn: k + i, sway: 0.3 })));
   B.orthocone(p, -1.7, 3.0, -1.6, 0.98, { turn: 0.22, tilt: -0.14 });
@@ -432,7 +432,6 @@ export function openSea(p, o) {
   cloud(p, -3.3, 7.4, -9, 1.5, 0.95, 0xffffff);
   cloud(p, -0.1, 6.35, -9, 0.85, 0.95, 0xffffff);
   cloud(p, -1.9, 8.55, -9, 0.7, 0.95, 0xffffff);
-  bird(p, -1.2, 7.55, -5, 0.28); bird(p, -0.45, 7.95, -5.5, 0.22);
   const w = v => cliff.localToWorld(new THREE.Vector3(...v)).toArray();
   cliff.updateMatrixWorld(true);
   return { trilobite: [0.0, f(0, 1.25) + 0.35, 1.25], nautiloid: [0.85, 2.45, 0.4], orthocone: [-1.7, 3.35, -1.6], coral: [-2.9, f(-2.9, 1.0) + 0.9, 1.0], crinoid: [-4.1, f(-4.35, -0.4) + 1.95, -0.4], strata: w(st.at(5, 0.1, 0.5)), cliff: w(st.at(7, 0.3, 0.3)) };

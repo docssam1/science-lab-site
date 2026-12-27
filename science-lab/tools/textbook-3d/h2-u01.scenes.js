@@ -9,6 +9,9 @@ import * as L from './parts-h2-u01-life.js';
 import * as V from './parts-h2-u01-evo.js';
 import * as C from './parts-h2-u01-eco.js';
 import * as K from './parts-h2-u01-chem.js';
+import * as X from './parts-h2-u01-extra.js';
+import * as MT from './parts-m31-u02.js';
+import * as G3 from './parts-m31-u03-misc.js';
 import * as H1 from './parts-h1-u02.js';
 import * as H11 from './parts-h1-u01.js';
 import * as T22 from './parts-m22-u02.js';
@@ -42,6 +45,10 @@ const dish = col => one(p => { V.petri(p, { colonies: col }); return { dish: [0,
 const lab = (build, o = {}) => one(build, { elev: 0.3, turn: -0.18, ground: 0.16, ...o });
 
 export const SCENES = {
+  'ev-volcano': one(p => { A.land(p, { w: 9, d: 6, n: 180, base: -0.5, h: (x, z) => 0.03 + 0.06 * fbm(x, z), color: (x, z) => fbm(x * 2, z * 2) > 0 ? 0x86a65b : 0x739a4d }); const v = grp(p, 0, 0.02, -0.3); A.volcano(v, { R: 2.9, top: 2.4, vent: 0.4, lava: [[1.2, 2.0, 0.07], [2.1, 1.6, 0.055]] }); A.plume(p, 0, 2.5, -0.3, 0.8, { lean: 0.8 }); A.bombs(p, 0, 2.5, -0.5, 10, 0.6); return { crater: [0, 2.4, -0.3] }; }, { view: [11, 8.2], look: [0.2, 2.2, -0.2], px: 120, elev: 0.2, turn: 0 }),
+  'ev-meteor': one(p => { MT.meteor(p); }, { elev: 0, turn: 0, view: [6.4, 4.4], look: [0, 0, 0], px: 130, ground: 0 }),
+  'ev-glacier': one(p => { G3.glacier(p); }, { view: [17, 12.6], look: [0, 1.0, 0], elev: 0.55, turn: -0.18, px: 90 }),
+  'ev-sea': one(p => { const hh = (x, z) => 0.75 - 0.34 * x + 0.09 * fbm(x * 1.3, z * 1.3) + 0.03 * fbm(x * 5, z * 5); A.land(p, { w: 8, d: 5, n: 190, base: -0.9, h: hh, color: (x, z, y) => { if (abs(y - 1.15) < 0.09) return 0xe3d2a2; if (y < 0.36) return 0xd9c48d; if (y < 1.1) return fbm(x * 3, z * 3) > 0 ? 0xb9a67c : 0xa8956c; return fbm(x * 2, z * 2) > 0 ? 0x86a65b : 0x739a4d; }, water: () => 0.2, wcolor: () => 0x3d86b8 }); return { now: [1.6, 0.22, 2.5], old: [-1.18, 1.16, 2.5] }; }, { view: [10.5, 6.6], look: [0, 0.5, 0], px: 150, elev: 0.34, turn: -0.16 }),
   'open': wide(E.openSea, { view: [10.4, 10.0], look: [0, 3.55, 0], elev: 0.16 }),
   'era-pre': wide(E.preSea, {}),
   'era-paleo': wide(E.paleoSea, { look: [0, 3.05, 0], view: [9.2, 7.2] }),
@@ -110,7 +117,7 @@ export const SCENES = {
   'apple': lab(p => { K.apple(p, -1.35, 0, { brown: true }); K.apple(p, 1.35, 0, { wrap: true }); return { brown: [-1.35, 0.9, 1.0], wrapped: [1.35, 0.9, 1.0] }; }, { view: [5.6, 3.4], look: [0, 0.85, 0.2], px: 250, elev: 0.3, turn: -0.08 }),
   'handwarmer': lab(p => K.handWarmer(p), { view: [5.2, 3.2], look: [0.3, 0.3, 0], px: 250, elev: 0.6, turn: -0.1 }),
   'iron-powder': lab(p => K.ironPowder(p), { view: [3.4, 2.4], look: [0, 0.3, 0], px: 320, elev: 0.55 }),
-  'chain': lab(p => K.chain(p), { view: [6.6, 3.2], look: [0.05, 0.15, -0.1], px: 210, elev: 0.9, turn: -0.05 }),
+  'chain': lab(p => K.chain(p), { view: [6.4, 4.2], look: [-0.1, 0.1, 0.25], px: 210, elev: 1.05, turn: -0.05 }),
   'mg-burn': lab(p => K.mgBurn(p), { view: [7.0, 4.6], look: [-0.6, 1.5, 0], px: 210, elev: 0.14, turn: 0, ground: 0 }),
   'zinc-section': lab(p => K.zincSection(p), { view: [6.6, 3.6], look: [0, 0.5, 0], px: 220, elev: 0.5, turn: -0.3 }),
   'ind-bbt': lab(p => K.tubesColor(p, [{ c: 0xf2d000 }, { c: 0x0c7a22 }, { c: 0x0636b4 }]), { view: [5.4, 4.5], look: [0.1, 1.65, 0], px: 250, elev: 0.18, turn: -0.08 }),
@@ -135,7 +142,26 @@ export const SCENES = {
   'leaf-sun': wide(p => K.leafSun(p), { view: [7.6, 5.4], look: [0, 2.0, 0], px: 210, elev: 0.08, turn: 0, ground: 0 }),
   'typhoon': wide(p => K.typhoon(p), { view: [9.0, 6.6], look: [0, 0.2, 0], px: 190, elev: 1.25, turn: 0, ground: 0 }),
   'frost': lab(p => K.frostFlask(p), { view: [5.4, 4.2], look: [0, 1.4, 0], px: 240, elev: 0.45, turn: -0.15 }),
-  'kimchi': lab(p => K.kimchiBowl(p), { view: [7.4, 4.5], look: [0.35, 0.7, 0], px: 220, elev: 0.66, turn: -0.08 }),
+  'kimchi': lab(p => K.kimchiBowl(p), { view: [7.2, 5.9], look: [0.1, 0.4, 0.45], px: 240, elev: 0.82, turn: -0.08 }),
   'lake-lime': wide(p => K.limeBoat(p), { view: [9.6, 5.8], look: [0.2, 1.5, 0], px: 190, elev: 0.22, turn: -0.1 }),
   'field-acid': wide(p => K.acidField(p), { view: [8.8, 5.8], look: [0, 1.95, 0], px: 200, elev: 0.3, turn: 0 }),
+  'var-ladybugs': one(p => X.ladybugs(p), { view: [10.8, 5.6], look: [0.4, 0.2, 0], px: 160, elev: 1.12, turn: 0, ground: 0.12 }),
+  'var-tan': lab(p => X.tanArm(p), { view: [6.6, 2.8], look: [0.35, 0.55, 0], px: 230, elev: 0.75, turn: 0 }),
+  'var-eyes': one(p => X.eyes(p), { view: [9.6, 2.7], look: [0, 1.0, 0], px: 170, elev: 0.04, turn: 0, ground: 0 }),
+  'var-puppies': lab(p => X.puppies(p), { view: [8.0, 3.6], look: [0.2, 1.1, 0], px: 210, elev: 0.16, turn: 0 }),
+  'var-pruned': lab(p => X.pruned(p), { view: [6.4, 4.4], look: [0, 1.6, 0], px: 220, elev: 0.22, turn: -0.1 }),
+  'family': lab(p => X.family(p), { view: [8.0, 4.8], look: [0, 0.8, 0], px: 210, elev: 0.5, turn: 0 }),
+  'rabbit': lab(p => X.bunnyOne(p), { view: [4.0, 3.2], look: [0.1, 1.0, 0], px: 250, elev: 0.3, turn: 0 }),
+  'bug-green': one(p => X.bug(p, 0x4f9a46), { view: [4.2, 4.6], look: [0, 0.3, 0.05], px: 130, elev: 1.45, turn: 0, ground: 0.14 }),
+  'bug-brown': one(p => X.bug(p, 0x9a5a2a), { view: [4.2, 4.6], look: [0, 0.3, 0.05], px: 130, elev: 1.45, turn: 0, ground: 0.14 }),
+  'bug-orange': one(p => X.bug(p, 0xf08a1c), { view: [4.2, 4.6], look: [0, 0.3, 0.05], px: 130, elev: 1.45, turn: 0, ground: 0.14 }),
+  'bug-gray': one(p => X.bug(p, 0x8a929a), { view: [4.2, 4.6], look: [0, 0.3, 0.05], px: 130, elev: 1.45, turn: 0, ground: 0.14 }),
+  'signs': lab(p => X.signs(p), { view: [10.6, 4.8], look: [0, 1.6, 0], px: 180, elev: 0.14, turn: 0 }),
+  'plated': lab(p => X.platedSteel(p), { view: [7.0, 4.0], look: [-0.1, 1.15, 0.2], px: 260, elev: 0.3, turn: -0.2 }),
+  'ph-items': lab(p => X.phItems(p), { view: [13.6, 4.2], look: [0, 1.3, 0], px: 150, elev: 0.2, turn: 0 }),
+  'fish-lemon': lab(p => X.fishLemon(p), { view: [7.0, 4.6], look: [0, 0.8, 0.1], px: 220, elev: 0.55, turn: 0 }),
+  'chimney': lab(p => X.chimney(p), { view: [11.2, 8.2], look: [0.6, 3.1, 0], px: 150, elev: 0.18, turn: -0.08 }),
+  'lime-field': lab(p => X.limeField(p), { view: [11.4, 6.2], look: [0, 0.4, 0.1], px: 150, elev: 0.48, turn: -0.12 }),
+  'track': lab(p => X.track100(p), { view: [15.0, 4.2], look: [0, 0.4, 0], px: 130, elev: 0.55, turn: 0 }),
+  'power': lab(p => X.coalPlant(p), { view: [13.4, 8.6], look: [0.4, 3.0, 0], px: 140, elev: 0.26, turn: -0.08 }),
 };

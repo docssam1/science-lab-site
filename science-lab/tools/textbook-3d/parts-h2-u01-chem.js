@@ -274,17 +274,34 @@ export function ironPowder(p) {
 }
 
 export function chain(p) {
-  const rustM = (k) => matte([0x8a4420, 0x9c5a2c, 0x74361c, 0xa86834][k % 4], { roughness: 0.8, metalness: 0.35 });
-  const plate = () => { const s = new THREE.Shape(); s.absarc(-0.26, 0, 0.2, H * 0.75, PI * 1.625, false); s.quadraticCurveTo(0, -0.09, 0.26 - 0.2 * cos(PI * 0.375), -0.185); s.absarc(0.26, 0, 0.2, PI * 1.375, H * 0.625 + PI * 2, false); s.quadraticCurveTo(0, 0.09, -0.26 + 0.2 * cos(PI * 0.25), 0.14); for (const x of [-0.26, 0.26]) { const h = new THREE.Path(); h.absarc(x, 0, 0.07, 0, T2, true); s.holes.push(h); } return new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, curveSegments: 16 }); };
-  const geo = plate(), path = new THREE.CatmullRomCurve3([[-2.7, 0, 0.5], [-1.5, 0, -0.55], [0, 0, -0.2], [1.3, 0, 0.6], [2.6, 0, 0.1], [2.9, 0, -0.8]].map(V));
-  const n = floor(path.getLength() / 0.5);
+  const rustM = (c, m = 0.35) => matte(c, { roughness: 0.75, metalness: m });
+  const outer = [0x6a2a10, 0x7a3416], inner = [0xb5672c, 0xa45d2a], pin = rustM(0xd2a27a, 0.55), disc = rustM(0x8c5a3c, 0.5), dark = rustM(0x55301e);
+  const plate = () => { const s = new THREE.Shape(); s.absarc(-0.26, 0, 0.19, H * 0.75, PI * 1.625, false); s.quadraticCurveTo(0, -0.07, 0.26 - 0.19 * cos(PI * 0.375), -0.175); s.absarc(0.26, 0, 0.19, PI * 1.375, H * 0.625 + PI * 2, false); s.quadraticCurveTo(0, 0.07, -0.26 + 0.19 * cos(PI * 0.25), 0.134); return new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelSize: 0.014, bevelThickness: 0.014, curveSegments: 16 }); };
+  // 앞 톱니바퀴(큰 것)와 뒤 톱니바퀴(작은 것)를 감는 고리 모양 길
+  const c1 = -1.45, c2 = 1.75, R1 = 1.05, R2 = 0.62, th = Math.asin((R1 - R2) / (c2 - c1)), al = H - th, pts = [];
+  const arc = (cx, r, a0, a1) => { for (let i = 0; i <= 80; i++) { const t = a0 + (a1 - a0) * i / 80; pts.push([cx + r * cos(t), r * sin(t)]); } };
+  arc(c1, R1, al, T2 - al); arc(c2, R2, -al, al); pts.push(pts[0]);
+  const acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const L = acc[acc.length - 1], at = d => { d = ((d % L) + L) % L; let i = 1; while (i < acc.length - 1 && acc[i] < d) i++; const k = (d - acc[i - 1]) / (acc[i] - acc[i - 1] || 1); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k]; };
+  const n = 2 * Math.round(L / 1.04), step = L / n, geo = plate();
   for (let i = 0; i < n; i++) {
-    const a = path.getPointAt(i / n), b = path.getPointAt((i + 1) / n), m = a.clone().lerp(b, 0.5), g = grp(p, m.x, 0.2, m.z); g.rotation.y = -atan2(b.z - a.z, b.x - a.x);
-    const inner = i % 2 === 0, off = inner ? 0.085 : 0.15;
-    for (const q of [-1, 1]) mesh(g, geo, rustM(i + (q > 0 ? 1 : 0)), 0, q * off - 0.025, 0).rotation.x = -H;
-    for (const x of [-0.26, 0.26]) { cyl(g, 0.115, 0.115, 0.14, rustM(i + 2), x, 0, 0, 24); cyl(g, 0.055, 0.055, 0.44, rustM(i + 3), x, 0, 0, 16); ball(g, x, 0.22, 0, 0.065, 0.035, 0.065, rustM(i + 1)); }
+    const [ax, av] = at(i * step), [bx, bv] = at((i + 1) * step), len = Math.hypot(bx - ax, bv - av), g = grp(p, (ax + bx) / 2, 0.2, -(av + bv) / 2);
+    g.rotation.y = atan2(bv - av, bx - ax);
+    const out = i % 2 === 0, off = out ? 0.15 : 0.085, col = (out ? outer : inner)[floor(i / 2) % 2];
+    for (const q of [-1, 1]) { const m = mesh(g, geo, rustM(col), 0, q * off - 0.025, 0); m.rotation.x = -H; m.scale.x = len / 0.52; }
+    for (const x of [-len / 2, len / 2]) { cyl(g, 0.1, 0.1, 0.14, dark, x, 0, 0, 24); if (out) { cyl(g, 0.05, 0.05, 0.42, dark, x, 0, 0, 16); ball(g, x, 0.22, 0, 0.078, 0.045, 0.078, pin); } }
   }
-  return { chain: [0, 0.5, -0.2] };
+  const gear = (cx, r, teeth, arms) => {
+    const s = new THREE.Shape(), m = teeth * 4;
+    for (let i = 0; i <= m; i++) { const t = T2 * i / m, rr = i % 4 === 1 || i % 4 === 2 ? r + 0.3 : r - 0.02; const x = rr * cos(t), y = rr * sin(t); i ? s.lineTo(x, y) : s.moveTo(x, y); }
+    for (let k = 0; k < arms; k++) { const a0 = T2 * k / arms + 0.2, a1 = T2 * (k + 1) / arms - 0.2, h = new THREE.Path(); h.absarc(0, 0, r - 0.3, a0, a1, false); h.absarc(0, 0, r * 0.36, a1 - 0.12, a0 + 0.12, true); s.holes.push(h); }
+    const d = mesh(p, new THREE.ExtrudeGeometry(s, { depth: 0.07, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, curveSegments: 24 }), disc, cx, 0.165, 0); d.rotation.x = -H;
+    cyl(p, r * 0.2, r * 0.2, 0.3, dark, cx, 0.22, 0, 32); ball(p, cx, 0.38, 0, r * 0.11, 0.06, r * 0.11, pin);
+  };
+  gear(c1, R1, 16, 5); gear(c2, R2, 10, 3);
+  // 앞 톱니바퀴에 달린 크랭크와 페달
+  { const g = grp(p, c1, 0.5, 0); g.rotation.y = -2.25; box(g, 1.55, 0.14, 0.2, rustM(0x6d4128, 0.5), 0.72, 0, 0, 0.06); cyl(g, 0.16, 0.16, 0.18, dark, 0, 0, 0, 24); cyl(g, 0.09, 0.09, 0.22, pin, 1.45, 0.04, 0, 20); box(g, 0.34, 0.2, 0.62, dark, 1.45, 0.02, 0.36, 0.05); }
+  return { chain: [0.3, 0.45, -0.95] };
 }
 
 export function mgBurn(p) {
@@ -580,35 +597,62 @@ export function frostFlask(p) {
 
 export function kimchiBowl(p) {
   const bowl = new THREE.MeshPhysicalMaterial({ color: 0xf6f4ee, roughness: 0.14, clearcoat: 1, side: THREE.DoubleSide });
-  const g = grp(p, -0.9, 0, 0);
-  lathe(g, [[0, 0.05], [0.78, 0.0], [0.82, 0.14], [1.2, 0.34], [1.55, 0.95], [1.63, 1.02], [1.53, 1.04], [1.2, 0.55], [0.7, 0.3], [0, 0.26]], bowl, 0, 0, 0, 72);
-  torus(g, 1.42, 0.02, matte(0x2f5f8a), 0, 0.72, 0).rotation.x = H;
-  cyl(g, 1.2, 0.85, 0.2, liq(0xc8300e, 0.86), 0, 0.5, 0, 64).userData.noShadow = true;
-  const leaf = new THREE.MeshPhysicalMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.2 });
-  const piece = (i, ox, oy, oz, ry, tx, tz, L, W) => {
-    const lg = grp(g, ox, oy, oz); lg.rotation.set(tx, ry, tz);
-    B.sheet(lg, 34, 28, (t, u) => {
-      const v = u * 2 - 1, x = (t - 0.5) * L, w = W * (0.72 + 0.45 * t) * (1 + 0.16 * sin(t * 19 + i) * t + 0.3 * fbm(t * 4 + i, v * 2)), z = v * w;
-      const rib = exp(-((v / 0.42) ** 2)) * (1 - ss(0.45, 0.85, t)), crink = (0.075 * fbm(x * 8 + i, z * 8) + 0.03 * sin(z * 34 + x * 9 + i) * abs(v)) * (0.3 + 0.7 * t);
-      const y = 0.11 * rib + crink + 0.12 * v * v + 0.09 * sin(t * PI * 1.4 + i);
-      const coat = ss(0.36, 0.58, noise(x * 3.4 + i * 5, z * 3.4) + 0.22 * t - 0.3 * rib);
-      const c = C(0xf6ead0).lerp(C(0xd9c86a), ss(0.55, 0.95, t) * (i % 3 === 0 ? 0.9 : 0.35)).lerp(C(0xf08a48), 0.45 * (1 - rib * 0.6)).lerp(C(0xcc2c0c), coat * (1 - 0.35 * rib)).lerp(C(0x8c1606), ss(0.66, 0.82, noise(x * 9 + i, z * 9)) * coat * 0.8);
+  const g = grp(p, -0.55, 0, 0);
+  const dish = grp(g); dish.scale.set(1.0, 1, 0.9);
+  lathe(dish, [[0, 0.03], [1.3, 0.02], [1.45, 0.1], [1.9, 0.22], [2.15, 0.46], [2.21, 0.5], [2.11, 0.52], [1.84, 0.31], [1.35, 0.19], [0, 0.17]], bowl, 0, 0, 0, 90);
+  torus(dish, 2.02, 0.022, matte(0x2f5f8a), 0, 0.42, 0).rotation.x = H;
+  torus(dish, 1.62, 0.012, matte(0x2f5f8a), 0, 0.232, 0).rotation.x = H;
+  N(46, i => { const a = seed(i + 2) * T2, q = 0.55 + 0.75 * seed(i + 3), r = 0.02 + 0.07 * seed(i) ** 2; const s = ball(dish, q * cos(a) * 1.1, 0.19, q * sin(a) * 0.85, r, 0.012, r * 0.8, liq(0xc02a08, 0.8)); s.userData.noShadow = true; });
+  const head = grp(g, 0.1, 0.2, -0.05); head.rotation.y = 0.62;
+  const leafM = new THREE.MeshPhysicalMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.34, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+  const X0 = -1.45;
+  const leaf = (k, phi, span, R, L, lift) => {
+    B.sheet(head, 170, 96, (t, u) => {
+      const v = u * 2 - 1, ragged = 1 - 0.1 * v * v - 0.05 * abs(fbm(v * 5 + k, k * 3)) * 2;
+      const tt = t * ragged, x = X0 + tt * L;
+      const prof = (0.56 + 0.44 * sin(min(1, tt / 0.55) * H)) * (1 - 0.24 * ss(0.66, 1, tt));
+      const open = 0.72 + 0.4 * ss(0.3, 0.9, tt);
+      const a = phi + v * span / 2 * open;
+      const rib = exp(-((v / 0.24) ** 2)) * (1 - ss(0.45, 0.8, tt));
+      const wr = ss(0.3, 0.85, tt) * (0.35 + 0.65 * abs(v));
+      const bump = 0.19 * fbm(tt * 8 + k * 1.7, v * 4.2 + k) * wr + 0.028 * fbm(tt * 24, v * 13 + k) * ss(0.3, 0.7, tt) + 0.07 * ss(0.62, 0.98, abs(v)) * ss(0.25, 0.6, tt) + 0.055 * sin(v * 17 + k + 3 * fbm(tt * 5, v * 3)) * ss(0.55, 1, tt) + 0.075 * rib + 0.012 * sin(v * 26 + k) * (1 - tt) + lift * ss(0.6, 1, tt) * (0.5 + abs(v));
+      const rr = R * prof + bump;
+      const y = max(0.02, rr * cos(a) * 0.86) + 0.012 * k, z = rr * sin(a) * 1.02;
+      const green = ss(0.56, 0.96, tt) * (1 - 0.75 * exp(-((v / 0.3) ** 2)));
+      const n1 = noise(x * 3.3 + k * 5.1, a * 3.1 + k) + 0.28 * (noise(x * 8 + k, a * 7) - 0.5), n2 = noise(x * 11 + k, a * 10);
+      const coat = ss(0.4, 0.56, n1 + 0.14 * (n2 - 0.5) + 0.22 * ss(0.35, 0.8, tt) - 0.34 * rib - 0.12 * (1 - ss(0.1, 0.35, tt)));
+      const edge = ss(0.86, 0.97, abs(v)) * 0.9;
+      const c = C(0xf7f0da).lerp(C(0xead77e), ss(0.28, 0.68, tt) * (1 - 0.6 * rib)).lerp(C(0x8da338), green).lerp(C(0xf09a4c), 0.32 * ss(0.15, 0.5, tt) * (1 - rib)).lerp(C(0xcb2a0b), max(coat * 0.93, edge * ss(0.2, 0.6, tt))).lerp(C(0x8f1606), ss(0.62, 0.8, n2) * coat * 0.85).multiplyScalar(0.94 + 0.12 * noise(x * 25, a * 25 + k));
       return [x, y, z, c];
-    }, leaf);
-    B.taperTube(lg, [[-0.52 * L, 0.11 + 0.09 * sin(i), 0], [-0.2 * L, 0.13 + 0.09 * sin(0.3 * PI * 1.4 + i), 0.02], [0.12 * L, 0.11 + 0.09 * sin(0.62 * PI * 1.4 + i), -0.015]], [0.085, 0.055, 0.012], 0xf4ecd2, { n: 20, m: 14, flat: 0.55, mat: new THREE.MeshPhysicalMaterial({ color: 0xf6efd8, roughness: 0.28, clearcoat: 0.7 }) });
+    }, leafM);
   };
-  [[7, 0.82, 0.64], [5, 0.56, 0.84], [3, 0.3, 1.03], [1, 0.04, 1.17]].forEach(([n, rr, y], k) => N(n, i => { const a = i / n * T2 + k * 0.7, sd = k * 11 + i; piece(sd, rr * cos(a), y + 0.05 * seed(sd), rr * sin(a), -a + H + (seed(sd + 3) - 0.5) * 0.9, (seed(sd + 7) - 0.5) * 0.4 + 0.1 * (k === 0 ? 1 : 0), (seed(sd + 9) - 0.5) * 0.35, 0.92 + 0.2 * seed(sd + 5), 0.3 + 0.06 * seed(sd + 6)); }));
-  N(170, i => { const a = i * 2.39996, q = 1.0 * sqrt(seed(i + 2)); const b = box(g, 0.026, 0.008, 0.018, matte(i % 4 ? 0xb01804 : 0xf0dca8, { roughness: 0.35 }), q * cos(a), 0.86 + 0.4 * (1 - q * q) + 0.1 * seed(i), q * sin(a), 0.003); b.rotation.set(seed(i), seed(i + 1) * 3, seed(i + 2)); });
-  N(9, i => { const a = i * 2.39996 + 0.6, q = 0.8 * sqrt(seed(i + 30)); const t = torus(g, 0.065, 0.022, matte(i % 2 ? 0x5f8f2c : 0x9ab65a, { roughness: 0.4 }), q * cos(a), 1.0 + 0.36 * (1 - q * q) + 0.04 * seed(i), q * sin(a)); t.rotation.set(H + (seed(i + 4) - 0.5) * 0.8, seed(i + 8) - 0.5, 0); t.scale.set(1, 0.8, 1.5); });
-  const sp = grp(p, 1.75, 0.1, 0.4); sp.rotation.y = -0.45;
+  leaf(0, 0, 3.3, 0.64, 3.0, 0.04);
+  leaf(1, -0.75, 1.9, 0.75, 2.75, 0.11);
+  leaf(2, 0.8, 1.9, 0.77, 2.88, 0.09);
+  leaf(3, 0.05, 1.7, 0.86, 2.55, 0.13);
+  leaf(4, -1.22, 1.35, 0.94, 2.35, 0.05);
+  leaf(5, 1.24, 1.35, 0.95, 2.22, 0.05);
+  leaf(6, -0.48, 1.35, 1.02, 1.95, 0.15);
+  leaf(7, 0.58, 1.3, 1.06, 1.68, 0.14);
+  B.sheet(head, 120, 140, (t, u) => {
+    const a = (u * 2 - 1) * H * 1.08, rr = t * 0.6;
+    const y = max(0.02, rr * cos(a) * 0.9) + 0.02, z = rr * sin(a) * 1.06;
+    const wav = 0.05 * fbm(a * 3, t * 4), ring = sin((t + wav) * 30 + 1.3 * sin(a * 3));
+    const c = C(0xfaf4e2).lerp(C(0xe6d488), ss(0.1, 0.9, ring) * 0.8).lerp(C(0xc83210), ss(0.8, 0.98, -ring) * ss(0.2, 0.42, t)).lerp(C(0xfdfaf0), 0.7 * (1 - ss(0.05, 0.3, t)));
+    return [X0 - 0.015 - 0.07 * (1 - t * t) - 0.012 * ring, y, z, c];
+  }, leafM);
+  ball(head, X0 - 0.1, 0.13, 0, 0.11, 0.14, 0.2, matte(0xe9dfc2, { roughness: 0.6 }));
+  N(650, i => { const tt = 0.2 + 0.72 * seed(i), a = (seed(i + 2) - 0.5) * 2.4, prof = (0.5 + 0.5 * sin(min(1, tt / 0.6) * H)) * (1 - 0.3 * ss(0.62, 1, tt)), rr = 1.08 * prof * (abs(a) < 0.9 && tt < 0.62 ? 1.04 : 0.93); const b = box(head, 0.024, 0.01, 0.018, matte(i % 5 ? 0x9c1402 : 0xf3e2b0, { roughness: 0.35 }), X0 + tt * 2.2, max(0.04, rr * cos(a) * 0.86) + 0.07, rr * sin(a) * 1.02, 0.004); b.rotation.set(seed(i), seed(i + 1) * 3, seed(i + 2)); });
+  N(12, i => { const tt = 0.25 + 0.6 * seed(i + 40), a = (seed(i + 41) - 0.5) * 1.8, rr = 1.12 * (1 - 0.24 * ss(0.66, 1, tt)); const x = X0 + tt * 2.3, y = max(0.05, rr * cos(a) * 0.86) + 0.08, z = rr * sin(a) * 1.02; tube(head, [[x - 0.14, y - 0.02, z - 0.02], [x, y + 0.02, z + 0.01 * sin(i * 3)], [x + 0.15, y - 0.01, z + 0.05 * sin(i)]], 0.02, matte(i % 3 ? 0x4f7d24 : 0xf2e8c4, { roughness: 0.4 }), { n: 16 }); });
+  const sp = grp(p, 1.35, 0.1, 1.95); sp.rotation.y = -0.3; sp.scale.setScalar(1.15);
   const steel = metal(0xc9d0d6, { roughness: 0.22, metalness: 0.85, side: THREE.DoubleSide });
   B.sheet(sp, 24, 50, (t, u) => { const a = u * T2; return [0.56 * t * cos(a), 0.3 * t ** 2.2, 0.4 * t * sin(a), C(0xffffff)]; }, steel);
-  tube(sp, [[0.52, 0.29, 0], [0.9, 0.3, 0], [1.4, 0.2, 0], [1.9, 0.16, 0]], 0.065, steel, { n: 30 });
-  ball(sp, 1.95, 0.16, 0, 0.18, 0.06, 0.13, steel);
+  tube(sp, [[0.52, 0.29, 0], [0.8, 0.3, 0], [1.1, 0.2, 0], [1.45, 0.16, 0]], 0.065, steel, { n: 30 });
+  ball(sp, 1.5, 0.16, 0, 0.18, 0.06, 0.13, steel);
   const white = matte(0xfcfcfa, { roughness: 0.95 });
   B.sheet(sp, 20, 48, (t, u) => { const a = u * T2; return [0.48 * t * cos(a), 0.2 + 0.22 * (1 - t * t) + 0.025 * fbm(t * 9, a * 4), 0.34 * t * sin(a), C(0xffffff)]; }, vc({ roughness: 0.96 }));
   N(160, i => { const a = seed(i) * T2, q = sqrt(seed(i + 3)); ball(sp, 0.46 * q * cos(a), 0.2 + 0.23 * (1 - q * q) + 0.008, 0.32 * q * sin(a), 0.018, 0.015, 0.018, white); });
-  return { kimchi: [-0.9, 1.3, 0.6], powder: [1.75, 0.55, 0.4], bowl: [-2.4, 0.9, 0.4] };
+  return { kimchi: [-0.6, 1.0, 0.3], powder: [1.35, 0.55, 1.95], bowl: [-2.45, 0.5, 0.3] };
 }
 
 export function limeBoat(p) {
