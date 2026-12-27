@@ -161,4 +161,41 @@ export const GO = {
     ],
     book: 's42-u04',
   },
+  's31-u01-1': {
+    unit: '3학년 1학기 · 힘과 우리 생활', title: '밀고, 수평 잡아요',
+    labs: [
+      { kind: 'v2', lab: 'push-cart', title: '빈 수레와 짐 실은 수레 밀기' },
+      { kind: 'v2', lab: 'level-board', title: '나무판 수평 잡기' },
+    ],
+    book: 's31-u01',
+  },
+  's31-u01-2': {
+    unit: '3학년 1학기 · 힘과 우리 생활', title: '무게를 재고, 빗면으로 올려요',
+    labs: [
+      { kind: 'v2', lab: 'bead-scale', title: '바둑돌로 무게 재기' },
+      { kind: 'v2', lab: 'ramp-pull', title: '똑바로 들기와 빗면으로 끌기' },
+    ],
+    videos: [
+      { id: 'rYtA3xqFQW0', title: '[오늘의 과학실] 힘을 아껴! 지레의 원리', by: 'YTN 사이언스' },
+    ],
+    book: 's31-u01',
+  },
+  's31-u02-1': {
+    unit: '3학년 1학기 · 동물의 생활', title: '기준을 정해 나누어요',
+    labs: [
+      { kind: 'v2', lab: 'animal-sort', title: '동물 카드 나누기' },
+    ],
+    book: 's31-u02',
+  },
+  's31-u02-2': {
+    unit: '3학년 1학기 · 동물의 생활', title: '동물이 사는 곳을 찾아요',
+    labs: [
+      { kind: 'v2', lab: 'animal-home', title: '동물을 사는 곳에 놓기' },
+    ],
+    videos: [
+      { id: 'Wsgz0MsVVjs', title: '동물들이 사막에서 살아남는 방법 [핫클립]', by: 'YTN 사이언스' },
+      { id: 'AvdlSjKMfSw', title: '세상에서 가장 작은 여우, \'사막여우\'', by: 'YTN 사이언스' },
+    ],
+    book: 's31-u02',
+  },
 };

@@ -1,0 +1,20 @@
+/* 3-1 힘과 우리 생활 · 동물의 생활 QR 실험 (lab-mag.css 위에 덧씌우는 것만) */
+.lab3d--mag.lab3d--mag-push-cart canvas { height: clamp(360px, 52dvh, 440px); }
+.lab3d--mag.lab3d--mag-level-board canvas { height: clamp(300px, 42dvh, 380px); }
+.lab3d--mag.lab3d--mag-bead-scale canvas { height: clamp(340px, 50dvh, 450px); }
+.lab3d--mag.lab3d--mag-ramp-pull canvas { height: clamp(300px, 42dvh, 380px); }
+.lab3d--mag.lab3d--mag-animal-sort canvas { height: clamp(470px, 68dvh, 580px); }
+.lab3d--mag.lab3d--mag-animal-home canvas { height: clamp(500px, 72dvh, 620px); }
+@media (min-width: 600px) {
+  .lab3d--mag.lab3d--mag-push-cart canvas, .lab3d--mag.lab3d--mag-level-board canvas, .lab3d--mag.lab3d--mag-bead-scale canvas, .lab3d--mag.lab3d--mag-ramp-pull canvas { height: min(480px, 82dvh); }
+  .lab3d--mag.lab3d--mag-animal-sort canvas, .lab3d--mag.lab3d--mag-animal-home canvas { height: min(560px, 82dvh); }
+}
+.lab3d--mag .mg-choices .btn { line-height: 1.3; word-break: keep-all; }
+.lab3d--mag .mg-choices.s311-three .btn { font-size: 16px; padding: 0 4px; }
+.lab3d--mag .lab3d-btns .btn.s311-third { flex: 1 1 30%; }
+.lab3d--mag .lab3d-btns:empty { display: none; }
+.lab3d--mag .lab3d-read .lab-read b.s311-long { font-size: 16px; }
+.lab3d--mag-animal-sort + .mg-table :is(th, td):nth-child(-n+2) { white-space: nowrap; padding-left: 4px; padding-right: 4px; }
+.lab3d--mag-push-cart + .mg-table td, .lab3d--mag-ramp-pull + .mg-table td:first-child { white-space: nowrap; }
+[data-hand="right"] > .lab3d--mag-bead-scale .mg-hand b { left: auto; right: -6px; top: 46px; }
+.lab3d--mag-animal-home + .mg-table :is(th, td):nth-child(-n+2) { white-space: nowrap; padding-left: 4px; padding-right: 4px; }
