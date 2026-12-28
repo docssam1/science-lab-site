@@ -317,6 +317,23 @@ function fitPages() {
     spread(kids, (H - tall()) / z - 1, el.matches('.tb-essays') ? 16 : 12);
   });
 }
+// 교사용: 모범 답안이 답 줄보다 길면 칸 높이는 그대로 두고 그 칸의 줄 간격(과 글자)을 좁혀 넣는다. 아래 글과 겹치지 않게.
+function fitModels() {
+  for (const m of $root.querySelectorAll('.tb-lines > .tb-model')) {
+    const box = m.parentElement, H = box.clientHeight;
+    if (!H || m.scrollHeight <= H + 4) continue;
+    const size = parseFloat(getComputedStyle(m).fontSize);
+    for (let k = box.querySelectorAll(':scope > i').length + 1; k <= 14; k++) {
+      const lh = H / k, fs = Math.min(size, lh * .8);
+      if (fs < 10) break;
+      box.style.setProperty('--lh', `${lh}px`);
+      box.querySelectorAll(':scope > i').forEach(i => i.remove());
+      box.insertAdjacentHTML('afterbegin', '<i></i>'.repeat(k));
+      m.style.fontSize = `${fs}px`;
+      if (m.scrollHeight <= H + 4) break;
+    }
+  }
+}
 function fit() {
   const w = 210 * 96 / 25.4 + 32;
   document.documentElement.style.setProperty('--zoom', Math.min(1, window.innerWidth / w));
@@ -342,6 +359,7 @@ async function main() {
   await document.fonts.ready;
   fitPages();
   if (mode !== 'student' || (compose && params.get('ans') === '1')) await flowAnswers(middle ? middle.answers() : answerBlocks());
+  fitModels();
   const over = [...$root.querySelectorAll('.tb-page')].filter(p => { const b = p.querySelector('.tb-body'); return b.scrollHeight > b.clientHeight + 2 || p.querySelector('[data-over]') || [...p.querySelectorAll('.tb-acol')].some(c => c.scrollHeight > c.clientHeight + 2); }).map(p => +p.dataset.no);
   over.forEach(n => $root.querySelector(`.tb-page[data-no="${n}"]`).classList.add('over'));
   if (over.length) console.warn('넘친 쪽', over);
