@@ -2,6 +2,7 @@
 // 얇은 껍질을 벗겨 받침 유리에 올리고, 염색액을 떨어뜨리고, 덮개 유리를 덮어 현미경으로 본다.
 import { dragger, onFloor, onWall, proxy, shadows, deskMat, clamp } from './lab-mag-common.js';
 import { open613, onChoose, choice, AGAIN, canvasTex, rod, reduced } from './lab-s613-common.js';
+import { autoRun } from './auto-run.js';
 
 const PI = Math.PI, W = 768;
 const SHARP = 0.64;
@@ -305,7 +306,13 @@ export async function mountOnionScope(el, opts = {}) {
   // ── 손으로 끌기
   const pt = new THREE.Vector3(), tmp = new THREE.Vector3();
   const hit = (ray, o) => ray.intersectObject(o).length > 0;
-  dragger(el, lab, {
+  const pullTo = (x, z) => {
+    grip.set(clamp(x, -1.6, 1.8), 0.75, clamp(z, -0.8, 0.8));
+    const far = clamp((grip.x - HOME.x) / 0.9, 0, 1);
+    tail.copy(ANCHOR); tail.x += (grip.x - 0.72 - ANCHOR.x) * far; tail.y += (grip.y - 0.22 - ANCHOR.y) * far;
+    putFilm();
+  };
+  const hand = {
     pick: (ray) => {
       if (busy) return null;
       if (phase === 'peel') return hit(ray, gripGrab) ? { k: 'peel' } : null;
@@ -331,10 +338,7 @@ export async function mountOnionScope(el, opts = {}) {
     },
     move: (h, ray) => {
       if (h.k === 'peel' && h.off && onFloor(THREE, ray, 0.75, pt)) {
-        tmp.copy(pt).add(h.off); grip.set(clamp(tmp.x, -1.6, 1.8), 0.75, clamp(tmp.z, -0.8, 0.8));
-        const far = clamp((grip.x - HOME.x) / 0.9, 0, 1);
-        tail.copy(ANCHOR); tail.x += (grip.x - 0.72 - ANCHOR.x) * far; tail.y += (grip.y - 0.22 - ANCHOR.y) * far;
-        putFilm();
+        tmp.copy(pt).add(h.off); pullTo(tmp.x, tmp.z);
       }
       if (h.k === 'drop' && h.off && onFloor(THREE, ray, 0.95, pt)) { tmp.copy(pt).add(h.off); dropper.position.set(clamp(tmp.x, -1.4, 1.4), 0.95, clamp(tmp.z, -0.7, 0.7)); }
       if (h.k === 'cover' && onWall(THREE, ray, 0, pt)) setCover(Math.atan2(pt.y - cover.position.y, pt.x - cover.position.x));
@@ -378,7 +382,8 @@ export async function mountOnionScope(el, opts = {}) {
       }
       if (h.k === 'knob') settleFocus();
     },
-  });
+  };
+  dragger(el, lab, hand);
 
   const acts = {
     left: () => { if (phase === 'focus') { hint(null); turnKnob(-0.09); settleFocus(); } },
@@ -396,7 +401,48 @@ export async function mountOnionScope(el, opts = {}) {
       rec.shape = t; commit(); go('nucleus');
     };
   }
-  onChoose(lab, el, { guess: (v) => { guess = v; go('peel'); }, again: reset, more: acts });
+  const start = (v) => { guess = v; go('peel'); };
+  onChoose(lab, el, { guess: start, again: reset, more: acts });
   reset();
+
+  // ── 자동 모드: 손으로 끄는 것과 같은 함수로 옮기고 놓는다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-act^="s-"]',
+    script: async ({ say, wait, tween, until, click }) => {
+      const reach = async (p, s) => { await until(() => phase === p && !busy, 15000); hint(null); if (s) say(s); };
+      const slideTo = (o, to, ms) => { const a = o.position.clone(); return tween(ms, (u) => o.position.lerpVectors(a, to, u)); };
+      click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await reach('peel', '핀셋으로 얇은 껍질을 벗겨 받침 유리로 옮겨요.');
+      const x0 = grip.x, z0 = grip.z;
+      await tween(2200, (u) => pullTo(x0 + (slide.position.x - x0) * u, z0 * (1 - u)));
+      hand.up({ k: 'peel' });
+      await reach('stain', '붉은 염색액을 떨어뜨려요.');
+      await slideTo(dropper, new THREE.Vector3(0, 0.95, 0), 1600);
+      hand.up({ k: 'drop' });
+      await reach('cover', '덮개 유리를 천천히 눕혀 덮어요.');
+      const a0 = angle;
+      await tween(2000, (u) => setCover(a0 + (0.05 - a0) * u));
+      hand.up({ k: 'cover' });
+      await reach('mount', '받침 유리를 현미경 재물대에 올려요.');
+      await slideTo(slide, new THREE.Vector3(STAGE.x, STAGE.y, STAGE.z), 1800);
+      hand.up({ k: 'mount' });
+      await reach('focus', '초점 손잡이를 돌려 또렷하게 맞춰요.');
+      const f0 = focus;
+      await tween(3200, (u) => turnKnob(f0 + (SHARP - f0) * u - focus));
+      settleFocus();
+      await reach('shape');
+      await until(() => phase !== 'shape', 3500);
+      if (phase === 'shape') { say('또렷해요. 칸 하나는 벽돌 모양이에요.'); await wait(2000); click('[data-act="s-brick"]'); }
+      await reach('nucleus');
+      await wait(2500);
+      if (phase !== 'nucleus') return;
+      const off = (c) => Math.hypot(c.nx - W / 2, c.ny - W / 2);
+      const mid = cells.reduce((a, c) => (off(c) < off(a) ? c : a));
+      hand.down({ k: 'core', uv: { x: mid.nx / W, y: 1 - mid.ny / W } });
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rec ? rows() : []; }, pause() {}, dispose: lab.dispose };
 }

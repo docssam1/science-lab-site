@@ -1,6 +1,7 @@
 // 6-2 2단원 「초가 타면 무엇이 생길까요?」
 // 염화 코발트 종이를 붙인 통으로 촛불을 덮어 물을 확인하고, 집기병에 모은 기체에 석회수를 넣고 흔들어 이산화 탄소를 확인한다.
 import { open621, choice, onChoose, plate, need, AGAIN, dragger, onFloor, shadows, proxy, deskMat, clamp, reduced, FIRE_SAFE } from './lab-s621-common.js';
+import { autoRun } from './auto-run.js';
 
 const DOME = { r: 1.02, h: 2.85 }, JAR = { r: 0.82, h: 2.45 };
 
@@ -135,7 +136,7 @@ export async function mountCandleProducts(el, opts = {}) {
     if (shaken >= 1 && phase === 'shake') {
       held = null; move(jar, SHAKE.clone(), 0.2);
       read('lime', '뿌예요'); add(['석회수', '뿌옇게 흐려짐', '이산화 탄소']); set('done');
-      tip(`석회수가 뿌옇게 흐려졌어요. 이산화 탄소가 생긴 거예요. 초가 타면 물과 이산화 탄소가 생겨요. ${guess === 'yes' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`석회수가 뿌옇게 흐려졌어요. 이산화 탄소가 생긴 거예요. 초가 타면 물과 이산화 탄소가 생겨요.${guess === 'skip' ? '' : guess === 'yes' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);
     } else if (phase === 'shake' && shaken > 0.3) tip('석회수가 흐려지고 있어요. 계속 흔들어요.');
   }
   function reset() {
@@ -153,11 +154,13 @@ export async function mountCandleProducts(el, opts = {}) {
   stage.fitMargin = 0.97;
   lab.view({ theta: 0, phi: 1.22, frame: [[-3.0, 0, -0.9], [3.2, 3.2, 2.0]] });
 
+  function choose(v) {
+    if (phase !== 'guess') return; guess = v; step(1); set('stick'); read('paper', '푸른색');
+    tip('물이 생기는지부터 알아봐요. 푸른색 염화 코발트 종이를 끌어 통 안쪽에 붙여요.');
+  }
+  function stuck() { strip.visible = false; stripName.visible = false; blue.visible = true; set('cover'); tip('종이를 붙였어요. 이제 통을 끌어 촛불을 덮어요.'); }
   onChoose(lab, el, {
-    guess: (v) => {
-      if (phase !== 'guess') return; guess = v; step(1); set('stick'); read('paper', '푸른색');
-      tip('물이 생기는지부터 알아봐요. 푸른색 염화 코발트 종이를 끌어 통 안쪽에 붙여요.');
-    },
+    guess: choose,
     again: reset,
     more: { pour },
   });
@@ -199,7 +202,7 @@ export async function mountCandleProducts(el, opts = {}) {
       if (held !== h) return; held = null;
       if (h === 'strip') {
         if (Math.abs(strip.position.x - dome.position.x) < 1.2 && strip.position.y > 0.6) {
-          strip.visible = false; stripName.visible = false; blue.visible = true; set('cover'); tip('종이를 붙였어요. 이제 통을 끌어 촛불을 덮어요.');
+          stuck();
         } else { move(strip, STRIP_HOME, 0.25); tip('종이를 통이 있는 곳까지 끌어 놓아요.'); guide(); }
       } else if (h === 'dome') {
         if (Math.hypot(dome.position.x, dome.position.z) < 0.9) covered();
@@ -217,5 +220,51 @@ export async function mountCandleProducts(el, opts = {}) {
     jar: () => jar.position.clone().add(V(0, 1.4, 0)), shakeL: () => jar.position.clone().add(V(-0.9, 1.0, 0.7)), shakeR: () => jar.position.clone().add(V(0.9, 1.0, 0.7)),
   };
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    const go = (obj, to, ms) => { const a = obj.position.clone(); hint(null); return ctl.tween(ms, (u) => obj.position.lerpVectors(a, to, u)); };
+    ctl.click('[data-act="again"]');
+    try {
+      ctl.say('초가 타면 무엇이 생길까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await ctl.wait(2000);
+      await go(strip, V(dome.position.x, 1.75, 0.7), 1400);
+      stuck();
+      await ctl.wait(1500);
+      await go(dome, V(0, 0.001, 0), 1400);
+      covered();
+      await ctl.until(() => phase === 'collect', 60000);
+      if (phase !== 'collect') return;
+      await ctl.wait(2000);
+      await go(jar, V(0, 0.001, 0), 1400);
+      collected();
+      await ctl.until(() => phase === 'pourready', 40000);
+      await ctl.wait(1500);
+      if (!ctl.click(pourBtn)) return;
+      await ctl.until(() => phase === 'shake', 40000);
+      await ctl.wait(1500);
+      for (let k = 0; k < 16 && phase === 'shake'; k++) {
+        hint(null);
+        const a = jar.position.x, b = k % 2 ? -0.6 : 0.6;
+        let last = a;
+        await ctl.tween(500, (u) => {
+          if (phase !== 'shake') return;
+          const x = a + (b - a) * u, d = Math.abs(x - last); last = x;
+          jar.position.x = x; if (d > 0.01) shake(d);
+        });
+      }
+    } finally {
+      // 옮기다 멈춘 것은 제자리로
+      if (!held) {
+        if (phase === 'stick') strip.position.copy(STRIP_HOME);
+        else if (phase === 'cover') dome.position.copy(DOME_HOME);
+        else if (phase === 'collect') jar.position.copy(JAR_HOME);
+        else if (phase === 'shake') jar.position.copy(SHAKE);
+        if (phase !== 'guess') guide();
+      }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: () => lab.dispose?.() };
 }

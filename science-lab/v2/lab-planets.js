@@ -1,5 +1,6 @@
 // 4-2 Ⅰ 밤하늘 관찰 「행성의 특징이 드러나게 모형을 만들어 볼까요?」
 // 특징이 살아 있는 행성 공을 태양에서 가까운 차례대로 끌어다 놓고, 다 놓으면 실제 크기 비율로 바꾸어 견준다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onWall, proxy, clamp, reduced } from './lab-mag-common.js';
 import { addCss, canvasTex, loadTex, TEX, FONT, fontReady, nightSky, globe, mover, smooth, screenXY } from './lab-s4212-common.js';
 
@@ -157,7 +158,7 @@ export async function mountPlanets(el, opts = {}) {
     balls.forEach((b, i) => move.add(0.9, (u) => { const k = smooth(u); b.g.position.lerpVectors(before[i][0], after[i][0], k); b.body.scale.setScalar(before[i][1] + (after[i][1] - before[i][1]) * k); }));
     if (sizes) {
       sizeBtn.textContent = '차례 놓은 모습 보기'; sizeBtn.classList.remove('mg-need'); read('big', '목성'); step(3); el.dataset.state = 'size';
-      tip(`목성이 가장 커요. 지름이 지구의 약 11배예요. ${guess === '목성' ? '내 예상이 맞았어요!' : `내 예상은 ${guess}이었어요.`}`);
+      tip(`목성이 가장 커요. 지름이 지구의 약 11배예요.${guess === 'skip' ? '' : guess === '목성' ? ' 내 예상이 맞았어요!' : ` 내 예상은 ${guess}${(guess.charCodeAt(guess.length - 1) - 0xac00) % 28 ? '이었' : '였'}어요.`}`);   // 'skip': 자동 모드에서 예상을 안 누름
     } else { sizeBtn.textContent = '크기 비교하기'; el.dataset.state = 'ordered'; tip('태양에서 가까운 차례: 수·금·지·화·목·토·천·해'); }
   }
 
@@ -204,6 +205,32 @@ export async function mountPlanets(el, opts = {}) {
   stage._cleanups.push(() => el.removeEventListener('click', onClick));
   stage.update = (dt, t, raw) => { if (!held && !move.busy()) layout(); move.tick(Math.min(raw ?? dt, 0.1)); };
   layout(); reset();
+  // 자동 모드: 처음으로 되돌린 뒤 태양에서 가까운 행성부터 자리에 놓고 「크기 비교하기」를 누른다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      reset();
+      say('여덟 행성 가운데 가장 큰 행성은 무엇일까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; press(); guide(); }
+      for (const b of balls) {
+        hint(null); move.clear(); place();
+        const mine = held = { b };   // 옮기는 동안 화면 배치를 고정한다
+        try {
+          read('now', b.name); say(`${b.name}: ${b.feat}`);
+          const from = b.g.position.clone(), over = slotAt(b.n - 1).clone(); over.z = 0.7;
+          await tween(1100, (u) => b.g.position.lerpVectors(from, over, u));
+          held = null; put(b);
+        } finally {
+          if (held === mine) { held = null; if (!b.placed) b.g.position.copy(b.home); }
+        }
+        await wait(1300);
+      }
+      click(sizeBtn);
+      await wait(2500);
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

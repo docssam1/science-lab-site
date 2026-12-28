@@ -1,5 +1,6 @@
 // 지진 실험실 — 미는 힘(약하게·세게·아주 세게)과 집(보통·내진 설계)을 골라 「밀기」 → 지층이 휘거나 끊어지는 모습과 집의 피해를 표에 적는다.
 // 원본 4-2-2 이론 24–25쪽 「지층의 휘어짐·끊어짐 모형 실험」을 3D로. 수치가 아니라 변화 단계로 비교한다.
+import { autoRun } from './auto-run.js';
 import { FORCES, HOUSES, quakeModel } from '../scenes/quake-model.js';
 export { FORCES, HOUSES, quakeModel };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -61,6 +62,27 @@ export async function mountQuake(el, opts = {}) {
   const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
+  // 자동 모드: 미는 힘과 집을 차례로 바꾸며 밀어 보고, 아직 없는 줄만 표에 적는다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (const f of FORCES) for (const h of HOUSES) {
+          click(`[data-force="${f}"]`); click(`[data-house="${h}"]`);
+          say(`미는 힘 ${f} · ${h}. 밀어 볼게요.`);
+          await wait(1300);
+          click(run);
+          await until(() => completed, 120000);
+          await wait(2800);
+          if (!rows.some((r) => r.force === f && r.house === h)) click(record);
+          await wait(900);
+        }
+        say('지층은 힘을 받으면 휘어지고, 아주 세게 밀면 끊어지며 지진이 일어나요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose(); drawRows(); return { rows, dispose };
 }
 export async function mountQuake2D(el, opts = {}) { return mountQuake(el, { ...opts, force2D: true }); }

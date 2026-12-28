@@ -1,5 +1,6 @@
 // 온도와 열 실험실 — 띠의 재료와 물의 온도를 골라 「담그기」 → 2분 뒤 물 위 시온 스티커 몇 칸이 변했는지 표에 적는다.
 // 원본 4-D 「눈에 보이는 열」. 칸 수는 원본 결과의 순서(구리 > 알루미늄 > OHP 필름)를 따르는 모형 값이다.
+import { autoRun } from './auto-run.js';
 import { MATERIALS, WATERS, CELLS, heatModel } from '../scenes/heat-model.js';
 export { MATERIALS, WATERS, CELLS, heatModel };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -55,6 +56,27 @@ export async function mountHeat(el, opts = {}) {
   const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
+  // 자동 모드: 띠와 물을 차례로 바꾸며 담가 보고, 아직 없는 줄만 표에 적는다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (const w of WATERS) for (const m of MATERIALS) {
+          click(`[data-material="${m}"]`); click(`[data-water="${w}"]`);
+          say(`${m} · ${w}. 담가 볼게요.`);
+          await wait(1200);
+          click(run);
+          await until(() => completed, 120000);
+          await wait(2500);
+          if (!rows.some((r) => r.material === m && r.water === w)) click(record);
+          await wait(900);
+        }
+        say('금속 띠는 열을 빠르게 전해요. 구리가 알루미늄보다 더 많은 칸이 변했어요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose(); drawRows(); return { rows, dispose };
 }
 export async function mountHeat2D(el, opts = {}) { return mountHeat(el, { ...opts, force2D: true }); }

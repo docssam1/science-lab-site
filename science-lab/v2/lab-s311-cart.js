@@ -1,5 +1,6 @@
 // 3-1 Ⅰ 힘과 우리 생활 「빈 수레와 짐을 실은 수레를 밀면 어떨까요?」
 // 수레를 누른 채 끌면 힘 화살표가 한 칸씩 늘어난다. 빈 수레는 2칸, 짐 실은 수레는 5칸에서 움직이거나 멈춘다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onWall, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { fontReady, mover, smooth, screenXY } from './lab-s4212-common.js';
 import { addCss311, choice, pressed, needChoice, clearNeed, onClicks } from './lab-s311-common.js';
@@ -104,7 +105,7 @@ export async function mountPushCart(el, opts = {}) {
   }
   function finish() {
     phase = 'done'; step(3); el.dataset.state = 'all'; hint(null);
-    tip(`무거운 수레는 움직일 때도 멈출 때도 힘이 더 들어요. ${guess === 'load' ? '내 예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`무거운 수레는 움직일 때도 멈출 때도 힘이 더 들어요.${guess === 'skip' ? '' : guess === 'load' ? ' 내 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);   // 'skip': 자동 모드에서 예상을 안 누름
   }
   function reset() {
     gen++; move.clear(); busy = false; guess = null; phase = 'guess'; pressed(el, null);
@@ -113,6 +114,10 @@ export async function mountPushCart(el, opts = {}) {
     tip('어느 수레를 밀 때 힘이 더 들까요?');
   }
 
+  function begin(v) {
+    guess = v; pressed(el, guess); clearNeed(el); phase = 'push'; step(1); el.dataset.state = 'push';
+    tip('수레를 누른 채 오른쪽으로 끌어 밀어요.'); guide();
+  }
   const pt = new THREE.Vector3();
   dragger(el, lab, {
     pick: (ray) => { const hit = ray.intersectObjects(carts.map((c) => c.grab))[0]; return hit ? { c: carts.find((c) => c.grab === hit.object) } : null; },
@@ -137,10 +142,8 @@ export async function mountPushCart(el, opts = {}) {
     },
   });
   onClicks(el, stage, (b) => {
-    if (b.dataset.guess && phase === 'guess') {
-      guess = b.dataset.guess; pressed(el, guess); clearNeed(el); phase = 'push'; step(1); el.dataset.state = 'push';
-      tip('수레를 누른 채 오른쪽으로 끌어 밀어요.'); guide();
-    } else if (b.dataset.act === 'again') reset();
+    if (b.dataset.guess && phase === 'guess') begin(b.dataset.guess);
+    else if (b.dataset.act === 'again') reset();
   });
   stage.update = (dt, t, raw) => {
     const d = Math.min(raw ?? dt, 0.1); move.tick(d); clock += d;
@@ -152,6 +155,36 @@ export async function mountPushCart(el, opts = {}) {
   };
   stage.setView({ theta: 0, phi: 0.8, frame: [[-3.1, 0, -2.5], [3.1, 4.1, 2.7]] });
   reset();
+  // 자동 모드: 두 수레를 차례로 밀고, 굴러가는 두 수레를 차례로 멈춘다. 힘은 손으로 끌 때처럼 한 칸씩 늘린다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until }) => {
+      reset();
+      say('어느 수레를 밀 때 힘이 더 들까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) begin('skip');
+      for (const now of ['push', 'stop']) {
+        await until(() => phase === now && !busy, 6e5);
+        await wait(900);
+        for (const id of ['empty', 'load']) {
+          const c = carts.find((x) => x.id === id);
+          if (!waiting().includes(c)) continue;
+          hint(null); c.dir = now === 'push' ? 1 : -1;
+          try {
+            for (let force = 1; force < c.need; force++) {
+              c.force = force; show(c); say(`${c.name}: 힘 ${force}칸. ${now === 'push' ? '아직 안 움직여요.' : '아직 안 멈춰요.'}`);
+              await wait(550);
+            }
+            go(c);
+          } finally { if (!busy) { c.force = 0; show(c); } }
+          await until(() => !busy, 6e5);
+          if (waiting().length) { hint(null); say(`${c.name}는 힘 ${c.need}칸이 들었어요.`); }
+          await wait(2200);
+        }
+      }
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

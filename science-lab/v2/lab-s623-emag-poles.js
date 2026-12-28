@@ -3,6 +3,7 @@
 import { dragger, onFloor, proxy, shadows, deskMat, reduced } from './lab-mag-common.js';
 import { onActs, board, need, holdButton } from './lab-s42-common.js';
 import { openElec, clipEnd, wireLine, tapWatch } from './lab-s623-common.js';
+import { autoRun } from './auto-run.js';
 
 const HZ = -1.75, HX = -1.4, SW = [1.55, -1.75], EY = 0.55, CR = 0.82;
 const END = [[-2.35, 0.05], [2.35, 0.05]], START = [[-2.2, 2.05], [2.2, 2.05]];
@@ -86,7 +87,7 @@ export async function mountEmagPoles(el, opts = {}) {
     if (!bothAt()) return tip('나침반 두 개를 전자석 양 끝의 동그라미로 끌어 놓아요.');
     if (closed) return tip('빨간 바늘(N극)이 어디를 가리키는지 봐요.');
     if (asking) return tip(`눌렀을 때 빨간 바늘은 ${pointed()}을 가리켰어요. 오른쪽 끝은 무슨 극일까요?`);
-    if (got.size === 2) return tip(`${guess === '바뀜' ? '예상대로' : '예상과 달리'} 전지의 방향을 바꾸면 전자석의 N극과 S극이 서로 바뀌어요.`);
+    if (got.size === 2) return tip(`${guess === 'skip' ? '' : guess === '바뀜' ? '예상대로 ' : '예상과 달리 '}전지의 방향을 바꾸면 전자석의 N극과 S극이 서로 바뀌어요.`);
     if (got.has(key())) return tip('이제 「전지 방향 바꾸기」를 눌러요.');
     return tip('스위치를 꾹 눌러요. 3초가 지나면 저절로 열려요.');
   }
@@ -190,5 +191,42 @@ export async function mountEmagPoles(el, opts = {}) {
     }
   });
   reset();
+
+  const auto = autoRun(el, { say: tip, keep: '[data-guess], [data-pole]', script: async (ctl) => {
+    reset();
+    try {
+      ctl.say('전지의 방향을 바꾸면 전자석의 극은 어떻게 될까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; step(1); refresh(); }
+      await ctl.wait(1200);
+      for (let i = 0; i < 2; i++) {
+        hint(null);
+        const c = compasses[i], a = c.g.position.clone(), b = v([END[i][0], 0, END[i][1]]);
+        await ctl.tween(1300, (u) => { c.g.position.lerpVectors(a, b, u); c.g.position.y = Math.sin(Math.PI * u) * 0.4; });
+        place(i, true); hint(null);
+        await ctl.wait(600);
+      }
+      for (const k of [0, 1]) {
+        if (k === 1) { ctl.say('전지의 방향을 바꿔요.'); await ctl.wait(1500); ctl.click('[data-act="flip"]'); hint(null); need(el, null); }
+        await ctl.wait(1800);
+        hint(null); need(el, null); press();
+        await ctl.wait(2200);
+        release(false); hint(null);
+        await ctl.until(() => got.has(k), 5000);
+        if (!got.has(k)) {
+          ctl.say(`빨간 바늘이 ${pointed()}을 가리켰어요. 자동 보기가 「${flipped ? 'S극' : 'N극'}」을 눌러요.`);
+          await ctl.wait(3000);
+          answer(flipped ? 'S' : 'N');
+        }
+        hint(null);
+        await ctl.wait(1500);
+      }
+    } finally {
+      release(false);
+      compasses.forEach((c) => { c.g.position.y = 0; });
+      if (guess != null) refresh();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return recs; }, pause() { release(false); }, dispose: lab.dispose };
 }

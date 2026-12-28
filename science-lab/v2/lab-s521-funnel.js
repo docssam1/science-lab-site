@@ -1,6 +1,7 @@
 // 5-2 1단원 「물 위에 뜬 식용유를 덜어 낼 수 있을까요?」 — 분별 깔때기: 가만히 두어 두 층을 만들고, 마개를 빼고,
 // 꼭지를 꾹 눌러 열어 아래층의 물을 컵에 받는다. 경계가 꼭지에 닿을 때 손을 떼면 식용유만 깔때기에 남는다.
 import { open521, dragger, onWall, shadows, proxy, deskMat, clamp, holdButton, choice, onChoose, plate, need, AGAIN, rnd } from './lab-s521-common.js';
+import { autoRun } from './auto-run.js';
 
 // 깔때기 옆모양(교재 그림 부품과 같은 값)
 const SEP = [[0.1, 0], [0.1, 0.75], [0.14, 1.0], [0.42, 1.5], [0.86, 2.4], [1.04, 3.05], [0.98, 3.55], [0.7, 3.95], [0.28, 4.18], [0.26, 4.55]];
@@ -129,7 +130,7 @@ export async function mountOilFunnel(el, opts = {}) {
     tip('물과 식용유를 깔때기에 넣고 흔들었어요. 두 층이 생긴 뒤 꼭지를 열면 먼저 나오는 것은 무엇일까요?');
   }
   const pt = new THREE.Vector3();
-  dragger(el, lab, {
+  const hand = {
     pick: (ray) => (phase === 'cap' && ray.intersectObject(capGrab).length ? {} : null),
     down: (h, ray) => { const at = onWall(THREE, ray, 0, pt); h.off = at ? [cap.position.x - at.x, cap.position.y - at.y] : [0, 0]; hint(null); },
     move: (h, ray) => {
@@ -144,13 +145,15 @@ export async function mountOilFunnel(el, opts = {}) {
         tip('아래 단추를 꾹 눌러 꼭지를 열어요. 두 층의 경계가 꼭지 가까이 오면 손을 떼요.'); guide();
       });
     },
-  });
+  };
+  dragger(el, lab, hand);
+  const start = (k) => {
+    if (guess) return;
+    guess = k; phase = 'rest'; step(1); lab.state('rest'); rest.hidden = false;
+    tip('좋아요! 지금은 물과 식용유가 마구 섞여 있어요. 아래 단추를 눌러 가만히 두어요.'); guide();
+  };
   onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'rest'; step(1); lab.state('rest'); rest.hidden = false;
-      tip('좋아요! 지금은 물과 식용유가 마구 섞여 있어요. 아래 단추를 눌러 가만히 두어요.'); guide();
-    },
+    guess: start,
     again: reset,
     more: { rest: () => {
       if (phase !== 'rest') return;
@@ -163,16 +166,18 @@ export async function mountOilFunnel(el, opts = {}) {
       });
     } },
   });
-  holdButton(lab, openBtn, () => {
+  const openCock = () => {
     if (phase !== 'drain') return;
     opened = true; need(el, null); tip('아래층이 컵으로 내려가요. 경계를 잘 봐요.'); draw();
-  }, () => {
+  };
+  const closeCock = () => {
     if (!opened) return;
     opened = false; draw();
     if (phase !== 'drain') return;
     if (yb <= OK) done();
     else { tip('아직 물이 남았어요. 다시 꾹 눌러 경계를 꼭지 가까이 내려요.'); need(el, '[data-act="open"]'); }
-  });
+  };
+  holdButton(lab, openBtn, openCock, closeCock);
   lab.frames.add((dt) => {
     clock += dt;
     if (!(opened && phase === 'drain')) return;
@@ -193,6 +198,34 @@ export async function mountOilFunnel(el, opts = {}) {
   stage.fitMargin = 1.0;
   stage.setView({ theta: 0, phi: 1.34, frame: [[-3.0, -0.2, -0.9], [2.2, 7.1, 1.35]] });
   reset();
+
+  // ── 자동 모드: 마개를 빼고, 꼭지 단추를 누르고 있다가 경계에서 뗀다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess || phase !== 'guess') click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await until(() => phase === 'rest', 5000);
+      await wait(1200); click('[data-act="rest"]');
+      await until(() => phase === 'cap', 15000);
+      hint(null); await wait(2000);
+      say('깔때기 위의 마개를 빼요.');
+      const from = cap.position.clone(), to = new THREE.Vector3(1.4, CAP_HOME.y + 0.6, 0);
+      await tween(1400, (u) => cap.position.lerpVectors(from, to, u));
+      hand.up();
+      await until(() => phase === 'drain', 8000);
+      hint(null); await wait(1200);
+      // 경계가 꼭지에 오는 바로 그 장면에서 손을 뗀다
+      const watch = () => { if (yb <= OK) closeCock(); };
+      lab.frames.add(watch);
+      try {
+        openCock(); say('꼭지를 열어요. 두 층의 경계가 꼭지 가까이 오면 잠가요.');
+        await until(() => !opened, 60000);
+      } finally { lab.frames.delete(watch); closeCock(); }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause: () => { opened = false; draw(); }, dispose: lab.dispose,

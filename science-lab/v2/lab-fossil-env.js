@@ -3,6 +3,7 @@
 import { dragger, onFloor, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { onActs, need } from './lab-s42-common.js';
 import { openS511, quiet } from './lab-s511-common.js';
+import { autoRun } from './auto-run.js';
 
 const ASSET = 'https://docssam1.github.io/science-lab-assets/textbook/s51-u01/';
 const ENVS = ['따뜻하고 얕은 바다', '따뜻하고 습기 많은 곳', '바다나 강, 호수'];
@@ -88,6 +89,9 @@ export async function mountFossilEnv(el, opts = {}) {
   const brushBox = proxy(THREE, brush, 1.9, 0.8, 0.8, 0.3, 0.2, 0);
 
   let at = 0, phase = 'brush', rows = [], removed = 0, flying = [], wrong = 0;
+  // 자동 보기가 대신 고른 화석(shown)은 아이의 기록으로 넘기지 않는다
+  const shown = new Set(); let showing = false;
+  const mine = () => rows.filter((r) => !shown.has(r[0]));
 
   function status() {
     const f = FOSSILS[at];
@@ -131,7 +135,8 @@ export async function mountFossilEnv(el, opts = {}) {
     const f = FOSSILS[at];
     if (i !== f.env) { wrong++; tip(wrong > 1 ? `${f.why} 다시 골라요.` : `${f.name.replace(' 화석', '')}가 지금 어디에 사는지 떠올려 다시 골라요.`); return; }
     phase = 'done'; picker.hidden = true; status();
-    rows.push([f.name, ENVS[f.env]]); table(rows); opts.onRecord?.(rows);
+    if (showing) shown.add(f.name);
+    rows.push([f.name, ENVS[f.env]]); table(rows); if (!showing) opts.onRecord?.(mine());
     if (f.pic) { pic.src = `${ASSET}${f.pic}.webp`; pic.alt = f.alt; showPic(true); }
     if (at < 2) { $next.hidden = false; need(el, '[data-act="next"]'); tip(`맞아요! ${f.why} 그래서 ${f.then}`); }
     else { phase = 'end'; step(3); tip(`맞아요! ${f.then} 화석을 보면 옛날 환경을 알 수 있어요.`); status(); }
@@ -159,10 +164,43 @@ export async function mountFossilEnv(el, opts = {}) {
   onActs(lab, el, { next: () => { need(el, null); load(at + 1); }, reset: () => reset() });
   lab.stage._on(picker, 'click', (e) => { const b = e.target.closest('[data-env]'); if (b) choose(Number(b.dataset.env)); });
   function reset() {
-    rows = []; table(rows); need(el, null);
+    rows = []; shown.clear(); table(rows); need(el, null);
     el.querySelectorAll('.mg-steps li').forEach((li, i) => { li.textContent = `돌 ${i + 1}`; });
     load(0);
   }
   reset();
-  return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
+
+  // ── 자동 모드: 손으로 문지를 때와 같은 함수로 솔을 움직인다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-env], [data-act="next"]',
+    script: async ({ say, wait, tween, until, click }) => {
+      click('[data-act="reset"]');
+      for (let i = 0; i < FOSSILS.length; i++) {
+        const f = FOSSILS[i];
+        if (at !== i) return;
+        hint(null); say('솔로 흙을 털어요.');
+        for (let k = 0; k < 3 && phase === 'brush'; k++) {
+          const z = (k - 1) * 0.9, side = k % 2 ? -1 : 1;
+          await tween(1300, (u) => {
+            if (phase !== 'brush') return;
+            const x = side * (-1.9 + 3.8 * u);
+            brush.position.set(x, BY, z); sweep(x, z);
+          });
+        }
+        await until(() => phase !== 'brush', 2000);
+        await until(() => phase !== 'pick' || at !== i, 4000);
+        if (at === i && phase === 'pick') {
+          say(f.why);
+          await wait(2500);
+          showing = true;
+          try { click(`[data-env="${f.env}"]`); } finally { showing = false; }
+          say(i < 2 ? `${f.why} 그래서 ${f.then}` : `${f.then} 화석을 보면 옛날 환경을 알 수 있어요.`);
+        }
+        await wait(2500);
+        if (i < 2 && at === i && phase === 'done') click('[data-act="next"]');
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
+  return { get rows() { return mine(); }, pause() {}, dispose: lab.dispose };
 }

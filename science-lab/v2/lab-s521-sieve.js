@@ -1,6 +1,7 @@
 // 5-2 1단원 「콩, 팥, 좁쌀을 어떻게 나눌까요?」 — 눈의 크기가 다른 체 두 개를 끌어다 올리고 좌우로 흔든다.
 // 알갱이가 체의 눈보다 크면 남고, 작으면 빠져나간다. 표는 교재 표(차례·쓴 체·체에 남는 것·빠져나가는 것)와 같다.
 import { open521, dragger, onFloor, shadows, proxy, deskMat, clamp, choice, onChoose, plate, need, AGAIN, rnd } from './lab-s521-common.js';
+import { autoRun } from './auto-run.js';
 
 const NAME = { bean: '콩', azuki: '팥', millet: '좁쌀' };
 const KINDS = ['bean', 'azuki', 'millet'], COUNT = { bean: 26, azuki: 46, millet: 300 };
@@ -168,6 +169,18 @@ export async function mountGrainSieve(el, opts = {}) {
   }
 
   const pt = new THREE.Vector3();
+  // 좌우로 흔든 만큼 작은 알갱이가 빠져나간다(h.x: 바로 전 자리)
+  const shake = (h, x) => {
+    if (phase !== 'shake') return;
+    acc += Math.abs(x - h.x); h.x = x; active.g.position.x = x;
+    const small = active.load.filter((g) => active.pass.includes(g.kind));
+    const gone = Math.floor(clamp(acc / SHAKE, 0, 1) * small.length);
+    for (let k = 0; k < gone; k++) {
+      const g = small[(k * 131) % small.length];
+      if (g.at === `sieve${active.i}`) send(g, 'tray', { dur: 0.42, delay: rnd(k) * 0.08, arc: 0 });
+    }
+    if (acc >= SHAKE) { small.forEach((g) => { if (g.at !== 'tray') send(g, 'tray', { dur: 0.42, arc: 0 }); }); shaken(); }
+  };
   dragger(el, lab, {
     pick: (ray) => {
       if (phase === 'shake') return ray.intersectObject(active.grab).length ? { shake: true } : null;
@@ -187,19 +200,7 @@ export async function mountGrainSieve(el, opts = {}) {
     move: (h, ray) => {
       if (h.locked) return;
       const at = onFloor(THREE, ray, h.y, pt); if (!at) return;
-      if (h.shake) {
-        if (phase !== 'shake') return;
-        const x = clamp(at.x + h.off[0], -0.75, 0.75);
-        acc += Math.abs(x - h.x); h.x = x; active.g.position.x = x;
-        const small = active.load.filter((g) => active.pass.includes(g.kind));
-        const gone = Math.floor(clamp(acc / SHAKE, 0, 1) * small.length);
-        for (let k = 0; k < gone; k++) {
-          const g = small[(k * 131) % small.length];
-          if (g.at === `sieve${active.i}`) send(g, 'tray', { dur: 0.42, delay: rnd(k) * 0.08, arc: 0 });
-        }
-        if (acc >= SHAKE) { small.forEach((g) => { if (g.at !== 'tray') send(g, 'tray', { dur: 0.42, arc: 0 }); }); shaken(); }
-        return;
-      }
+      if (h.shake) { shake(h, clamp(at.x + h.off[0], -0.75, 0.75)); return; }
       h.s.g.position.set(clamp(at.x + h.off[0], -2.2, 2.2), h.y, clamp(at.z + h.off[1], -1, HOME_Z + 0.3));
       h.near = Math.hypot(h.s.g.position.x, h.s.g.position.z);
     },
@@ -213,14 +214,12 @@ export async function mountGrainSieve(el, opts = {}) {
       guideHint();
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'pick'; step(1); lab.state('pick');
-      tip('좋아요! 체 하나를 끌어 섞인 곡식 위에 올려요.'); guideHint();
-    },
-    again: reset,
-  });
+  const start = (k) => {
+    if (guess) return;
+    guess = k; phase = 'pick'; step(1); lab.state('pick');
+    tip('좋아요! 체 하나를 끌어 섞인 곡식 위에 올려요.'); guideHint();
+  };
+  onChoose(lab, el, { guess: start, again: reset });
   lab.frames.add((dt) => {
     for (const j of [...timer]) { if (!timer.includes(j)) continue; j.t -= dt; if (j.t <= 0) { timer.splice(timer.indexOf(j), 1); j.fn(); } }
     paint(dt);
@@ -229,6 +228,33 @@ export async function mountGrainSieve(el, opts = {}) {
   stage.fitMargin = 1.0;
   stage.setView({ theta: 0, phi: 0.66, frame: [[-3.15, 0, -3.3], [3.15, 1.6, 5.05]] });
   reset();
+
+  // ── 자동 모드: 체를 올리고 손으로 흔들 때와 같은 함수로 흔든다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess || phase !== 'guess') click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      for (const s of sieves) {
+        await until(() => phase === 'pick', 10000);
+        if (s.used || phase !== 'pick') continue;
+        await wait(1500);
+        hint(null); say(`${s.name}를 섞인 곡식 위에 올려요.`); await wait(800);
+        use(s);
+        await until(() => phase === 'shake', 10000);
+        hint(null); say('체를 좌우로 흔들어요.');
+        const h = { x: active.g.position.x };
+        for (let k = 0; k < 30 && phase === 'shake'; k++) {
+          const from = h.x, to = k % 2 ? -0.7 : 0.7;
+          await tween(450, (u) => shake(h, from + (to - from) * u));
+        }
+      }
+      await until(() => phase === 'done', 10000);
+      hint(null);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause: () => {}, dispose: lab.dispose,

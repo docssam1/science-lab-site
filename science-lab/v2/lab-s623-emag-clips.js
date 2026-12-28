@@ -3,6 +3,7 @@
 import { dragger, onWall, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { onActs, need } from './lab-s42-common.js';
 import { openElec, clipEnd, wireLine, tapWatch } from './lab-s623-common.js';
+import { autoRun } from './auto-run.js';
 
 const LOW = 0.38, HIGH = 2.75, NEAR = 0.95, TOTAL = 24, STEP = 0.54;
 const AX = -1.5, BX = 1.5, HZ = -1.15, SW = [1.85, 1.25];
@@ -100,7 +101,7 @@ export async function mountEmagClips(el, opts = {}) {
     if (guess == null) return tip('전지를 2개로 늘리면 붙는 클립은 어떻게 될까요?');
     if (got.has(1) && got.has(2)) {
       if (closed) return tip('다 셌으면 스위치를 열어요. 오래 닫으면 뜨거워져요.');
-      return tip(`${guess === '더 많이 붙어요' ? '예상대로' : '예상과 달리'} 8개에서 15개로 늘었어요. 전지를 직렬로 더 이으면 전자석이 세져요.`);
+      return tip(`${guess === 'skip' ? '' : guess === '더 많이 붙어요' ? '예상대로 ' : '예상과 달리 '}8개에서 15개로 늘었어요. 전지를 직렬로 더 이으면 전자석이 세져요.`);
     }
     if (got.has(n)) return tip(closed ? '다 셌으면 스위치를 열어요. 오래 닫으면 뜨거워져요.' : `위에서 「전지 ${3 - n}개」를 골라요.`);
     if (stuck) return tip(lifted() ? `클립이 ${count()}개 붙었어요.` : '전자석을 위로 끌어 올려요.');
@@ -175,5 +176,33 @@ export async function mountEmagClips(el, opts = {}) {
     for (const c of clips) { c.g.position.lerp(c.p, k); c.g.quaternion.slerp(c.q, k); }
   });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    const slide = (to, ms) => { const from = Y(); hint(null); need(el, null); return ctl.tween(ms, (u) => move(from + (to - from) * u)); };
+    reset();
+    try {
+      ctl.say('전지를 2개로 늘리면 붙는 클립은 어떻게 될까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; step(1); say(); }
+      for (const k of [1, 2]) {
+        if (k === 2) { ctl.say('이번에는 전지 2개를 직렬연결해요.'); await ctl.wait(1500); ctl.click('[data-act="cells"][data-n="2"]'); }
+        await ctl.wait(1200);
+        ctl.say('전자석을 내려 클립에 대요.');
+        await slide(LOW, 1400);
+        await ctl.wait(800);
+        ctl.click('[data-act="switch"]'); hint(null); need(el, null);
+        ctl.say('스위치를 닫았어요. 위로 들어 올려요.');
+        await ctl.wait(1200);
+        await slide(HIGH, 2000);
+        hint(null); need(el, null);
+        await ctl.wait(3000);
+        ctl.click('[data-act="switch"]'); hint(null); need(el, null);
+        await ctl.wait(1500);
+      }
+    } finally {
+      if (guess != null) { say(); guide(); }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return recs; }, pause() {}, dispose: lab.dispose };
 }

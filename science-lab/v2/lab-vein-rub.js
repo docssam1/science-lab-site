@@ -2,6 +2,7 @@
 // 뒷면이 위인 잎에 얇은 종이를 끌어 덮고, 색연필을 눕혀 문지르면 잎맥 모양이 나타난다.
 import { openMagLab, dragger, onFloor, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { addCss, canvasTex, mover, smooth, screenXY, setPressed, need } from './lab-s313-common.js';
+import { autoRun } from './auto-run.js';
 
 const LEAVES = [
   { id: 'cherry', name: '벚나무 잎', kind: 'tooth', len: 3, wid: 1.0, color: 0x78a84a, vein: 0xd4e7a0, veinName: '그물 모양', edge: '톱니 모양' },
@@ -150,7 +151,7 @@ export async function mountVeinRub(el, opts = {}) {
     rows = [...rows.filter((r) => r[0] !== L.name), [L.name, L.veinName, L.edge]]; table(rows); opts.onRecord?.(rows);
     step(3);
     if (leafAt === 0) {
-      tip(`${guess === 'vein' ? '예상이 맞았어요! ' : '예상과 달랐네요. '}종이에 그물 모양 잎맥이 나타났어요. 다른 잎도 해 봐요.`);
+      tip(`${guess === 'skip' ? '' : guess === 'vein' ? '예상이 맞았어요! ' : '예상과 달랐네요. '}종이에 그물 모양 잎맥이 나타났어요. 다른 잎도 해 봐요.`);
       el.querySelector('[data-act="next"]').hidden = false; el.dataset.state = 'done1';
     } else {
       tip('강아지풀 잎맥은 나란해요. 잎마다 잎맥 모양이 달라요!'); el.dataset.state = 'done2';
@@ -223,6 +224,48 @@ export async function mountVeinRub(el, opts = {}) {
   stage.update = (dt, t, raw) => { move.tick(Math.min(raw ?? dt, 0.1)); if (dirty) paint(); };
   stage.setView({ theta: 0, phi: 0.5, frame: [[-1.95, 0, -2.3], [1.95, 0.3, 2.9]] });
   reset();
+
+  // 자동 모드: 종이를 덮고 색연필로 문지르는 일을 대신 보여 준다
+  // 자동 모드에서 예상할 시간이 지난 뒤에는 고르기 단추를 눌러도 기록이 바뀌지 않게 한다
+  const lock = (on) => { el.querySelector('.mg-choices').style.pointerEvents = on ? 'none' : ''; };
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      try {
+        say('무엇이 나타날지 눌러서 예상해 봐요.');
+        await until(() => guess, 3500);
+        if (!guess) guess = 'skip';
+        lock(true);
+        for (let i = 0; i < LEAVES.length; i++) {
+          if (i) { el.querySelector('[data-act="next"]').hidden = true; setLeaf(i); }
+          step(1); hint(null); el.dataset.state = 'cover';
+          say(i ? '이번에는 강아지풀 잎 위에 종이를 덮어요.' : '얇은 종이를 잎 위에 덮어요.');
+          await wait(900);
+          const from = paper.position.clone(), s0 = paper.scale.x, over = new THREE.Vector3(0, 0.45, 0);
+          await tween(1200, (u) => { paper.position.lerpVectors(from, over, u); paper.scale.setScalar(s0 + (0.9 - s0) * u); });
+          place();
+          await until(() => !move.busy(), 30000); hint(null);
+          // 잎끝에서 아래로 지그재그로 문지른다
+          const L = LEAVES[leafAt], w = L.wid + 0.1;
+          for (let pass = 0; pass < 2 && !done; pass++) {
+            let k = 0;
+            for (let z = mid(L) - L.len + pass * 0.2; z <= mid(L) + 0.15 && !done; z += 0.35, k++) {
+              last = null;
+              for (let j = 0; j <= 14 && !done; j++) { rubAt({ x: (k % 2 ? 1 - j / 7 : j / 7 - 1) * w, z }); await wait(40); }
+            }
+          }
+          last = null;
+          await until(() => !move.busy(), 30000);
+          await wait(2500);
+        }
+      } finally {
+        lock(false); last = null;
+        if (!placed) { paper.position.copy(HOME.paper); paper.scale.setScalar(SMALL); }
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

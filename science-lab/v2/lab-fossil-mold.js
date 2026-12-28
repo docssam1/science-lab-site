@@ -3,6 +3,7 @@
 import { dragger, onFloor, proxy, shadows, deskMat, clamp } from './lab-mag-common.js';
 import { onActs, need } from './lab-s42-common.js';
 import { openS511, quiet } from './lab-s511-common.js';
+import { autoRun } from './auto-run.js';
 
 const TOP = 0.62, S = 0.92, DZ = 0.05, HOME = { x: 0, z: 2.55 };
 
@@ -182,5 +183,28 @@ export async function mountFossilMold(el, opts = {}) {
   });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), wait, reset });
   reset();
+
+  // ── 자동 모드: 톡 눌렀을 때와 같은 함수로 차례대로 한다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait: rest, until, click }) => {
+      const reach = async (p) => { await until(() => phase === p && !busy, 10000); hint(null); };
+      click('[data-act="reset"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('—');
+      hint(null); say('조개껍데기를 찰흙에 꾹 눌러요.');
+      await rest(1200); press();
+      await reach('lift'); await rest(1500);
+      say('조개껍데기를 떼어 봐요.'); lift();
+      await reach('pour'); await rest(1000);
+      say('석고 반죽을 자국에 부어요.'); pour();
+      await reach('wait'); await rest(1500);
+      click('[data-act="wait"]');
+      await reach('peel'); await rest(1500);
+      say('굳은 석고를 떼어 봐요.'); peel();
+      await reach('done');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

@@ -1,6 +1,7 @@
 // 6-1 「산과 염기」 01 — 붉은 양배추 지시약은 어떤 색으로 변할까요?
 // 색을 예상하고, 스포이트를 끌어 여덟 칸에 지시약을 다섯 방울씩 넣은 뒤, 붉은색 계열로 변한 칸을 골라 산성·염기성을 나눈다.
 import { openKit, chip, ring, fall, tapper, spots, dragger, onActs, onFloor, proxy, shadows, deskMat, clamp } from './lab-s611-kit.js';
+import { autoRun } from './auto-run.js';
 
 const JUICE = 0x7a3a8c;
 // 칸 차례: 왼쪽 위부터 오른쪽으로
@@ -122,7 +123,7 @@ export async function mountS611Redcab(el, opts = {}) {
       return;
     }
     phase = 3; table(data()); opts.onRecord?.(data()); lab.choose(''); paint();
-    tip(`붉은색 계열은 산성, 푸른색·초록색·노란색 계열은 염기성이에요. (내 예상: ${guess === 'diff' ? '색이 달라져요' : '보라색 그대로'})`);
+    tip(`붉은색 계열은 산성, 푸른색·초록색·노란색 계열은 염기성이에요.${guess === 'skip' ? '' : ` (내 예상: ${guess === 'diff' ? '색이 달라져요' : '보라색 그대로'})`}`);
   }
   function reset() {
     lab.clear(); phase = 0; guess = ''; busy = false; hover = -1; ordered = [];
@@ -161,5 +162,23 @@ export async function mountS611Redcab(el, opts = {}) {
   });
   spots(el, lab, (n) => (n === 'dropper' ? grab : cells[+n]?.mark || null));
   reset();
+  // 자동 모드: 여덟 칸에 지시약을 넣는다. 붉은색 계열 고르기는 아이가 한다.
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-act="guess"]',
+    script: async ({ say, wait, until }) => {
+      reset();
+      say('색이 어떻게 될지 눌러서 예상해 봐요.');
+      await until(() => phase === 1, 3500);
+      if (phase === 0) { guess = 'skip'; phase = 1; step(1); lab.choose(''); paint(); lab.show(); }
+      hint(null);
+      for (let i = 0; i < cells.length; i++) {
+        give(i);
+        await until(() => cells[i].done && !busy, 30000); hint(null);
+        await wait(1200);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
+
   return { get rows() { return data(); }, pause() {}, dispose: lab.dispose };
 }

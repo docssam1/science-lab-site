@@ -1,6 +1,7 @@
 // 6-2 1단원 「태양 고도 측정기를 만들어 볼까요?」
 // 눈금 종이를 붙인 판을 돌려 그림자를 눈금에 맞추고, 실을 그림자 끝까지 당긴 다음 각도기를 대어 태양 고도를 읽는다.
 import { open621, choice, onChoose, need, AGAIN, dragger, onFloor, shadows, proxy, deskMat, clamp, drawn } from './lab-s621-common.js';
+import { autoRun } from './auto-run.js';
 
 const CM = 0.2, H = 10 * CM, TOP = 0.165;
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -182,7 +183,7 @@ export async function mountSunGauge(el, opts = {}) {
       tip(`${T().time}의 태양 고도는 ${deg}°예요. 12시 30분에도 재 봐요.`);
     } else {
       set('done');
-      tip(`해가 58°로 높아지니 그림자가 6.2\u00a0cm로 짧아졌어요. ${guess === 'short' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`해가 58°로 높아지니 그림자가 6.2\u00a0cm로 짧아졌어요.${guess === 'skip' ? '' : guess === 'short' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);
     }
   }
   function next() {
@@ -260,5 +261,44 @@ export async function mountSunGauge(el, opts = {}) {
     pro: () => pro.localToWorld(V(0, 0.4, 0)), proGoal: () => boardG.localToWorld(V(L(), TOP + 0.41, 0.06)),
   };
   reset();
+
+  const auto = autoRun(el, { say: tip, keep: '[data-guess], [data-act="deg"]', script: async (ctl) => {
+    ctl.click('[data-act="again"]');
+    try {
+      ctl.say('그림자 길이는 어떻게 될까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; startTurn(); }
+      for (const k of [0, 1]) {
+        if (k === 1) { await ctl.wait(3000); next(); }
+        await ctl.until(() => phase === 'turn', 30000);
+        await ctl.wait(1000);
+        hint(null);
+        const a0 = a, d = wrap(T().dir - a0);
+        await ctl.tween(1600, (u) => { a = wrap(a0 + d * u); sky(); });
+        aligned();
+        await ctl.until(() => phase === 'string', 30000);
+        await ctl.wait(800);
+        hint(null);
+        const s0 = dot.clone(), s1 = V(L(), TOP + 0.04, 0);
+        await ctl.tween(1400, (u) => { dot.lerpVectors(s0, s1, u); stringTo(); });
+        tied();
+        await ctl.until(() => phase === 'protractor', 30000);
+        await ctl.wait(1500);
+        hint(null);
+        const p0 = pro.position.clone(), p1 = V(L(), TOP + 0.01, 0.06);
+        await ctl.tween(1400, (u) => pro.position.lerpVectors(p0, p1, u));
+        placed();
+        await ctl.until(() => phase !== 'read', 5000);
+        if (phase === 'read') {
+          ctl.say(`빨간 점이 가리키는 눈금은 ${T().alt}°예요. 자동 보기가 눌러요.`);
+          await ctl.wait(2200);
+          answer(T().alt);
+        }
+      }
+    } finally {
+      if (!held && (phase === 'turn' || phase === 'string' || phase === 'protractor')) guide();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: () => lab.dispose?.() };
 }

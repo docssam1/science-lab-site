@@ -1,6 +1,7 @@
 // 5-1 3단원 「메추리알은 어떤 용액에서 높이 뜰까요?」
 // 숟가락에 올린 메추리알을 물·연한 소금물·진한 소금물 비커에 끌어 넣는다. 그다음 물 비커에 소금을 넣거나 물을 더 넣어 본다.
 // 뜨는 높이는 교재 표(바닥·중간·수면 위)와 확인 문제(소금 0·2숟가락 바닥, 4숟가락 중간, 6숟가락 수면 위)를 따른다.
+import { autoRun } from './auto-run.js';
 import { dragger, shadows, proxy, deskMat, clamp } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -81,7 +82,7 @@ export async function mountQuailFloat(el, opts = {}) {
         if (cups.every((x) => x.done)) {
           step(2); setPhase('salt');
           const ok = guess === '2';
-          tip(`진한 소금물에서 가장 높이 떴어요. ${ok ? '예상이 맞았어요!' : '예상과 달랐네요.'} 이제 소금 단추를 눌러 물 비커에 넣어요.`);
+          tip(`진한 소금물에서 가장 높이 떴어요. ${guess === 'skip' ? '' : ok ? '예상이 맞았어요!' : '예상과 달랐네요.'} 이제 소금 단추를 눌러 물 비커에 넣어요.`);
           need(el, '[data-act="salt"]');
         } else { tip(`${c.name}에서는 ${PLACE[c.level]}. 다른 비커에도 넣어요.`); guide(); }
       });
@@ -168,14 +169,11 @@ export async function mountQuailFloat(el, opts = {}) {
     },
   });
 
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (phase !== 'guess' && !(phase === 'drop' && !cups.some((c) => c.done))) return;
-      guess = k; step(1); setPhase('drop'); tip('숟가락의 메추리알을 끌어 세 비커에 하나씩 넣어요.');
-    },
-    again: () => reset(),
-    more: { salt: addSalt, water: addWater },
-  });
+  const choose = (k) => {
+    if (phase !== 'guess' && !(phase === 'drop' && !cups.some((c) => c.done))) return;
+    guess = k; step(1); setPhase('drop'); tip('숟가락의 메추리알을 끌어 세 비커에 하나씩 넣어요.');
+  };
+  onChoose(lab, el, { guess: choose, again: () => reset(), more: { salt: addSalt, water: addWater } });
   function reset() {
     lab.clear(); guess = null; spoons = 0; extra = 0; busy = false; held = false; rows = []; lab.rows = rows;
     cups.forEach((c) => { c.done = false; c.egg.visible = false; c.liquid.scale.y = 1; c.liquid.position.y = 0; });
@@ -186,6 +184,42 @@ export async function mountQuailFloat(el, opts = {}) {
     tip('메추리알이 가장 높이 뜨는 비커는 어느 것일까요?');
   }
   reset();
+
+  // 자동 모드: 세 비커에 메추리알을 넣은 다음, 물 비커에 소금을 넣고 물을 더 넣어 본다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || busy || cups.some((c) => c.done)) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      for (const c of cups) {
+        hint(null); busy = true;
+        say(`${c.name}에 메추리알을 넣어요.`);
+        const from = hand.position.clone(), to = mouth(c.i);
+        let ok = false;
+        try {
+          await tween(1100, (u) => { hand.position.lerpVectors(from, to, u); hand.position.y += Math.sin(u * Math.PI) * 0.4; });
+          ok = true; put(c);
+        } finally { if (!ok) { busy = false; hand.position.set(...HOME); } }
+        await until(() => !busy, 600000);
+        hint(null);
+        if (!cups.every((x) => x.done)) say(`${c.name}에서는 ${PLACE[c.level]}.`);
+        await wait(cups.every((x) => x.done) ? 3000 : 2000);
+      }
+      for (const n of [2, 4, 6]) {
+        say(`물 비커에 소금을 넣어요. 모두 ${n}숟가락이 돼요.`);
+        await wait(900);
+        click('[data-act="salt"]');
+        await until(() => spoons === n && !busy, 600000);
+        await wait(2200);
+      }
+      say('이번에는 물을 더 넣어요.');
+      await wait(900);
+      click('[data-act="water"]');
+      await until(() => phase === 'done' && !busy, 600000);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     rows,

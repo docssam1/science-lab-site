@@ -1,5 +1,6 @@
 // 4-2 「기후변화와 우리 생활」 01 — 해수면이 높아지면 어떤 곳이 잠길까요?
 // 물병을 누르고 있으면 바닷물이 2 cm씩 높아진다. 둑을 끌어다 세우고 다시 부어 견준다.
+import { autoRun } from './auto-run.js';
 import { dragger, onFloor, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { openLab, holdButton, onActs, need } from './lab-s42-common.js';
 
@@ -105,7 +106,7 @@ export async function mountSeaRise(el, opts = {}) {
       hint({ from: () => wall.position.clone().add(new THREE.Vector3(0, 1, 0)), to: () => new THREE.Vector3(WALLX, 1.7, 0), far: 0.8, label: '둑을 끌어요' });
     } else {
       phase = 4; $pour.disabled = true; hint(null);
-      tip(`6 cm가 되니 물이 둑을 넘었어요! 둑은 둑 높이까지만 막아 줘요. (내 예상: ${guess})`);
+      tip(`6 cm가 되니 물이 둑을 넘었어요! 둑은 둑 높이까지만 막아 줘요.${guess === 'skip' ? '' : ` (내 예상: ${guess})`}`);   // 'skip': 자동 모드에서 예상을 안 누름
     }
   }
   function build() {
@@ -168,5 +169,29 @@ export async function mountSeaRise(el, opts = {}) {
   holdButton(lab, $pour, start, () => { stop(); if ((phase === 1 || phase === 3) && sl < target) { tip('손을 떼니 멈췄어요. 다시 눌러 부어요.'); guideJug(); } });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), wall: build, reset });
   reset();
+  // 자동 모드: 2 · 4 · 6 cm까지 붓고, 둑을 세운 뒤 똑같이 다시 붓는다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      stop(); reset();
+      say('바닷물이 6 cm까지 높아지면 어디까지 잠길까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await wait(800);
+      const pour3 = async () => {
+        for (let i = 0; i < 3; i++) {
+          lab.show();
+          try { start(); await until(() => !holding, 6e5); } finally { stop(); }
+          await wait(2800);
+        }
+      };
+      await pour3();
+      click($wall);
+      await until(() => phase === 3, 6e5);
+      await wait(1800);
+      await pour3();
+    },
+  });
+  lab.stage._cleanups.push(() => runner.stop());
   return { get rows() { return rows; }, pause: stop, dispose: lab.dispose };
 }

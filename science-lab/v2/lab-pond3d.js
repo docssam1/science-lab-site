@@ -2,6 +2,8 @@
 // 식물은 실제 사는 방식대로 움직인다: 부레옥잠은 떠오르고, 수련은 바닥에 뿌리를 내려 잎을 물 위로 띄우고,
 // 검정말은 물속에 잠기고, 부들은 얕은 물가에서 선다. 맞지 않는 곳이면 시들거나 잠긴다.
 // 부레옥잠은 물속으로 눌러 공기 방울을 보거나, 잎자루를 잘라 공기주머니를 볼 수 있다.
+import { autoRun } from './auto-run.js';
+
 const PLANTS = {
   '부레옥잠': { ok: ['물', '물가'], how: '물에 떠서 살아요', no: { 땅: '물이 없어서 시들어요' } },
   '수련': { ok: ['물'], how: '뿌리는 바닥에, 잎은 물 위에 떠요', no: { 땅: '물이 없어서 시들어요', 물가: '물이 얕아서 잎을 넓게 띄우기 어려워요' } },
@@ -126,6 +128,35 @@ export async function mountPond3D(el, opts = {}) {
     renderRows(); onRecord?.(rows); tip('적었어요! 다른 식물이나 다른 곳에도 심어 봐요.');
   });
   renderRows();
+  // 자동 모드: 식물 네 가지를 땅·물가·깊은 물에 차례로 심어 표에 적고, 끝에 부레옥잠을 눌러 보고 잘라 본다.
+  // 두 팀 대결(lowPower + personal:false)에는 넣지 않는다.
+  if (!(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, click }) => {
+        const spots = [['땅', (POND.x0 + BANK_X) / 2], ['물가', BANK_X + 0.35], ['깊은 물', 1.4]];
+        stop(); if (sec.visible) click('[data-act=cut]');
+        for (const name of Object.keys(PLANTS)) for (const [spot, x] of spots) {
+          click(`[data-p="${name}"]`);
+          say(`${name}을 ${spot}에 심어 볼게요.`);
+          await wait(800);
+          plant(name, x, 0);   // 연못을 누른 것과 같다
+          await wait(3200);
+          click('[data-act=record]');
+          await wait(900);
+        }
+        click('[data-p="부레옥잠"]'); plant('부레옥잠', 1.4, 0);
+        await wait(2000);
+        try { start({ preventDefault() {} }); await wait(3000); } finally { stop(); }
+        await wait(2200);
+        click('[data-act=cut]');
+        await wait(4000);
+        click('[data-act=cut]');
+        say('식물마다 잘 사는 곳이 달라요. 부레옥잠은 잎자루 속 공기 덕분에 물에 떠요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   const dispose = watchDetached(el, () => stage.dispose());
   return { rows, pause: stop, dispose };
 }

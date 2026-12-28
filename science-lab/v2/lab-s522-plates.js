@@ -1,6 +1,7 @@
 // 5-2 2단원 「판을 따라 열은 어떻게 퍼질까요?」 — 열 변색 붙임딱지를 붙인 구리판·철판·유리판의 왼쪽 끝을
 // 따뜻한 물에 함께 걸치고, 색이 바뀌는 차례를 견준다. 붙임딱지는 파랑 → 주황 → 노랑으로 바뀐다.
 import { open521, dragger, onFloor, shadows, proxy, deskMat, clamp, choice, onChoose, plate, need, AGAIN, rnd } from './lab-s521-common.js';
+import { autoRun } from './auto-run.js';
 
 const Z = [-1.35, 0, 1.35], CELLS = 7, RUN = 10, HOME = [0.1, 3.0], PUT = [-2.2, 0];
 const NAME = ['구리판', '철판', '유리판'], RANK = ['가장 빨라요', '중간이에요', '가장 느려요'];
@@ -79,7 +80,7 @@ export async function mountPlateRace(el, opts = {}) {
   function done() {
     phase = 'done'; lab.state('done'); step(3); paint();
     rows = plates.map((p, i) => [NAME[i], `${p.n}칸`, RANK[i]]); report();
-    tip(`열은 판을 따라 따뜻한 곳에서 차가운 곳으로 이동해요. 구리판이 가장 빠르고 유리판이 가장 느려요. ${guess === '0' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`열은 판을 따라 따뜻한 곳에서 차가운 곳으로 이동해요. 구리판이 가장 빠르고 유리판이 가장 느려요.${guess === '0' ? ' 예상이 맞았어요!' : guess === '—' ? '' : ' 예상과 달랐네요.'}`);
   }
   function reset() {
     lab.clear(); guess = null; phase = 'guess'; t = 0; rows = [];
@@ -104,14 +105,12 @@ export async function mountPlateRace(el, opts = {}) {
       lay(HOME[0], HOME[1], 0); tip('그릇을 판 쪽으로 더 끌어요.'); guide();
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'put'; step(1); lab.state('put'); paint();
-      tip('좋아요! 따뜻한 물이 든 그릇을 끌어 세 판의 왼쪽 끝 밑에 놓아요.'); guide();
-    },
-    again: reset,
-  });
+  const start = (k) => {
+    if (guess) return;
+    guess = k; phase = 'put'; step(1); lab.state('put'); paint();
+    tip('좋아요! 따뜻한 물이 든 그릇을 끌어 세 판의 왼쪽 끝 밑에 놓아요.'); guide();
+  };
+  onChoose(lab, el, { guess: start, again: reset });
   lab.frames.add((dt) => {
     clock += dt;
     steam.forEach((m, k) => { const f = (clock * 0.3 + rnd(k)) % 1; m.position.set((k / 8 - 0.5) * (L - 0.6), 1.0 + f * 0.9, 0); m.scale.setScalar(0.4 + f * 0.6); m.material.opacity = 0.34 * (1 - f); });
@@ -120,6 +119,20 @@ export async function mountPlateRace(el, opts = {}) {
   stage.fitMargin = 1.02;
   stage.setView({ theta: 0, phi: 0.66, frame: [[-2.8, 0, -2.0], [3.65, 1.5, 4.0]] });
   reset();
+
+  // ── 자동 모드: 그릇을 판 밑에 놓고 색이 바뀌는 것을 본다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      if (guess || phase !== 'guess') click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await wait(800);
+      if (phase === 'put') { hint(null); say('따뜻한 물이 든 그릇을 세 판의 끝 밑에 놓아요.'); put(); }
+      await until(() => phase === 'done', 60000);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause: () => {}, dispose: lab.dispose,

@@ -1,6 +1,7 @@
 // 3-2 소리의 성질 「자를 내민 길이를 바꾸면?」
 // 자를 옆으로 끌어 책상 밖으로 내민 길이를 바꾸고, 끝을 아래로 눌렀다 놓아 튕긴다. 떨림의 빠르기와 소리의 높낮이를 비교한다.
 import { open323, choiceBtns, soundBtn, onActs, need, dragger, onWall, shadows, proxy, deskMat, clamp, reduced, fontReady, screenXY } from './lab-s323-common.js';
+import { autoRun } from './auto-run.js';
 
 const CM = 0.125, TOTAL = 30 * CM, TOP = 1.45, RZ = 0.5;
 // show: 눈에 보이도록 실제보다 천천히 흔드는 빠르기, hz: 들려주는 소리의 높이
@@ -187,6 +188,32 @@ export async function mountRulerPitch(el, opts = {}) {
 
   stage.setView({ theta: -0.1, phi: 1.17, frame: [[-1.36, 0.35, 0], [2.65, 2.2, 0.9]] });
   reset();
+
+  // 자동 모드: 8·14·20 cm를 차례로 내밀고 튕긴다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      try {
+        say('어떤 소리가 날지 눌러서 예상해 봐요.');
+        await until(() => guess, 3500);
+        if (!guess) { guess = 'skip'; phase = 'go'; step(1); el.dataset.state = 'go'; }
+        hint(null);
+        for (const k of KEYS) {
+          setLen(k, true); say(`자를 ${k} cm만큼 내밀었어요.`);
+          await until(() => !snap, 30000);
+          await wait(1800);
+          say('끝을 아래로 눌렀다가 놓아요.');
+          await tween(900, (u) => { bend = -0.45 * u; place(); });
+          await wait(400);
+          bend = 0; pluck(1); hint(null);
+          if (phase !== 'done') say(`${k} cm는 ${k === 20 ? '느리게 떨리고 낮은' : k === 8 ? '아주 빨리 떨리고 높은' : '빨리 떨리고 중간 높이'} 소리가 나요!`);
+          await wait(4000);
+        }
+      } finally { if (!vib) { bend = 0; place(); } }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() { sound.stop(); }, dispose: lab.dispose,

@@ -1,6 +1,7 @@
 // 6-2 1단원 「빛을 비추는 각도가 달라지면 무엇이 달라질까요?」
 // 모눈종이에 손전등을 곧게 비추고 빛이 닿은 칸을 문질러 세고, 손전등을 30도로 눕힌 다음 다시 센다.
 import { open621, choice, onChoose, AGAIN, dragger, onFloor, shadows, proxy, deskMat, clamp, drawn } from './lab-s621-common.js';
+import { autoRun } from './auto-run.js';
 
 // 한 칸 = 1 cm. 곧게 비추면 30칸, 30도로 비추면 60칸(교재 표)
 const U = 0.3, NX = 18, NZ = 10, X0 = -NX * U / 2, Z0 = -NZ * U / 2, CX = -U / 2, CZ = 0;
@@ -109,7 +110,7 @@ export async function mountLightAngle(el, opts = {}) {
       tip('곧게 비추면 30칸이에요. 이제 손전등을 끌어 30°까지 눕혀요.');
     } else {
       set('done');
-      tip(`눕히면 60칸으로 넓어져요. 같은 빛이 넓게 퍼져 한 칸은 덜 밝아요. ${guess === 'more' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`눕히면 60칸으로 넓어져요. 같은 빛이 넓게 퍼져 한 칸은 덜 밝아요.${guess === 'skip' ? '' : guess === 'more' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);
     }
   }
   function paintAt(p) {
@@ -134,13 +135,12 @@ export async function mountLightAngle(el, opts = {}) {
   stage.fitMargin = 0.96;
   lab.view({ theta: 0, phi: 0.82, frame: [[-2.8, 0, -1.45], [3.0, 3.3, 1.45]] });
 
-  onChoose(lab, el, {
-    guess: (v) => {
-      if (phase !== 'guess') return; guess = v; step(1); light(); set('paint90'); cellsRead();
-      tip('손전등을 곧게 비췄어요. 노란 칸을 손가락으로 문질러 세요.');
-    },
-    again: reset,
-  });
+  function choose(v) {
+    if (phase !== 'guess') return; guess = v; step(1); light(); set('paint90'); cellsRead();
+    tip('손전등을 곧게 비췄어요. 노란 칸을 손가락으로 문질러 세요.');
+  }
+  onChoose(lab, el, { guess: choose, again: reset });
+  function tilted() { light(); set('paint30'); cellsRead(); tip('빛이 길쭉해졌어요. 노란 칸을 모두 문질러 세요.'); }
 
   dragger(el, lab, {
     pick: (ray) => {
@@ -163,7 +163,7 @@ export async function mountLightAngle(el, opts = {}) {
     up: (h) => {
       if (held !== h) return; held = null;
       if (h === 'torch') {
-        if (angle === 30) { light(); set('paint30'); cellsRead(); tip('빛이 길쭉해졌어요. 노란 칸을 모두 문질러 세요.'); }
+        if (angle === 30) tilted();
         else { tip(`지금은 ${Math.round(angle)}°예요. 30°까지 더 눕혀요.`); guide(); }
       } else guide();
     },
@@ -174,5 +174,32 @@ export async function mountLightAngle(el, opts = {}) {
     torch: () => torch.localToWorld(V(0, 0.8, 0)), torchGoal: () => at(30).add(V(Math.cos(30 * D) * 0.8, Math.sin(30 * D) * 0.8, 0)),
   };
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    // 노란 칸을 한 줄씩 지그재그로 문지른다
+    const rub = async (ms) => {
+      const way = [...litNow].sort((a, b) => a.j - b.j || (a.j % 2 ? b.i - a.i : a.i - b.i));
+      let k = 0;
+      hint(null);
+      await ctl.tween(ms, (u) => { while (k < way.length && k <= u * way.length) { paintAt(V(way[k].x, 0.012, way[k].z)); k++; } });
+    };
+    ctl.click('[data-act="again"]');
+    try {
+      ctl.say('빛이 닿는 칸 수는 어떻게 될까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await ctl.wait(1500);
+      await rub(4000);
+      await ctl.wait(3000);
+      hint(null); ctl.say('손전등을 30°까지 눕혀요.');
+      await ctl.tween(2500, (u) => { angle = clamp(90 - 60 * u, 30, 90); if (angle < 34) angle = 30; aim(); light(); cellsRead(); });
+      tilted();
+      await ctl.wait(2000);
+      await rub(5000);
+    } finally {
+      if (!held) guide();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: () => lab.dispose?.() };
 }

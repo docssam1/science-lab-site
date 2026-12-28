@@ -1,6 +1,7 @@
 // 3-2 소리의 성질 「북을 치는 세기를 바꾸면?」
 // 북채를 끌어 올렸다가 놓아 살살·세게 치고, 종잇조각이 튀는 높이와 북소리를 비교한다. 치고 나서 북 가죽을 누르면 떨림과 소리가 멈춘다.
 import { open323, choiceBtns, soundBtn, onActs, need, dragger, onWall, shadows, proxy, deskMat, clamp, reduced, fontReady, screenXY } from './lab-s323-common.js';
+import { autoRun } from './auto-run.js';
 
 const R = 1.5, H = 1.05, TOP = H + 0.05;
 const REST = TOP + 0.62, MAX = TOP + 1.95, TIP = { x: 0.62, z: 0.35 };
@@ -227,6 +228,44 @@ export async function mountDrumHit(el, opts = {}) {
 
   stage.setView({ theta: 0, phi: 1.02, frame: [[-1.6, 0, -1.55], [2.45, 3.55, 1.55]] });
   reset();
+
+  // 자동 모드: 살살·세게 치고, 소리가 나는 동안 북 가죽을 누른다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      const strike = async (kind, top) => {
+        await until(() => !swing, 30000);
+        const from = stick.position.y;
+        force.visible = true; KIT.relabel(force, kind === 'soft' ? '살살' : '세게', { size: 0.42 });
+        await tween(1000, (u) => { stick.position.y = from + (top - from) * u; });
+        await wait(500);
+        force.visible = false; swing = { from: stick.position.y, t: 0, kind, hit: false };
+        await until(() => !swing, 30000); hint(null);
+      };
+      try {
+        say('종잇조각이 어떻게 될지 눌러서 예상해 봐요.');
+        await until(() => guess, 3500);
+        if (!guess) { guess = 'skip'; phase = 'go'; step(1); el.dataset.state = 'go'; }
+        hint(null);
+        say('북채를 조금만 올렸다가 놓아요.');
+        await wait(1200);
+        await strike('soft', REST + 0.5);
+        await wait(3500);
+        say('이번에는 북채를 높이 올렸다가 놓아요.');
+        await wait(1200);
+        await strike('hard', MAX);
+        await wait(4500);
+        say('다시 세게 치고, 소리가 나는 동안 북 가죽을 눌러요.');
+        await wait(1200);
+        await strike('hard', MAX);
+        await wait(500);
+        press(); hint(null);
+        await wait(2500);
+      } finally { force.visible = false; if (!swing) stick.position.y = REST; }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() { sound.stop(); }, dispose: lab.dispose,

@@ -2,6 +2,7 @@
 // 물뿌리개나 상자를 한 화분에만 끌어다 놓고, 3일씩 지나며 키와 잎을 비교한다.
 import { openMagLab, dragger, onWall, shadows, proxy, deskMat, clamp, reduced, drop } from './lab-mag-common.js';
 import { addCss, canvasTex, plate, mover, smooth, screenXY, lerp, setPressed, need, fontReady } from './lab-s313-common.js';
+import { autoRun } from './auto-run.js';
 
 const PX = [-1.3, 1.3];
 const CM = 0.125, SOIL = 1.0;
@@ -238,6 +239,34 @@ export async function mountBeanGrow(el, opts = {}) {
   };
   stage.setView({ theta: 0, phi: 1.3, frame: [[-2.25, 0, -0.45], [2.25, 4.25, 2.2]] });
   reset();
+
+  // 자동 모드: 고른 것 하나(안 고르면 물, 이미 알아본 뒤라면 다른 것)를 1번 화분으로 9일 동안 알아본다
+  // 자동 모드에서 예상할 시간이 지난 뒤에는 고르기 단추를 눌러도 기록이 바뀌지 않게 한다
+  const lock = (on) => { el.querySelector('.mg-choices').style.pointerEvents = on ? 'none' : ''; };
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-q]',
+    script: async ({ say, wait: pause, until, click }) => {
+      const other = phase === 'done' && q === 'water' ? 'sun' : 'water';
+      reset();
+      try {
+        say('무엇을 알아볼까요? 눌러서 골라요.');
+        await until(() => q, 3500);
+        if (!q) click(`[data-q="${other}"]`);
+        lock(true); hint(null);
+        say(q === 'water' ? '1번 화분에만 물을 줘요.' : '1번 화분만 상자로 덮어요.');
+        await pause(1500);
+        choose(0);
+        await until(() => rows.length >= 1 && !move.busy(), 30000);
+        for (let n = 2; n <= 4; n++) {
+          await pause(3500);
+          wait();
+          await until(() => rows.length >= n && !el.querySelector('[data-act="wait"]').disabled, 30000);
+        }
+        await pause(3000);
+      } finally { lock(false); if (phase === 'set') toolHome(); }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

@@ -13,7 +13,7 @@ export const lesson = {
   explore: {
     say: [{ mood: 'talk', text: '예상한 뒤 잠금 받침을 빼고 관찰해요.' }],
     modes: ['lab', 'scene', 'home'], modeLabels: { lab: '수평 모형 실험', scene: '수평 장면 보기', home: '실제 활동 방법' },
-    lab: { kind: 'force', goal: '같은 거리에서 무게를 비교하고, 위치를 바꾸어 수평이 되는 경우를 찾아요. 모형 결과와 실제 활동은 구별해요.', columns: ['왼쪽 물체·위치', '오른쪽 물체·위치', '관찰 전 예상', '모형 관찰 결과'], rowText: (r) => `${r.kind}: 왼쪽 ${r.leftName} ${r.left}칸 / 오른쪽 ${r.rightName} ${r.right}칸 / 예상 ${FORCE_PREDICTIONS[r.prediction]} / 관찰 ${r.observation}` },
+    lab: { kind: 'force', goal: '같은 거리에서 무게를 비교하고, 위치를 바꾸어 수평이 되는 경우를 찾아요. 모형 결과와 실제 활동은 구별해요.', columns: ['왼쪽 물체·위치', '오른쪽 물체·위치', '관찰 전 예상', '모형 관찰 결과'], rowText: (r) => `${r.kind}: 왼쪽 ${r.leftName} ${r.left}칸 / 오른쪽 ${r.rightName} ${r.right}칸 / 예상 ${FORCE_PREDICTIONS[r.prediction] ?? '—'} / 관찰 ${r.observation}` },
     home: {
       title: '밀고 당기고, 무게를 비교하고, 도구를 조사해요', minutes: 60, duration: '네 활동을 여건에 맞게 나누어 해요.', guardian: true,
       materials: [{ name: '같은 수레와 담을 가벼운 물건', qty: '수레 1개 · 물건 몇 개', have: 'home' }, { name: '수평대·받침대·비교할 안전한 물체', qty: '한 묶음', have: 'home' }, { name: '용수철저울 또는 전자저울', qty: '측정 범위가 알맞은 것', have: 'home' }, { name: '자·작은 물체·안전한 빗면', qty: '도구 활동용', have: 'home' }],

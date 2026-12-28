@@ -1,5 +1,6 @@
 // 5-1 3단원 「녹기 전과 녹은 뒤의 무게는 어떻게 다를까요?」
 // 비커·유리 막대·설탕 약포지를 끌어다 저울에 올려 재고, 설탕을 쏟아 저어 녹인 다음 빈 약포지까지 다시 올린다.
+import { autoRun } from './auto-run.js';
 import { dragger, onFloor, shadows, proxy, deskMat, clamp } from './lab-mag-common.js';
 import { board } from './lab-s42-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
@@ -165,7 +166,7 @@ export async function mountDissolveWeigh(el, opts = {}) {
   function finish() {
     after = shown(); report(); setPhase('done');
     const ok = guess === 'same';
-    tip(`녹인 뒤에도 ${after}이에요. 녹은 설탕은 없어지지 않고 물속에 있어요. ${ok ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`녹인 뒤에도 ${after}이에요. 녹은 설탕은 없어지지 않고 물속에 있어요. ${guess === 'skip' ? '' : ok ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
   }
 
   const boxes = () => [beaker, rod, paper].map((g) => ({ g, m: g.children.find((c) => c.isMesh && c.visible === false) }));
@@ -210,6 +211,11 @@ export async function mountDissolveWeigh(el, opts = {}) {
       if (held !== name) return;
       held = null;
       if (name === 'rod' && phase === 'stir') { guide(); return; }
+      release(name);
+    },
+  });
+  // 손을 뗀 자리가 저울 위면 올려놓는다
+  function release(name) {
       const g = items[name].g.position;
       const x = name === 'rod' ? g.x : g.x, z = name === 'rod' ? g.z + 0.4 : g.z;
       items[name].on = Math.abs(x) < 2.0 && z < SZ + 1.75 && z > SZ - 1.9;
@@ -219,17 +225,14 @@ export async function mountDissolveWeigh(el, opts = {}) {
         else { guide(); tip(items[name].on ? '하나 올렸어요. 남은 것도 저울에 올려요.' : '저울의 은색 판 위에 놓아요.'); }
       } else if (phase === 'back') { if (items.paper.on) finish(); else guide(); }
       else guide();
-    },
-  });
+  }
 
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (phase !== 'guess' && phase !== 'load') return;
-      guess = k;
-      if (phase === 'guess') { step(1); setPhase('load'); tip('비커, 유리 막대, 설탕을 모두 끌어 저울에 올려요.'); }
-    },
-    again: () => reset(),
-  });
+  const choose = (k) => {
+    if (phase !== 'guess' && phase !== 'load') return;
+    guess = k;
+    if (phase === 'guess') { step(1); setPhase('load'); tip('비커, 유리 막대, 설탕을 모두 끌어 저울에 올려요.'); }
+  };
+  onChoose(lab, el, { guess: choose, again: () => reset() });
   function reset() {
     lab.clear(); guess = null; before = after = null; stirred = 0; held = null; sugarAt = 'paper';
     for (const n of ['beaker', 'rod', 'paper']) items[n].on = false;
@@ -241,6 +244,53 @@ export async function mountDissolveWeigh(el, opts = {}) {
     tip('설탕을 물에 녹이면 무게는 어떻게 될까요? 먼저 골라요.');
   }
   reset();
+
+  // 자동 모드: 녹이기 전 무게를 재고, 설탕을 녹인 뒤 다시 잰다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || before || Object.values(items).some((i) => i.on) || (phase !== 'guess' && phase !== 'load')) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      // 끌어다 놓기: 그만두면 손에 든 것을 제자리에 내려놓는다.
+      const carry = async (name, to, then) => {
+        hint(null); held = name; items[name].on = false; show();
+        const g = items[name].g, from = g.position.clone();
+        let ok = false;
+        try {
+          await tween(1300, (u) => {
+            g.position.lerpVectors(from, to, u); g.position.y += Math.sin(u * Math.PI) * 0.6;
+            if (name === 'rod') rod.rotation.set(Math.PI / 2 * (1 - u) + 0.35 * u, 0, -0.35 * u);
+            if (name === 'beaker') rodPose();
+          });
+          ok = true; held = null; then();
+        } finally { if (!ok && !lab.canvas.classList.contains('mg-dragging')) { held = null; settle(name); show(); } }
+      };
+      const onPan = async (name, to) => { await carry(name, to, () => release(name)); hint(null); };
+      say('비커, 유리 막대, 설탕을 저울에 올려요.');
+      await onPan('beaker', new THREE.Vector3(SLOT.beaker[0], 1.15, SZ)); await wait(1500);
+      await onPan('rod', new THREE.Vector3(0.3, 1.1, SZ - 0.4)); await wait(1500);
+      await onPan('paper', new THREE.Vector3(SLOT.paper[0], 1.35, SLOT.paper[2]));
+      await until(() => phase === 'pour', 600000);
+      say(`녹이기 전 무게는 ${before}이에요. 이제 설탕을 비커에 쏟아요.`);
+      hint(null); await wait(2000);
+      await carry('paper', new THREE.Vector3(beaker.position.x + 0.6, beaker.position.y + H + 0.35, beaker.position.z), pour);
+      await until(() => phase === 'stir', 600000);
+      say('설탕이 바닥에 가라앉아 있어요. 유리 막대로 저어요.');
+      hint(null); await wait(2000);
+      let last = 0;
+      await tween(6000, (u) => {
+        if (phase !== 'stir') return;
+        stir(u - last, u * Math.PI * 8); last = u;
+        if (phase === 'stir') say('유리 막대로 빙빙 저어요. 설탕이 녹고 있어요.');
+      });
+      if (phase === 'stir') stir(1, 0);
+      say('설탕이 다 녹아 보이지 않아요. 처음처럼 빈 약포지도 올려요.');
+      hint(null); await wait(2500);
+      await onPan('paper', new THREE.Vector3(SLOT.paper[0], 1.35, SLOT.paper[2]));
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     rows: lab.rows,

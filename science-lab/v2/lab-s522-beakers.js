@@ -1,6 +1,7 @@
 // 5-2 2단원 「두 온도는 시간이 지나며 어떻게 바뀔까요?」 — 찬물이 든 작은 비커를 따뜻한 물이 든 큰 비커에 넣고
 // 2분마다 온도를 읽는다. 온도 값은 교재 표와 같다.
 import { open521, dragger, onWall, shadows, proxy, deskMat, clamp, choice, onChoose, plate, need, AGAIN } from './lab-s521-common.js';
+import { autoRun } from './auto-run.js';
 
 const MIN = [0, 2, 4, 6, 8, 10], COLD = [15, 28, 35, 39, 41, 42], WARM = [60, 52, 48, 46, 44, 43];
 const IN_X = 0.55, OUT = [2.75, 0.3], Y0 = 0.42, LEN = 3.6, MAX = 70;
@@ -103,12 +104,13 @@ export async function mountTwoBeakers(el, opts = {}) {
       small.position.set(OUT[0], 0, OUT[1]); tip('작은 비커를 큰 비커 위까지 끌어요.'); guide();
     },
   });
+  const start = (k) => {
+    if (guess) return;
+    guess = k; phase = 'put'; step(1); lab.state('put');
+    tip('좋아요! 찬물이 든 작은 비커를 끌어 큰 비커에 넣어요.'); guide();
+  };
   onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'put'; step(1); lab.state('put');
-      tip('좋아요! 찬물이 든 작은 비커를 끌어 큰 비커에 넣어요.'); guide();
-    },
+    guess: start,
     again: reset,
     more: { next: () => {
       if (phase !== 'read' || at >= 5) return;
@@ -118,13 +120,34 @@ export async function mountTwoBeakers(el, opts = {}) {
         cells(); record(); next.disabled = false;
         if (at < 5) { phase = 'read'; tip(`${MIN[at]}분이 지났어요. 찬물은 ${COLD[at]} ℃, 따뜻한 물은 ${WARM[at]} ℃예요. 계속 눌러요.`); need(el, '[data-act="next"]'); return; }
         phase = 'done'; lab.state('done'); step(3); next.hidden = true;
-        tip(`찬물은 올라가고 따뜻한 물은 내려가서 두 온도가 가까워져요. 열이 따뜻한 물에서 찬물로 이동했어요. ${guess === 'near' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+        tip(`찬물은 올라가고 따뜻한 물은 내려가서 두 온도가 가까워져요. 열이 따뜻한 물에서 찬물로 이동했어요.${guess === 'near' ? ' 예상이 맞았어요!' : guess === '—' ? '' : ' 예상과 달랐네요.'}`);
       });
     } },
   });
   stage.fitMargin = 1.0;
   stage.setView({ theta: 0, phi: 1.22, frame: [[-1.7, 0, -1.3], [3.55, 4.85, 2.1]] });
   reset();
+
+  // ── 자동 모드: 작은 비커를 넣고, 시간 단추를 누른다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-act="next"]',
+    script: async ({ say, wait, until, click }) => {
+      if (guess || phase !== 'guess') click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await wait(800);
+      if (phase === 'put') { hint(null); say('찬물이 든 작은 비커를 큰 비커에 넣어요.'); put(); }
+      for (let k = 0; k < 8 && phase !== 'done'; k++) {
+        await until(() => phase === 'read' || phase === 'done', 10000);
+        hint(null);
+        if (phase !== 'read') break;
+        await wait(2000);
+        if (phase === 'read') click(next);
+      }
+      await until(() => phase === 'done', 8000);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause: () => {}, dispose: lab.dispose,

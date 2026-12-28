@@ -1,6 +1,7 @@
 // 5-2 날씨와 우리 생활 01 — 차가운 컵 겉면에는 무엇이 생길까요?
 // 얼음 그릇을 끌어 한쪽 컵에 넣고, 5분 기다린 뒤 돋보기를 끌어 두 컵 겉면을 살펴본다.
 import { openS523, onActs, need, carry, glide, proxy, shadows, deskMat, drop } from './lab-s523-common.js';
+import { autoRun } from './auto-run.js';
 
 const CUP_X = [-1.45, 1.45], R = 0.9, H = 2.3, LEVEL = 1.55;
 const NAME = ['가', '나'];
@@ -125,7 +126,7 @@ export async function mountDewCup(el, opts = {}) {
     seen[i] = true; read(`c${i}`, i === iceAt ? '물방울' : '없음'); showRows();
     if (seen[0] && seen[1]) {
       phase = 4; step(4); hint(null);
-      tip(`얼음물 컵에만 물방울! 공기 중의 수증기가 차가운 겉면에 닿아 응결했어요. (내 예상: ${guess})`);
+      tip(`얼음물 컵에만 물방울! 공기 중의 수증기가 차가운 겉면에 닿아 응결했어요. (내 예상: ${guess === 'skip' ? '—' : guess})`);
     } else {
       tip(i === iceAt ? '겉면에 물방울이 송골송골! 다른 컵도 살펴봐요.' : '겉면에 아무것도 없어요. 다른 컵도 살펴봐요.');
       guideLens();
@@ -170,5 +171,34 @@ export async function mountDewCup(el, opts = {}) {
   }
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), wait, reset });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    const move = (obj, to, ms, each) => { const a = obj.position.clone(); return ctl.tween(ms, (u) => { obj.position.lerpVectors(a, to, u); each?.(); }); };
+    reset();
+    try {
+      ctl.say('어느 컵에 물방울이 생길까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      ctl.say('얼음 그릇을 가 컵에 넣어요.');
+      await ctl.wait(800);
+      hint(null); bowlSign.set('');
+      await move(bowl, new THREE.Vector3(CUP_X[0], 2.4, 0.95), 1200);
+      putIce(0);
+      await ctl.wait(2000);
+      ctl.click('[data-act="wait"]');
+      await ctl.until(() => phase >= 3, 30000);
+      await ctl.wait(1200);
+      for (const i of [0, 1]) {
+        hint(null); lensSign.set('');
+        await move(lens, new THREE.Vector3(CUP_X[i], 1.0, LZ), 1200, () => lensAt(cupUnder(lens.position)));
+        lensAt(i); look(i); hint(null);
+        await ctl.wait(2500);
+      }
+    } finally {
+      if (phase === 1) { bowl.position.copy(HOME); bowlSign.set('얼음'); guideIce(); }
+      else if (phase === 3) guideLens();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows(); }, pause() {}, dispose: () => { tex.forEach((t) => t.dispose()); lab.dispose(); } };
 }

@@ -1,5 +1,6 @@
 // 다양한 생물과 우리 생활 실험실 — 반죽에 넣을 물의 온도를 골라 「발효시키기」(40분) → 부푼 부피를 표에 적는다.
 // 원본 5-C 「효모빵 만들기」(찬물 vs 따뜻한 물 약 40 ℃). 뜨거운 물(70 ℃)은 확장 조건. 부피는 원본 결과의 순서를 따르는 모형 값.
+import { autoRun } from './auto-run.js';
 import { WATERS, TEMPS, START, MINUTES, breadModel, volAt } from '../scenes/bread-model.js';
 export { WATERS, TEMPS, breadModel };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -52,6 +53,27 @@ export async function mountBread(el, opts = {}) {
   const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
+  // 자동 모드: 물의 온도를 차례로 바꾸며 발효시키고, 아직 없는 줄만 표에 적는다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (let i = 0; i < WATERS.length; i += 1) {
+          click(`[data-water="${i}"]`);
+          say(`${WATERS[i]}로 만든 반죽이에요. 40분 뒤를 봐요.`);
+          await wait(1800);
+          click(run);
+          await until(() => completed, 120000);
+          await wait(3500);
+          if (!rows.some((r) => r.water === WATERS[i])) click(record);
+          await wait(1500);
+        }
+        say('따뜻한 물로 만든 반죽이 가장 많이 부풀었어요. 너무 뜨거우면 효모가 죽어요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose(); drawRows(); return { rows, dispose };
 }
 export async function mountBread2D(el, opts = {}) { return mountBread(el, { ...opts, force2D: true }); }

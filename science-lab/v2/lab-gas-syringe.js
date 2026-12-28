@@ -1,5 +1,6 @@
 // 4-2 「여러 가지 기체」 01 — 주사기를 누르면 공기와 물은 어떻게 될까요?
 // 끝을 막은 주사기 두 개의 손잡이를 끌어 내려 약하게 · 세게 눌러 본다.
+import { autoRun } from './auto-run.js';
 import { dragger, onWall, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { openLab, onActs, need } from './lab-s42-common.js';
 
@@ -91,7 +92,7 @@ export async function mountGasSyringe(el, opts = {}) {
   function advance(s, lv) {
     const other = lv === 'weak' ? '세게' : '약하게';
     if (phase === 1 && full('air')) { phase = 2; step(2); guideTo(water); tip('손을 떼면 공기는 다시 40 mL! 이번에는 물 주사기를 눌러요.'); }
-    else if (phase === 2 && full('water')) { phase = 3; hint(null); need(el, null); tip(`공기는 세게 누를수록 부피가 많이 줄고, 물은 그대로예요. (내 예상: ${guess})`); }
+    else if (phase === 2 && full('water')) { phase = 3; hint(null); need(el, null); tip(`공기는 세게 누를수록 부피가 많이 줄고, 물은 그대로예요.${guess === 'skip' ? '' : ` (내 예상: ${guess})`}`); }   // 'skip': 자동 모드에서 예상을 안 누름
     else if (!full(s.kind)) tip(`손을 떼니 40 mL로 돌아왔어요. 이번에는 ${other} 눌러 봐요.`);
   }
   function guideTo(s) {
@@ -126,5 +127,32 @@ export async function mountGasSyringe(el, opts = {}) {
   });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), weak: () => byButton('weak'), strong: () => byButton('strong'), reset });
   reset();
+  // 자동 모드: 공기 주사기를 약하게·세게, 이어서 물 주사기를 약하게·세게 눌렀다 놓는다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until }) => {
+      reset();
+      say('누르면 공기와 물 가운데 어느 것이 눌릴까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      const SEE = {
+        air: { weak: '약하게 눌렀더니 공기 부피가 30 mL가 됐어요.', strong: '세게 눌렀더니 공기 부피가 20 mL! 속 풍선도 작아졌어요.' },
+        water: { weak: '약하게 눌러도 물 주사기는 손잡이가 안 내려가요.', strong: '세게 눌러도 물은 거의 안 들어가요.' },
+      };
+      await wait(800);
+      for (const s of [air, water]) for (const lv of ['weak', 'strong']) {
+        lab.show(); hint(null);
+        const mine = drag = { s, lv: '' };
+        try {
+          press(s, lv === 'strong' ? 16 : 7); say(SEE[s.kind][lv]);
+          await wait(2400);
+          drag = null; release(s, lv); hint(null);
+        } finally { if (drag === mine) { drag = null; s.to = 40; } }
+        if (phase < 3) say('손을 떼니 40 mL로 돌아왔어요.');
+        await wait(1500);
+      }
+    },
+  });
+  lab.stage._cleanups.push(() => runner.stop());
   return { get rows() { return rec ? rows() : []; }, pause() {}, dispose: lab.dispose };
 }

@@ -2,6 +2,7 @@
 // 칼을 끌어 잎자루를 가로·세로로 잘라 살펴보고, 수조에서 부레옥잠을 손가락으로 눌러 본다.
 import { openMagLab, dragger, onFloor, onWall, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { addCss, canvasTex, plate, mover, smooth, screenXY, setPressed, need, fontReady } from './lab-s313-common.js';
+import { autoRun } from './auto-run.js';
 
 const LEN = 2.3;
 const PROFILE = [[0, 0.13], [0.1, 0.17], [0.22, 0.32], [0.36, 0.47], [0.48, 0.49], [0.62, 0.38], [0.76, 0.2], [0.88, 0.13], [1, 0.11]];
@@ -152,7 +153,7 @@ export async function mountPetiole(el, opts = {}) {
   const bubbleM = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, transparent: true, opacity: 0.85, clearcoat: 1 }), bubbleG = new THREE.SphereGeometry(1, 16, 12);
   const bubbles = Array.from({ length: 36 }, () => { const b = new THREE.Mesh(bubbleG, bubbleM); b.visible = false; b.userData.noShadow = true; b.userData.noFrame = true; b.renderOrder = 3; tank.add(b); return b; });
 
-  let guess = null, rows = [], cut = { cross: false, long: false }, mode = 'board', held = false, pushed = false, floated = false, spawn = 0, vy = 0;
+  let guess = null, rows = [], cut = { cross: false, long: false }, mode = 'board', held = false, pushed = false, floated = false, spawn = 0, vy = 0, autoHeld = false;
   const add = (did, saw) => { rows = [...rows.filter((r) => r[0] !== did), [did, saw]]; table(rows); opts.onRecord?.(rows); read('did', did); read('saw', saw); };
   const knifeHint = () => hint({ from: () => knife, to: () => (cut.cross ? long : cross), label: '칼을 끌어 잘라요', far: 0.75 });
   function view() {
@@ -257,7 +258,7 @@ export async function mountPetiole(el, opts = {}) {
     const d = Math.min(raw ?? dt, 0.1); t += d; move.tick(d);
     if (mode !== 'tank') return;
     const deep = LEVEL - plant.position.y;
-    if (held && deep > 0.55) {
+    if ((held || autoHeld) && deep > 0.55) {
       if (!pushed) { pushed = true; add('물속에서 누르기', '공기 방울이 나와요'); tip('잎자루에서 공기 방울이 나와요! 손을 떼 봐요.'); el.dataset.state = 'pushed'; }
       spawn += d * 16;
     }
@@ -267,16 +268,55 @@ export async function mountPetiole(el, opts = {}) {
       b.position.set(Math.cos(a) * r, plant.position.y + 0.15 + Math.random() * 0.4, Math.sin(a) * r * 0.6); b.scale.setScalar(0.04 + Math.random() * 0.06); b.visible = true;
     }
     for (const b of bubbles) if (b.visible) { b.position.y += d * (0.85 + b.scale.x * 6); b.position.x += Math.sin(t * 9 + b.position.y * 8) * d * 0.12; if (b.position.y > LEVEL) b.visible = false; }
-    if (!held && !move.busy()) {
+    if (!held && !autoHeld && !move.busy()) {
       vy += ((LEVEL - plant.position.y) * 38 - vy * 4.2) * d; plant.position.y += vy * d;
       if (pushed && !floated && Math.abs(LEVEL - plant.position.y) < 0.06 && Math.abs(vy) < 0.25) {
         floated = true; add('손 떼기', '다시 물 위로 떠요'); step(3); el.dataset.state = 'done';
         tip('잎자루 속에 공기가 든 칸이 많아서 부레옥잠은 물에 잘 떠요!');
       }
     } else vy = 0;
-    if (reduced() && !held) { plant.position.y = LEVEL; vy = 0; }
+    if (reduced() && !held && !autoHeld) { plant.position.y = LEVEL; vy = 0; }
   };
   reset();
+
+  // 자동 모드: 가로·세로로 자르고 물속에서 눌렀다 놓는다
+  // 자동 모드에서 예상할 시간이 지난 뒤에는 고르기 단추를 눌러도 기록이 바뀌지 않게 한다
+  const lock = (on) => { el.querySelector('.mg-choices').style.pointerEvents = on ? 'none' : ''; };
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      try {
+        say('잎자루 속에는 무엇이 있을지 눌러서 예상해 봐요.');
+        await until(() => guess, 3500);
+        if (!guess) guess = 'skip';
+        lock(true); step(1); el.dataset.state = 'cut0'; hint(null);
+        for (const kind of ['cross', 'long']) {
+          const target = kind === 'cross' ? cross : long;
+          say(`플라스틱 칼로 잎자루를 ${kind === 'cross' ? '가로' : '세로'}로 잘라요.`);
+          await wait(800);
+          const from = knife.position.clone(), r1 = kind === 'cross' ? Math.PI / 2 : 0;
+          const to = new THREE.Vector3(target.position.x + (kind === 'cross' ? cutX : 0), 1.0, target.position.z);
+          await tween(1300, (u) => { knife.position.lerpVectors(from, to, u); knife.rotation.y = r1 * u; });
+          slice(kind);
+          await until(() => !move.busy(), 30000); hint(null);
+          await wait(3000);
+        }
+        toTank(); hint(null);
+        await wait(1800);
+        say('물에 띄운 부레옥잠을 손가락으로 눌러 아래로 내려요.');
+        autoHeld = true;
+        await tween(1600, (u) => { plant.position.y = LEVEL - (LEVEL - 1.0) * u; });
+        await until(() => pushed, 30000);
+        say('잎자루에서 공기 방울이 나와요!');
+        await wait(3000);
+        autoHeld = false;
+        await until(() => floated, 30000);
+        await wait(2000);
+      } finally { autoHeld = false; lock(false); }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

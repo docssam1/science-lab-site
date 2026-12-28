@@ -1,6 +1,7 @@
 // 5-2 날씨와 우리 생활 01 — 병 속은 왜 뿌옇게 될까요?
 // 얼음 접시를 끌어 한 병의 입구에 올리고, 옆에서 관찰해 뿌옇게 흐려진 병을 톡 눌러 고른다.
 import { openS523, onActs, carry, dragger, glide, proxy, shadows, deskMat } from './lab-s523-common.js';
+import { autoRun } from './auto-run.js';
 
 const X = [-1.4, 1.4], R = 0.85, H = 2.5, NAME = ['가', '나'];
 
@@ -77,7 +78,7 @@ export async function mountBottleFog(el, opts = {}) {
     if (seen[on] == null) { tip('이 병은 윗부분이 맑아요. 다른 병도 눌러 봐요.'); return; }
     if (seen[1 - on] == null) { seen[1 - on] = false; read(`c${1 - on}`, '맑다'); table(rows()); opts.onRecord?.(rows()); }
     phase = 3; step(3);
-    tip(`얼음 접시 아래에서 수증기가 차가워져 작은 물방울로 응결했어요. 그래서 뿌옇게 보여요. (내 예상: ${guess})`);
+    tip(`얼음 접시 아래에서 수증기가 차가워져 작은 물방울로 응결했어요. 그래서 뿌옇게 보여요. (내 예상: ${guess === 'skip' ? '—' : guess})`);
   }
 
   carry(el, lab, {
@@ -106,5 +107,28 @@ export async function mountBottleFog(el, opts = {}) {
   }
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), reset });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    reset();
+    try {
+      ctl.say('어느 병의 윗부분이 뿌옇게 될까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      ctl.say('얼음 접시를 가 병 위에 올려요.');
+      await ctl.wait(800);
+      hint(null); dishSign.set('');
+      const a = dish.position.clone(), b = new THREE.Vector3(X[0], TOP + 0.3, 0);
+      await ctl.tween(1400, (u) => dish.position.lerpVectors(a, b, u));
+      place(0);
+      await ctl.until(() => phase >= 2, 30000);
+      await ctl.wait(2000);
+      look(1);
+      await ctl.wait(2200);
+      look(0);
+    } finally {
+      if (phase === 1) { dish.position.copy(HOME); dishSign.set('얼음 접시'); guideDish(); }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows(); }, pause() {}, dispose: lab.dispose };
 }

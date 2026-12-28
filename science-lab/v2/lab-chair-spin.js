@@ -2,6 +2,7 @@
 // 의자를 시계 반대 방향으로 끌어 돌리며, 위의 창에서 앉은 친구의 눈에 보이는 모습을 관찰한다.
 import { dragger, onFloor, proxy, shadows } from './lab-mag-common.js';
 import { open613, onChoose, choice, AGAIN, canvasTex } from './lab-s613-common.js';
+import { autoRun } from './auto-run.js';
 
 const PI = Math.PI, TAU = PI * 2;
 
@@ -96,6 +97,9 @@ export async function mountChairSpin(el, opts = {}) {
 
   // ── 진행
   let phase = 'guess', guess = '', turned = 0, rec = [], asked = 0;
+  // 자동 보기가 짝지어 보여 준 줄(shown)은 아이의 기록으로 넘기지 않는다
+  const shown = new Set(); let showing = false;
+  const mine = () => rows().map((r, i) => (shown.has(i) ? [r[0], '?'] : r));
   const ROWS = [['앉은 친구', '지구의 관측자'], ['화분과 책장', '태양과 별'], ['친구가 도는 방향', '지구의 자전 방향']];
   const ASK = ['「앉은 친구」는 하늘에서 무엇일까요?', '「화분과 책장」은 하늘에서 무엇일까요?', '「친구가 도는 방향」은 하늘에서 무엇일까요?'];
   const rows = () => ROWS.map((r, i) => [r[0], rec[i] ? r[1] : '?']);
@@ -112,11 +116,18 @@ export async function mountChairSpin(el, opts = {}) {
     else if (next === 'done') tip(`지구가 서쪽에서 동쪽으로 도니까, 태양은 반대쪽으로 움직여 보여요. (내 예상: ${guess})`);
   }
   function reset() {
-    lab.clear(); guess = ''; turned = 0; rec = []; asked = 0;
+    lab.clear(); guess = ''; turned = 0; rec = []; asked = 0; shown.clear();
     step(0); hint(null); table(rows()); setHeading(PI); readTurn(); go('guess');
     tip('의자를 시계 반대 방향으로 돌리면, 앉은 친구에게 화분은 어떻게 보일까요?');
   }
 
+  const turnBy = (d) => {
+    turned = Math.min(TAU, turned + d); setHeading(heading + d); readTurn();
+    if (phase === 'spin') {
+      if (turned >= TAU - 0.02) go('see');
+      else tip('잘하고 있어요. 위의 창에서 물건이 어느 쪽으로 가는지 봐요.');
+    }
+  };
   const pt = V(0, 0, 0);
   const angle = (ray) => (onFloor(THREE, ray, 0.6, pt) ? Math.atan2(pt.x, pt.z) : null);
   dragger(el, lab, {
@@ -126,17 +137,14 @@ export async function mountChairSpin(el, opts = {}) {
       const a = angle(ray); if (a === null || h.last === null) { h.last = a; return; }
       let d = a - h.last; while (d > PI) d -= TAU; while (d < -PI) d += TAU; h.last = a;
       if (d < 0) { h.back -= d; if (h.back > 0.3 && phase === 'spin') tip('반대예요! 파란 화살표 방향으로 돌려요.'); return; }
-      h.back = 0; turned = Math.min(TAU, turned + d); setHeading(heading + d); readTurn();
-      if (phase === 'spin') {
-        if (turned >= TAU - 0.02) go('see');
-        else tip('잘하고 있어요. 위의 창에서 물건이 어느 쪽으로 가는지 봐요.');
-      }
+      h.back = 0; turnBy(d);
     },
     up: () => { if (phase === 'spin') { tip('한 바퀴가 될 때까지 더 돌려요.'); hintSpin(); } },
   });
 
+  const start = (v) => { guess = v; go('spin'); };
   onChoose(lab, el, {
-    guess: (v) => { guess = v; go('spin'); }, again: reset,
+    guess: start, again: reset,
     more: {
       see: (b) => {
         if (phase !== 'see') return;
@@ -147,14 +155,46 @@ export async function mountChairSpin(el, opts = {}) {
       match: (b) => {
         if (phase !== 'match') return;
         if (b.dataset.v !== ROWS[asked][1]) { tip(`다시 생각해요. ${ASK[asked]}`); return; }
-        rec[asked] = true; asked++; table(rows()); opts.onRecord?.(rows());
+        if (showing) shown.add(asked);
+        rec[asked] = true; asked++; table(rows()); if (!showing) opts.onRecord?.(mine());
         if (asked === ROWS.length) go('done'); else tip(`좋아요! ${ASK[asked]}`);
       },
     },
   });
   reset();
+
+  // ── 자동 모드: 의자를 손으로 돌리는 것과 같은 함수로 돌린다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-act="see"], [data-act="match"]',
+    script: async ({ say, wait, tween, until, click }) => {
+      click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      hint(null); say('의자를 시계 반대 방향으로 돌려요. 위의 창을 봐요.');
+      await wait(1200);
+      let last = 0;
+      await tween(8000, (k) => { const d = TAU * k - last; last = TAU * k; if (phase === 'spin') turnBy(d); });
+      await until(() => phase !== 'see', 3500);
+      if (phase === 'see') {
+        say('화분과 책장은 왼쪽에서 오른쪽으로 지나갔어요. 의자와 반대쪽이에요.');
+        await wait(2500);
+        click('[data-act="see"][data-v="왼쪽에서 오른쪽"]');
+      }
+      // 짝짓기: 아이가 안 고르면 보여 주기만 한다
+      while (phase === 'match') {
+        const i = asked;
+        await until(() => asked !== i, 3500);
+        if (asked !== i) continue;
+        showing = true;
+        try { click(`[data-act="match"][data-v="${ROWS[i][1]}"]`); } finally { showing = false; }
+        if (asked === i) break;
+        await wait(1500);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return {
-    get rows() { return rec.length ? rows() : []; },
+    get rows() { return rec.some((v, i) => v && !shown.has(i)) ? mine() : []; },
     pause() {},
     dispose: () => { rt.dispose(); wallTex.tex.dispose(); floorTex.tex.dispose(); lab.dispose(); },
   };

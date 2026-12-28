@@ -1,6 +1,7 @@
 // 5-2 2단원 「색소를 넣으면 물의 흐름이 보일까요?」 — 큰 비커 바닥 한쪽에 색소를 넣고, 색소 바로 밑에 따뜻한 물컵을 놓는다.
 // 따뜻해진 물은 위로 올라가 옆으로 퍼지고, 다른 쪽 물은 아래로 내려온다(대류).
 import { open521, dragger, onWall, onFloor, shadows, proxy, deskMat, clamp, reduced, choice, onChoose, plate, need, AGAIN, rnd } from './lab-s521-common.js';
+import { autoRun } from './auto-run.js';
 
 const BOTTOM = 1.62, TOP = 4.18, R = 1.7, XD = 0.82, FLOW = 9;
 const CUP_HOME = [0, 2.75], DROP_HOME = [2.75, 2.2, 0.9];
@@ -151,14 +152,12 @@ export async function mountDyeFlow(el, opts = {}) {
       guide();
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'dye'; step(1); lab.state('dye');
-      tip('좋아요! 스포이트를 끌어 비커 바닥의 왼쪽이나 오른쪽에 색소를 넣어요.'); guide();
-    },
-    again: reset,
-  });
+  const start = (k) => {
+    if (guess) return;
+    guess = k; phase = 'dye'; step(1); lab.state('dye');
+    tip('좋아요! 스포이트를 끌어 비커 바닥의 왼쪽이나 오른쪽에 색소를 넣어요.'); guide();
+  };
+  onChoose(lab, el, { guess: start, again: reset });
   lab.frames.add((dt) => {
     clock += dt;
     steam.forEach((m, k) => { const f = (clock * 0.35 + rnd(k)) % 1; m.visible = phase !== 'flow' && phase !== 'done'; m.position.set((k - 2) * 0.17, 1.35 + f * 0.8, 0); m.scale.setScalar(0.4 + f * 0.5); m.material.opacity = 0.34 * (1 - f); });
@@ -173,6 +172,23 @@ export async function mountDyeFlow(el, opts = {}) {
   stage.fitMargin = 1.0;
   stage.setView({ theta: 0, phi: 1.3, frame: [[-2.45, 0, -1.2], [3.35, 5.25, 3.7]] });
   reset();
+
+  // ── 자동 모드: 왼쪽 바닥에 색소를 넣고 그 밑에 따뜻한 물컵을 놓는다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      if (guess || phase !== 'guess') click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await wait(800);
+      if (phase === 'dye') { hint(null); say('색소를 비커 바닥 한쪽에 넣어요.'); addDye(-1); }
+      await until(() => phase === 'heat', 15000);
+      hint(null); await wait(1800);
+      if (phase === 'heat') { say('따뜻한 물컵을 색소 바로 밑에 놓아요.'); warm(); }
+      await until(() => phase === 'done', 60000);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause: () => {}, dispose: lab.dispose,

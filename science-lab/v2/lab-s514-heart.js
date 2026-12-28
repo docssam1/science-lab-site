@@ -1,6 +1,7 @@
 // 5-1 4단원 「펌프로 심장이 하는 일을 알아봐요」
 // 수조의 붉은 물을 주머니 펌프로 10초 동안 천천히, 그리고 빠르게 눌러 옮기고 양을 견준다.
 // 이어서 교재의 「운동하면 몸에 어떤 변화가 생길까요?」 표의 1분 맥박 수(82·128·86)대로 심장이 뛰는 것을 본다.
+import { autoRun } from './auto-run.js';
 import { dragger, shadows, proxy, deskMat } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -118,7 +119,7 @@ export async function mountHeartPump(el, opts = {}) {
     }
     push(['빠르게 누를 때', `눈금 ${moved}칸`]);
     step(2); setPhase('beat'); names.forEach((n) => { n.visible = true; });
-    tip(`빠르게 누르니 같은 10초에 더 많이 옮겨졌어요. ${guess === 'more' ? '예상이 맞았어요!' : '예상과 달랐네요.'} 이제 운동 전 단추를 눌러요.`);
+    tip(`빠르게 누르니 같은 10초에 더 많이 옮겨졌어요. ${guess === 'skip' ? '' : guess === 'more' ? '예상이 맞았어요!' : '예상과 달랐네요.'} 이제 운동 전 단추를 눌러요.`);
     need(el, '[data-act="rest"]');
   }
   function beats(k) {
@@ -136,7 +137,7 @@ export async function mountHeartPump(el, opts = {}) {
   }
   lab.frames.add((dt) => {
     clock += dt;
-    if (running) {
+    if (running && !(autoBeat && performance.now() - autoBeat > 800)) {   // 자동 모드를 잠깐 멈추면 시간도 멈춘다
       left = Math.max(0, left - dt); read('time', `${Math.ceil(left)}초`);
       if (left <= 0) timeUp();
     }
@@ -165,14 +166,12 @@ export async function mountHeartPump(el, opts = {}) {
     },
     down: () => press(), move: () => {}, up: () => {},
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (phase !== 'guess' && !(phase === 'slow' && !running)) return;
-      guess = k; step(1); setPhase('slow'); need(el, '[data-act="pump"]'); tip('먼저 10초 동안 천천히 눌러요. 펌프를 누르면 시간이 가요.');
-    },
-    again: () => reset(),
-    more: { pump: press, rest: () => beats('rest'), run: () => beats('run'), after: () => beats('after') },
-  });
+  const choose = (k) => {
+    if (phase !== 'guess' && !(phase === 'slow' && !running)) return;
+    guess = k; step(1); setPhase('slow'); need(el, '[data-act="pump"]'); tip('먼저 10초 동안 천천히 눌러요. 펌프를 누르면 시간이 가요.');
+  };
+  onChoose(lab, el, { guess: choose, again: () => reset(), more: { pump: press, rest: () => beats('rest'), run: () => beats('run'), after: () => beats('after') } });
+  let autoBeat = 0;   // 자동 모드가 누르는 동안 계속 새로 쓰는 시각(0이면 손으로 하는 중)
   function reset() {
     lab.clear(); guess = null; moved = 0; left = SEC; running = false; last = -9; flow = 0; rows = []; count = { slow: 0, fast: 0 }; beat = null; sq = 0; seen = new Set();
     heart.visible = false; bulb.visible = true; beatName.visible = false; names.forEach((n) => { n.visible = false; }); names[0].userData.say('펌프(심장)');
@@ -181,6 +180,42 @@ export async function mountHeartPump(el, opts = {}) {
     tip('같은 10초 동안 펌프를 빠르게 누르면 옮겨지는 물은 어떨까요?');
   }
   reset();
+
+  // 자동 모드: 10초 동안 천천히, 빠르게 누른 다음 운동 전·직후·5분 뒤의 맥박을 본다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      if (guess === 'skip' || moved || running || rows.length) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      hint(null);
+      try {
+        while (phase === 'slow' || phase === 'fast' || phase === 'wait') {
+          if (phase !== 'wait') {
+            const gap = phase === 'slow' ? PACE.slow : 0.42;
+            autoBeat = performance.now();
+            if (left > 0 && clock - last >= gap) click('[data-act="pump"]');
+            hint(null);
+          }
+          await wait(40);
+        }
+      } finally {
+        // 10초를 다 채우기 전에 그만두면 그 횟수는 적지 않고 처음부터 다시 누르게 한다.
+        autoBeat = 0;
+        if ((phase === 'slow' || phase === 'fast') && (running || moved)) {
+          lab.clear(); running = false; moved = 0; left = SEC; last = -9; fillTo(0); show(); need(el, '[data-act="pump"]');
+          tip('10초를 처음부터 다시 재요. 펌프를 눌러요.');
+        }
+      }
+      await wait(3000);
+      for (const [key, name, n] of BEATS) {
+        click(`[data-act="${key}"]`);
+        if (phase !== 'done') say(`${name}에는 1분에 ${n}번 뛰어요.`);
+        await wait(3000);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     rows,

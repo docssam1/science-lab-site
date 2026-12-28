@@ -1,6 +1,7 @@
 // 5-2 1단원 「크기가 비슷한 소금과 모래는 어떻게 나눌까요?」 — 물을 붓고 유리 막대로 저어 소금만 녹인 뒤,
 // 거름종이를 낀 깔때기에 걸러 모래와 소금물로 나눈다.
 import { open521, dragger, onFloor, onWall, shadows, proxy, deskMat, clamp, choice, onChoose, plate, need, AGAIN, rnd } from './lab-s521-common.js';
+import { autoRun } from './auto-run.js';
 
 const MX = -1.7, FX = 1.4, FY = 2.55, CUP = [-0.2, 3.0], ROD = [0.4, 3.05], ROD_REST = [ROD[0], ROD[1]], STIR = 9, R = 0.95;
 const WATER = 0x8fd0ee;
@@ -169,6 +170,17 @@ export async function mountSaltFilter(el, opts = {}) {
     rodRest(); read('paper', '?'); read('below', '?'); report(); step(0); need(el, null); hint(null); lab.state('guess');
     tip('소금과 모래가 섞여 있어요. 물에 넣고 저은 뒤 거르면, 거름종이 위에 남는 것은 무엇일까요?');
   }
+  // 막대를 (x, z)로 옮긴다. 움직인 만큼 소금이 녹는다(h.last: 바로 전 자리)
+  const stir = (h, x, z) => {
+    rodIn(x, z);
+    if (h.last) {
+      const moved = Math.hypot(x - h.last[0], z - h.last[1]);
+      stirred += moved; spin += moved * 1.6; sand.rotation.y = spin;
+      saltDraw(clamp(1 - stirred / STIR, 0, 1));
+      if (stirred >= STIR) { h.locked = true; dissolved(); }
+    }
+    h.last = [x, z];
+  };
   const pt = new THREE.Vector3();
   dragger(el, lab, {
     pick: (ray) => {
@@ -192,14 +204,7 @@ export async function mountSaltFilter(el, opts = {}) {
         let x = at.x - MX, z = at.z; const d = Math.hypot(x, z), max = 0.55;
         if (d > 2.2) return;
         if (d > max) { x *= max / d; z *= max / d; }
-        rodIn(x, z);
-        if (h.last) {
-          const moved = Math.hypot(x - h.last[0], z - h.last[1]);
-          stirred += moved; spin += moved * 1.6; sand.rotation.y = spin;
-          saltDraw(clamp(1 - stirred / STIR, 0, 1));
-          if (stirred >= STIR) { h.locked = true; dissolved(); }
-        }
-        h.last = [x, z];
+        stir(h, x, z);
         return;
       }
       const at = onWall(THREE, ray, h.z, pt); if (!at) return;
@@ -218,18 +223,40 @@ export async function mountSaltFilter(el, opts = {}) {
       guide();
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'water'; step(1); lab.state('water');
-      tip('좋아요! 먼저 물컵을 끌어 비커에 물을 부어요.'); guide();
-    },
-    again: reset,
-  });
+  const start = (k) => {
+    if (guess) return;
+    guess = k; phase = 'water'; step(1); lab.state('water');
+    tip('좋아요! 먼저 물컵을 끌어 비커에 물을 부어요.'); guide();
+  };
+  onChoose(lab, el, { guess: start, again: reset });
   lab.frames.add((dt, t) => { if (dripper.visible) dripper.position.y = FY - 0.9 - ((t * 2.2) % 1) * 0.6; });
   stage.fitMargin = 1.0;
   stage.setView({ theta: 0, phi: 0.95, frame: [[-2.75, 0, -1.85], [2.75, 4.95, 4.15]] });
   reset();
+
+  // ── 자동 모드: 물을 붓고, 막대를 돌려 젓고, 깔때기에 붓는다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      if (guess || phase !== 'guess') click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await wait(1200);
+      hint(null); say('비커에 물을 부어요.'); pourWater();
+      await until(() => phase === 'stir', 10000);
+      hint(null); say('유리 막대로 빙글빙글 저어요.');
+      const h = { last: null };
+      for (let k = 0; k < 300 && phase === 'stir'; k++) {
+        stir(h, 0.42 * Math.cos(k * 0.4), 0.42 * Math.sin(k * 0.4));
+        await wait(40);
+      }
+      await until(() => phase === 'pour', 10000);
+      hint(null); await wait(2000);
+      say('거름종이를 낀 깔때기에 부어요.'); pourMix();
+      await until(() => phase === 'done', 30000);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause: () => {}, dispose: lab.dispose,

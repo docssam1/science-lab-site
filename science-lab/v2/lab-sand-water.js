@@ -1,6 +1,7 @@
 // 5-2 날씨와 우리 생활 02 — 모래와 물을 데우면 어느 쪽 공기가 먼저 따뜻해질까요?
 // 전등 단추를 꾹 눌러 데우고 온도를 잰 뒤, 향을 두 그릇 사이로 끌어 연기가 가는 쪽을 본다. (온도는 교재 표의 값)
 import { openS523, onActs, need, holdButton, carry, glide, proxy, shadows, deskMat, reduced } from './lab-s523-common.js';
+import { autoRun } from './auto-run.js';
 
 const X = { sand: -1.45, water: 1.45 }, T0 = 20, T1 = { sand: 34, water: 25 }, SEC = 4;
 
@@ -132,7 +133,7 @@ export async function mountSandWater(el, opts = {}) {
     if (side !== 'sand') { tip('다시 잘 봐요. 연기의 끝이 어느 그릇 위로 가나요?'); return; }
     saw = true; phase = 3; step(3); table(rows()); opts.onRecord?.(rows()); el.querySelector('[data-pair]').hidden = true;
     wind.visible = true; windSign.set('바람'); low.set('저기압'); high.set('고기압');
-    tip(`모래 위 공기가 더 따뜻해 저기압, 물 위는 고기압! 바람은 물에서 모래 쪽으로 불어요. (내 예상: ${guess === '똑같이' ? '똑같이' : `${guess}${guess === '물' ? '이' : '가'} 먼저`})`);
+    tip(`모래 위 공기가 더 따뜻해 저기압, 물 위는 고기압! 바람은 물에서 모래 쪽으로 불어요. (내 예상: ${guess === 'skip' ? '—' : guess === '똑같이' ? '똑같이' : `${guess}${guess === '물' ? '이' : '가'} 먼저`})`);
   }
   holdButton(lab, el.querySelector('[data-act="lamp"]'), () => { if (phase !== 1) return; holding = true; lampOn(true); need(el, null); tip('데우는 중이에요. 온도계를 봐요.'); }, () => {
     if (!holding) return; holding = false; lampOn(false); if (u < 1) { need(el, '[data-act="lamp"]'); tip('아직 5분이 안 됐어요. 다시 꾹 눌러요.'); }
@@ -156,5 +157,31 @@ export async function mountSandWater(el, opts = {}) {
   }
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), 'to-sand': () => answer('sand'), 'to-water': () => answer('water'), reset });
   reset();
+
+  const auto = autoRun(el, { say: tip, keep: '[data-guess], [data-act="to-sand"], [data-act="to-water"]', script: async (ctl) => {
+    reset();
+    try {
+      ctl.say('어느 것이 먼저 따뜻해질까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await ctl.wait(2000);
+      lampOn(true); need(el, null); ctl.say('전등을 켜고 데워요. 온도계를 봐요.');
+      await ctl.tween(5000, (k) => { if (phase !== 1) return; u = k; clockSign.set(`${Math.floor(u * 5 + 1e-6)}분`); draw(); });
+      if (phase === 1) heated();
+      await ctl.wait(2500);
+      hint(null); incSign.set('');
+      inc.position.y = 0.3;
+      const a = inc.position.clone(), b = SPOT.clone().setY(0.3);
+      await ctl.tween(1400, (k) => inc.position.lerpVectors(a, b, k));
+      place();
+      ctl.say('연기가 어느 쪽으로 가는지 보고 눌러 봐요.');
+      await ctl.until(() => saw, 5000);
+      if (!saw) { ctl.say('연기가 모래 쪽으로 가요. 자동 보기가 눌러요.'); await ctl.wait(1500); answer('sand'); }
+    } finally {
+      if (phase === 1) { lampOn(false); if (guess) need(el, '[data-act="lamp"]'); }
+      if (phase === 2 && !placed) { inc.position.copy(HOME); incSign.set('향'); guideInc(); }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return phase ? rows() : []; }, pause() { holding = false; lampOn(false); }, dispose: lab.dispose };
 }

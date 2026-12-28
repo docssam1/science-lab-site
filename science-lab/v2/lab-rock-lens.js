@@ -4,6 +4,7 @@
 import { dragger, onFloor, proxy, shadows, deskMat, clamp } from './lab-mag-common.js';
 import { onActs, need } from './lab-s42-common.js';
 import { openS511, quiet } from './lab-s511-common.js';
+import { autoRun } from './auto-run.js';
 
 const ASSET = 'https://docssam1.github.io/science-lab-assets/textbook/s51-u01/';
 const INFO = {
@@ -134,5 +135,34 @@ export async function mountRockLens(el, opts = {}) {
   });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), reset });
   reset();
+
+  // ── 자동 모드: 돋보기를 암석마다 옮긴다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      click('[data-act="reset"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('—');
+      for (const r of rocks) {
+        hint(null); say(`돋보기를 ${r.mark} 암석 위에 가져가요.`);
+        const a = lens.position.clone(), b = along(new THREE.Vector3(r.x, MID, 0), LY).clone();
+        await tween(1500, (u) => { lens.position.lerpVectors(a, b, u); const o = under(); if (o !== over) show(o); });
+        await until(() => seen.has(r.kind), 2000);
+        if (!seen.has(r.kind)) { show(r); record(r); }
+        say(`${INFO[r.kind].name}이에요. ${INFO[r.kind].look}.`);
+        await wait(2500);
+      }
+      if (phase === 1) toOrder();
+      // 차례 누르기: 아이가 먼저 누를 틈을 주고, 안 누르면 보여 준다
+      await until(() => order.length > 0, 4000);
+      if (order.length) return;
+      say('알갱이가 작은 암석부터 눌러 볼게요.');
+      for (const kind of ['mud', 'sand', 'gravel']) {
+        await wait(1500);
+        pickOrder(rocks.find((r) => r.kind === kind));
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

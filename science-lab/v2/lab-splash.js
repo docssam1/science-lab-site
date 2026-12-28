@@ -1,5 +1,6 @@
 // 튀는 물방울 실험실 — 구멍 지름과 높이를 골라 「떨어뜨리기」를 세 번 → 회차마다 튄 방울 수를 재고, 평균을 표에 적는다.
 // 지도자료 1부 예시 탐구의 측정값(3회 평균)을 쓰는 모형. 과학자의 탐구 과정(반복 측정 · 평균 · 변인 통제)을 직접 해 보게 한다.
+import { autoRun } from './auto-run.js';
 import { HOLES, HEIGHTS, TRIALS, DATA, splashModel } from '../scenes/splash-model.js';
 export { HOLES, HEIGHTS, TRIALS, DATA, splashModel };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,6 +57,30 @@ export async function mountSplash(el, opts = {}) {
   const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
+  // 자동 모드: 조건마다 세 번 떨어뜨려 평균을 내고, 아직 없는 줄만 표에 적는다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (const h of HOLES) for (const y of HEIGHTS) {
+          click(`[data-hole="${h}"]`); click(`[data-height="${y}"]`);
+          say(`구멍 ${h} mm · 높이 ${y} cm. 세 번 떨어뜨려 볼게요.`);
+          await wait(500);
+          for (let k = 1; k <= TRIALS; k += 1) {
+            click(run);
+            await until(() => done >= k && !running, 120000);
+            await wait(300);
+          }
+          await wait(1400);
+          if (!rows.some((r) => r.hole === h && r.height === y)) click(record);
+          await wait(500);
+        }
+        say('구멍이 작을수록, 높이가 높을수록 평균 튄 방울 수가 많았어요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose(); drawRows(); return { rows, dispose };
 }
 export async function mountSplash2D(el, opts = {}) { return mountSplash(el, { ...opts, force2D: true }); }

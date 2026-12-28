@@ -2,6 +2,7 @@
 // 마을을 톡 눌러 햇빛·바람·물 높이 차를 조사하고, 발전기를 끌어 알맞은 마을에 놓는다. (조사 값은 교재 표의 값)
 import { openS523, onActs, carry, dragger, glide, proxy, shadows, reduced } from './lab-s523-common.js';
 import { board } from './lab-s42-common.js';
+import { autoRun } from './auto-run.js';
 
 const VX = [-2.6, 0, 2.6];
 const NAME = ['(가) 언덕', '(나) 들판', '(다) 바닷가'];
@@ -87,6 +88,7 @@ export async function mountPowerVillage(el, opts = {}) {
   });
 
   let phase = 0, seen = [false, false, false], placed = [null, null, null], spin = 0;
+  let demo = false;   // 자동 모드가 놓아 준 판은 아이가 고른 것으로 저장하지 않는다(처음부터 하면 다시 저장)
   const rows = () => [['햇빛 시간', ...SUN], ['바람(1초)', ...WIND], ['물 높이 차', ...TIDE]].map((r) => r.map((c, k) => (k && !seen[k - 1] ? '?' : c))).concat([['고른 발전', ...placed.map((p) => p || '?')]]);
   lab.frames.add((dt) => {
     if (reduced()) return;
@@ -109,7 +111,7 @@ export async function mountPowerVillage(el, opts = {}) {
     t.done = true; placed[i] = t.name; hint(null); t.sign.set(''); t.obj.visible = false;
     built[t.key].visible = true; house[i].color.set(0xffd84d); house[i].visible = true;
     if (t.key === 'pv') sunG.visible = true;
-    signs[i].set(`${NAME[i].slice(0, 3)} ${t.name}`); read(`v${i}`, t.name); table(rows()); opts.onRecord?.(rows());
+    signs[i].set(`${NAME[i].slice(0, 3)} ${t.name}`); read(`v${i}`, t.name); table(rows()); if (!demo) opts.onRecord?.(rows());
     const why = { wind: '바람이 세게 부니 풍력!', pv: '햇빛이 가장 오래 비치니 태양광!', tide: '밀물과 썰물의 높이 차가 크니 조력!' }[t.key];
     if (tokens.every((q) => q.done)) { phase = 2; step(2); tip(`${why} 세 마을 모두 불이 켜졌어요. 지역의 날씨와 땅 모습에 알맞게 골라요.`); }
     else { tip(`${why} 불이 켜졌어요. 남은 발전기도 놓아요.`); guideDrag(); }
@@ -132,7 +134,7 @@ export async function mountPowerVillage(el, opts = {}) {
     },
   });
   function reset() {
-    lab.clear(); phase = 0; seen = [false, false, false]; placed = [null, null, null];
+    lab.clear(); phase = 0; seen = [false, false, false]; placed = [null, null, null]; demo = false;
     tokens.forEach((t) => { t.done = false; t.obj.visible = false; t.obj.position.copy(t.home); t.sign.set(''); });
     Object.values(built).forEach((g) => { g.visible = false; }); sunG.visible = false;
     house.forEach((m) => { m.visible = false; });
@@ -142,5 +144,28 @@ export async function mountPowerVillage(el, opts = {}) {
   }
   onActs(lab, el, { reset });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    reset(); demo = true;
+    try {
+      ctl.say('먼저 세 마을을 차례로 조사해요.');
+      await ctl.wait(1500);
+      for (const i of [0, 1, 2]) { survey(i); hint(null); await ctl.wait(2500); }
+      for (const t of [...tokens].sort((a, b) => a.fit - b.fit)) {
+        await ctl.wait(1500);
+        hint(null); t.sign.set('');
+        const a = t.obj.position.clone(), b = new THREE.Vector3(VX[t.fit], 0.9, 0);
+        ctl.say(`표를 보고 ${t.name} 발전기를 ${NAME[t.fit]} 마을에 놓아요.`);
+        await ctl.tween(1500, (u) => t.obj.position.lerpVectors(a, b, u));
+        place(t, t.fit); hint(null);
+        await ctl.wait(2500);
+      }
+    } finally {
+      // 옮기다 멈춘 발전기는 제자리로
+      if (phase === 1) { tokens.forEach((t) => { if (!t.done) { t.obj.position.copy(t.home); t.sign.set(t.name); } }); guideDrag(); }
+      else if (phase === 0 && seen.some(Boolean)) guideTap();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return seen.some(Boolean) ? rows() : []; }, pause() {}, dispose: lab.dispose };
 }

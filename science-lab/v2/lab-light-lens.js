@@ -4,6 +4,7 @@
 import { dragger, onFloor, proxy, shadows, clamp } from './lab-mag-common.js';
 import { onActs, need } from './lab-s42-common.js';
 import { openS511, makeRay, dashed, quiet, deg } from './lab-s511-common.js';
+import { autoRun } from './auto-run.js';
 
 const HY = 0.26, X0 = -2.75, X1 = 2.95, ZS = [-0.5, 0, 0.5], HALF = 0.85, TRAY = 2.05;
 const NAME = { convex: '볼록 렌즈', concave: '오목 렌즈' };
@@ -137,5 +138,25 @@ export async function mountLightLens(el, opts = {}) {
   });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), reset });
   reset();
+
+  // ── 자동 모드: 렌즈를 점선 자리로 옮기고 놓는다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      click('[data-act="reset"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('—');
+      await until(() => seen.has('none'), 5000);
+      hint(null); await wait(2000);
+      for (const l of lens) {
+        say(`${NAME[l.kind]}를 점선 자리에 놓아요.`);
+        for (const o of lens) if (o !== l) o.g.position.copy(o.home);
+        const from = l.g.position.clone(), to = new THREE.Vector3();
+        await tween(1800, (u) => { l.g.position.lerpVectors(from, to, u); draw(); });
+        release(l); hint(null); await wait(2500);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

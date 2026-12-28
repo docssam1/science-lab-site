@@ -1,5 +1,6 @@
 // 용해와 용액 실험실 — 식히는 방법을 골라 「식히기」 → 병 속에 내린 흰 결정(눈)의 양을 표에 적는다. 「다시 데우기」로 결정이 다시 녹는 것도 본다.
 // 원본 5-A 「흰 눈이 펄펄」. 결정의 양은 원본에 실린 염화암모늄 용해도로 계산한 값(물 10 g, 60 ℃ 포화 용액 기준)이다.
+import { autoRun } from './auto-run.js';
 import { COOLS, TEMPS, snowModel } from '../scenes/snow-model.js';
 export { COOLS, TEMPS, snowModel };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -60,6 +61,28 @@ export async function mountSnow(el, opts = {}) {
   const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
+  // 자동 모드: 식히는 방법을 차례로 바꾸며 지켜보고, 아직 없는 줄만 표에 적는다. 끝에 「다시 데우기」도 보여 준다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (let i = 0; i < COOLS.length; i += 1) {
+          click(`[data-cool="${i}"]`);
+          say(`${COOLS[i]}. 병 속을 지켜봐요.`);
+          await wait(1300);
+          click(run);
+          await until(() => completed && !running, 120000);
+          await wait(3000);
+          if (!rows.some((r) => r.cool === COOLS[i])) click(record);
+          await wait(1200);
+        }
+        if (click(heatBtn)) { await until(() => !running, 120000); await wait(3000); }
+        say('가득 녹인 용액은 더 차갑게 식힐수록 결정이 많이 나오고, 다시 데우면 녹아요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose(); drawRows(); return { rows, dispose };
 }
 export async function mountSnow2D(el, opts = {}) { return mountSnow(el, { ...opts, force2D: true }); }

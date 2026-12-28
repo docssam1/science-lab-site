@@ -3,6 +3,7 @@
 import { dragger, onFloor, proxy, shadows, deskMat } from './lab-mag-common.js';
 import { openLab, onActs, board } from './lab-s42-common.js';
 import { tapWatch, addCss } from './lab-s623-common.js';
+import { autoRun } from './auto-run.js';
 
 const CM = 0.19, START = 5, TEMPS = [10, 20, 30], END = { 10: 5.5, 20: 7, 30: 10 };
 const PLACE = [-1.82, 0, 1.82], BACK = -0.75, FRONT = 1.3, REST = 2.4;
@@ -101,7 +102,7 @@ export async function mountDoughTemp(el, opts = {}) {
     if (waiting) return tip('효모가 반죽을 부풀리고 있어요.');
     if (!waited) return tip(placed() < 3 ? '빨간 줄까지 담은 반죽 컵을 온도가 다른 곳에 하나씩 끌어 놓아요.' : '「1시간 기다리기」를 눌러요.');
     if (measured() < 3) return tip(measured() ? `${END[TEMPS[shown.at]]} cm예요. 다른 컵에도 자를 대요.` : '자를 컵 옆으로 끌어 높이를 재요.');
-    return tip(`${guess === '30' ? '예상대로' : '예상과 달리'} 30 ℃에서 10 cm로 가장 많이 부풀었어요. 효모는 따뜻한 곳에서 활발해요.`);
+    return tip(`${guess === 'skip' ? '' : guess === '30' ? '예상대로 ' : '예상과 달리 '}30 ℃에서 10 cm로 가장 많이 부풀었어요. 효모는 따뜻한 곳에서 활발해요.`);
   }
   function guide() {
     if (guess == null || waiting) return hint(null);
@@ -193,5 +194,36 @@ export async function mountDoughTemp(el, opts = {}) {
     reset,
   });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    const move = (obj, to, ms) => { const a = obj.position.clone(); return ctl.tween(ms, (u) => obj.position.lerpVectors(a, to, u)); };
+    reset();
+    try {
+      ctl.say('어느 온도에서 가장 많이 부풀까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; step(1); say(); }
+      for (const c of cups) {
+        await ctl.wait(1200);
+        hint(null);
+        await move(c.g, v([PLACE[c.ci], 0.15, BACK]), 1200);
+        c.at = c.ci; c.g.position.y = 0.07; draw(); say(); guide();
+      }
+      await ctl.wait(2000);
+      ctl.click('[data-act="wait"]');
+      await ctl.until(() => waited, 30000);
+      for (const c of cups) {
+        await ctl.wait(2000);
+        hint(null); level.visible = false;
+        if (ruler.rotation.x) { ruler.rotation.set(0, 0, 0); ruler.position.z = BACK; }
+        await move(ruler, v([PLACE[c.at] + 0.93, 0, BACK]), 900);
+        measure(c); draw(); say(); hint(null);
+      }
+    } finally {
+      // 옮기다 멈춘 컵은 제자리로
+      if (guess != null && !waited) cups.forEach((c) => { if (c.at == null) c.g.position.set(PLACE[c.ci], 0, FRONT); });
+      if (guess != null) { draw(); if (!waiting) guide(); }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return recs; }, pause() {}, dispose: lab.dispose };
 }

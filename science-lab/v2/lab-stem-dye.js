@@ -2,6 +2,7 @@
 // 흰 백합과 셀러리를 붉은 색소 물에 꽂고, 해를 끌어 시간을 보낸 뒤, 줄기를 가로·세로로 잘라 본다.
 import { dragger, onFloor, onWall, proxy, shadows, deskMat, clamp } from './lab-mag-common.js';
 import { open613, onChoose, choice, AGAIN, rod, reduced } from './lab-s613-common.js';
+import { autoRun } from './auto-run.js';
 
 const PI = Math.PI;
 const PLANT = [['lily', '백합'], ['celery', '셀러리']];
@@ -267,7 +268,16 @@ export async function mountStemDye(el, opts = {}) {
   // ── 손으로 끌기
   const pt = new THREE.Vector3();
   const hit = (ray, o) => ray.intersectObject(o).length > 0;
-  dragger(el, lab, {
+  const upright = (id) => { plants[id].rotation.set(0, 0, 0); plants[id].scale.setScalar(1); };
+  const sunTo = (t) => {
+    paintDye(Math.max(hours, t));
+    tip(hours < 0.55 ? '붉은 색이 줄기를 타고 올라가요.' : hours < 0.98 ? '꽃잎과 잎까지 붉어지고 있어요.' : '시간이 지났어요!');
+  };
+  const cutAcross = (x) => {
+    knife.position.x = clamp(Math.max(knife.position.x, x), -1.85, 1.6);
+    for (const s of Object.values(segs)) if (!s.crossed && knife.position.x + 0.8 > SEG[s.kind] + 0.5) liftTop(s);
+  };
+  const hand = {
     pick: (ray) => {
       if (busy) return null;
       if (phase === 'plant') { const k = ['lily', 'celery'].find((q) => !plants[q].userData.in && hit(ray, plants[q].userData.grab)); return k ? { k: 'plant', id: k } : null; }
@@ -278,21 +288,15 @@ export async function mountStemDye(el, opts = {}) {
     },
     down: (h, ray) => {
       hint(null);
-      if (h.k === 'plant') { plants[h.id].rotation.set(0, 0, 0); plants[h.id].scale.setScalar(1); if (onWall(THREE, ray, 0, pt)) plants[h.id].position.set(clamp(pt.x, -2.0, 2.0), clamp(pt.y - 1.4, 0.1, 1.9), 0); }
+      if (h.k === 'plant') { upright(h.id); if (onWall(THREE, ray, 0, pt)) plants[h.id].position.set(clamp(pt.x, -2.0, 2.0), clamp(pt.y - 1.4, 0.1, 1.9), 0); }
       if (h.k === 'sun' && onWall(THREE, ray, -0.45, pt)) h.off = hours - (pt.x + 1.75) / 3.5;
       if (h.k === 'cross' && onFloor(THREE, ray, H0, pt)) h.off = knife.position.x - pt.x;
       if (h.k === 'long' && onWall(THREE, ray, 0.05, pt)) h.off = knife.position.y - pt.y;
     },
     move: (h, ray) => {
       if (h.k === 'plant' && onWall(THREE, ray, 0, pt)) plants[h.id].position.set(clamp(pt.x, -2.0, 2.0), clamp(pt.y - 1.4, 0.1, 1.9), 0);
-      if (h.k === 'sun' && h.off !== undefined && onWall(THREE, ray, -0.45, pt)) {
-        paintDye(Math.max(hours, (pt.x + 1.75) / 3.5 + h.off));
-        tip(hours < 0.55 ? '붉은 색이 줄기를 타고 올라가요.' : hours < 0.98 ? '꽃잎과 잎까지 붉어지고 있어요.' : '시간이 지났어요!');
-      }
-      if (h.k === 'cross' && h.off !== undefined && onFloor(THREE, ray, H0, pt)) {
-        knife.position.x = clamp(Math.max(knife.position.x, pt.x + h.off), -1.85, 1.6);
-        for (const s of Object.values(segs)) if (!s.crossed && knife.position.x + 0.8 > SEG[s.kind] + 0.5) liftTop(s);
-      }
+      if (h.k === 'sun' && h.off !== undefined && onWall(THREE, ray, -0.45, pt)) sunTo((pt.x + 1.75) / 3.5 + h.off);
+      if (h.k === 'cross' && h.off !== undefined && onFloor(THREE, ray, H0, pt)) cutAcross(pt.x + h.off);
       if (h.k === 'long' && h.off !== undefined && onWall(THREE, ray, 0.05, pt)) knife.position.y = clamp(pt.y + h.off, 0.55, 2.25);
     },
     up: (h) => {
@@ -316,11 +320,58 @@ export async function mountStemDye(el, opts = {}) {
         else { knife.position.y = 2.25; tip('칼을 줄기 아래쪽까지 끌어 내려요.'); hint({ from: () => knife, to: () => new THREE.Vector3(SEG[cutNow], 0.4, 0.05), far: 0.6, label: '아래로 잘라요' }); }
       }
     },
-  });
+  };
+  dragger(el, lab, hand);
 
   const acts = {};
   for (const [k] of ANSWER) acts[`a-${k}`] = () => answer(k);
   onChoose(lab, el, { guess: start, again: reset, more: acts });
   reset();
+
+  // ── 자동 모드: 손으로 끄는 것과 같은 함수로 옮기고 놓는다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-act^="a-"]',
+    script: async ({ say, wait, tween, until, click }) => {
+      const reach = async (p, s) => { await until(() => phase === p && !busy, 15000); hint(null); if (s) say(s); };
+      // 아이가 먼저 고를 틈을 주고, 안 고르면 자른 면에 보이는 대로 누른다
+      const look = async (p, act, s) => {
+        await until(() => phase !== p, 3500);
+        if (phase !== p) return;
+        say(s); await wait(2500); click(`[data-act="${act}"]`);
+      };
+      click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      for (const [id] of PLANT) {
+        await reach('plant', id === 'lily' ? '백합을 붉은 색소 물에 꽂아요.' : '셀러리도 꽂아요.');
+        upright(id);
+        const p = plants[id], a = p.position.clone(), b = new THREE.Vector3(BX[id], 1.4, 0);
+        await tween(1500, (u) => p.position.lerpVectors(a, b, u));
+        hand.up({ k: 'plant', id });
+        await until(() => p.userData.in && !busy, 5000);
+      }
+      await reach('sun');
+      const h0 = hours;
+      await tween(5000, (u) => sunTo(h0 + (1 - h0) * u));
+      hand.up({ k: 'sun' });
+      await reach('cross', '줄기를 가로로 잘라요.');
+      const x0 = knife.position.x;
+      await tween(2600, (u) => cutAcross(x0 + (1.6 - x0) * u));
+      hand.up({ k: 'cross' });
+      await reach('askCross');
+      await look('askCross', 'a-dot', '가로로 자른 면에는 붉은 점이 보여요.');
+      for (const id of ['lily', 'celery']) {
+        await until(() => phase === 'long' && cutNow === id && !busy, 15000); hint(null);
+        say(id === 'lily' ? '백합 줄기를 세로로 잘라요.' : '셀러리 줄기도 세로로 잘라요.');
+        await wait(600);
+        const y0 = knife.position.y;
+        await tween(1500, (u) => { knife.position.y = y0 + (0.6 - y0) * u; });
+        hand.up({ k: 'long' });
+      }
+      await reach('askLong');
+      await look('askLong', 'a-line', '세로로 자른 면에는 붉은 선이 보여요.');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rec ? rows() : []; }, pause() {}, dispose: lab.dispose };
 }

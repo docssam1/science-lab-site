@@ -1,6 +1,7 @@
 // 6-1 「산과 염기」 01 — 리트머스 종이와 페놀프탈레인 용액의 색은 어떻게 변할까요?
 // 용액을 고른 뒤 스포이트를 끌어 푸른 종이·붉은 종이·시험관에 한 방울씩 떨어뜨리고, 산성인지 염기성인지 고른다.
 import { openKit, chip, ring, fall, tapper, spots, dragger, onActs, onFloor, proxy, shadows, deskMat, clamp } from './lab-s611-kit.js';
+import { autoRun } from './auto-run.js';
 
 const SOL = [
   { k: 'vinegar', name: '식초', chip: '식초', c: 0xe2ca72, o: 0.6, acid: true },
@@ -223,5 +224,28 @@ export async function mountS611Litmus(el, opts = {}) {
   });
   spots(el, lab, (n) => (n === 'dropper' ? grab : TG[n] ? rings[n] : null));
   reset();
+  // 자동 모드: 여덟 용액을 차례로 떨어뜨려 색을 적는다. 산성·염기성은 아이가 고를 때만 적힌다.
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-act="judge"]',
+    script: async ({ say, wait, until }) => {
+      reset();
+      for (let i = 0; i < SOL.length; i++) {
+        pick(i); hint(null);
+        await wait(500);
+        for (const k of ['blue', 'red', 'pp']) {
+          dropOn(k);
+          await until(() => got[k] && !busy, 30000); hint(null);
+          await wait(200);
+        }
+        say(`${SOL[i].name}${josa(SOL[i].name)} 산성일까요, 염기성일까요? 알면 눌러 봐요.`);
+        await until(() => sol < 0, 3000);
+        if (sol < 0) await wait(2000);   // 아이가 골랐으면 실험이 알려 주는 말을 읽을 시간
+      }
+      await wait(1000);
+      say('푸른 종이가 붉게 변하면 산성, 붉은 종이가 푸르게 변하면 염기성이에요.');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
+
   return { get rows() { return data(); }, pause() {}, dispose: lab.dispose };
 }

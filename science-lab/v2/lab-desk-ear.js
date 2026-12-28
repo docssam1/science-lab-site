@@ -1,6 +1,7 @@
 // 3-2 소리의 성질 「책상에 귀를 대면?」
 // 친구 손을 좌우로 끌어 책상을 살살 긁고, 듣는 친구의 머리를 끌어 귀를 책상에 대 본다. 앉아서 들을 때와 비교한다.
 import { open323, choiceBtns, soundBtn, onActs, need, dragger, onWall, shadows, proxy, deskMat, clamp, reduced, fontReady, screenXY } from './lab-s323-common.js';
+import { autoRun } from './auto-run.js';
 
 const ROWS = { up: ['앉아서 듣기', '공기(기체)', '작게 들려요'], down: ['귀를 대고 듣기', '책상(고체)', '또렷하게 들려요'] };
 const TH = 1.75, LX = -2.5, FX = 2.7, HANDZ = 1.15, OFFS = [-0.32, -0.16, 0, 0.16, 0.32], H = Math.PI / 2;
@@ -195,6 +196,31 @@ export async function mountDeskEar(el, opts = {}) {
 
   stage.setView({ theta: -0.08, phi: 1.24, frame: [[-3.15, 0, -0.5], [3.15, 3.55, 0.5]] });
   reset();
+
+  // 자동 모드: 앉아서 한 번, 귀를 대고 한 번 긁는 소리를 듣는다
+  const autoMode = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until }) => {
+      reset();
+      say('어떻게 들릴지 눌러서 예상해 봐요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; phase = 'go'; step(1); el.dataset.state = 'go'; }
+      hint(null);
+      for (const p of ['up', 'down']) {
+        setPose(p); hint(null);
+        say(p === 'up' ? '바르게 앉아서 들어요. 친구가 책상을 살살 긁어요.' : '이번에는 귀를 책상에 대고 들어요.');
+        await wait(2500);
+        for (let n = 0; n < 2; n++) {
+          auto = { n: 0, t: 0 };
+          await until(() => !auto, 30000); hint(null);
+          await wait(1200);
+        }
+        if (phase !== 'done') say('앉아서 들으니 작게 들려요.');
+        await wait(3000);
+      }
+    },
+  });
+  stage._cleanups.push(() => autoMode.stop());
 
   return {
     get rows() { return rows; }, pause() { sound.stop(); }, dispose: lab.dispose,

@@ -1,9 +1,12 @@
 // 예상한 뒤 관찰하고, 그때의 설정과 결과를 함께 적는 수평 모형 실험.
 import { FORCE_OBJECTS, FORCE_PAIRS, FORCE_PREDICTIONS, forceBalance, forceRecord, validForceRow } from './force-model.js';
+import { autoRun } from './auto-run.js';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let serial = 0;
+// 'skip': 자동 모드에서 예상을 누르지 않고 관찰한 줄. 예상 칸은 「—」.
+const validRow = (r) => validForceRow(r?.prediction === 'skip' ? { ...r, prediction: 'left' } : r);
 export async function mountForce(el, opts = {}) {
-  const prefix = `force-${++serial}`, rows = (opts.rows || []).filter(validForceRow).map((r) => ({ ...r }));
+  const prefix = `force-${++serial}`, rows = (opts.rows || []).filter(validRow).map((r) => ({ ...r }));
   let setup = { pair: 'ab', left: 3, right: 3 }, prediction = '', observed = false, disposed = false, stage = null, model = null;
   const abort = new AbortController(), on = (node, name, fn) => node.addEventListener(name, fn, { signal: abort.signal });
   el.classList.add('force-lab');
@@ -18,7 +21,7 @@ export async function mountForce(el, opts = {}) {
     <div class="force-table-wrap"><table class="lab-table"><caption>내가 관찰한 수평 모형 결과</caption><thead><tr><th>왼쪽</th><th>오른쪽</th><th>관찰 전 예상</th><th>관찰 결과</th></tr></thead><tbody></tbody></table></div>`;
   const $ = (s) => el.querySelector(s), canvas = $('canvas'), fallback = $('.force-fallback');
   const initialMessage = '아직 관찰하지 않았어요. 잠금 받침이 수평대를 받치고 있어요.';
-  const renderRows = () => { $('tbody').innerHTML = rows.length ? rows.map((r) => `<tr>${[`${r.leftName} · ${r.left}칸`, `${r.rightName} · ${r.right}칸`, FORCE_PREDICTIONS[r.prediction], r.observation].map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('') : '<tr><td colspan="4">아직 관찰해 적은 모형 결과가 없어요.</td></tr>'; };
+  const renderRows = () => { $('tbody').innerHTML = rows.length ? rows.map((r) => `<tr>${[`${r.leftName} · ${r.left}칸`, `${r.rightName} · ${r.right}칸`, FORCE_PREDICTIONS[r.prediction] ?? '—', r.observation].map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('') : '<tr><td colspan="4">아직 관찰해 적은 모형 결과가 없어요.</td></tr>'; };
   function render2D() {
     const m = forceBalance(setup), angle = observed ? m.angle : 0, degree = -angle * 180 / Math.PI;
     const [a, b] = FORCE_PAIRS[setup.pair].map((k) => FORCE_OBJECTS[k].name);
@@ -42,6 +45,8 @@ export async function mountForce(el, opts = {}) {
     if (k) { setup = { ...setup, [k]: k === 'pair' ? event.target.value : Number(event.target.value) }; prediction = ''; observed = false; el.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; }); paint(); }
     else if (event.target.name === `${prefix}-prediction`) { prediction = event.target.value; paint(); }
   });
+  // 'skip' 줄은 보고서 글(rowText)이 빈 예상을 읽을 수 있을 때만 저장한다(「예상 undefined」 방지).
+  const keepRow = (r) => r.prediction !== 'skip' || !String(opts.rowText?.(r) ?? '').includes('undefined');
   on(el, 'click', (event) => {
     const action = event.target.closest('[data-force-act]')?.dataset.forceAct;
     if (action === 'observe' && prediction && !observed) {
@@ -50,9 +55,9 @@ export async function mountForce(el, opts = {}) {
       if (!el.classList.contains('full-land') && (rect.bottom < 100 || rect.top > innerHeight - 120)) view.scrollIntoView({ block: 'start' });
     }
     if (action === 'record' && observed && rows.length < 200) {
-      const row = forceRecord(setup, prediction);
+      const row = prediction === 'skip' ? { ...forceRecord(setup, 'left'), prediction: 'skip' } : forceRecord(setup, prediction);
       if (!rows.some((r) => JSON.stringify(r) === JSON.stringify(row))) rows.push(row);
-      renderRows(); paint(); opts.onRecord?.(rows.map((r) => ({ ...r })));
+      renderRows(); paint(); opts.onRecord?.(rows.filter(keepRow).map((r) => ({ ...r })));
       $('[data-force-result]').textContent = `모형 결과를 표에 적었어요. ${forceBalance(setup).text}. 다른 위치를 고르면 다시 예상하고 관찰해요.`;
     }
   });
@@ -67,6 +72,41 @@ export async function mountForce(el, opts = {}) {
     cleanup = watchDetached(el, () => { stage?.dispose(); abort.abort(); disposed = true; });
     paint();
   } catch { cleanup(); stage?.dispose(); stage = null; model = null; canvas.hidden = true; fallback.hidden = false; paint(); }
+  // 자동 모드(3D 화면에만): 같은 거리 비교 세 가지 → 위치를 바꾼 두 가지. 예상은 아이가 누르면 적고, 안 누르면 「—」.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    // 자동 모드 중에 예상 칸을 눌러도 자동 보기가 멈추지 않게, 그 누름은 여기서 끊는다(선택은 그대로 된다).
+    const passPrediction = (event) => { if (el.dataset.auto === '1' && event.target.closest('.force-predictions')) event.stopImmediatePropagation(); };
+    el.addEventListener('pointerdown', passPrediction, { capture: true, signal: abort.signal });
+    el.addEventListener('input', passPrediction, { capture: true, signal: abort.signal });
+    const auto = autoRun(el, {
+      say: (text) => { $('[data-force-result]').textContent = text; },
+      script: async ({ say, wait, until, click }) => {
+        const set = (key, value) => { const select = $(`[data-force="${key}"]`); select.value = String(value); select.dispatchEvent(new Event('change', { bubbles: true })); };
+        let finished = false;
+        try {
+          for (const [pair, left, right] of [['ab', 3, 3], ['ac', 3, 3], ['ba', 3, 3], ['ab', 4, 2], ['ab', 5, 1]]) {
+            set('pair', pair); set('left', left); set('right', right);
+            const [a, b] = FORCE_PAIRS[pair].map((k) => FORCE_OBJECTS[k].name);
+            say(`왼쪽 ${a} ${left}칸, 오른쪽 ${b} ${right}칸이에요. 어떻게 될까요? 눌러서 예상해요.`);
+            await until(() => prediction, 3500);
+            if (!prediction) { prediction = 'skip'; paint(); }
+            const guessed = prediction;
+            click('[data-force-act="observe"]');
+            await wait(3000);
+            prediction = guessed;   // 결과를 본 뒤에 누른 것은 예상으로 적지 않는다
+            // 예상 없는 줄은 같은 놓기가 표에 아직 없을 때만 적는다(다시 보기를 해도 줄이 겹치지 않게).
+            if (guessed !== 'skip' || !rows.some((r) => r.pair === pair && r.left === left && r.right === right)) click('[data-force-act="record"]');
+            await wait(1800);
+          }
+          say('같은 거리에서는 무거운 쪽이 내려가요. 위치가 다르면 기울기만으로 무게를 비교할 수 없어요.');
+          finished = true;
+        } finally {
+          if (!finished && prediction === 'skip') { prediction = ''; observed = false; paint(); }
+        }
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   function dispose() { if (disposed) return; disposed = true; abort.abort(); cleanup(); stage?.dispose(); }
   return { rows, dispose, getState: () => ({ setup: { ...setup }, prediction, observed, rows: rows.map((r) => ({ ...r })) }) };
 }

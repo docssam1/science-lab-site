@@ -1,5 +1,6 @@
 // 3-2 1단원 「네 가지 물질은 어떻게 다를까요?」 — 모양과 크기가 같은 막대 네 개를 끌어다 수조에 넣는다.
 // 뜨고 가라앉는 것은 교재 표와 같다(금속·플라스틱·고무는 가라앉고 나무는 뜬다).
+import { autoRun } from './auto-run.js';
 import { dragger, onFloor, shadows, proxy, deskMat, clamp } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -65,7 +66,7 @@ export async function mountMatFloat(el, opts = {}) {
   function finish() {
     step(2); hint(null); el.dataset.state = 'done';
     const right = guess === 'wood';
-    tip(`나무 막대만 물에 떠요. 금속, 플라스틱, 고무 막대는 가라앉아요. ${right ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`나무 막대만 물에 떠요. 금속, 플라스틱, 고무 막대는 가라앉아요. ${guess === 'skip' ? '' : right ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
   }
   function drop(s) {
     s.state = 'falling'; hint(null);
@@ -120,20 +121,41 @@ export async function mountMatFloat(el, opts = {}) {
       tip('막대를 수조 안까지 끌어다 놓아요.');
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; step(1); el.dataset.state = 'test';
-      tip('좋아요! 막대를 하나씩 끌어서 수조에 넣어 봐요.'); guide();
-    },
-    again: reset,
-  });
+  const choose = (k) => {
+    if (guess) return;
+    guess = k; step(1); el.dataset.state = 'test';
+    tip('좋아요! 막대를 하나씩 끌어서 수조에 넣어 봐요.'); guide();
+  };
+  onChoose(lab, el, { guess: choose, again: reset });
   lab.frames.add((dt) => {
     clock += dt;
     sticks.forEach((s) => { if (s.state === 'in' && s.floats) s.g.position.y = LEVEL - 0.06 + Math.sin(clock * 2) * 0.015; });
   });
   stage.setView({ theta: 0, phi: 0.82, frame: [[-2.8, 0.2, -2.8], [2.8, 2.6, 3.35]] });
   reset();
+
+  // 자동 모드: 막대 네 개를 하나씩 수조에 넣어 뜨고 가라앉는 것을 본다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || sticks.some((s) => s.state !== 'tray')) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      for (const s of sticks) {
+        hint(null); s.state = 'auto';
+        say(`${s.name} 막대를 물에 넣어요.`);
+        const from = s.g.position.clone(), to = new THREE.Vector3(SLOT[s.i], HOLD, TANK);
+        try {
+          await tween(1300, (u) => { s.g.position.lerpVectors(from, to, u); s.g.position.y = from.y + (to.y - from.y) * Math.min(1, u * 2); });
+          drop(s);
+        } finally { if (s.state === 'auto') { s.state = 'tray'; s.g.position.copy(rest(s)); } }
+        await until(() => s.state === 'in', 600000);
+        hint(null);
+        await wait(2200);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

@@ -3,6 +3,7 @@
 import { dragger, onFloor, proxy, shadows, deskMat } from './lab-mag-common.js';
 import { onActs, board } from './lab-s42-common.js';
 import { openElec, clipEnd, wireLine, sagPath } from './lab-s623-common.js';
+import { autoRun } from './auto-run.js';
 
 const Y = 0.2, GZ = -0.35;
 // 이름, 전기가 흐르는지. 놓는 차례는 금속과 아닌 것이 섞이게 둔다.
@@ -126,7 +127,7 @@ export async function mountConductor(el, opts = {}) {
   function say() {
     if (phase === 0) return tip('어떤 물체를 이으면 불이 켜질까요? 먼저 골라요.');
     if (phase === 1) return tip('먼저 두 집게를 맞대어 불이 켜지는지 확인해요.');
-    if (done.size === THINGS.length) return tip(`${guess === '금속' ? '예상대로' : '예상과 달리'} 금속만 불이 켜졌어요. 이런 물체를 도체, 안 켜지는 물체를 부도체라고 해요.`);
+    if (done.size === THINGS.length) return tip(`${guess === 'skip' ? '' : guess === '금속' ? '예상대로 ' : '예상과 달리 '}금속만 불이 켜졌어요. 이런 물체를 도체, 안 켜지는 물체를 부도체라고 해요.`);
     if (inGap) return tip(`${inGap.name}: 불이 ${inGap.conducts ? '켜져요' : '안 켜져요'}. 다른 물체도 끌어 와요.`);
     tip('물체를 끌어다 두 집게 사이에 놓아요.');
   }
@@ -175,23 +176,64 @@ export async function mountConductor(el, opts = {}) {
           lab.tween(0.35, (u) => { clipR.set(from.clone().lerp(v(R.tip), u), v(R.dir)); rewire(); if (u > 0.2) lamp(false); });
         };
         if (!h.touch) { back(); return lab.tween(0.4, () => {}, guide); }
-        waiting = true; tip('불이 켜졌어요! 회로가 잘 이어졌어요.');
-        lab.tween(1.4, () => {}, () => { back(); lab.tween(0.45, () => {}, () => { waiting = false; phase = 2; step(2); lamp(false); say(); guide(); }); });
+        touched(back);
         return;
       }
       const it = h.item, p = it.g.position;
-      if (Math.abs(p.x) < 0.85 && Math.abs(p.z - GZ) < 0.6) {
-        items.forEach((o) => { if (o !== it && o.g.position.z < 0.3) fly(o.g, v(home(o.i))); });
-        it.g.position.set(0, Y, GZ); inGap = it; lamp(it.conducts); record(it); say();
-      } else { fly(it.g, v(home(it.i))); say(); }
+      if (Math.abs(p.x) < 0.85 && Math.abs(p.z - GZ) < 0.6) putIn(it);
+      else { fly(it.g, v(home(it.i))); say(); }
       guide();
     },
   });
+  // 두 집게를 맞대었다 뗀다
+  function touched(back) {
+    waiting = true; tip('불이 켜졌어요! 회로가 잘 이어졌어요.');
+    lab.tween(1.4, () => {}, () => { back(); lab.tween(0.45, () => {}, () => { waiting = false; phase = 2; step(2); lamp(false); say(); guide(); }); });
+  }
+  // 물체를 두 집게 사이에 놓는다
+  function putIn(it) {
+    items.forEach((o) => { if (o !== it && o.g.position.z < 0.3) fly(o.g, v(home(o.i))); });
+    it.g.position.set(0, Y, GZ); inGap = it; lamp(it.conducts); record(it); say();
+  }
+  function choose(val) { guess = val; phase = 1; step(1); say(); lamp(false); guide(); lab.show(); }
 
   onActs(lab, el, {
-    guess: (btn) => { guess = btn.dataset.guess; phase = 1; step(1); say(); lamp(false); guide(); lab.show(); },
+    guess: (btn) => choose(btn.dataset.guess),
     reset,
   });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    let taken = null;   // 옮기는 중인 것
+    reset();
+    try {
+      ctl.say('어떤 물체를 이으면 불이 켜질까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await ctl.wait(1500);
+      hint(null); taken = 'clip';
+      const from = v(R.tip), to = v([-0.62, Y + 0.02, GZ]);
+      await ctl.tween(1400, (u) => { clipR.set(from.clone().lerp(to, u), v(R.dir)); rewire(); });
+      lamp(true); taken = null;
+      touched(() => { clipR.set(v(R.tip), v(R.dir)); rewire(); lamp(false); });
+      await ctl.until(() => phase === 2 && !waiting, 20000);
+      for (const it of items) {
+        await ctl.wait(1000);
+        hint(null); taken = it;
+        if (inGap === it) continue;
+        const a = it.g.position.clone(), b = v([0, 0.3, GZ]);
+        await ctl.tween(1000, (u) => { it.g.position.lerpVectors(a, b, u); it.g.position.y += Math.sin(Math.PI * u) * 0.4; });
+        taken = null;
+        putIn(it); hint(null);
+        await ctl.wait(1200);
+      }
+    } finally {
+      // 옮기다 멈춘 것은 제자리로
+      if (taken === 'clip' && phase === 1) { clipR.set(v(R.tip), v(R.dir)); rewire(); lamp(false); }
+      else if (taken && taken !== 'clip' && inGap !== taken) taken.g.position.set(...home(taken.i));
+      if (phase > 0 && !waiting) guide();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return recs; }, pause() {}, dispose: lab.dispose };
 }

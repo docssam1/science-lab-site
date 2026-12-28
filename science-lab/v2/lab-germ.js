@@ -2,6 +2,7 @@
 // 물병을 끌어 물을 주고, 접시를 끌어 냉장고에 넣은 뒤 며칠 기다려 어느 씨가 싹트는지 비교한다.
 import { openMagLab, dragger, onFloor, shadows, proxy, deskMat, clamp, reduced, drop } from './lab-mag-common.js';
 import { addCss, plate, mover, smooth, screenXY, setPressed, need, fontReady } from './lab-s313-common.js';
+import { autoRun } from './auto-run.js';
 
 const NAMES = ['가', '나', '다'];
 const HOMES = [[-1.68, 0.55], [0, 0.55], [1.68, 0.55]];
@@ -121,7 +122,7 @@ export async function mountGerm(el, opts = {}) {
     const has = (wet, cold) => dishes.some((d) => d.wet === wet && d.cold === cold);
     const water = has(true, false) && has(false, false), temp = has(true, false) && has(true, true);
     const n = dishes.filter((d) => d.sprout).map((d) => d.n);
-    const said = guess != null ? (dishes[+guess].sprout ? '예상이 맞았어요! ' : '예상과 달랐네요. ') : '';
+    const said = guess != null && guess !== 'skip' ? (dishes[+guess].sprout ? '예상이 맞았어요! ' : '예상과 달랐네요. ') : '';
     if (water && temp) return `${said}${n.join(', ')} 접시만 싹텄어요. 씨가 싹트려면 물과 알맞은 온도가 필요해요!`;
     if (water) return `${said}물을 준 씨만 싹텄어요. 이번에는 냉장고에도 넣어 비교해 봐요.`;
     if (temp) return `${said}냉장고 속 씨는 싹트지 않았어요. 이번에는 물을 안 준 접시도 비교해 봐요.`;
@@ -221,6 +222,42 @@ export async function mountGerm(el, opts = {}) {
   };
   stage.setView({ theta: 0, phi: 0.62, frame: [[-2.55, 0, -3.35], [2.55, 2.1, 3.3]] });
   reset(false);
+
+  // 자동 모드: 나·다 접시에 물을 주고 다 접시를 냉장고에 넣은 뒤 며칠 기다린다
+  // 자동 모드에서 예상할 시간이 지난 뒤에는 고르기 단추를 눌러도 기록이 바뀌지 않게 한다
+  const lock = (on) => { el.querySelector('.mg-choices').style.pointerEvents = on ? 'none' : ''; };
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait: pause, tween, until }) => {
+      reset(false);
+      try {
+        say('어느 접시의 씨가 싹틀지 눌러서 예상해 봐요.');
+        await until(() => guess != null, 3500);
+        if (guess == null) { guess = 'skip'; step(1); el.dataset.state = 'go'; el.querySelector('[data-act="wait"]').hidden = false; }
+        lock(true); hint(null);
+        const [, b, c] = dishes;
+        for (const d of [b, c]) {
+          say(`${d.n} 접시에 물을 줘요.`);
+          await pause(1000);
+          startPour(d);
+          await until(() => phase === 'set', 30000); hint(null);
+          await pause(1800);
+        }
+        say('다 접시를 냉장고에 넣어요.');
+        await pause(800);
+        const from = c.g.position.clone(), over = new THREE.Vector3(FR.x, 0.6, FR.z);
+        await tween(1300, (u) => c.g.position.lerpVectors(from, over, u));
+        c.cold = true; tags();
+        await tween(400, (u) => c.g.position.lerpVectors(over, posOf(c), u));
+        say('다 접시를 냉장고에 넣었어요. 냉장고 속은 차가워요.');
+        await pause(2500);
+        wait();
+        await until(() => phase === 'done', 30000);
+        await pause(3000);
+      } finally { lock(false); if (phase === 'set') dishes.forEach((d) => d.g.position.copy(posOf(d))); }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

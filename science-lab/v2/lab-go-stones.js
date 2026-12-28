@@ -1,6 +1,7 @@
 // 5-2 자원과 에너지 01 — 바둑돌로 자원이 줄어드는 빠르기 알아보기
 // 남은 자원 그릇에서 한 줌(10개·4개)을 끌어 쓰고, 2개를 다시 채운다. 다섯 번 되풀이해 표를 채운다.
 import { openS523, onActs, need, carry, glide, proxy, shadows, deskMat } from './lab-s523-common.js';
+import { autoRun } from './auto-run.js';
 
 const BOWL = [0, 0], CUP = [-2.35, 0.25], TRAY = [2.35, 0.1], LIFT = 1.15;
 
@@ -103,7 +104,7 @@ export async function mountGoStones(el, opts = {}) {
     if (n >= 5) {
       t.disabled = f.disabled = true; hint(null);
       if (run === 0) { nx.hidden = false; t.hidden = f.hidden = true; need(el, '[data-act="next"]'); tip(`10개씩 다섯 번 쓰니 ${left.length}개가 남았어요. 이번에는 4개씩 써 봐요.`); }
-      else { phase = 3; step(3); t.hidden = f.hidden = true; need(el, null); tip(`10개씩은 ${res[0][5]}개, 4개씩은 ${res[1][5]}개 남았어요. 다시 생기는 것보다 빨리 쓰면 자원은 줄어들고, 아끼면 천천히 줄어요. (내 예상: ${guess})`); }
+      else { phase = 3; step(3); t.hidden = f.hidden = true; need(el, null); tip(`10개씩은 ${res[0][5]}개, 4개씩은 ${res[1][5]}개 남았어요. 다시 생기는 것보다 빨리 쓰면 자원은 줄어들고, 아끼면 천천히 줄어요. (내 예상: ${guess === 'skip' ? '—' : guess})`); }
       return;
     }
     t.hidden = f.hidden = false; nx.hidden = true;
@@ -144,5 +145,26 @@ export async function mountGoStones(el, opts = {}) {
   }
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), take: () => byButton('take'), fill: () => byButton('fill'), next: second, reset });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    reset();
+    ctl.say('남은 자원은 어떻게 될까요? 골라 봐요.');
+    await ctl.until(() => guess, 3500);
+    if (!guess) choose('skip');
+    for (const r of [0, 1]) {
+      if (r === 1) { await ctl.wait(3000); ctl.click('[data-act="next"]'); }
+      while (run === r && n < 5) {
+        const at = n;
+        for (const kind of ['take', 'fill']) {
+          await ctl.until(() => want === kind && !takeHand.held.length && !fillHand.held.length, 20000);
+          await ctl.wait(kind === 'take' ? 1200 : 700);
+          byButton(kind); need(el, null);
+        }
+        await ctl.until(() => n > at, 20000);
+        if (n <= at) return;
+      }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return phase ? rows() : []; }, pause() {}, dispose: () => { sg.dispose(); black.dispose(); lab.dispose(); } };
 }
