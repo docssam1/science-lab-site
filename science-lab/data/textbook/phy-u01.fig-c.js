@@ -185,10 +185,10 @@ const l2Stop = () => {
   return svg(470, 176, o);
 };
 const i2Video = () => {
-  const s = SHOTS.ramp, w = 440, g = imgW('ramp', 20, 4, w);
+  const s = SHOTS.ramp, w = 440, g = imgW('ramp', 20, 33, w);
   const [ax, ay] = g.at('cart'), [px, py] = g.at('phone'), [bx, by] = g.at('books');
   let o = g.g + line(ax, ay - 12, ax + 20, ay - 36, { w: 1 }) + pill(ax + 36, ay - 46, '수레', { size: 12 }) + pill(px + 60, py - 6, '휴대 전화', { size: 12 }) + line(px + 14, py - 4, px + 34, py - 6, { w: 1 }) + pill(bx + 4, by + 40, '책으로 만든 빗면', { size: 12 }) + line(bx, by + 8, bx + 2, by + 28, { w: 1 });
-  return svg(480, r1(s.h / s.w * w + 16), o);
+  return svg(480, r1(s.h / s.w * w + 45), o);
 };
 const i2Vt = () => {
   const G = graph({ x0: 58, y0: 170, w: 260, h: 130, xm: 1.0, ym: 100, xticks: [0.1, 0.3, 0.5, 0.7, 0.9], yticks: [20, 40, 60, 80, 100], xname: '시간(s)', yname: '속도(cm/s)' });

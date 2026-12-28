@@ -115,10 +115,10 @@ const l2Power = () => {
   return svg(480, 156, o);
 };
 const l2Home = () => {
-  const s = put.fit('multitap', 0, 0, 410, 178), k = s.at('kettle'), h = s.at('heater'), d = s.at('dryer'), st = s.at('strip');
+  const s = put.fit('multitap', 0, 24, 410, 178), k = s.at('kettle'), h = s.at('heater'), d = s.at('dryer'), st = s.at('strip');
   let o = s.g + pill(k[0], k[1] - 36, '전기 주전자 1100 W', { size: 11.5 }) + pill(h[0], h[1] - 44, '난방기 1650 W', { size: 11.5 }) + pill(d[0] + 4, d[1] - 22, '헤어드라이어 1320 W', { size: 11.5 })
     + pill(st[0], st[1] + 26, '멀티탭(병렬)', { size: 11.5, fill: '#eef5ef' });
-  return svg(420, 200, o);
+  return svg(420, 224, o);
 };
 const l2Cap = () => {
   const panel = (x, title, charging) => {

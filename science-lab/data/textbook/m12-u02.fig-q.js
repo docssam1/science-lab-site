@@ -44,9 +44,9 @@ const n1Feet = () => {
   return svg(322, 158, o);
 };
 const n1Stack = () => {
-  const sh = SHOTS.stackbox, w = 290, h = Math.round(w * sh.h / sh.w), p = fit('stackbox', 0, 44, w, h);
+  const sh = SHOTS.stackbox, w = 290, h = Math.round(w * sh.h / sh.w), p = fit('stackbox', 0, 50, w, h);
   const [cx, cy] = p.at('c'), [tx, ty] = p.at('t'), [sx, sy] = p.at('side');
-  return svg(310, h + 48, p.g + rect(tx - 40, ty - 70, 80, 50, 'none', { dash: '5 4', c: C.soft }) + L(tx, ty - 39, '?', { size: 17 }) + L(cx, cy + 5, '60 N', { size: 17 })
+  return svg(310, h + 54, p.g + rect(tx - 40, ty - 70, 80, 50, 'none', { dash: '5 4', c: C.soft }) + L(tx, ty - 39, '?', { size: 17 }) + L(cx, cy + 5, '60 N', { size: 17 })
     + lead(sx, sy, sx + 34, sy - 26) + LS(sx + 28, sy - 46, '바닥 넓이', { size: 17 }) + LS(sx + 28, sy - 30, '0.04 m²', { size: 17 }));
 };
 const n1Blow = () => { const sh = SHOTS.blower, w = 230, h = Math.round(w * sh.h / sh.w); return svg(w, h, fit('blower', 0, 0, w, h).g); };

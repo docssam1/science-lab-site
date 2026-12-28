@@ -90,7 +90,7 @@ const c2Press = () => {
     const [rx, ry] = p.at('topR'); o += lead(rx, ry, cx + 50, ry) + LS(cx + 52, ry + 4, v + ' mL', { size: 12.5 }) + L(cx, bottom + 22, t, { size: 14 });
   });
   o += LS(10, 16, '부피(mL)', { size: 11.5 });
-  return svg(500, bottom + 30, o);
+  return svg(510, bottom + 30, o);
 };
 const c2Graph = () => {
   const g = graph({ w: 300, h: 230, r: 26, xm: 6, ym: 60, ys: 10, xname: '압력(기압)', yname: '부피(mL)' });
