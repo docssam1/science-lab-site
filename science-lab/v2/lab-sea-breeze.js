@@ -6,7 +6,9 @@ import { board } from './lab-s42-common.js';
 
 const T = [6, 9, 12, 15, 18, 21, 24], LAND = [19, 23, 27, 29, 24, 20, 19], SEA = [21, 21.5, 22, 23, 23, 22.5, 22];
 const PX = (i) => -2.9 + (i * 5.8) / 6, PY = (i) => 1.85 + 1.25 * Math.sin((Math.PI * (i + 0.6)) / 7.2), SZ = -1.25;
-const isDay = (i) => T[i] <= 18;
+const isDay = (i) => T[i] <= 18;   // 해를 그릴지 달을 그릴지
+// 「낮 바람」으로 적는 시각. 6시는 해가 있어도 아직 밤바람(육풍)이라 뺀다
+const isNoon = (i) => T[i] >= 9 && T[i] <= 18;
 // in: 바다 → 육지(해풍), out: 육지 → 바다(육풍)
 const windOf = (i) => (LAND[i] > SEA[i] ? 'in' : 'out');
 const SKY = ['#dbeefb', '#cbe9fb', '#bfe3fb', '#c6e6f8', '#f4dcc0', '#5c6a94', '#3d486f'];
@@ -133,10 +135,9 @@ export async function mountSeaBreeze(el, opts = {}) {
 
   const guideTo = (i) => hint({ from: () => ball, to: () => new THREE.Vector3(PX(i), PY(i), SZ), far: 0.8, label: i < 5 ? '해를 옆으로 끌어요' : '밤까지 끌어요' });
   function arrive() {
-    const day = isDay(at);
     if (done.has(at)) { blowWind(at); buttons().forEach((b) => { b.disabled = true; }); need(el, null); tip(`${T[at]}시 바람은 이미 적었어요. 다른 시각으로 끌어 봐요.`); return; }
-    if (phase === 1 && !day) { tip('먼저 낮 바람을 알아봐요. 해를 낮 시각으로 끌어요.'); buttons().forEach((b) => { b.disabled = true; }); guideTo(3); return; }
-    if (phase === 2 && day) { tip('이번에는 밤이에요. 21시나 24시로 끌어요.'); buttons().forEach((b) => { b.disabled = true; }); guideTo(6); return; }
+    if (phase === 1 && !isNoon(at)) { tip(at === 0 ? '6시는 이른 아침이라 아직 밤바람이 남아 있어요. 9시부터 18시 사이로 끌어요.' : '먼저 낮 바람을 알아봐요. 해를 낮 시각으로 끌어요.'); buttons().forEach((b) => { b.disabled = true; }); guideTo(3); return; }
+    if (phase === 2 && isDay(at)) { tip('이번에는 밤이에요. 21시나 24시로 끌어요.'); buttons().forEach((b) => { b.disabled = true; }); guideTo(6); return; }
     buttons().forEach((b) => { b.disabled = false; });
     tip(`${T[at]}시! 두 기온을 견주어, 바람이 부는 방향을 골라요.`);
   }

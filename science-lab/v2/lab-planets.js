@@ -158,7 +158,7 @@ export async function mountPlanets(el, opts = {}) {
     balls.forEach((b, i) => move.add(0.9, (u) => { const k = smooth(u); b.g.position.lerpVectors(before[i][0], after[i][0], k); b.body.scale.setScalar(before[i][1] + (after[i][1] - before[i][1]) * k); }));
     if (sizes) {
       sizeBtn.textContent = '차례 놓은 모습 보기'; sizeBtn.classList.remove('mg-need'); read('big', '목성'); step(3); el.dataset.state = 'size';
-      tip(`목성이 가장 커요. 지름이 지구의 약 11배예요.${guess === 'skip' ? '' : guess === '목성' ? ' 내 예상이 맞았어요!' : ` 내 예상은 ${guess}이었어요.`}`);   // 'skip': 자동 모드에서 예상을 안 누름
+      tip(`목성이 가장 커요. 지름이 지구의 약 11배예요.${guess === 'skip' ? '' : guess === '목성' ? ' 내 예상이 맞았어요!' : ` 내 예상은 ${guess}${(guess.charCodeAt(guess.length - 1) - 0xac00) % 28 ? '이었' : '였'}어요.`}`);   // 'skip': 자동 모드에서 예상을 안 누름
     } else { sizeBtn.textContent = '크기 비교하기'; el.dataset.state = 'ordered'; tip('태양에서 가까운 차례: 수·금·지·화·목·토·천·해'); }
   }
 

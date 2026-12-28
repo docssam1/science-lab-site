@@ -199,7 +199,7 @@ export async function mountAnimalHome(el, opts = {}) {
       h.moved = true;
       h.c.g.position.set(clamp(p.x, -2.5, 2.5), 0.9, clamp(p.z, -4.5, 4.2)); h.c.g.scale.setScalar(0.95);
       const pl = placeAt(h.c.g.position); Object.entries(rings).forEach(([k, r]) => { r.visible = pl?.id === k; });
-      tip(pl ? `${pl.name}! 여기면 손을 떼요.` : `${h.c.name}가 사는 곳으로 끌어요.`);
+      tip(pl ? `${pl.name}! 여기면 손을 떼요.` : `${h.c.name}${(h.c.name.charCodeAt(h.c.name.length - 1) - 0xac00) % 28 ? '이' : '가'} 사는 곳으로 끌어요.`);
     },
     up: (h) => {
       if (h.close) { close(); return; }
