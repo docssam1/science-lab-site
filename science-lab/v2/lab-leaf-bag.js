@@ -2,6 +2,7 @@
 // 한쪽 가지의 잎을 쓸어 떼고, 두 가지에 봉지를 씌워 햇빛을 비춘 뒤 봉지 안의 물방울과 남은 물을 비교한다.
 import { dragger, onWall, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { open613, onChoose, choice, AGAIN, rod } from './lab-s613-common.js';
+import { autoRun } from './auto-run.js';
 
 const PI = Math.PI, BX = [-1.12, 1.12], LEFT = [78, 98];
 
@@ -173,7 +174,11 @@ export async function mountLeafBag(el, opts = {}) {
       if (ray.ray.distanceSqToSegment(c, mid) < 0.07) { dir = mid.x > BX[1] ? 1 : -1; pluck(l, dir); }
     }
   };
-  dragger(el, lab, {
+  const sunTo = (t) => {
+    hours = clamp(Math.max(hours, t), 0, 1); sun.position.copy(sunAt(hours)); water();
+    tip(hours < 0.98 ? '봉지 안을 잘 지켜봐요.' : '몇 시간이 지났어요!');
+  };
+  const hand = {
     pick: (ray) => {
       if (busy) return null;
       if (phase === 'pluck') return hit(ray, zone) ? { k: 'pluck' } : null;
@@ -190,10 +195,7 @@ export async function mountLeafBag(el, opts = {}) {
     move: (h, ray) => {
       if (h.k === 'pluck' && phase === 'pluck' && !busy) sweep(ray);
       if (h.k === 'bag' && onWall(THREE, ray, 0, pt)) bags[h.i].position.set(clamp(pt.x, -1.9, 1.9), clamp(pt.y, 0.3, 3.1), 0);
-      if (h.k === 'sun' && h.off !== undefined && onWall(THREE, ray, -0.5, pt)) {
-        hours = clamp(Math.max(hours, (pt.x + 1.6) / 3.2 + h.off), 0, 1); sun.position.copy(sunAt(hours)); water();
-        tip(hours < 0.98 ? '봉지 안을 잘 지켜봐요.' : '몇 시간이 지났어요!');
-      }
+      if (h.k === 'sun' && h.off !== undefined && onWall(THREE, ray, -0.5, pt)) sunTo((pt.x + 1.6) / 3.2 + h.off);
     },
     up: (h) => {
       if (h.k === 'pluck' && phase === 'pluck' && !bare()) {
@@ -217,12 +219,50 @@ export async function mountLeafBag(el, opts = {}) {
         else { tip('해를 오른쪽 끝까지 끌어요.'); hint({ from: () => sun, to: () => sunAt(1), far: 0.55, label: '해를 끌어요' }); }
       }
     },
-  });
+  };
+  dragger(el, lab, hand);
 
+  const start = (v) => { guess = v; go('pluck'); };
   onChoose(lab, el, {
-    guess: (v) => { guess = v; go('pluck'); }, again: reset,
+    guess: start, again: reset,
     more: { read: () => { if (phase !== 'read') return; rec = true; commit(); go('done'); } },
   });
   reset();
+
+  // ── 자동 모드: 손으로 하는 것과 같은 함수로 잎을 떼고, 봉지를 옮기고, 해를 민다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-act="read"]',
+    script: async ({ say, wait, tween, until, click }) => {
+      const reach = async (p, s) => { await until(() => phase === p && !busy, 10000); hint(null); if (s) say(s); };
+      click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await reach('pluck', '한쪽 가지의 잎을 모두 떼요.');
+      for (const l of [...branches[1].leaves].reverse()) {
+        if (!l.userData.on) continue;
+        pluck(l, l.userData.home[0] > 0 ? 1 : -1);
+        await wait(300);
+      }
+      await reach('bag', '두 가지에 비닐봉지를 씌워요.');
+      for (const i of [0, 1]) {
+        const g = bags[i];
+        if (g.userData.on >= 0) continue;
+        const side = bags.some((b) => b.userData.on === 0) ? 1 : 0;
+        const a = g.position.clone(), to = V(BX[side], BAG_Y, 0);
+        g.scale.setScalar(0.75);
+        await tween(1400, (u) => g.position.lerpVectors(a, to, u));
+        hand.up({ k: 'bag', i });
+        await until(() => g.userData.tie.visible && !busy, 5000);
+      }
+      await reach('sun', '몇 시간 동안 햇빛을 비춰요.');
+      const h0 = hours;
+      await tween(6000, (u) => sunTo(h0 + (1 - h0) * u));
+      hand.up({ k: 'sun' });
+      await reach('read', '두 봉지와 남은 물을 비교해 봐요.');
+      await until(() => phase !== 'read', 3500);
+      if (phase === 'read') click('[data-act="read"]');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rec ? rows() : []; }, pause() {}, dispose: lab.dispose };
 }

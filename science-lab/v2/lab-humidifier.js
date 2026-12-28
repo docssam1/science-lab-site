@@ -1,4 +1,5 @@
 // 관찰의 방향을 비교하는 교육 모형. stage는 예시 관찰 단계(0~2), 실제 방울 수·시간·습도 측정값이 아니다.
+import { autoRun } from './auto-run.js';
 export const WATERS=['실온 물','따뜻한 물'], SURFACES=['실온','차갑게'];
 export function humidifierModel(water,surface){
   if(!WATERS.includes(water)||!SURFACES.includes(surface))throw new RangeError('unknown condition');
@@ -26,6 +27,27 @@ export async function mountHumidifier(el,opts={}){
   if(stage)stage.update=dt=>{if(dead||(opts.isActive&&!opts.isActive())||!running)return;t+=dt;showDrops(t>1.6?humidifierModel(water,surface).stage:0);if(t>=3)done();};
   const dispose=()=>{if(dead)return;dead=true;clearInterval(timer);stage?.dispose();};
   if(engine)engine.watchDetached(el,dispose);else{const ob=new MutationObserver(()=>{if(!el.isConnected){ob.disconnect();dispose();}});ob.observe(document.body,{childList:true,subtree:true});}
+  // 자동 모드: 물 온도와 판 조건을 차례로 바꾸며 관찰하고, 아직 없는 줄만 「표에 적기」를 대신 누른다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (const w of WATERS) for (const s of SURFACES) {
+          click(`[data-water="${w}"]`); click(`[data-surface="${s}"]`);
+          say(`${w} · 판 ${s}. 판 아래를 잘 봐요.`);
+          await wait(1500);
+          click(run);
+          await until(() => completed, 120000);
+          await wait(3200);
+          if (!rows.some((r) => r.water === w && r.surface === s)) click(record);
+          await wait(1200);
+        }
+        say('다 해 봤어요. 따뜻한 물에 판이 차가울 때 물방울이 가장 뚜렷했어요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose();drawRows();return {rows,dispose};
 }
 // 명시적 저사양 경로도 같은 기록·시작·비교 계약을 쓴다.

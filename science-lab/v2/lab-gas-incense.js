@@ -1,5 +1,6 @@
 // 4-2 「여러 가지 기체」 02 — 불씨만 남은 향불로 산소를 찾아요.
 // 향불을 끌어 두 집기병에 넣어 본다. 산소 속에서는 불꽃이 살아나고, 이산화 탄소 속에서는 꺼진다.
+import { autoRun } from './auto-run.js';
 import { dragger, onWall, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { openLab, onActs, need } from './lab-s42-common.js';
 
@@ -107,7 +108,7 @@ export async function mountGasIncense(el, opts = {}) {
     if (phase !== 2) return;
     if (jars[i].gas !== 'o2') { tip('향불의 불꽃이 살아난 병을 다시 떠올려 봐요.'); return; }
     answered = true; phase = 3; picks(false); save(); hint(null);
-    tip(`맞아요! ${NAME[i]}가 산소예요. 산소는 다른 물질이 타는 것을 도와요. (내 예상: ${guess})`);
+    tip(`맞아요! ${NAME[i]}가 산소예요. 산소는 다른 물질이 타는 것을 도와요.${guess === 'skip' ? '' : ` (내 예상: ${guess})`}`);   // 'skip': 자동 모드에서 예상을 안 누름
   }
   function reset() {
     lab.clear(); auto = null; phase = 0; guess = ''; inside = -1; answered = false;
@@ -125,5 +126,30 @@ export async function mountGasIncense(el, opts = {}) {
   });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), pick0: () => pick(0), pick1: () => pick(1), reset });
   reset();
+  // 자동 모드: 향불을 (가), (나) 병에 차례로 넣어 본다. 어느 병이 산소인지는 아이가 고른다.
+  const runner = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-pred], [data-act="pick0"], [data-act="pick1"]',
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      say('산소가 든 병에 불씨만 남은 향불을 넣으면 어떻게 될까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      const go = (x, y, ms) => { const from = { ...pos }; return tween(ms, (u) => move(from.x + (x - from.x) * u, from.y + (y - from.y) * u)); };
+      await wait(800);
+      for (let i = 0; i < 2; i++) {
+        hint(null); say(`향불을 ${NAME[i]} 병에 넣어요.`);
+        await go(jars[i].x, HOME.y, 900);
+        await go(jars[i].x, 1.3, 1200);
+        hint(null); say(jars[i].gas === 'o2' ? `${NAME[i]} 병: 화르르! 불꽃이 다시 살아났어요.` : `${NAME[i]} 병: 피식… 불씨가 꺼졌어요.`);
+        await wait(2800);
+        await go(jars[i].x, HOME.y, 1100);
+        await wait(600);
+      }
+      await go(HOME.x, HOME.y, 800);
+      hint(null); say('산소는 어느 병에 있을까요? 눌러서 골라 봐요.');
+      await until(() => answered, 8000);
+    },
+  });
+  lab.stage._cleanups.push(() => runner.stop());
   return { get rows() { return rows(); }, pause() {}, dispose: lab.dispose };
 }

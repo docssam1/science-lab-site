@@ -1,5 +1,6 @@
 // 3-1 Ⅱ 동물의 생활 「내가 정한 기준으로 나누어 봐요」
 // 동물 카드 여덟 장을 손가락으로 끌어 「예」와 「아니요」 자리에 놓는다. 한 무리는 다른 기준으로 한 번 더 나눈다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onFloor, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { fontReady, mover, smooth, screenXY, loadImg, photoCard } from './lab-s4212-common.js';
 import { addCss311, choice, pressed, needChoice, clearNeed, onClicks } from './lab-s311-common.js';
@@ -161,12 +162,15 @@ export async function mountAnimalSort(el, opts = {}) {
       if (side === null) { fly(c, tx, tz, 1); guide(); return; }
       const right = c[crit][0] ? 0 : 1;
       if (side !== right) { fly(c, tx, tz, 1); tip(`다시 살펴봐요. ${c.name}는 ${c[crit][1]}.`); guide(); return; }
-      c.side = side;
-      const [x, z] = matAt(side, counts[side]++); fly(c, x, z, 0.93, 0.25);
-      cells(); tip(`맞아요! ${c.name}는 ${c[crit][1]}.`);
-      if (!left().length) finishRound(); else guide();
+      settle(c, side);
     },
   });
+  function settle(c, side) {
+    c.side = side;
+    const [x, z] = matAt(side, counts[side]++); fly(c, x, z, 0.93, 0.25);
+    cells(); tip(`맞아요! ${c.name}는 ${c[crit][1]}.`);
+    if (!left().length) finishRound(); else guide();
+  }
   onClicks(el, stage, (b) => {
     if (b.dataset.guess) { if (!crit) startFirst(b.dataset.guess); else if (el.dataset.state === 'ask2') { unzoom(); startSecond(b.dataset.guess); } }
     else if (b.dataset.act === 'again') reset();
@@ -174,6 +178,42 @@ export async function mountAnimalSort(el, opts = {}) {
   stage.update = (dt, t, raw) => { move.tick(Math.min(raw ?? dt, 0.1)); };
   stage.setView({ theta: 0, phi: 0.2, frame: [[-2.92, 0, -4.7], [2.92, 0.3, 3.65]] });
   reset();
+  // 자동 모드: 카드를 알맞은 자리에 하나씩 놓아 보여 주고, 한 무리를 둘째 기준으로 다시 나눈다. 기준은 먼저 눌러 고를 수 있다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      say('어떤 기준으로 나눌까요? 하나를 골라요.');
+      await until(() => crit, 3500);
+      if (!crit) { startFirst('leg'); say(`이번에는 「${CRIT.leg.ask}」로 나누는 모습을 보여 줄게요.`); await wait(1200); }
+      const sortAll = async () => {
+        for (const c of left()) {
+          if (c.side !== null) continue;
+          const side = c[crit][0] ? 0 : 1, k = queue.indexOf(c), [tx, tz] = trayAt(k, queue.length);
+          hint(null); say(`${c.name}는 ${c[crit][1]}.`);
+          try {
+            const from = c.g.position.clone(), over = new THREE.Vector3(side ? 1.5 : -1.5, 0.55, -2.3);
+            await tween(800, (u) => { if (c.side === null) c.g.position.lerpVectors(from, over, u); });
+            mats[side].ring.visible = true; await wait(200); mats[side].ring.visible = false;
+            if (c.side === null) settle(c, side);
+          } finally { mats[side].ring.visible = false; if (c.side === null) fly(c, tx, tz, 1); }
+          if (left().length) { hint(null); say(`${c.name}는 ${c[crit][1]}.`); }
+          await wait(800);
+        }
+      };
+      await wait(600);
+      await sortAll();
+      await until(() => el.dataset.state === 'ask2', 6e5);
+      await until(() => el.dataset.state !== 'ask2', 3500);
+      if (el.dataset.state === 'ask2') {
+        unzoom();
+        for (const k of ['wing', 'leg', 'feel']) { if (k === first) continue; startSecond(k); if (el.dataset.state !== 'ask2') break; }
+      }
+      await wait(1500);
+      await sortAll();
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

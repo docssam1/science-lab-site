@@ -3,6 +3,7 @@
 import { dragger, onFloor, proxy, shadows, clamp, reduced } from './lab-mag-common.js';
 import { onActs, need } from './lab-s42-common.js';
 import { openS511, makeRay, dashed, dot, deg } from './lab-s511-common.js';
+import { autoRun } from './auto-run.js';
 
 const MZ = -1.25, Y = 0.2, LIN = 1.75, LOUT = 2.75, MAX = 58, TD = 2.5;
 
@@ -135,5 +136,29 @@ export async function mountLightMirror(el, opts = {}) {
   });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), reset });
   reset();
+
+  // ── 자동 모드: 레이저를 돌리고 손을 뗀 것과 같은 함수를 부른다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      const turnTo = async (to, s) => {
+        hint(null); say(s);
+        const from = a;
+        await tween(1800, (u) => { a = from + (to - from) * u; draw(); });
+        release(); hint(null); await wait(2500);
+      };
+      click('[data-act="reset"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('—');
+      await until(() => on >= 2, 5000);
+      hint(null); await wait(2000);
+      await turnTo(55, '레이저를 더 눕혀요.');
+      await turnTo(14, '이번에는 조금만 비스듬히 비춰요.');
+      await turnTo(target, '나간 빛이 오리에 닿게 레이저를 눕혀요.');
+      await turnTo(0, '레이저를 똑바로 세워 비춰요.');
+      say('빛을 비스듬히 비출수록 반사한 빛도 더 비스듬히 나가요.');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

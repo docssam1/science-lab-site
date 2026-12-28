@@ -323,7 +323,12 @@ export function renderDeck($app, { u, ch, art, plan, similar, mode, idx, mount3D
       let recs = 0;   // 조건을 바꿔 두 번 이상 적어야 비교가 된다
       labForSlide(m, { personal: true, onRecord: async () => { if (done) return; recs += 1;
         if (recs < 2) { G.say('dk-lab-more', { mood: 'encourage' }); return; }
-        done = true; await G.say('dk-lab-done', { mood: 'praise' }); auto(4000); } });
+        done = true;
+        // 자동 모드가 도는 동안에는 넘기지 않는다. 끝난 뒤에도 저절로 넘기지 않고 「다음」을 켜 둔다(표를 볼 수 있게).
+        const running = () => m.matches('[data-auto="1"]') || !!m.querySelector('[data-auto="1"]'), watched = running();
+        while (running() && alive()) await new Promise((ok) => setTimeout(ok, 500));
+        if (!alive()) return;
+        await G.say('dk-lab-done', { mood: 'praise' }); if (watched) $next.classList.add('ready'); else auto(4000); } });
       watchLabTips(m, G); return; }
     if (k === 'test') return runTest(V);
     if (k === 'predict') return runPredict();

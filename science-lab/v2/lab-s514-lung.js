@@ -1,5 +1,6 @@
 // 5-1 4단원 「숨 쉬는 폐 모형」 — 페트병(가슴), 빨대(기관·기관지), 작은 풍선(폐), 고무막(가로막).
 // 고무막의 매듭을 잡고 아래로 당기고 위로 밀어 풍선과 공기의 움직임을 본다. 병에 틈을 내고도 당겨 본다.
+import { autoRun } from './auto-run.js';
 import { dragger, onWall, shadows, proxy, clamp } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -101,7 +102,7 @@ export async function mountLungBottle(el, opts = {}) {
   function check() {
     if (phase === 'pull' && d <= -0.6) {
       push(['아래로 당길 때', '커져요', '들어와요', '숨 들이쉴 때']);
-      tip(`풍선이 커지고 공기가 빨대로 들어와요. ${guess === 'big' ? '예상이 맞았어요!' : '예상과 달랐네요.'} 이제 위로 밀어요.`);
+      tip(`풍선이 커지고 공기가 빨대로 들어와요. ${guess === 'skip' ? '' : guess === 'big' ? '예상이 맞았어요!' : '예상과 달랐네요.'} 이제 위로 밀어요.`);
       setPhase('push');
     } else if (phase === 'push' && d >= 0.3) {
       push(['위로 밀 때', '작아져요', '나가요', '숨 내쉴 때']);
@@ -162,14 +163,11 @@ export async function mountLungBottle(el, opts = {}) {
     up: () => { held = false; guide(); },
   });
 
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (phase !== 'guess' && !(phase === 'pull' && rows.length === 0)) return;
-      guess = k; step(1); setPhase('pull'); say(); tip('고무막 가운데 매듭을 잡고 아래로 당겨요.');
-    },
-    again: () => reset(),
-    more: { gap: toggleGap, 'm-ribs': () => match('m-ribs'), 'm-dia': () => match('m-dia'), 'm-lung': () => match('m-lung') },
-  });
+  const choose = (k) => {
+    if (phase !== 'guess' && !(phase === 'pull' && rows.length === 0)) return;
+    guess = k; step(1); setPhase('pull'); say(); tip('고무막 가운데 매듭을 잡고 아래로 당겨요.');
+  };
+  onChoose(lab, el, { guess: choose, again: () => reset(), more: { gap: toggleGap, 'm-ribs': () => match('m-ribs'), 'm-dia': () => match('m-dia'), 'm-lung': () => match('m-lung') } });
   function reset() {
     lab.clear(); d = REST; guess = null; gap = false; held = false; rows = []; flow = 0; flowT = 0; moved = 0;
     gapHole.visible = false; btn('gap').textContent = '병에 틈 내기'; flowName.visible = false;
@@ -179,6 +177,38 @@ export async function mountLungBottle(el, opts = {}) {
     tip('고무막을 아래로 당기면 병 속 풍선은 어떻게 될까요?');
   }
   reset();
+
+  // 자동 모드: 고무막을 당기고 밀고, 병에 틈을 낸 뒤 다시 당긴다.
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-act^="m-"]',   // 우리 몸과 잇는 답은 아이가 눌러도 멈추지 않는다
+    script: async ({ say: talk, wait, tween, until, click }) => {
+      if (guess === 'skip' || rows.length || gap || d !== REST) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      const pull = async (to) => { hint(null); lab.clear(); const from = d; await tween(2200, (u) => setD(from + (to - from) * u)); hint(null); };
+      talk('고무막의 매듭을 아래로 당겨요.');
+      await wait(1200);
+      await pull(DOWN);
+      if (guess === 'skip') talk('풍선이 커지고 공기가 빨대로 들어와요.');
+      await wait(2800);
+      talk('이번에는 위로 밀어요.');
+      await pull(UP);
+      talk('풍선이 작아지고 공기가 나가요.');
+      await wait(2800);
+      click('[data-act="gap"]');
+      await wait(1500);
+      talk('병에 구멍을 냈어요. 고무막을 다시 아래로 당겨요.');
+      await wait(1200);
+      await pull(DOWN);
+      talk('틈이 있으면 공기가 틈으로 들어와 풍선이 안 커져요.');
+      await wait(3000);
+      // 우리 몸의 무엇과 같은지는 아이가 고를 틈을 준다
+      talk('고무막은 우리 몸의 무엇과 같을까요? 눌러 봐요.');
+      await until(() => phase === 'done', 5000);
+      if (phase !== 'done') click('[data-act="m-dia"]');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     rows,

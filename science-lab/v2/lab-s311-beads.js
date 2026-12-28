@@ -1,5 +1,6 @@
 // 3-1 Ⅰ 힘과 우리 생활 「귤은 바둑돌 몇 개와 무게가 같을까요?」
 // 물건을 왼쪽 접시로 끌어 올리고, 바둑돌 그릇을 누르거나 끌어 오른쪽 접시를 채운다. 수평이 되면 표에 적힌다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onWall, shadows, proxy, deskMat, clamp, reduced, drop } from './lab-mag-common.js';
 import { fontReady, mover, smooth, screenXY } from './lab-s4212-common.js';
 import { addCss311, choice, pressed, needChoice, clearNeed, onClicks } from './lab-s311-common.js';
@@ -108,7 +109,7 @@ export async function mountBeadScale(el, opts = {}) {
       lab.rows = rows; table(rows); opts.onRecord?.(rows);
       if (weighed.size === 3) {
         step(3); el.dataset.state = 'all'; hint(null);
-        tip(`바둑돌이 많을수록 무거워요. 사과가 가장 무거워요. ${guess === 'apple' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+        tip(`바둑돌이 많을수록 무거워요. 사과가 가장 무거워요.${guess === 'skip' ? '' : guess === 'apple' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);   // 'skip': 자동 모드에서 예상을 안 누름
       } else {
         el.dataset.state = 'level'; tip(`수평! ${on.name} = 바둑돌 ${n}개. 다른 물건도 올려 봐요.`);
         el.dataset.hand = ''; const t = things.find((x) => !weighed.has(x.id)); hint({ from: () => t.g, to: () => pans[0], label: '다음 물건', far: 0.6 });
@@ -150,6 +151,10 @@ export async function mountBeadScale(el, opts = {}) {
     const e = screenXY(lab, pans[i].position.clone().setX(pans[i].position.x + 1));
     return Math.hypot(a[0] - c[0], a[1] - c[1]) < Math.abs(e[0] - screenXY(lab, pans[i].position)[0]) * 1.25;
   };
+  function begin(v) {
+    guess = v; pressed(el, guess); clearNeed(el); step(1); el.dataset.state = 'weigh';
+    tip('물건 하나를 왼쪽 접시로 끌어 올려요.'); guide();
+  }
   dragger(el, lab, {
     pick: (ray) => {
       const loose = things.filter((t) => t !== on);
@@ -188,10 +193,8 @@ export async function mountBeadScale(el, opts = {}) {
     },
   });
   onClicks(el, stage, (b) => {
-    if (b.dataset.guess && !guess) {
-      guess = b.dataset.guess; pressed(el, guess); clearNeed(el); step(1); el.dataset.state = 'weigh';
-      tip('물건 하나를 왼쪽 접시로 끌어 올려요.'); guide();
-    } else if (b.dataset.act === 'less') less();
+    if (b.dataset.guess && !guess) begin(b.dataset.guess);
+    else if (b.dataset.act === 'less') less();
     else if (b.dataset.act === 'again') reset();
   });
   stage.update = (dt, t, raw) => {
@@ -202,6 +205,34 @@ export async function mountBeadScale(el, opts = {}) {
   };
   stage.setView({ theta: 0, phi: 1.08, frame: [[-2.95, 0, -0.8], [2.95, 3.35, 2.95]] });
   reset();
+  // 자동 모드: 지우개 → 귤 → 사과를 왼쪽 접시에 올리고, 수평이 될 때까지 바둑돌을 5개씩, 1개씩 올린다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      say('셋 가운데 무엇이 가장 무거울까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) begin('skip');
+      await wait(600);
+      for (const t of things) {
+        if (weighed.has(t.id)) continue;
+        hint(null); say(`${t.name}${t.id === 'orange' ? '을' : '를'} 왼쪽 접시에 올려요.`);
+        if (on !== t) {
+          try {
+            world.attach(t.g); t.tag.visible = false;
+            const from = t.g.position.clone(), over = pans[0].position.clone(); over.y += 0.5; over.z = FRONT * 0.4;
+            await tween(1000, (u) => t.g.position.lerpVectors(from, over, u));
+            put(t);
+          } finally { if (on !== t) back(t); }
+        }
+        await wait(1000);
+        while (n < t.need) { hint(null); add(t.need - n >= 5 ? 5 : 1); hint(null); await wait(550); }
+        if (weighed.size < 3) { hint(null); say(`수평! ${t.name} = 바둑돌 ${n}개예요.`); }
+        await wait(2400);
+      }
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

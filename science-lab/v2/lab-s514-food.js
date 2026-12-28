@@ -1,6 +1,7 @@
 // 5-1 4단원 「음식물이 지나가는 길」
 // 몸속 그림에서 음식을 손가락으로 끌어 다음 기관에 차례로 보낸다. 기관마다 음식물이 달라지는 모습을 표에 적는다.
 // 간·쓸개·이자로 끌어 가면 음식물이 지나가지 않는 곳이라고 알려 준다.
+import { autoRun } from './auto-run.js';
 import { dragger, proxy, clamp } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -133,7 +134,7 @@ export async function mountFoodPath(el, opts = {}) {
   }
   function finish() {
     step(2); setPhase('done'); el.dataset.state = 'done'; read('now', '몸 밖');
-    tip(`간, 쓸개, 이자는 음식물이 지나가지 않고 소화를 도와요. ${guess === 'no' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`간, 쓸개, 이자는 음식물이 지나가지 않고 소화를 도와요. ${guess === 'skip' ? '' : guess === 'no' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
   }
 
   const hit = () => {
@@ -177,13 +178,11 @@ export async function mountFoodPath(el, opts = {}) {
     },
   });
 
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (phase !== 'guess' && !(phase === 'go' && at === 0 && !busy)) return;
-      guess = k; step(1); setPhase('go'); tip('음식을 손가락으로 끌어 입에 넣어요.');
-    },
-    again: () => reset(),
-  });
+  const choose = (k) => {
+    if (phase !== 'guess' && !(phase === 'go' && at === 0 && !busy)) return;
+    guess = k; step(1); setPhase('go'); tip('음식을 손가락으로 끌어 입에 넣어요.');
+  };
+  onChoose(lab, el, { guess: choose, again: () => reset() });
   function reset() {
     lab.clear(); guess = null; at = 0; busy = false; held = false; wrong = 0; rows = []; lab.rows = rows;
     bits.forEach((b) => { b.used = false; b.m.visible = false; });
@@ -194,6 +193,31 @@ export async function mountFoodPath(el, opts = {}) {
   }
   lab.frames.add(() => { foodName.visible = at === 0 && !busy && !held; });
   reset();
+
+  // 자동 모드: 음식을 입부터 항문까지 차례로 보낸다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || busy || at > 0) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      while (at < PATH.length) {
+        const i = at, k = PATH[i];
+        hint(null); ring.visible = false; busy = true;
+        say(`음식을 ${ORGAN[k][0]}${k === 'mouth' || k === 'stomach' ? '으로' : '로'} 보내요.`);
+        const from = food.position.clone(), to = V(ORGAN[k][2][0], ORGAN[k][2][1], from.z);
+        let ok = false;
+        try {
+          await tween(900, (u) => food.position.lerpVectors(from, to, u));
+          ok = true; travel(k);
+        } finally { if (!ok) { busy = false; food.position.copy(from); } }
+        await until(() => at > i && !busy, 600000);
+        hint(null); ring.visible = false;
+        if (at < PATH.length) { say(`${ORGAN[k][0]}에서는 ${RESULT[k]}.`); await wait(2200); }
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     rows,

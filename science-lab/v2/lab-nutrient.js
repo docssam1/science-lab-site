@@ -1,5 +1,6 @@
 // 4-2 Ⅱ 생물과 환경 「생물은 저마다 어떻게 양분을 얻을까요?」
 // 책상 위의 생물 사진 카드를, 양분을 얻는 방법에 따라 세 바구니에 손가락으로 끌어 나눈다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onFloor, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { addCss, canvasTex, loadImg, PHOTO, FONT, roundRect, fontReady, photoCard, mover, smooth, screenXY } from './lab-s4212-common.js';
 
@@ -97,7 +98,7 @@ export async function mountNutrient(el, opts = {}) {
     const from = k.g.position.clone(), to = spot(k);
     move.add(0.35, (u) => { const e = smooth(u); k.g.position.lerpVectors(from, to, e); k.g.position.y += Math.sin(Math.PI * e) * 0.4; k.g.scale.setScalar(1 + (SMALL - 1) * e); });
     count(); record(); hint(null);
-    const hit = k.id === 'mushroom' ? (guess === 'break' ? ' 내 예상이 맞았어요!' : ' 예상과 달랐네요.') : '';
+    const hit = k.id === 'mushroom' && guess !== 'skip' ? (guess === 'break' ? ' 내 예상이 맞았어요!' : ' 예상과 달랐네요.') : '';   // 'skip': 자동 모드에서 예상을 안 누름
     if (k.id === 'mushroom') told = true;
     if (cards.every((c) => c.at)) {
       step(3); el.dataset.state = 'all';
@@ -113,6 +114,9 @@ export async function mountNutrient(el, opts = {}) {
     tip('버섯은 어떤 방법으로 양분을 얻을까요?');
   }
 
+  function begin() {
+    step(1); el.dataset.state = 'go'; tip('카드를 끌어 양분을 얻는 방법이 맞는 바구니에 담아요. 카드를 누르면 사는 모습을 알려 줘요.'); guideNext();
+  }
   const pt = new THREE.Vector3();
   const under = (p) => baskets.find((b) => Math.abs(p.x - b.g.position.x) < 0.8 * (dx || 1) && Math.abs(p.z - b.g.position.z) < 1.45);
   dragger(el, lab, {
@@ -148,13 +152,37 @@ export async function mountNutrient(el, opts = {}) {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.guess) {
       guess = b.dataset.guess; el.querySelectorAll('[data-guess]').forEach((x) => { x.setAttribute('aria-pressed', String(x === b)); x.classList.remove('mg-need'); });
-      step(1); el.dataset.state = 'go'; tip('카드를 끌어 양분을 얻는 방법이 맞는 바구니에 담아요. 카드를 누르면 사는 모습을 알려 줘요.'); guideNext();
+      begin();
     } else if (b.dataset.act === 'again') reset();
   };
   el.addEventListener('click', onClick);
   stage._cleanups.push(() => el.removeEventListener('click', onClick));
   stage.update = (dt, t, raw) => { if (!move.busy()) layout(); move.tick(Math.min(raw ?? dt, 0.1)); };
   layout(); reset();
+  // 자동 모드: 처음으로 되돌린 뒤 카드를 하나씩 바구니에 담아 보여 준다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      say('버섯은 어떤 방법으로 양분을 얻을까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; begin(); }
+      for (const k of cards) {
+        if (k.at) continue;
+        const b = basket(k.group);
+        move.clear(); hint(null); read('card', k.name); say(k.note);
+        try {
+          await wait(1000);
+          const from = k.home.clone(), over = new THREE.Vector3(b.g.position.x, 0.7, b.g.position.z);
+          await tween(900, (u) => { if (!k.at) k.g.position.lerpVectors(from, over, u); });
+          b.rim.visible = true; await wait(300); b.rim.visible = false;
+          if (!k.at) put(k, b);
+        } finally { b.rim.visible = false; if (!k.at) k.g.position.copy(k.home); }
+        await wait(1800);
+      }
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

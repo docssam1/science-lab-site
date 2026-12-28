@@ -4,6 +4,7 @@
 import { dragger, onWall, proxy, shadows, clamp } from './lab-mag-common.js';
 import { onActs, need } from './lab-s42-common.js';
 import { openS511, makeRay, dashed, dot, quiet, deg } from './lab-s511-common.js';
+import { autoRun } from './auto-run.js';
 
 const W = 5.2, H3 = 3.0, D = 1.3, LEVEL = 1.71, Y0 = 1.45, SY = Y0 + 1.75, Z = 0.72, LIN = 1.65, OUT = 0.3;
 const KINDS = {
@@ -150,5 +151,27 @@ export async function mountLightWater(el, opts = {}) {
   });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), reset });
   reset();
+
+  // ── 자동 모드: 레이저를 옮기고 손을 뗀 것과 같은 함수를 부른다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      const turnTo = async (to) => {
+        const from = a;
+        await tween(1800, (u) => { a = from + (to - from) * u; draw(); });
+      };
+      click('[data-act="reset"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('—');
+      await until(() => on >= 1, 5000);
+      hint(null); await wait(2500);
+      say('레이저를 위에서 똑바로 비춰요.');
+      await turnTo(0); release(); hint(null); await wait(2500);
+      say('레이저를 수조 아래로 옮겨 비스듬히 비춰요.'); await wait(800);
+      side = 'below'; draw();
+      await turnTo(30); release(); hint(null);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

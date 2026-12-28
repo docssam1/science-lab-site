@@ -1,5 +1,6 @@
 // 3-2 1단원 「공기는 공간을 차지할까요?」 — 바닥에 휴지를 넣은 컵을 거꾸로 잡고 수조 바닥까지 눌렀다가 들어 올린다.
 // 먼저 막힌 컵(휴지가 젖지 않는다), 다음은 구멍 뚫린 컵(공기가 빠져나가고 물이 들어와 젖는다). 교재 그림 hole과 같은 차례.
+import { autoRun } from './auto-run.js';
 import { dragger, onWall, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -100,7 +101,7 @@ export async function mountStateAir(el, opts = {}) {
     } else {
       step(2); el.dataset.state = 'done';
       airTag.visible = false;
-      tip(`막힌 컵은 공기가 자리를 차지해서 안 젖어요. 구멍이 있으면 공기가 빠져나가고 물이 들어와 젖어요. ${guess === 'dry' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`막힌 컵은 공기가 자리를 차지해서 안 젖어요. 구멍이 있으면 공기가 빠져나가고 물이 들어와 젖어요. ${guess === 'skip' ? '' : guess === 'dry' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
     }
   }
   function moveTo(ny) {
@@ -131,23 +132,22 @@ export async function mountStateAir(el, opts = {}) {
       const p = onWall(THREE, ray, 0, pt); if (!p) return;
       moveTo(p.y - h.from);
     },
-    up: (h) => {
-      if (h.locked) return;
+    up: (h) => { if (!h.locked) release(); },
+  });
+  // 컵에서 손을 뗀다: 다 들어 올렸으면 휴지를 확인한다
+  function release() {
       if (touched && y >= LEVEL + 0.1 && cupNo === 1 && !soaked) { touched = false; tip('방울이 다 올라오기 전에 들었어요. 바닥까지 눌러 잠깐 기다려요.'); guide(); return; }
       if (touched && y >= LEVEL + 0.1) { lab.tween(0.3, (u) => { y = y + (UP - y) * u; draw(); }, lifted); return; }
       if (!touched) tip('더 아래까지! 컵을 바닥까지 눌러요.');
       else if (y > FLOOR + 0.3) tip('컵을 물 위로 다 들어 올려요.');
       guide();
-    },
-  });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; step(1); el.dataset.state = 'test';
-      tip('좋아요! 컵을 잡고 아래로 끌어 물속에 눌러요.'); guide();
-    },
-    again: reset,
-  });
+  }
+  const choose = (k) => {
+    if (guess) return;
+    guess = k; step(1); el.dataset.state = 'test';
+    tip('좋아요! 컵을 잡고 아래로 끌어 물속에 눌러요.'); guide();
+  };
+  onChoose(lab, el, { guess: choose, again: reset });
   lab.frames.add((dt) => {
     clock += dt;
     const under = clamp(LEVEL - y, 0, H);
@@ -173,6 +173,37 @@ export async function mountStateAir(el, opts = {}) {
   });
   stage.setView({ theta: 0, phi: 1.34, frame: [[-2.85, 0, -1.5], [2.85, 5.75, 2.3]] });
   reset();
+
+  const wait_ = () => wait;   // 컵을 바꾸는 중(자동 모드의 wait와 이름이 겹쳐 따로 읽는다)
+  // 자동 모드: 막힌 컵, 구멍 뚫린 컵 차례로 바닥까지 눌렀다가 들어 올린다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || done.length || touched || y !== UP) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      const go = async (to, ms) => { const from = y; hint(null); await tween(ms, (u) => moveTo(from + (to - from) * u)); };
+      say('휴지를 넣은 막힌 컵을 똑바로 눌러요.');
+      await go(FLOOR, 2500);
+      say('바닥까지 눌렀어요. 물이 컵 속 어디까지 들어왔는지 봐요.');
+      hint(null); await wait(3000);
+      say('컵을 똑바로 들어 올려요.');
+      await go(UP, 2200); release();
+      await until(() => done.length === 1, 600000);
+      say('휴지가 젖지 않았어요! 이번에는 바닥에 구멍을 낸 컵으로 해 봐요.');
+      await until(() => cupNo === 1 && !wait_(), 600000);
+      await wait(1500);
+      say('구멍 뚫린 컵을 눌러요. 공기 방울을 지켜봐요.');
+      await go(FLOOR, 2500);
+      hint(null);
+      await until(() => told, 600000);
+      say('공기가 빠져나가고 물이 들어왔어요.');
+      hint(null); await wait(2500);
+      await go(UP, 2200); release();
+      await until(() => done.length === 2, 600000);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

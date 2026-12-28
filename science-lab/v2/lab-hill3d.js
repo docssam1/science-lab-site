@@ -1,6 +1,7 @@
 // 체험형 3D 실험실: 흙 언덕 물길 — 아이가 경사·물의 양을 고르고, 언덕을 눌러 컵 위치를 정한 뒤
 // '물 붓기'를 누르고 있는 동안 물이 흘러 흙을 깎고 옮겨 쌓는다(hill-sim.js가 실제로 계산).
 // WebGL이 안 되는 기기는 2D 실험실(lab-hill.js)로 돌아간다.
+import { autoRun } from './auto-run.js';
 import { mountHill } from './lab-hill.js';
 import { createSim, GRID, WATERS, SLOPES, toCells } from './hill-sim.js';
 
@@ -169,6 +170,37 @@ export async function mountHill3D(el, opts = {}) {
     renderRows(); onRecord?.(rows); tip('적었어요! 경사나 물의 양을 바꿔 한 번 더 해 봐요.');
   });
   renderRows();
+  // 자동 모드: 경사·물의 양 네 가지를 차례로 다시 쌓고, 컵이 빌 때까지 「물 붓기」를 대신 누른 뒤 표에 적는다.
+  // 두 팀 대결(fixedSource · lowPower + personal:false)에는 넣지 않는다.
+  if (!opts.fixedSource && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (const s of Object.keys(SLOPES)) for (const w of Object.keys(WATERS)) {
+          stop();
+          click(`[data-s="${s}"]`); click(`[data-w="${w}"]`);
+          say(`경사 ${s} · 물 ${w}. 물을 부어 볼게요.`);
+          await wait(1500);
+          // 「잠깐 멈춤」 동안에는 beat가 멈춘다 → 물 붓기도 멈췄다가 이어 붓는다.
+          let beat = performance.now();
+          const hold = () => start({ preventDefault() {} });
+          const watch = setInterval(() => {
+            const paused = performance.now() - beat > 500;
+            if (paused && pouring) stop(); else if (!paused && !pouring && sim.poured < full) hold();
+          }, 100);
+          try {
+            hold();
+            await until(() => { beat = performance.now(); return sim.poured >= full && !sim.drops.length; }, 180000);
+          } finally { clearInterval(watch); stop(); }
+          await wait(2500);
+          click('[data-act=record]');
+          await wait(1200);
+        }
+        say('흐르는 물은 높은 곳의 흙을 깎아 낮은 곳에 쌓아요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   // 책장을 넘겨 실험실이 문서에서 빠지면(해시가 안 바뀌어도) 바로 정리한다.
   const dispose = watchDetached(el, () => stage.dispose());
   return { rows, pause: stop, dispose };

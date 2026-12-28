@@ -1,6 +1,7 @@
 // 5-2 2단원 「손은 따뜻함을 정확하게 알까요?」 — 왼손은 얼음물, 오른손은 따뜻한 물에 담갔다가
 // 두 손을 미지근한 물에 함께 넣어 느낌을 견준다.
 import { open521, dragger, onFloor, shadows, proxy, deskMat, clamp, reduced, choice, onChoose, plate, need, AGAIN, rnd } from './lab-s521-common.js';
+import { autoRun } from './auto-run.js';
 
 const AT = [[-1.5, -0.55], [0, 1.6], [1.5, -0.55]], UP = 1.75, DOWN = 0.8, HOME = [[-2.05, 2.3], [2.05, 2.3]], WAIT = 3, TURN = [-0.62, 0.62];
 const HAND = ['왼손', '오른손'], FIRST = ['얼음물', '따뜻한 물'], FEEL = ['따뜻해요', '차가워요'];
@@ -79,7 +80,7 @@ export async function mountHandTemp(el, opts = {}) {
     hands.forEach((h) => { h.say.visible = true; });
     read('l', FEEL[0]); read('r', FEEL[1]);
     rows = [['왼손', FIRST[0], '따뜻하게 느껴요'], ['오른손', FIRST[1], '차갑게 느껴요']]; report();
-    tip(`같은 물인데 두 손의 느낌이 달라요. 손으로는 온도를 정확히 알 수 없어서 온도계를 써요. ${guess === 'differ' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`같은 물인데 두 손의 느낌이 달라요. 손으로는 온도를 정확히 알 수 없어서 온도계를 써요.${guess === 'differ' ? ' 예상이 맞았어요!' : guess === '—' ? '' : ' 예상과 달랐네요.'}`);
   }
   function reset() {
     lab.clear(); guess = null; phase = 'guess'; wait = 0; rows = [];
@@ -114,14 +115,12 @@ export async function mountHandTemp(el, opts = {}) {
       tip(b < 0 ? '손을 그릇 위까지 끌어요.' : `${HAND[h.i]}은 ${NAMES[goal(h)]}에 담가요.`); guide();
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'first'; step(1); lab.state('first');
-      tip('좋아요! 왼손은 얼음물에, 오른손은 따뜻한 물에 끌어다 담가요.'); guide();
-    },
-    again: reset,
-  });
+  const start = (k) => {
+    if (guess) return;
+    guess = k; phase = 'first'; step(1); lab.state('first');
+    tip('좋아요! 왼손은 얼음물에, 오른손은 따뜻한 물에 끌어다 담가요.'); guide();
+  };
+  onChoose(lab, el, { guess: start, again: reset });
   lab.frames.add((dt) => {
     clock += dt;
     steam.forEach((m, k) => { const f = (clock * 0.3 + k / steam.length) % 1; m.position.set(Math.sin(k * 2.2 + clock * 0.6) * 0.45, 0.8 + f * 1.1, Math.cos(k * 1.7) * 0.4); m.scale.setScalar(0.5 + f * 0.6); m.material.opacity = 0.34 * (1 - f); });
@@ -133,6 +132,30 @@ export async function mountHandTemp(el, opts = {}) {
   stage.fitMargin = 1.0;
   stage.setView({ theta: 0, phi: 0.66, frame: [[-2.75, 0, -1.9], [2.75, 1.9, 3.45]] });
   reset();
+
+  // ── 자동 모드: 손을 놓았을 때와 같은 함수로 그릇에 담근다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      const put = async (h, b) => {
+        hint(null); dip(h, b);
+        await until(() => h.g.rotation.x < -0.41, 5000);
+        hint(null); await wait(1000);
+      };
+      if (guess || phase !== 'guess') click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await wait(800);
+      say('왼손은 얼음물에, 오른손은 따뜻한 물에 담가요.');
+      for (const h of hands) await put(h, goal(h));
+      await until(() => phase === 'mix', 15000);
+      hint(null); await wait(1500);
+      say('이제 두 손을 미지근한 물에 함께 넣어요.');
+      for (const h of hands) await put(h, 1);
+      await until(() => phase === 'done', 5000);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause: () => {}, dispose: lab.dispose,

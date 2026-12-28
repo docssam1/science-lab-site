@@ -1,5 +1,6 @@
 // 3-2 1단원 「네 가지 물질은 어떻게 다를까요?」 — 모양과 크기가 같은 막대 가운데에 같은 추를 끌어다 올린다.
 // 휘는 정도는 교재와 같다: 금속 거의 안 휨, 플라스틱 아주 조금, 나무 조금, 고무 많이. 추를 내리면 다시 펴진다.
+import { autoRun } from './auto-run.js';
 import { dragger, onWall, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -110,7 +111,7 @@ export async function mountMatBend(el, opts = {}) {
   }
   function finish() {
     step(2); hint(null); el.dataset.state = 'done';
-    tip(`고무 막대가 가장 많이 휘고, 금속 막대는 거의 안 휘어요. ${guess === 'rubber' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`고무 막대가 가장 많이 휘고, 금속 막대는 거의 안 휘어요. ${guess === 'skip' ? '' : guess === 'rubber' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
   }
   function reset() {
     lab.clear(); guess = null; on = -1; held = false; done = new Map();
@@ -120,13 +121,14 @@ export async function mountMatBend(el, opts = {}) {
     tip('모양과 크기가 같은 막대 네 개예요. 추를 올리면 가장 많이 휘는 막대는 무엇일까요?');
   }
 
+  // 추를 집어 든다(눌려 있던 막대는 다시 펴진다)
+  const take = () => { lab.clear(); bars.forEach((b) => { if (b.i !== on) b.set(0); }); held = true; tag.visible = false; hint(null); lift(); };
   const pt = new THREE.Vector3();
   dragger(el, lab, {
     pick: (ray) => (ray.intersectObject(weight, true).length ? {} : null),
     down: (h) => {
       if (!guess) { tip('먼저 가장 많이 휘는 막대를 예상해서 눌러요.'); need(el, '.mg-choices .btn'); h.locked = true; return; }
-      lab.clear(); bars.forEach((b) => { if (b.i !== on) b.set(0); });
-      h.from = on; held = true; tag.visible = false; hint(null); lift();
+      h.from = on; take();
       tip('추를 막대 가운데에 올려놓아요.');
     },
     move: (h, ray) => {
@@ -146,16 +148,40 @@ export async function mountMatBend(el, opts = {}) {
       tip(h.from >= 0 ? `추를 내리니 ${BARS[h.from][1]} 막대가 다시 곧게 펴졌어요.` : '추를 막대 가운데에 놓아야 해요.');
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; step(1); el.dataset.state = 'test';
-      tip('좋아요! 추를 끌어서 막대 가운데에 올려 봐요.'); guide();
-    },
-    again: reset,
-  });
+  const choose = (k) => {
+    if (guess) return;
+    guess = k; step(1); el.dataset.state = 'test';
+    tip('좋아요! 추를 끌어서 막대 가운데에 올려 봐요.'); guide();
+  };
+  onChoose(lab, el, { guess: choose, again: reset });
   stage.setView({ theta: 0, phi: 1.46, frame: [[-3.25, 0, -0.5], [3.45, 5.9, 0.6]] });
   reset();
+
+  // 자동 모드: 같은 추를 막대 네 개에 차례로 올려 휘는 정도를 본다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || done.size || on >= 0) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      for (const b of bars) {
+        take();
+        say(`${b.name} 막대 가운데에 추를 올려요.`);
+        const from = weight.position.clone(), to = new THREE.Vector3(0, Y[b.i] + T / 2 + 0.3, Z);
+        let put = false;
+        try {
+          await tween(1300, (u) => weight.position.lerpVectors(from, to, u));
+          held = false; put = true; place(b);
+        } finally {
+          if (!put && !lab.canvas.classList.contains('mg-dragging')) { held = false; weight.position.set(HOME.x, 0.12, Z); tag.visible = true; }
+        }
+        await until(() => done.has(b.i), 600000);
+        hint(null);
+        await wait(2200);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

@@ -3,6 +3,8 @@
 //    (연기 = 화산 가스, 녹아 흘러나온 마시멜로 = 용암, 굳은 것 = 화산 암석)
 // ② 식히기: 뜨거운 백반 물 담기 → 얼음물/상자 고르기 → 식히기(누르고 있기) → 결정 살펴보기 → 표에 적기
 //    (빨리 식힘 → 작은 결정 많이 = 현무암, 천천히 식힘 → 큰 결정 조금 = 화강암). WebGL이 없으면 글로 하는 실험실.
+import { autoRun } from './auto-run.js';
+
 const HEATS = { 약하게: 12, 강하게: 24 };                 // 가열 속도(°C/s)
 const COOLS = { '얼음물(빨리)': 14, '상자(천천히)': 4 };     // 식는 속도(°C/s)
 const MELT = 70, FULL = 1;
@@ -308,6 +310,55 @@ export async function mountVolcano3D(el, opts = {}) {
   }
   $('[data-act=record]').addEventListener('click', record);
   renderRows(); resetAll(); applyExp();
+  // 자동 모드: 화산 모형(불 약하게·강하게)과 식히기(얼음물·상자)를 차례로 처음부터 해 보고 표에 적는다(화면의 단추를 대신 누른다).
+  // 두 팀 대결(lowPower + personal:false)에는 넣지 않는다.
+  if (!(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        // 「누르고 있기」 대신: done이 될 때까지 누른 상태. 「잠깐 멈춤」 동안에는 beat가 멈춘다 → 손을 뗐다가 이어 누른다.
+        const hold = async (done) => {
+          let beat = performance.now();
+          const press = () => start({ preventDefault() {}, type: 'auto' });
+          const watch = setInterval(() => {
+            const paused = performance.now() - beat > 500;
+            if (paused && holding) stop(); else if (!paused && !holding && !done()) press();
+          }, 100);
+          try { press(); await until(() => { beat = performance.now(); return done(); }, 180000); } finally { clearInterval(watch); stop(); }
+        };
+        const main = () => click($main);
+        stop();
+        for (const h of Object.keys(HEATS)) {
+          click('[data-x="화산 모형"]'); click(`[data-h="${h}"]`); click('[data-act=reset]');
+          say(`화산 모형 · 불 ${h}. 차례대로 해 볼게요.`);
+          await wait(1200);
+          main(); await wait(1500);   // 포일 화산 올리기
+          main(); await wait(1200);   // 불 붙이기
+          await hold(() => S.melt >= FULL);
+          await until(() => step === 3, 30000);
+          await wait(2000);
+          main();                     // 불 끄기
+          await until(() => step === 4, 120000);
+          await wait(2000);
+          click('[data-act=record]'); await wait(1500);
+        }
+        for (const c of Object.keys(COOLS)) {
+          click('[data-x="식히기"]'); click(`[data-c="${c}"]`); click('[data-act=reset]');
+          say(`식히기 · ${c}. 차례대로 해 볼게요.`);
+          await wait(1200);
+          main(); await wait(1500);   // 백반 물 담기
+          main(); await wait(1200);   // 식힐 곳 고르기
+          await hold(() => step >= 3);
+          await wait(3000);
+          main();                     // 살펴보고 다음으로
+          await wait(800);
+          click('[data-act=record]'); await wait(1500);
+        }
+        say('백반 물을 빨리 식히면 작은 결정이 많이, 천천히 식히면 큰 결정이 조금 생겨요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   const dispose = watchDetached(el, () => stage.dispose());
   return { rows, pause: stop, dispose };
 }

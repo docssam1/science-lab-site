@@ -1,5 +1,6 @@
 // 3-2 2단원 「밀물과 썰물」 — 같은 바닷가에서 시간을 끌어 보내며 물 높이를 세 시간마다 적는다.
 // 물 높이는 교재의 하루 예와 같다: 0시부터 세 시간마다 1, 4, 7, 4, 1, 4, 7, 4, 1 m.
+import { autoRun } from './auto-run.js';
 import { dragger, onFloor, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -134,7 +135,7 @@ export async function mountSeaTide(el, opts = {}) {
     if (got < 9) tip(`${i * 3}시: ${SAY[i % 4]}`);
     else {
       done = true; step(2); el.dataset.state = 'done'; hint(null);
-      tip(`하루에 물이 가장 높아진 때는 6시와 18시, 두 번이에요. 밀물과 썰물도 두 번씩 있었어요. ${guess === '2' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`하루에 물이 가장 높아진 때는 6시와 18시, 두 번이에요. 밀물과 썰물도 두 번씩 있었어요. ${guess === 'skip' ? '' : guess === '2' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
     }
   }
   function reset() {
@@ -154,14 +155,12 @@ export async function mountSeaTide(el, opts = {}) {
     move: (hd, ray) => { if (!hd.locked) set(ray); },
     up: (hd) => { if (hd.locked) return; held = false; guide(); },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; step(1); el.dataset.state = 'test'; cells(); record();
-      tip('0시의 물 높이를 적었어요. 아래 손잡이를 오른쪽으로 끌어 시간을 보내요.'); guide();
-    },
-    again: reset,
-  });
+  const choose = (k) => {
+    if (guess) return;
+    guess = k; step(1); el.dataset.state = 'test'; cells(); record();
+    tip('0시의 물 높이를 적었어요. 아래 손잡이를 오른쪽으로 끌어 시간을 보내요.'); guide();
+  };
+  onChoose(lab, el, { guess: choose, again: reset });
   lab.frames.add((dt) => {
     clock += dt;
     if (guess && now !== want) {
@@ -175,6 +174,27 @@ export async function mountSeaTide(el, opts = {}) {
   stage.fitMargin = 1.0;
   stage.setView({ theta: 0, phi: 0.92, frame: [[-4.25, 0, -2.6], [4.25, 2.2, 4.8]] });
   reset();
+
+  // 자동 모드: 시간을 세 시간씩 보내며 물 높이를 적는다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || want > 0 || got > 1) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      hint(null);
+      say('0시의 물 높이를 적었어요. 시간을 보내 볼게요.');
+      await wait(2000);
+      for (let i = got; i < 9; i++) {
+        const from = want, to = i * 3;
+        await tween(1400, (u) => { want = from + (to - from) * u; });
+        await until(() => got > i, 600000);
+        hint(null);
+        if (got < 9) await wait(2000);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

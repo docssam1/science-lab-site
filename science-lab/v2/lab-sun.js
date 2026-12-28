@@ -1,5 +1,6 @@
 // 태양계와 별 실험실 — 넣을 물의 양을 골라 「물 넣기」 → 붉은 식용유 덩어리가 뜬 눈금을 표에 적는다. 「흔들기」로 성운설 모형도 본다.
 // 원본 5-D 「떠오르는 태양」. 눈금은 원본 결과의 순서(물이 많을수록 높이 뜸)를 따르는 모형 값이다.
+import { autoRun } from './auto-run.js';
 import { WATERS, sunModel } from '../scenes/rising-sun-model.js';
 export { WATERS, sunModel };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -58,6 +59,28 @@ export async function mountSun(el, opts = {}) {
   const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
+  // 자동 모드: 물의 양을 차례로 바꾸며 지켜보고, 아직 없는 줄만 표에 적는다. 20 mL에서는 「흔들기」도 보여 준다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (const v of WATERS) {
+          click(`[data-ml="${v}"]`);
+          say(`물 ${v} mL. 식용유 덩어리를 지켜봐요.`);
+          await wait(1200);
+          click(run);
+          await until(() => completed && !running, 120000);
+          await wait(2500);
+          if (!rows.some((r) => r.ml === v)) click(record);
+          await wait(900);
+          if (v === 20 && click(shakeBtn)) { await until(() => !running, 120000); await wait(3500); }
+        }
+        say('물을 많이 넣을수록 식용유 덩어리가 더 높이 떴어요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose(); drawRows(); return { rows, dispose };
 }
 export async function mountSun2D(el, opts = {}) { return mountSun(el, { ...opts, force2D: true }); }

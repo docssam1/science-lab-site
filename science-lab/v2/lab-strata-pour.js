@@ -4,6 +4,7 @@
 import { dragger, onWall, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { onActs, need } from './lab-s42-common.js';
 import { openS511, quiet } from './lab-s511-common.js';
+import { autoRun } from './auto-run.js';
 
 const SOIL = {
   gravel: { name: '자갈', ga: '자갈이', t: 0.55, layer: { k: 'gravel', s: 1.2 }, bits: [0x8d8f92, 0xd9cbb4, 0xa1674d, 0x6c7278], r: 0.065, n: 110, band: 0x5b6b7a },
@@ -167,5 +168,25 @@ export async function mountStrataPour(el, opts = {}) {
   });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), reset });
   reset();
+
+  // ── 자동 모드: 컵을 톡 누른 것처럼 차례로 붓는다. 층 고르기는 아이 몫으로 남긴다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      click('[data-act="reset"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('—');
+      hint(null); say('컵을 하나씩 통에 부어요.');
+      for (const c of cups) {
+        await wait(1200);
+        if (!poured.includes(c.key)) pour(c);
+        await until(() => poured.includes(c.key) && !busy, 10000);
+        hint(null);
+      }
+      await until(() => phase === 3, 4000);
+      if (phase === 2) say(`먼저 부은 ${SOIL[poured[0]].name} 층이 맨 아래예요. 먼저 넣은 것이 아래에 놓여요.`);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

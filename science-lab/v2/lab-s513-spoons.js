@@ -1,6 +1,7 @@
 // 5-1 3단원 「어떤 가루가 물에 가장 많이 녹을까요?」
 // 같은 온도의 물 50 mL가 든 비커 세 개에 소금·설탕·베이킹 소다를 한 숟가락씩 넣고 저어, 바닥에 남는지 본다.
 // 숫자는 교재 표: 설탕은 10숟가락까지 모두 녹고, 소금은 9숟가락부터, 베이킹 소다는 3숟가락부터 바닥에 남는다.
+import { autoRun } from './auto-run.js';
 import { dragger, onWall, shadows, proxy, deskMat, clamp } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -110,7 +111,7 @@ export async function mountSpoonLimit(el, opts = {}) {
   }
   function finish() {
     step(2); hint(null); el.dataset.state = 'done';
-    tip(`설탕이 가장 많이 녹고, 다음은 소금, 베이킹 소다 차례예요. ${guess === 'sugar' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`설탕이 가장 많이 녹고, 다음은 소금, 베이킹 소다 차례예요. ${guess === 'skip' ? '' : guess === 'sugar' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
   }
 
   dragger(el, lab, {
@@ -135,16 +136,13 @@ export async function mountSpoonLimit(el, opts = {}) {
       else { cups.forEach((c) => { c.spoon.position.y = UP; }); tip('숟가락을 비커 입구까지 더 내려요.'); guide(); }
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (count > 0) return;
-      guess = k; started = true; step(1); el.dataset.state = 'go';
-      addBtn().disabled = false; need(el, '[data-act="add"]');
-      tip('숟가락을 아래로 끌어 세 비커에 한 숟가락씩 넣어요.'); guide();
-    },
-    again: () => reset(),
-    more: { add },
-  });
+  const choose = (k) => {
+    if (count > 0) return;
+    guess = k; started = true; step(1); el.dataset.state = 'go';
+    addBtn().disabled = false; need(el, '[data-act="add"]');
+    tip('숟가락을 아래로 끌어 세 비커에 한 숟가락씩 넣어요.'); guide();
+  };
+  onChoose(lab, el, { guess: choose, again: () => reset(), more: { add } });
   function reset() {
     lab.clear(); count = 0; guess = null; busy = false; started = false; grab = null;
     cups.forEach((c) => {
@@ -156,6 +154,26 @@ export async function mountSpoonLimit(el, opts = {}) {
     tip('같은 온도의 물 50 mL에 가장 많이 녹는 가루는 무엇일까요?');
   }
   reset();
+
+  // 자동 모드: 세 비커에 한 숟가락씩 열 번 넣고 젓는다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      if (guess === 'skip' || busy || count > 0) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      hint(null);
+      say('세 비커에 가루를 한 숟가락씩 넣고 저어요.');
+      await wait(1500);
+      while (count < MAX) {
+        const n = count + 1;
+        click('[data-act="add"]');
+        await until(() => count >= n && !busy, 600000);
+        if (count < MAX) await wait(count === 3 || count === 9 ? 2500 : 900);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     rows: lab.rows,

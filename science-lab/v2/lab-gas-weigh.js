@@ -1,5 +1,6 @@
 // 4-2 「여러 가지 기체」 01 — 공기를 더 넣으면 무게가 달라질까요?
 // 저울에 올린 페트병 마개의 손잡이를 눌러 공기를 넣는다. 0번 · 15번 · 30번의 무게를 적는다.
+import { autoRun } from './auto-run.js';
 import { dragger, proxy, shadows, deskMat, reduced } from './lab-mag-common.js';
 import { openLab, holdButton, board, onActs, need } from './lab-s42-common.js';
 
@@ -81,7 +82,7 @@ export async function mountGasWeigh(el, opts = {}) {
     }, () => { body.scale.x = BS; if (phase !== 2) pads.forEach((m) => { m.visible = false; }); });
     if (phase === 2) {
       squeezed = true; need(el, null);
-      tip(`단단해요! 모양은 거의 그대로인데 ${(weight(30) - weight(0)).toFixed(1)} g 무거워졌어요. 공기도 무게가 있어요. (내 예상: ${guess})`);
+      tip(`단단해요! 모양은 거의 그대로인데 ${(weight(30) - weight(0)).toFixed(1)} g 무거워졌어요. 공기도 무게가 있어요.${guess === 'skip' ? '' : ` (내 예상: ${guess})`}`);   // 'skip': 자동 모드에서 예상을 안 누름
     } else tip(n < 15 ? '말랑말랑, 잘 눌려요.' : '아까보다 단단해졌어요.');
   }
   function choose(v) {
@@ -104,5 +105,26 @@ export async function mountGasWeigh(el, opts = {}) {
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), squeeze, reset });
   if (reduced()) setKnob(UP);
   reset();
+  // 자동 모드: 처음 무게를 적고 15번, 30번까지 손잡이를 누른 뒤 병을 눌러 본다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      release(); reset();
+      say('공기를 더 넣으면 병의 무게는 어떻게 될까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await wait(2000);
+      try {
+        for (const goal of [15, 30]) {
+          start();
+          await until(() => n >= goal, 6e5);
+          await wait(2800);
+        }
+      } finally { release(); }
+      click('[data-act="squeeze"]');
+      await wait(2500);
+    },
+  });
+  lab.stage._cleanups.push(() => runner.stop());
   return { get rows() { return rows; }, pause: release, dispose: lab.dispose };
 }

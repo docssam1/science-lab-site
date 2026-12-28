@@ -1,5 +1,6 @@
 // 3-2 2단원 「바닷물과 수돗물을 끓이면 무엇이 남을까요?」 — 증발 접시 두 개에 같은 양을 담고, 끓이고, 돋보기로 남은 것을 살핀다.
 // 결과 말은 교재 표 그대로(바닷물: 하얀 알갱이가 많이 남아요 / 수돗물: 남는 것이 거의 없어요).
+import { autoRun } from './auto-run.js';
 import { dragger, onFloor, shadows, proxy, deskMat, clamp } from './lab-mag-common.js';
 import { holdButton } from './lab-s42-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
@@ -155,7 +156,7 @@ export async function mountSeaEvap(el, opts = {}) {
   }
   function finish() {
     phase = 'done'; el.dataset.state = 'done'; hint(null); cell(); report();
-    tip(`바닷물에는 소금 같은 물질이 많이 녹아 있어서 하얀 알갱이가 많이 남아요. ${guess === 'sea' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`바닷물에는 소금 같은 물질이 많이 녹아 있어서 하얀 알갱이가 많이 남아요. ${guess === 'skip' ? '' : guess === 'sea' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
   }
   function reset() {
     lab.clear(); guess = null; phase = 'guess'; p = 0; boiling = false; boil.hidden = true;
@@ -196,23 +197,24 @@ export async function mountSeaEvap(el, opts = {}) {
       guide();
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'pour'; step(1); el.dataset.state = 'pour';
-      tip('좋아요! 비커를 끌어 같은 이름의 접시에 물을 부어요.'); guide();
-    },
-    again: reset,
-  });
+  const choose = (k) => {
+    if (guess) return;
+    guess = k; phase = 'pour'; step(1); el.dataset.state = 'pour';
+    tip('좋아요! 비커를 끌어 같은 이름의 접시에 물을 부어요.'); guide();
+  };
+  onChoose(lab, el, { guess: choose, again: reset });
   const stopBoil = () => {
     if (!boiling) return;
     boiling = false; cell();
     if (phase === 'boil' && p < 1) { tip('손을 떼면 멈춰요. 물이 다 날아갈 때까지 꾹 눌러요.'); need(el, '[data-act="boil"]'); }
   };
-  holdButton(lab, boil, () => { if (phase !== 'boil') return; boiling = true; need(el, null); cell(); tip('부글부글 끓어요. 접시 속 물을 지켜봐요.'); }, stopBoil);
+  const startBoil = () => { if (phase !== 'boil') return; boiling = true; need(el, null); cell(); tip('부글부글 끓어요. 접시 속 물을 지켜봐요.'); };
+  holdButton(lab, boil, startBoil, stopBoil);
+  let autoHeat = 0;   // 자동 모드가 끓이는 동안 계속 새로 쓰는 시각. 끊기면(멈춤·그만) 불을 끈다.
 
   lab.frames.add((dt) => {
     clock += dt;
+    if (autoHeat && performance.now() - autoHeat > 800) { autoHeat = 0; stopBoil(); }
     if (boiling && phase === 'boil') { p = Math.min(1, p + dt / BOIL); draw(); if (p >= 1) boiled(); }
     sides.forEach((s) => {
       s.ringMat.color.setHex(boiling ? 0xff6a2a : 0x746a60);
@@ -245,6 +247,42 @@ export async function mountSeaEvap(el, opts = {}) {
   stage.fitMargin = 1.05;
   stage.setView({ theta: 0, phi: 0.72, frame: [[-3.45, 0, -1.4], [3.45, 1.5, 3.7]] });
   reset();
+
+  // 자동 모드: 두 접시에 물을 담고, 끓이고, 돋보기로 남은 것을 살핀다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || sides.some((s) => s.poured || s.busy)) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      for (const s of sides) {
+        hint(null); s.busy = true;
+        say(`${NAME[s.i]}을 ‘${NAME[s.i]}’ 접시에 부어요.`);
+        const from = s.beaker.position.clone(), to = new THREE.Vector3(s.x + s.sign * 1.2, 1.7, 0.8);
+        let put = false;
+        try {
+          await tween(1200, (u) => s.beaker.position.lerpVectors(from, to, u));
+          put = true; pour(s);
+        } finally { if (!put) { s.busy = false; home(s); } }
+        await until(() => s.poured, 600000);
+        hint(null); await wait(1500);
+      }
+      say('두 접시에 같은 양을 담았어요. 이제 끓여요.');
+      await wait(2000);
+      while (phase === 'boil') { autoHeat = performance.now(); if (!boiling) startBoil(); await wait(40); }
+      autoHeat = 0;
+      say('물이 모두 날아갔어요. 돋보기로 남은 것을 살펴봐요.');
+      hint(null); await wait(2000);
+      for (const s of sides) {
+        hint(null);
+        const from = lens.position.clone(), to = new THREE.Vector3(s.x, LENS_Y, 0.95);
+        await tween(1500, (u) => lens.position.lerpVectors(from, to, u));
+        await until(() => s.seen, 600000);
+        hint(null); await wait(3000);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause: stopBoil, dispose: lab.dispose,

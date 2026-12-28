@@ -58,7 +58,7 @@ export function autoRun(el, { host, before, script, say = () => {}, keep = '[dat
     if (k === 'play') play();
     else if (k === 'stop') { stop(); say('자동 보기를 멈췄어요. 이제 직접 해 봐요.'); }
     else if (k === 'pause' && run) { run.paused = !run.paused; btn.textContent = run.paused ? '이어 보기' : '잠깐 멈춤'; }
-    else if (run && e.isTrusted && !btn.matches(keep)) stop();   // 예상 단추는 괜찮다
+    else if (run && e.isTrusted && !btn.matches(keep) && !btn.matches('.fl-open, .fl-close, .fl-fold')) stop();   // 예상·전체 화면 단추는 괜찮다
   };
   // 실험 화면(3D·그림)이나 손잡이를 직접 만지면 멈춘다. 글·표를 만지는 것(화면 넘기기)은 괜찮다.
   const onDown = (e) => { if (run && e.isTrusted && !e.target.closest('button') && e.target.closest('canvas, svg, input, select, [draggable="true"]')) stop(); };

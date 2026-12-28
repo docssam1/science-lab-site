@@ -1,5 +1,6 @@
 // 4-2 Ⅱ 생물과 환경 「강물이 더러워지면 사는 동물이 달라질까요?」
 // 산골짜기, 마을 앞, 하수가 흘러드는 곳. 뜰채를 손가락으로 끌어 강물에 넣으면 흰 관찰 접시에 그곳의 동물이 담긴다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onFloor, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { addCss, fontReady, mover, smooth, screenXY } from './lab-s4212-common.js';
 
@@ -253,7 +254,7 @@ export async function mountRiver(el, opts = {}) {
     read('spot', s.name); read('water', s.water); read('count', `${seen.size}/3`);
     if (seen.size === 3) {
       step(3); el.dataset.state = 'all'; hint(null);
-      tip(`물이 더러워지면 사는 동물이 달라져요. 가재는 맑은 산골짜기에 살아요. ${guess === 'up' ? '내 예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`물이 더러워지면 사는 동물이 달라져요. 가재는 맑은 산골짜기에 살아요.${guess === 'skip' ? '' : guess === 'up' ? ' 내 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);   // 'skip': 자동 모드에서 예상을 안 누름
     } else {
       step(1); el.dataset.state = 'found'; guideNext();
       tip(`${s.name}: ${s.water}. ${s.found.map((id) => NAMES[id]).join(', ')}가 있어요.`);
@@ -266,6 +267,9 @@ export async function mountRiver(el, opts = {}) {
     tip('가재는 강의 어느 곳에서 살까요?');
   }
 
+  function begin() {
+    step(1); el.dataset.state = 'go'; tip('뜰채를 손가락으로 끌어 강물 한 곳에 놓아요. 세 곳을 모두 떠서 비교해요.'); guideNext();
+  }
   const pt = new THREE.Vector3();
   const spotAt = (p) => (p.z < -1.0 && p.z > -3.7 ? SPOTS.reduce((a, s) => (Math.abs(p.x - s.x) < Math.abs(p.x - a.x) ? s : a)) : null);
   dragger(el, lab, {
@@ -297,7 +301,7 @@ export async function mountRiver(el, opts = {}) {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.guess) {
       guess = b.dataset.guess; press(); el.querySelectorAll('.mg-need').forEach((x) => x.classList.remove('mg-need'));
-      step(1); el.dataset.state = 'go'; tip('뜰채를 손가락으로 끌어 강물 한 곳에 놓아요. 세 곳을 모두 떠서 비교해요.'); guideNext();
+      begin();
     } else if (b.dataset.act === 'again') reset();
   };
   el.addEventListener('click', onClick);
@@ -310,6 +314,30 @@ export async function mountRiver(el, opts = {}) {
   };
   stage.setView({ theta: 0, phi: 0.52, frame: [[-2.62, 0, -3.65], [2.62, 1.9, 3.35]] });
   reset();
+  // 자동 모드: 처음으로 되돌린 뒤 산골짜기 → 마을 앞 → 하수 옆 차례로 뜰채를 넣어 떠 본다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      say('가재는 강의 어느 곳에서 살까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; press(); begin(); }
+      for (let i = 0; i < SPOTS.length; i++) {
+        const s = SPOTS[i];
+        if (seen.has(s.id)) continue;
+        hint(null); say(`${s.name}의 강물로 뜰채를 옮겨요.`);
+        try {
+          const from = restAt.clone(), over = new THREE.Vector3(s.x, 0.6, RZ);
+          await tween(1100, (u) => net.position.lerpVectors(from, over, u));
+          rings[i].visible = true; await wait(400); rings[i].visible = false;
+          scoop(s);
+        } finally { rings[i].visible = false; if (!busy) net.position.copy(restAt); }
+        await until(() => !busy, 6e5);
+        await wait(2500);
+      }
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

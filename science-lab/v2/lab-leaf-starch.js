@@ -2,6 +2,7 @@
 // 잎 한쪽을 알루미늄박으로 감싸 햇빛을 받게 한 뒤, 알코올로 초록색을 빼고 아이오딘-아이오딘화 칼륨 용액을 떨어뜨린다.
 import { dragger, onFloor, onWall, proxy, shadows, deskMat, clamp } from './lab-mag-common.js';
 import { open613, onChoose, choice, AGAIN, canvasTex, reduced } from './lab-s613-common.js';
+import { autoRun } from './auto-run.js';
 
 const PI = Math.PI, BAND = [0.6, 1.0];
 
@@ -250,7 +251,8 @@ export async function mountLeafStarch(el, opts = {}) {
   // ── 손으로 끌기
   const pt = V(0, 0, 0);
   const hit = (ray, o) => ray.intersectObject(o).length > 0;
-  dragger(el, lab, {
+  const sunTo = (t) => { hours = clamp(Math.max(hours, t), 0, 1); sun.position.copy(sunAt(hours)); el.dataset.t = hours.toFixed(2); };
+  const hand = {
     pick: (ray) => {
       if (busy) return null;
       if (phase === 'wrap' || phase === 'unwrap') return hit(ray, foilGrab) ? { k: phase } : null;
@@ -274,7 +276,7 @@ export async function mountLeafStarch(el, opts = {}) {
     },
     move: (h, ray) => {
       if ((h.k === 'wrap' || h.k === 'unwrap') && h.off && onWall(THREE, ray, 0.1, pt)) { foil.position.copy(pt).add(h.off); foil.position.set(clamp(foil.position.x, -1.4, 1.8), clamp(foil.position.y, 0.3, 3.2), 0.12); }
-      if (h.k === 'sun' && h.off !== undefined && onWall(THREE, ray, -0.4, pt)) { hours = clamp(Math.max(hours, (pt.x + 1.35) / 3.0 + h.off), 0, 1); sun.position.copy(sunAt(hours)); el.dataset.t = hours.toFixed(2); }
+      if (h.k === 'sun' && h.off !== undefined && onWall(THREE, ray, -0.4, pt)) sunTo((pt.x + 1.35) / 3.0 + h.off);
       if ((h.k === 'alc' || h.k === 'rinse') && h.off && onWall(THREE, ray, leaf.position.z, pt)) { const z = leaf.position.z; leaf.position.copy(pt).add(h.off); leaf.position.set(clamp(leaf.position.x, -1.5, 1.6), clamp(leaf.position.y, 0.2, 2.4), z); }
       if (h.k === 'io' && h.off && onFloor(THREE, ray, 0.7, pt)) { const q = pt.clone().add(h.off); dropper.position.set(clamp(q.x, -1.3, 1.5), 0.7, clamp(q.z, -1.3, 1.2)); }
     },
@@ -311,9 +313,59 @@ export async function mountLeafStarch(el, opts = {}) {
         if (phase === 'io') { tip(drops.length ? '아직 안 묻은 곳이 있어요. 골고루 떨어뜨려요.' : '스포이트를 잎 위로 끌고 가요.'); hint({ from: () => dropper, to: () => V(0, 0.7, -0.5), far: 0.75, label: '골고루 떨어뜨려요' }); }
       }
     },
-  });
+  };
+  dragger(el, lab, hand);
 
-  onChoose(lab, el, { guess: (v) => { guess = v; go('wrap'); }, again: reset });
+  const start = (v) => { guess = v; go('wrap'); };
+  onChoose(lab, el, { guess: start, again: reset });
   reset();
+
+  // ── 자동 모드: 손으로 끄는 것과 같은 함수로 옮기고 놓는다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      const reach = async (p, s) => { await until(() => phase === p && !busy, 15000); hint(null); if (s) say(s); };
+      const slideTo = (o, to, ms) => { const a = o.position.clone(); return tween(ms, (u) => o.position.lerpVectors(a, to, u)); };
+      click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await reach('wrap', '알루미늄박으로 큰 잎의 가운데를 감싸요.');
+      await slideTo(foil, V(BANDAT.x, BANDAT.y, 0.12), 1600);
+      hand.up({ k: 'wrap' });
+      await reach('sun', '하루 넘게 햇빛을 비춰요.');
+      const h0 = hours;
+      await tween(3500, (u) => sunTo(h0 + (1 - h0) * u));
+      hand.up({ k: 'sun' });
+      await reach('unwrap', '알루미늄박을 벗겨요.');
+      foilName.visible = true;
+      await slideTo(foil, V(FOIL_HOME.x, FOIL_HOME.y, 0.12), 1400);
+      hand.up({ k: 'unwrap' });
+      await reach('alc', '잎을 알코올 컵에 넣고 뜨거운 물로 데워요.');
+      await slideTo(leaf, V(-0.55, 2.0, leaf.position.z), 1600);
+      hand.up({ k: 'alc' });
+      await reach('rinse', '초록색이 빠진 잎을 헹굼 물에 헹궈요.');
+      await slideTo(leaf, V(1.15, 1.3, leaf.position.z), 1600);
+      hand.up({ k: 'rinse' });
+      await reach('io', '아이오딘 용액을 골고루 떨어뜨려요.');
+      // 잎 위를 줄지어 오가며 한 방울씩
+      const spots = [0.25, 0.5, 0.75, 1.0, 1.25, 1.45].flatMap((y, i) => {
+        const w = halfWidth(y) * 0.7;
+        return (i % 2 ? [w, 0, -w] : [-w, 0, w]).map((x) => V(x * S, 0.7, (0.82 - y) * S));
+      });
+      for (const at of spots) {
+        if (phase !== 'io') break;
+        await slideTo(dropper, at, 300);
+        drip();
+        await wait(260);
+      }
+      await reach('ask');
+      await until(() => phase !== 'ask', 3500);
+      if (phase !== 'ask') return;
+      say('빛을 받은 곳은 청람색이 됐어요. 가렸던 곳은 거의 그대로예요.');
+      await wait(3000);
+      hand.down({ k: 'ask', uv: { x: 0.5, y: 1.3 / 1.7 } });
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rec ? rows() : []; }, pause() { dripping = false; }, dispose: lab.dispose };
 }

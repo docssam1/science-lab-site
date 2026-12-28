@@ -1,5 +1,6 @@
 // 4-2 「여러 가지 기체」 02 — 산소는 어떻게 모을 수 있을까요?
 // 핀치 집게를 누르고 있으면 묽은 과산화 수소수가 흘러 산소가 나온다. 처음 병은 버리고 다시 모은다.
+import { autoRun } from './auto-run.js';
 import { dragger, onWall, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { openLab, holdButton, onActs, need } from './lab-s42-common.js';
 
@@ -149,5 +150,28 @@ export async function mountGasOxygen(el, opts = {}) {
   holdButton(lab, $open, start, stop);
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), toss, reset });
   reset();
+  // 자동 모드: 집게를 열어 첫 병을 모으고, 버린 뒤 다시 모은다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      stop(); reset();
+      say('산소를 모으면 집기병의 어느 쪽부터 찰까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await wait(1200);
+      const fill = async () => {
+        lab.show();
+        try { start(); await until(() => !holding, 6e5); } finally { stop(); }
+      };
+      await fill();
+      await wait(3000);
+      click($toss);
+      await until(() => phase === 3, 6e5);
+      await wait(1800);
+      await fill();
+      await wait(2500);
+    },
+  });
+  lab.stage._cleanups.push(() => runner.stop());
   return { get rows() { return rows; }, pause: stop, dispose: lab.dispose };
 }

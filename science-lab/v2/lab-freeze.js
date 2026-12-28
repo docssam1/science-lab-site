@@ -1,5 +1,7 @@
 // 가상 실험실: 얼음 병 저울 — 물의 양을 고르고 얼리거나 녹여서, 높이(칸)와 무게(g)를 표에 적는다.
 // 모델: 물이 얼면 부피가 약 1.1배로 늘어난다(높이 늘어남). 무게는 변하지 않는다. 병 무게 20 g, 물 1 mL = 1 g.
+import { autoRun } from './auto-run.js';
+
 const BOTTLE_G = 20, GROW = 1.1;
 export function freezeModel(ml, frozen) {
   const water = ml / 10;                                  // 물 높이(칸) — 10 mL = 1칸
@@ -166,6 +168,34 @@ export async function mountFreeze(el, opts = {}) {
     renderRows(); onRecord?.(rows); tip(`적었어요! ${frozen ? '녹이거나 물의 양을 바꿔' : '얼려서'} 한 번 더 재 봐요.`);
   });
   placeMark(ml / 10); setWater(ml / 10, 0); lcd(shownMass); read(); renderRows();
+  // 자동 모드: 물의 양마다 「물」을 적고, 얼려서 「얼음」을 적고, 다시 녹인다(화면의 단추를 대신 누른다).
+  // 두 팀 대결(lowPower + personal:false)에는 넣지 않는다.
+  if (!(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        const rec = $('[data-act=record]');
+        await until(() => !busy, 120000);
+        for (const a of amounts) {
+          click(`[data-ml="${a}"]`);
+          await until(() => !busy, 120000);
+          await wait(1000);
+          click(rec);
+          await wait(1000);
+          click($t);
+          await until(() => !busy && frozen, 120000);
+          await wait(2800);
+          click(rec);
+          await wait(1000);
+          click($t);
+          await until(() => !busy && !frozen, 120000);
+          await wait(1500);
+        }
+        say('물이 얼면 높이는 올라가지만 무게는 그대로예요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   const dispose = watchDetached(el, () => stage.dispose());
   return { rows, pause() {}, dispose };
 }

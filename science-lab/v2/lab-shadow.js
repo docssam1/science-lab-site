@@ -1,5 +1,6 @@
 // 그림자 살펴보기 실험실 — 빛(손전등·햇빛) · 물체(불투명·투명) · 물체 위치를 골라 불을 켜고, 스크린의 그림자를 표에 적는다.
 // 그림자 크기는 장면과 같은 기하식(shadowCm)으로 계산한다: 손전등 = 6 cm × 60/(빛~물체 거리), 햇빛 = 6 cm 그대로.
+import { autoRun } from './auto-run.js';
 import { PLACES, EYE_Y, shadowCm } from '../scenes/shadow-box-model.js';
 export const LIGHTS = ['손전등', '햇빛'], OBJECTS = ['종이 인형', '투명 필름 인형'], PLACE_NAMES = Object.keys(PLACES);
 export function shadowModel(light, object, place) {
@@ -83,6 +84,25 @@ export async function mountShadow(el, opts = {}) {
   const dispose = () => { if (dead) return; dead = true; offs.forEach((f) => f()); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
+  // 자동 모드: 불을 켠 채 빛·물체·위치를 차례로 바꾸고, 아직 없는 줄만 표에 적는다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        if (!lit) click(run);
+        for (const l of LIGHTS) for (const o of OBJECTS) for (const p of PLACE_NAMES) {
+          click(`[data-light="${l}"]`); click(`[data-object="${o}"]`); click(`[data-place="${p}"]`);
+          if (!lit) click(run);
+          await wait(2200);
+          if (!rows.some((r) => r.light === l && r.object === o && r.place === p)) click(record);
+          await wait(700);
+        }
+        say('빛은 곧게 나아가요. 손전등은 빛에 가까울수록 그림자가 커지고, 햇빛 그림자는 크기가 같아요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose(); drawRows(); return { rows, dispose };
 }
 export async function mountShadow2D(el, opts = {}) { return mountShadow(el, { ...opts, force2D: true }); }

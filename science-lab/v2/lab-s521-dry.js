@@ -1,6 +1,7 @@
 // 5-2 1단원 「소금물에서 물만 날려 보내면 무엇이 남을까요?」 — 소금물을 두 접시에 담아 하나는 가열하고 하나는 햇볕에 둔다.
 // 가열하면 빨리, 햇볕에서는 천천히 물이 날아가고 두 접시 모두 하얀 소금이 남는다.
 import { open521, dragger, onFloor, shadows, proxy, deskMat, clamp, holdButton, choice, onChoose, plate, need, AGAIN, rnd } from './lab-s521-common.js';
+import { autoRun } from './auto-run.js';
 
 const DX = 1.72, BASE = 0.66, FULL = 0.24, BEAK_Z = 3.2, HOT = 4.5, SUN = 11, R = 1.25;
 const WATER = 0x8fd0ee;
@@ -137,20 +138,19 @@ export async function mountSaltDry(el, opts = {}) {
       home(); tip(d[n] < 1.45 ? '이 접시는 이미 담았어요. 다른 접시에 담아요.' : '비커를 접시 위까지 끌어요.'); guide();
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'pour'; step(1); lab.state('pour'); cell();
-      tip('좋아요! 소금물 비커를 끌어 접시 두 개에 하나씩 담아요.'); guide();
-    },
-    again: reset,
-  });
+  const start = (k) => {
+    if (guess) return;
+    guess = k; phase = 'pour'; step(1); lab.state('pour'); cell();
+    tip('좋아요! 소금물 비커를 끌어 접시 두 개에 하나씩 담아요.'); guide();
+  };
+  onChoose(lab, el, { guess: start, again: reset });
   const stop = () => {
     if (!running) return;
     running = false;
     if (phase === 'dry') { tip(sides[0].p >= 1 ? '햇볕 접시에는 아직 물이 있어요. 더 꾹 눌러요.' : '손을 떼면 시간이 멈춰요. 계속 꾹 눌러요.'); need(el, '[data-act="time"]'); }
   };
-  holdButton(lab, time, () => { if (phase !== 'dry') return; running = true; need(el, null); tip('가열 장치 접시와 햇볕 접시의 물을 견주어 봐요.'); }, stop);
+  const run = () => { if (phase !== 'dry') return; running = true; need(el, null); tip('가열 장치 접시와 햇볕 접시의 물을 견주어 봐요.'); };
+  holdButton(lab, time, run, stop);
   lab.frames.add((dt) => {
     clock += dt;
     if (running && phase === 'dry') {
@@ -160,7 +160,7 @@ export async function mountSaltDry(el, opts = {}) {
       if (sides[1].p >= 1) {
         phase = 'done'; running = false; lab.state('done'); step(3); time.hidden = true; need(el, null);
         rows = [...rows, ['한참 뒤', '하얀 소금', '하얀 소금']]; report();
-        tip(`물은 수증기가 되어 날아가고 하얀 소금이 남아요. 가열하면 햇볕보다 빨리 날아가요. ${guess === 'salt' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+        tip(`물은 수증기가 되어 날아가고 하얀 소금이 남아요. 가열하면 햇볕보다 빨리 날아가요.${guess === 'salt' ? ' 예상이 맞았어요!' : guess === '—' ? '' : ' 예상과 달랐네요.'}`);
       }
       cell(); draw();
     }
@@ -184,6 +184,26 @@ export async function mountSaltDry(el, opts = {}) {
   stage.fitMargin = 1.02;
   stage.setView({ theta: 0, phi: 0.88, frame: [[-3.25, 0, -1.7], [3.25, 2.4, 4.0]] });
   reset();
+
+  // ── 자동 모드: 두 접시에 담고, 시간 단추를 누르고 있는다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      if (guess || phase !== 'guess') click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      for (const s of sides) {
+        await until(() => phase === 'pour', 10000);
+        if (s.poured || phase !== 'pour') continue;
+        await wait(800);
+        hint(null); say('접시에 소금물을 담아요.'); pour(s);
+      }
+      await until(() => phase === 'dry', 10000);
+      await wait(2000);
+      try { run(); await until(() => phase === 'done', 90000); } finally { stop(); }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause: stop, dispose: lab.dispose,

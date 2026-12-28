@@ -1,5 +1,6 @@
 // 3-1 Ⅰ 힘과 우리 생활 「무거운 물체는 어디에 놓아야 할까요?」
 // 수평대 왼쪽의 나무토막 2개를 손가락으로 끌어 옮긴다. 오른쪽 1개는 4칸. 무게×칸이 큰 쪽이 내려간다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onWall, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { fontReady, screenXY } from './lab-s4212-common.js';
 import { addCss311, choice, pressed, needChoice, clearNeed, onClicks, disc } from './lab-s311-common.js';
@@ -63,7 +64,7 @@ export async function mountLevelBoard(el, opts = {}) {
     record(d);
     if (sign(d) === 0) {
       step(3); el.dataset.state = 'level'; hint(null);
-      tip(`수평! 무거운 2개는 2칸, 가벼운 1개는 4칸이에요. ${guess === 'in' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`수평! 무거운 2개는 2칸, 가벼운 1개는 4칸이에요.${guess === 'skip' ? '' : guess === 'in' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);   // 'skip': 자동 모드에서 예상을 안 누름
     } else {
       step(1); el.dataset.state = 'tilt';
       tip(sign(d) > 0 ? `${d}칸: 왼쪽이 아직 내려가요. 받침점 쪽으로!` : `${d}칸: 오른쪽이 내려가요. 조금 바깥으로!`);
@@ -75,6 +76,10 @@ export async function mountLevelBoard(el, opts = {}) {
     tip('2개 쪽이 내려갔어요. 수평이 되려면 2개를 어느 쪽으로 옮길까요?');
   }
 
+  function begin(v) {
+    guess = v; pressed(el, guess); clearNeed(el); step(1); el.dataset.state = 'tilt'; record(4);
+    tip('빨간 나무토막 2개를 손가락으로 끌어 옮겨요.'); guide();
+  }
   const pt = new THREE.Vector3();
   dragger(el, lab, {
     pick: (ray) => (ray.intersectObject(grab).length ? {} : null),
@@ -94,10 +99,8 @@ export async function mountLevelBoard(el, opts = {}) {
     },
   });
   onClicks(el, stage, (b) => {
-    if (b.dataset.guess && !guess) {
-      guess = b.dataset.guess; pressed(el, guess); clearNeed(el); step(1); el.dataset.state = 'tilt'; record(4);
-      tip('빨간 나무토막 2개를 손가락으로 끌어 옮겨요.'); guide();
-    } else if (b.dataset.act === 'again') reset();
+    if (b.dataset.guess && !guess) begin(b.dataset.guess);
+    else if (b.dataset.act === 'again') reset();
   });
   stage.update = (dt, t, raw) => {
     const s = Math.min(raw ?? dt, 0.1); clock += s;
@@ -109,6 +112,27 @@ export async function mountLevelBoard(el, opts = {}) {
   };
   stage.setView({ theta: 0, phi: 1.14, frame: [[-3.8, 0, -0.8], [3.8, 3.4, 1.9]] });
   reset();
+  // 자동 모드: 2개를 5칸 → 3칸 → 1칸 → 2칸(수평)으로 옮겨 가며 판의 모습을 적는다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      holding = false; reset();
+      say('수평이 되려면 2개를 어느 쪽으로 옮길까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) begin('skip');
+      await wait(1500);
+      for (const k of [5, 3, 1, 2]) {
+        hint(null); say(`2개를 ${k}칸 자리로 옮겨요.`);
+        const from = d;
+        holding = true;
+        try { await tween(900, (u) => { const n = Math.round(from + (k - from) * u); if (n !== d) place(n); }); }
+        finally { holding = false; }
+        place(k); settle();
+        await wait(2600);
+      }
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

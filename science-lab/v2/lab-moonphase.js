@@ -1,6 +1,7 @@
 // 4-2 Ⅰ 밤하늘 관찰 「달의 모양은 날마다 어떻게 바뀔까요?」
 // 밤하늘의 큰 달 아래 음력 날짜 길에서 노란 손잡이를 끌면 달의 모양이 이어서 바뀐다.
 // 별표 날짜에 놓고 이름을 고르면 표에 적히고, 그날의 작은 달이 길 위에 남는다(달 일기).
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onWall, proxy, clamp, reduced } from './lab-mag-common.js';
 import { addCss, canvasTex, loadTex, TEX, nightSky, globe, mover, smooth, screenXY } from './lab-s4212-common.js';
 
@@ -66,7 +67,7 @@ export async function mountMoonPhase(el, opts = {}) {
   const railGrab = proxy(THREE, world, 5.5, 0.55, 0.3, 0, RAIL, 0);
 
   let guess = null, day = 1, at = null, rows = [], miss = 0;
-  const done = new Map();
+  const done = new Map(), minis = [];   // 길 위에 남긴 작은 달
   const btns = [...el.querySelectorAll('[data-name]')];
   const enable = (on) => btns.forEach((b) => { b.disabled = !on; });
   const press = () => el.querySelectorAll('[data-guess]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.guess === guess)));
@@ -114,9 +115,9 @@ export async function mountMoonPhase(el, opts = {}) {
     rows = DAYS.filter((x) => done.has(x.d)).map((x) => done.get(x.d)); table(rows); opts.onRecord?.(rows);
     read('side', t.side); read('name', t.name);
     const small = globe(THREE, 0.19, map, { sun: sunDir(t.d), gain: 1.2, dark: 0.04 });
-    small.position.set(X(t.d), RAIL + 0.45, 0); world.add(small);
+    small.position.set(X(t.d), RAIL + 0.45, 0); world.add(small); minis.push(small);
     move.add(0.35, (u) => small.scale.setScalar(0.2 + 0.8 * smooth(u)));
-    const said = first ? (guess === 'right' ? '내 예상이 맞았어요! ' : '예상과 달리 오른쪽이 밝아요. ') : '';
+    const said = first && guess !== 'skip' ? (guess === 'right' ? '내 예상이 맞았어요! ' : '예상과 달리 오른쪽이 밝아요. ') : '';   // 'skip': 자동 모드에서 예상을 안 누름
     at = null; enable(false);
     if (done.size === DAYS.length) {
       step(3); hint(null); el.dataset.state = 'all';
@@ -151,6 +152,32 @@ export async function mountMoonPhase(el, opts = {}) {
   stage.setView({ theta: 0, phi: Math.PI / 2, target: new THREE.Vector3(0, 1.9, 0), frame: [[-2.75, -0.35, 0], [2.75, 3.95, 0]] });
   setDay(1); read('date', '?'); el.dataset.state = 'guess';
   tip('음력 8일 밤, 달은 어느 쪽이 밝게 보일까요?');
+  // 자동 모드: 달 일기를 비우고, 별표 날짜로 차례로 옮겨 이름을 보여 주며 적는다. 이름 단추는 먼저 눌러 볼 수 있게 잠깐 기다린다.
+  const runner = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-pred], [data-name]',
+    script: async ({ say, wait, tween, until, click }) => {
+      move.clear(); done.clear(); minis.splice(0).forEach((m) => { m.removeFromParent(); m.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); });
+      rows = []; table(rows); guess = null; press(); at = null; enable(false); miss = 0; hint(null); step(0);
+      setDay(1); read('date', '?'); el.dataset.state = 'guess';
+      say('음력 8일 밤, 달은 어느 쪽이 밝게 보일까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; press(); guide(); }
+      while (done.size < DAYS.length) {
+        const t = nextDay(), from = day;
+        move.clear(); hint(null); at = null; enable(false); step(1);
+        say(`음력 ${t.d}일로 손잡이를 옮겨요. 달 모양이 바뀌어요.`);
+        await tween(1500, (u) => setDay(from + (t.d - from) * u));
+        arrive();
+        await until(() => at === t || done.has(t.d), 6e5);
+        say(`음력 ${t.d}일 달이에요. 이름은 무엇일까요?`);
+        await until(() => done.has(t.d), 2500);
+        if (!done.has(t.d)) click(`[data-name="${t.name}"]`);
+        if (done.size < DAYS.length) { hint(null); say(`음력 ${t.d}일 달은 ${t.name}이에요.`); }
+        await wait(2000);
+      }
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

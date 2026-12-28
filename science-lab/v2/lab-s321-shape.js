@@ -1,5 +1,6 @@
 // 3-2 1단원 「용기를 바꾸면 나무토막은 / 주스의 모양과 양은 어떻게 될까요?」
 // 나무토막을 그릇 세 개에 차례로 옮겨 담고, 주스를 부었다가 처음 컵에 다시 담아 높이를 빨간 선과 견준다.
+import { autoRun } from './auto-run.js';
 import { dragger, onFloor, shadows, proxy, deskMat, clamp } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -144,7 +145,7 @@ export async function mountStateShape(el, opts = {}) {
   }
   function finish() {
     phase = 'done'; step(2); el.dataset.state = 'done'; hint(null);
-    tip(`고체인 나무토막은 모양이 그대로, 액체인 주스는 모양만 바뀌고 양은 그대로예요. ${guess === 'same' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`고체인 나무토막은 모양이 그대로, 액체인 주스는 모양만 바뀌고 양은 그대로예요. ${guess === 'skip' ? '' : guess === 'same' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
   }
   function reset() {
     lab.clear(); guess = null; phase = 'guess'; busy = false; inBowl = null;
@@ -184,17 +185,56 @@ export async function mountStateShape(el, opts = {}) {
       busy = true; fly(h.o, h.start, 0.35, () => { busy = false; guide(); });
     },
   });
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'wood'; step(1); el.dataset.state = 'wood';
-      tip('좋아요! 먼저 나무토막을 끌어서 그릇에 담아 봐요.'); guide();
-    },
-    again: reset,
-    more: { back },
-  });
+  const choose = (k) => {
+    if (guess) return;
+    guess = k; phase = 'wood'; step(1); el.dataset.state = 'wood';
+    tip('좋아요! 먼저 나무토막을 끌어서 그릇에 담아 봐요.'); guide();
+  };
+  onChoose(lab, el, { guess: choose, again: reset, more: { back } });
   stage.setView({ theta: 0, phi: 0.76, frame: [[-3.4, 0, -1.9], [3.65, 3.2, 4.8]] });
   reset();
+
+  // 자동 모드: 나무토막을 세 그릇에 담아 보고, 주스를 부었다가 처음 컵에 다시 담는다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || busy || inBowl || bowls.some((b) => b.wood || b.poured)) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      // 끌어다 놓기: 옮기는 동안에는 손으로 잡히지 않고, 그만두면 제자리로 돌아간다.
+      const carry = async (obj, to, home, then) => {
+        hint(null); busy = true;
+        const from = obj.position.clone();
+        let ok = false;
+        try {
+          await tween(1000, (u) => { obj.position.lerpVectors(from, to, u); obj.position.y = from.y + (to.y - from.y) * Math.min(1, u * 2); });
+          ok = true; busy = false; then();
+        } finally { if (!ok) { obj.position.copy(home); busy = false; } }
+      };
+      for (const b of bowls) {
+        say(`${b.name}에 나무토막을 담아요.`);
+        await carry(block, new THREE.Vector3(b.x, b.h + 0.8, b.z), blockHome(), () => putWood(b));
+        await until(() => b.wood, 600000);
+        say(`${b.name}에서도 나무토막 모양은 그대로예요.`);
+        hint(null);
+        await wait(1300);
+      }
+      await until(() => phase === 'juice', 600000);
+      for (const b of bowls) {
+        say(`주스를 ${b.name}에 부어요.`);
+        await carry(cup, new THREE.Vector3(b.x, DRAG - 1.1, b.z), cupHome, () => putJuice(b));
+        await until(() => inBowl === b && !busy, 600000);
+        say(`주스 모양이 ${b.name} 모양이 됐어요. 양이 줄었을까요? 처음 컵에 다시 담아 볼게요.`);
+        await wait(1600);
+        click('[data-act="back"]');
+        await until(() => b.poured && !busy, 600000);
+        if (phase !== 'done') say('주스가 빨간 선까지 그대로 찼어요.');
+        hint(null);
+        await wait(1300);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

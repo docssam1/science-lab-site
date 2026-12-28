@@ -1,6 +1,7 @@
 // 5-1 4단원 「팔 모형을 만들어 움직이는 원리를 알아봐요」
 // 종이 띠 두 개(뼈)를 누름 못(관절)으로 잇고 긴 비닐봉지(근육)를 붙인 모형. 펌프를 눌러 공기를 넣으면
 // 비닐봉지가 부풀며 짧아지고 팔이 굽는다. 마지막에는 이름표를 끌어다 뼈·근육·관절을 붙인다.
+import { autoRun } from './auto-run.js';
 import { dragger, shadows, proxy, deskMat, clamp } from './lab-mag-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
 
@@ -103,7 +104,7 @@ export async function mountArmBag(el, opts = {}) {
       if (u < 0.99) return;
       push(['공기를 넣으면', '비닐봉지가 부풀며 짧아지고 팔이 굽어요']);
       const ok = guess === 'short';
-      tip(`비닐봉지가 부풀며 짧아져서 팔이 굽었어요. ${ok ? '예상이 맞았어요!' : '예상과 달랐네요.'} 이제 공기를 빼요.`);
+      tip(`비닐봉지가 부풀며 짧아져서 팔이 굽었어요. ${guess === 'skip' ? '' : ok ? '예상이 맞았어요!' : '예상과 달랐네요.'} 이제 공기를 빼요.`);
       setPhase('vent'); need(el, '[data-act="vent"]');
     });
     tip(next < 1 ? '공기가 들어가요. 또 눌러요.' : '비닐봉지가 가득 부풀어요.');
@@ -164,14 +165,11 @@ export async function mountArmBag(el, opts = {}) {
     up: (h) => { if (h !== 'pump' && held) { const c = held; held = null; release(c); } },
   });
 
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (phase !== 'guess' && !(phase === 'pump' && presses === 0)) return;
-      guess = k; step(1); setPhase('pump'); need(el, '[data-act="pump"]'); tip('공기 펌프를 여러 번 눌러 비닐봉지에 공기를 넣어요.');
-    },
-    again: () => reset(),
-    more: { pump: squeeze, vent },
-  });
+  const choose = (k) => {
+    if (phase !== 'guess' && !(phase === 'pump' && presses === 0)) return;
+    guess = k; step(1); setPhase('pump'); need(el, '[data-act="pump"]'); tip('공기 펌프를 여러 번 눌러 비닐봉지에 공기를 넣어요.');
+  };
+  onChoose(lab, el, { guess: choose, again: () => reset(), more: { pump: squeeze, vent } });
   function reset() {
     lab.clear(); u = 0; air = 0; guess = null; presses = 0; held = null; rows = []; lab.rows = rows;
     bulb.scale.set(1.1, 0.72, 0.85); bulb.position.y = 0.5; pumpName.visible = true;
@@ -181,6 +179,48 @@ export async function mountArmBag(el, opts = {}) {
     tip('비닐봉지에 공기를 넣으면 비닐봉지의 길이는 어떻게 될까요?');
   }
   reset();
+
+  // 자동 모드: 펌프로 공기를 넣었다 빼고, 이름표를 뼈·근육·관절 자리에 옮겨 보여 준다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || presses > 0) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      hint(null);
+      say('공기 펌프를 눌러 비닐봉지에 공기를 넣어요.');
+      await wait(1200);
+      while (air < 1) {
+        click('[data-act="pump"]');
+        await until(() => u >= air - 0.001, 600000);
+        await wait(800);
+      }
+      if (guess === 'skip') say('비닐봉지가 부풀며 짧아져서 팔이 굽었어요.');
+      hint(null); await wait(2500);
+      click('[data-act="vent"]');
+      await until(() => phase === 'match', 600000);
+      say('모형의 어느 부분이 뼈, 근육, 관절인지 이름표를 옮겨 볼게요.');
+      hint(null); await wait(2000);
+      for (const c of chips) {
+        hint(null);
+        stage.root.updateMatrixWorld(true); stage.camera.updateMatrixWorld();
+        // 그 부분이 화면에서 보이는 자리까지 이름표를 끌어간다(손가락으로 끄는 높이와 같다).
+        const t = TARGET()[c.key][c.key === 'joint' ? 0 : 1], eye = stage.camera.position;
+        const to = new THREE.Ray(eye.clone(), t.clone().sub(eye).normalize()).intersectPlane(new THREE.Plane(V(0, 1, 0), -0.7), V(0, 0, 0));
+        const from = c.g.position.clone(), home = V(CHIP[c.key][0], 0.2, CHIP[c.key][1]);
+        let ok = false;
+        try {
+          await tween(1300, (k) => c.g.position.lerpVectors(from, to, k));
+          ok = true; release(c);
+        } finally { if (!ok && !c.done) c.g.position.copy(home); }
+        await until(() => c.done, 5000);
+        say(`${IS[c.key]}.`);
+        hint(null); await wait(1800);
+      }
+      say('근육이 줄어들며 뼈를 당기면 관절에서 팔이 굽어요.');
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     rows,

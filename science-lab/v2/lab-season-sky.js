@@ -2,6 +2,7 @@
 // 지구를 태양 둘레로 시계 반대 방향으로 끌고, 자리마다 밤 9시 남쪽 하늘에 보이는 별자리를 고른다.
 import { dragger, onFloor, proxy } from './lab-mag-common.js';
 import { open613, onChoose, choice, AGAIN, canvasTex } from './lab-s613-common.js';
+import { autoRun } from './auto-run.js';
 
 const PI = Math.PI, TAU = PI * 2, R = 1.18, RC = 2.55, Y = 0.55;
 const SEASONS = [
@@ -135,6 +136,11 @@ export async function mountSeasonSky(el, opts = {}) {
     tip('겨울에 잘 보이는 오리온자리를 여름(8월) 밤 9시에도 볼 수 있을까요?');
   }
 
+  const orbitTo = (v) => {
+    angle = Math.min(got * PI / 2, Math.max((got - 1) * PI / 2, v)); place(); readout();
+    drawSky(null); hidden(null);
+    if (angle >= got * PI / 2 - 0.06) { angle = got * PI / 2; place(); readout(); go('ask'); }
+  };
   const pt = V(0, 0, 0);
   const aim = (ray) => (onFloor(THREE, ray, Y, pt) ? Math.atan2(-pt.z, pt.x) : null);
   dragger(el, lab, {
@@ -145,9 +151,7 @@ export async function mountSeasonSky(el, opts = {}) {
       let d = a - h.last; while (d > PI) d -= TAU; while (d < -PI) d += TAU; h.last = a;
       if (phase === 'done') { angle = (angle + d + TAU) % TAU; place(); readout(); const k = near(); drawSky(k); hidden(k); return; }
       if (d < 0) { h.back -= d; if (h.back > 0.25) tip('반대예요! 노란 화살표 방향(시계 반대 방향)으로 돌려요.'); }
-      angle = Math.min(got * PI / 2, Math.max((got - 1) * PI / 2, angle + d)); place(); readout();
-      drawSky(null); hidden(null);
-      if (angle >= got * PI / 2 - 0.06) { angle = got * PI / 2; place(); readout(); go('ask'); }
+      orbitTo(angle + d);
     },
     up: () => {
       if (phase !== 'move') return;
@@ -156,8 +160,9 @@ export async function mountSeasonSky(el, opts = {}) {
     },
   });
 
+  const start = (v) => { guess = v; go('ask'); };
   onChoose(lab, el, {
-    guess: (v) => { guess = v; go('ask'); }, again: reset,
+    guess: start, again: reset,
     more: {
       pick: (b) => {
         if (phase !== 'ask') return;
@@ -169,6 +174,33 @@ export async function mountSeasonSky(el, opts = {}) {
     },
   });
   reset();
+
+  // ── 자동 모드: 지구를 손으로 끄는 것과 같은 함수로 옮긴다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-act="pick"]',
+    script: async ({ say, wait, tween, until, click }) => {
+      click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      for (let i = 0; i < SEASONS.length; i++) {
+        const s = SEASONS[i];
+        if (phase === 'move') {
+          await wait(2500);
+          if (phase === 'move') {
+            hint(null); say(`지구를 ${s.month} 자리로 옮겨요.`);
+            const a0 = angle;
+            await tween(2500, (k) => { if (phase === 'move') orbitTo(a0 + (i * PI / 2 - a0) * k); });
+          }
+        }
+        await until(() => got > i, 3500);
+        if (got > i) continue;
+        say(`${s.month} 밤에는 노란 화살표 끝에 ${s.name}자리가 있어요.`);
+        await wait(2000);
+        click(`[data-v="${s.name}"]`);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return {
     get rows() { return rec.length ? rows() : []; },
     pause() {},

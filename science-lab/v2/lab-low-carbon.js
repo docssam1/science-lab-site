@@ -1,5 +1,6 @@
 // 4-2 「기후변화와 우리 생활」 02 — 우리의 하루는 온실가스와 어떤 관련이 있을까요?
 // 학교 가기 · 텔레비전 보기 · 급식 먹기를 직접 해 보고, 온실가스를 줄이는 방법을 실천한다.
+import { autoRun } from './auto-run.js';
 import { dragger, onFloor, onWall, proxy, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { openLab, onActs, need, board } from './lab-s42-common.js';
 
@@ -245,5 +246,22 @@ export async function mountLowCarbon(el, opts = {}) {
   });
   onActs(lab, el, { do: assist, reset });
   reset();
+  // 자동 모드: 「대신 해 주기」를 차례대로 눌러 학교 가기 → 텔레비전 → 급식을 해 본다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      reset();
+      await wait(1800);
+      while (!(act === 2 && phase === 2)) {
+        await until(() => phase < 2 && !auto && !drag, 6e5);
+        const a = act, ph = phase, food = a === 2 && ph === 1 ? foods.find((q) => !q.eaten) : null;
+        click('[data-act="do"]');
+        await until(() => !auto && (food ? food.eaten && !food.g.visible : act !== a || phase !== ph), 6e5);
+        if (act === 2 && phase === 1) { hint(null); say(food ? `냠냠! ${food.name}을 다 먹었어요.` : '음식을 만들고 옮길 때도 에너지를 써요. 남기지 않게 아이에게 음식을 옮겨요.'); }
+        await wait(food ? 1200 : 2600);
+      }
+    },
+  });
+  lab.stage._cleanups.push(() => runner.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

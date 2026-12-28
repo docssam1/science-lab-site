@@ -1,5 +1,6 @@
 // 물의 여행 실험실 — 전등(햇빛) 세기와 뚜껑 위 얼음을 골라 「전등 켜기」 → 증발 · 응결 · 비를 관찰하고 표에 적는다.
 // 원본 6-B 「컵 속에 내리는 비」(따뜻한 물 + 차가운 뚜껑)를 뚜껑 덮은 수조 속 작은 지구로. 수치가 아니라 비가 내리는 단계로 비교한다.
+import { autoRun } from './auto-run.js';
 import { SUNS, LIDS, RAIN, cycleModel } from '../scenes/water-cycle-model.js';
 export { SUNS, LIDS, RAIN, cycleModel };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -58,6 +59,27 @@ export async function mountCycle(el, opts = {}) {
   const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
+  // 자동 모드: 전등 세기와 뚜껑 위 얼음을 차례로 바꾸며 관찰하고, 아직 없는 줄만 표에 적는다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (const s of SUNS) for (const l of LIDS) {
+          click(`[data-sun="${s}"]`); click(`[data-lid="${l}"]`);
+          say(`전등 ${s} · 뚜껑 위 ${l}. 전등을 켜 볼게요.`);
+          await wait(1300);
+          click(run);
+          await until(() => completed, 120000);
+          await wait(2500);
+          if (!rows.some((r) => r.sun === s && r.lid === l)) click(record);
+          await wait(900);
+        }
+        say('물은 증발하고, 찬 곳에서 응결해 비가 되어 다시 바다로 돌아와요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose(); drawRows(); return { rows, dispose };
 }
 export async function mountCycle2D(el, opts = {}) { return mountCycle(el, { ...opts, force2D: true }); }

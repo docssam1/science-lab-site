@@ -2,6 +2,7 @@
 // 남쪽을 보고 선 아이 앞에서 해를 끌어 오전 8시 30분, 낮 12시 30분, 오후 4시 30분의 방향과 높이를 적는다.
 import { dragger, onWall, proxy, shadows, clamp } from './lab-mag-common.js';
 import { open613, onChoose, choice, AGAIN, canvasTex } from './lab-s613-common.js';
+import { autoRun } from './auto-run.js';
 
 const PI = Math.PI, A0 = 0.22, ZS = -2.2;
 const STOPS = [
@@ -103,15 +104,18 @@ export async function mountSunPath(el, opts = {}) {
   }
 
   const pt = V(0, 0, 0);
+  const sunTo = (v) => {
+    const top = phase === 'done' ? 1 : STOPS[got].u;
+    u = clamp(v, phase === 'done' ? 0 : STOPS[got - 1].u, top);
+    place(); readout();
+    if (phase === 'drag' && u >= top - 0.012) { u = top; place(); go('ask'); }
+  };
   dragger(el, lab, {
     pick: (ray) => (phase === 'drag' || phase === 'done') && ray.intersectObject(grab).length ? { k: 'sun' } : null,
     down: (h, ray) => { hint(null); if (onWall(THREE, ray, ZS, pt)) h.off = u - (pt.x + 2.6) / 5.2; },
     move: (h, ray) => {
       if (h.off === undefined || !onWall(THREE, ray, ZS, pt)) return;
-      const top = phase === 'done' ? 1 : STOPS[got].u;
-      u = clamp((pt.x + 2.6) / 5.2 + h.off, phase === 'done' ? 0 : STOPS[got - 1].u, top);
-      place(); readout();
-      if (phase === 'drag' && u >= top - 0.012) { u = top; place(); go('ask'); }
+      sunTo((pt.x + 2.6) / 5.2 + h.off);
     },
     up: () => {
       if (phase !== 'drag') return;
@@ -120,8 +124,9 @@ export async function mountSunPath(el, opts = {}) {
     },
   });
 
+  const start = (v) => { guess = v; go('eye'); };
   onChoose(lab, el, {
-    guess: (v) => { guess = v; go('eye'); }, again: reset,
+    guess: start, again: reset,
     more: {
       eye: (b) => {
         if (phase !== 'eye') return;
@@ -138,6 +143,33 @@ export async function mountSunPath(el, opts = {}) {
     },
   });
   reset();
+
+  // ── 자동 모드: 해를 손으로 끄는 것과 같은 함수로 옮긴다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-eye], [data-side]',
+    script: async ({ say, wait, tween, until, click }) => {
+      click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) start('—');
+      await until(() => phase !== 'eye', 3500);
+      if (phase === 'eye') { say('태양은 태양 관찰 안경으로 봐야 해요.'); await wait(2000); click('[data-eye="태양 관찰 안경"]'); }
+      for (let i = 0; i < STOPS.length; i++) {
+        const s = STOPS[i];
+        if (phase === 'drag') {
+          hint(null); say(`해를 ${s.name} 자리로 옮겨요.`);
+          const u0 = u;
+          await tween(3000, (k) => { if (phase === 'drag') sunTo(u0 + (s.u - u0) * k); });
+        }
+        await until(() => got > i || phase === 'ask', 2000);
+        await until(() => got > i, 3500);
+        if (got > i) continue;
+        say(`${s.name}의 해는 ${s.side}에 있고, ${s.high}.`);
+        await wait(2500);
+        click(`[data-side="${s.side}"]`);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return {
     get rows() { return rec.length ? rows() : []; },
     pause() {},

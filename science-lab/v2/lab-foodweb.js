@@ -1,6 +1,7 @@
 // 4-2 Ⅱ 생물과 환경 「먹이 관계를 모형으로 나타내면 어떤 모양일까요?」
 // 게시판에 꽂은 생물 사진 카드를, 먹히는 생물에서 먹는 생물로 손가락으로 끌어 실로 잇는다.
 // 다 이으면 카드 하나를 빼 보고, 먹이를 잃는 생물을 찾아 표에 적는다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onWall, shadows, proxy, clamp, reduced } from './lab-mag-common.js';
 import { addCss, canvasTex, loadImg, PHOTO, fontReady, photoCard, mover, smooth, screenXY } from './lab-s4212-common.js';
 
@@ -180,6 +181,16 @@ export async function mountFoodWeb(el, opts = {}) {
 
   const pt = new THREE.Vector3();
   const over = (p, except) => cards.find((c) => c !== except && !c.out && Math.abs(p.x - c.home.x) < CW / 2 + 0.12 && Math.abs(p.y - c.home.y) < CH / 2 + 0.12);
+  function pull(c0, p) {
+    const a = c0.home.clone(), b = p.clone();
+    temp.visible = a.distanceTo(b) > 0.8; if (temp.visible) { const mid = a.clone().lerp(b, 0.5); mid.z = 0.45; drawString(temp, new THREE.QuadraticBezierCurve3(a.setZ(0.15), mid, b.setZ(0.25))); }
+    const t = over(b, c0); cards.forEach((c) => c.g.userData.glow(c === t ? 0xf0a020 : null));
+  }
+  function pickSecond(v) {
+    second = v; phase = 'free'; task.dataset.step = '2'; el.dataset.state = 'free';
+    tip('메뚜기 카드를 손가락으로 끌어 게시판 아래로 빼요.');
+    hint({ from: () => card('hopper').g, to: outAt, label: '아래로 빼요', far: 0.6 });
+  }
   dragger(el, lab, {
     pick: (ray) => { const hit = ray.intersectObjects(cards.map((c) => c.grab))[0]; return hit ? { c: cards.find((c) => c.grab === hit.object) } : null; },
     down: (h, ray) => {
@@ -196,9 +207,7 @@ export async function mountFoodWeb(el, opts = {}) {
       if (Math.hypot(p.x - h.start.x, p.y - h.start.y) > 0.3) h.moved = true;
       if (!h.moved) return;
       if (phase === 'string') {
-        const a = h.c.home.clone(), b = p.clone();
-        temp.visible = a.distanceTo(b) > 0.8; if (temp.visible) { const mid = a.clone().lerp(b, 0.5); mid.z = 0.45; drawString(temp, new THREE.QuadraticBezierCurve3(a.setZ(0.15), mid, b.setZ(0.25))); }
-        const t = over(b, h.c); cards.forEach((c) => c.g.userData.glow(c === t ? 0xf0a020 : null));
+        pull(h.c, p);
       } else h.c.g.position.set(clamp(p.x, -4, 4), clamp(p.y, -1.2, 6.2), 0.45);
     },
     up: (h) => {
@@ -226,11 +235,8 @@ export async function mountFoodWeb(el, opts = {}) {
   const onClick = (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.guess) { guess = b.dataset.guess; el.querySelectorAll('[data-guess]').forEach((x) => { x.setAttribute('aria-pressed', String(x === b)); x.classList.remove('mg-need'); }); startStrings(); }
-    else if (b.dataset.second) {
-      second = b.dataset.second; phase = 'free'; task.dataset.step = '2'; el.dataset.state = 'free';
-      tip('메뚜기 카드를 손가락으로 끌어 게시판 아래로 빼요.');
-      hint({ from: () => card('hopper').g, to: outAt, label: '아래로 빼요', far: 0.6 });
-    } else if (b.dataset.act === 'rest') {
+    else if (b.dataset.second) pickSecond(b.dataset.second);
+    else if (b.dataset.act === 'rest') {
       if (removed) putBack();
       else if (phase === 'string') { EDGES.filter(([a, c]) => !has(a, c)).forEach(([a, c]) => addString(a, c)); count(); connected(); }
     } else if (b.dataset.act === 'again') reset();
@@ -239,6 +245,43 @@ export async function mountFoodWeb(el, opts = {}) {
   stage._cleanups.push(() => el.removeEventListener('click', onClick));
   stage.update = (dt, t, raw) => { if (!move.busy()) layout(); move.tick(Math.min(raw ?? dt, 0.1)); };
   layout(); reset();
+  // 자동 모드: 처음으로 되돌린 뒤 실을 하나씩 잇고, 메뚜기부터 카드를 하나씩 빼 본다.
+  const runner = autoRun(el, {
+    say: tip, keep: '[data-guess], [data-pred], [data-second]',
+    script: async ({ say, wait, tween, until, click }) => {
+      reset();
+      say('먹이 관계를 실로 모두 이으면 어떤 모양이 될까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; startStrings(); }
+      for (const [a, b] of EDGES) {
+        if (has(a, b)) continue;
+        hint(null);
+        const from = card(a).home.clone(), to = card(b).home.clone();
+        try { await tween(800, (u) => pull(card(a), from.clone().lerp(to, u))); }
+        finally { temp.visible = false; cards.forEach((c) => c.g.userData.glow(null)); }
+        if (has(a, b)) continue;
+        addEdge(a, b);
+        if (strings.length < EDGES.length) { hint(null); say(`${josa(BY[b].name, '은', '는')} ${josa(BY[a].name, '을', '를')} 먹어요.`); }
+        await wait(600);
+      }
+      if (phase === 'ask') {
+        await until(() => second, 4500);
+        if (!second) { second = 'skip'; pickSecond(second); }
+      }
+      await wait(600);
+      for (const id of ['hopper', 'frog', 'sparrow', 'rice', 'foxtail', 'kestrel']) {
+        if (removed) { click(restBtn); await wait(1000); }
+        const c = card(id);
+        hint(null); say(`${c.name} 카드를 빼 봐요.`);
+        const from = c.g.position.clone(), to = outAt();
+        try { await tween(800, (u) => c.g.position.lerpVectors(from, to, u)); takeOut(c); }
+        finally { if (!c.out) c.g.position.copy(c.home); }
+        await wait(id === 'hopper' ? 3500 : 2200);
+      }
+      say('먹이가 여러 가지인 생물은 하나가 없어져도 다른 먹이가 남아요.');
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

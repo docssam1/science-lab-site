@@ -1,5 +1,6 @@
 // 3-1 Ⅰ 힘과 우리 생활 「수레를 똑바로 들어 올릴 때와 빗면으로 끌 때는?」
 // 용수철저울의 고리를 잡고 끌어 수레를 올린다. 똑바로 300 g, 가파른 빗면 200 g, 완만한 빗면 100 g.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onWall, shadows, proxy, deskMat, clamp, reduced, drop } from './lab-mag-common.js';
 import { fontReady, mover, smooth, screenXY } from './lab-s4212-common.js';
 import { addCss311, choice, pressed, needChoice, clearNeed, onClicks } from './lab-s311-common.js';
@@ -112,7 +113,7 @@ export async function mountRampPull(el, opts = {}) {
       busy = false; setRead(0); scale.visible = false;
       if (done.size === 3) {
         step(3); el.dataset.state = 'all';
-        tip(`빗면이 완만할수록 힘이 적게 들어요. 대신 길이 길어요. ${guess === 'gentle' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+        tip(`빗면이 완만할수록 힘이 적게 들어요. 대신 길이 길어요.${guess === 'skip' ? '' : guess === 'gentle' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);   // 'skip': 자동 모드에서 예상을 안 누름
       } else {
         const n = nextWay(); el.dataset.state = 'up';
         tip(`${w.name}: ${w.g} g! 이번엔 「${n.id === 'lift' ? '똑바로' : n.id === 'steep' ? '가파르게' : '완만하게'}」를 눌러요.`);
@@ -126,6 +127,7 @@ export async function mountRampPull(el, opts = {}) {
     tip('힘이 가장 적게 드는 방법은 무엇일까요?');
   }
 
+  function begin(v) { guess = v; pressed(el, guess); clearNeed(el); step(1); setWay(WAYS[0]); }
   const pt = new THREE.Vector3();
   dragger(el, lab, {
     pick: (ray) => (scale.visible && ray.intersectObjects([grab, grabCart]).length ? {} : null),
@@ -152,14 +154,38 @@ export async function mountRampPull(el, opts = {}) {
     },
   });
   onClicks(el, stage, (b) => {
-    if (b.dataset.guess && !guess) {
-      guess = b.dataset.guess; pressed(el, guess); clearNeed(el); step(1); setWay(WAYS[0]);
-    } else if (b.dataset.way && guess) { clearNeed(el); scale.visible = true; if (done.size < 3) step(1); setWay(WAYS.find((w) => w.id === b.dataset.way)); }
+    if (b.dataset.guess && !guess) begin(b.dataset.guess);
+    else if (b.dataset.way && guess) { clearNeed(el); scale.visible = true; if (done.size < 3) step(1); setWay(WAYS.find((w) => w.id === b.dataset.way)); }
     else if (b.dataset.act === 'again') reset();
   });
   stage.update = (dt, t, raw) => { move.tick(Math.min(raw ?? dt, 0.1)); };
   stage.setView({ theta: 0, phi: 1.28, frame: [[-3.55, 0, -0.7], [2.75, 3.75, 0.9]] });
   reset();
+  // 자동 모드: 똑바로 → 가파르게 → 완만하게 차례로 저울 고리를 끝까지 끈다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      reset();
+      say('힘이 가장 적게 드는 방법은 무엇일까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) begin('skip');
+      for (const w of WAYS) {
+        click(`[data-way="${w.id}"]`); hint(null);
+        await wait(900);
+        try {
+          holding = true; setRead(w.g); cells();
+          say(`${w.name}! 저울 눈금을 봐요.`);
+          await wait(900);
+          await tween(1800, (u) => { s = u; place(); });
+          arrive();
+        } finally { if (holding) { holding = false; s = 0; place(); setRead(0); cells(); } }
+        await until(() => !busy, 6e5);
+        if (done.size < 3) { clearNeed(el); say(`${w.name}: 저울 눈금은 ${w.g} g, 끌고 간 길은 ${w.road}.`); }
+        await wait(2400);
+      }
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

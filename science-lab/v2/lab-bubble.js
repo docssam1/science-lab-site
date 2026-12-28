@@ -1,5 +1,6 @@
 // 비눗방울 실험실 — 비눗물에 넣을 것(없음·설탕·글리세린)을 골라 「불기」를 세 번 → 회차마다 터지기까지 시간(초)을 재고, 평균을 표에 적는다.
 // 지도자료 1부 「비눗방울 탐구」. 「그냥 비눗물 ≈ 10초」만 원본 설명이고 설탕·글리세린 시간은 그 순서를 따르는 모형 값이다.
+import { autoRun } from './auto-run.js';
 import { ADDS, SHORT, TRIALS, bubbleModel } from '../scenes/bubble-model.js';
 export { ADDS, TRIALS, bubbleModel };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,6 +57,30 @@ export async function mountBubble(el, opts = {}) {
   const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
+  // 자동 모드: 넣는 것마다 세 번 불어 평균을 내고, 아직 없는 줄만 표에 적는다.
+  // 두 팀 대결(lowPower + personal:false)과 2D 화면에는 넣지 않는다.
+  if (stage && !(opts.lowPower && opts.personal === false)) {
+    const auto = autoRun(el, {
+      say: tip,
+      script: async ({ say, wait, until, click }) => {
+        for (let i = 0; i < ADDS.length; i += 1) {
+          click(`[data-add="${i}"]`);
+          say(`${ADDS[i]}. 세 번 불어 볼게요.`);
+          await wait(1200);
+          for (let k = 1; k <= TRIALS; k += 1) {
+            click(run);
+            await until(() => done >= k && !running, 120000);
+            await wait(800);
+          }
+          await wait(1800);
+          if (!rows.some((r) => r.add === ADDS[i])) click(record);
+          await wait(1200);
+        }
+        say('글리세린과 설탕은 물이 마르는 것을 늦춰서 방울이 더 오래 갔어요.');
+      },
+    });
+    stage._cleanups.push(() => auto.stop());
+  }
   choose(); drawRows(); return { rows, dispose };
 }
 export async function mountBubble2D(el, opts = {}) { return mountBubble(el, { ...opts, force2D: true }); }

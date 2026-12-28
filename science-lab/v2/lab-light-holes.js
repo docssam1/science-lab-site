@@ -3,6 +3,7 @@
 import { dragger, onFloor, proxy, shadows, deskMat, clamp } from './lab-mag-common.js';
 import { onActs, need } from './lab-s42-common.js';
 import { openS511, makeRay, dot } from './lab-s511-common.js';
+import { autoRun } from './auto-run.js';
 
 const HY = 1.25, HOLE = 0.13, XS = [-1.45, 0.15, 1.75], SCREEN = 3.25, TIP = -2.75, W = 1.5, LIMIT = 0.68;
 
@@ -132,5 +133,28 @@ export async function mountLightHoles(el, opts = {}) {
   });
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), laser: turn, reset });
   reset();
+
+  // ── 자동 모드: 레이저 단추를 누르고 가운데 판을 옮겼다가 되돌린다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      const slide = async (z) => {
+        const z0 = mid.g.position.z; hint(null);
+        await tween(1800, (u) => { mid.g.position.z = z0 + (z - z0) * u; draw(); });
+        settle(mid); hint(null);
+      };
+      click('[data-act="reset"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('—');
+      say('레이저를 켜요.'); await wait(1200);
+      if (!on) click('[data-act="laser"]');
+      hint(null); await wait(2500);
+      say('가운데 판을 옆으로 옮겨요.'); await wait(800);
+      await slide(0.6); await wait(2500);
+      say('판을 다시 가운데로 옮겨요.'); await wait(800);
+      await slide(0);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

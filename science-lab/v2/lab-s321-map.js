@@ -1,5 +1,6 @@
 // 3-2 2단원 「육지와 바다 가운데 어느 쪽이 더 넓을까요?」 — 교재와 같은 지도, 같은 칸(가로 10 × 세로 5).
 // 땅이 더 넓은 칸을 눌러 노랑으로, 남은 칸은 문질러 파랑으로 칠하고 칸 수를 견준다. 칸의 땅·바다는 교재 그림과 같다.
+import { autoRun } from './auto-run.js';
 import { dragger, deskMat } from './lab-mag-common.js';
 import { open321, choice, onChoose, need, AGAIN } from './lab-s321-common.js';
 
@@ -88,7 +89,7 @@ export async function mountEarthMap(el, opts = {}) {
   function finish() {
     phase = 'done'; step(2); el.dataset.state = 'done'; hint(null); report();
     const sea = COLS * ROWS - NLAND;
-    tip(`바다 ${sea}칸, 육지 ${NLAND}칸! 바다가 ${sea - NLAND}칸 더 많아요. 지구는 바다가 더 넓어요. ${guess === 'sea' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`바다 ${sea}칸, 육지 ${NLAND}칸! 바다가 ${sea - NLAND}칸 더 많아요. 지구는 바다가 더 넓어요. ${guess === 'skip' ? '' : guess === 'sea' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
   }
   function reset() {
     lab.clear(); guess = null; phase = 'guess'; noT = 0;
@@ -119,13 +120,14 @@ export async function mountEarthMap(el, opts = {}) {
     },
     up: () => {},
   });
+  const choose = (k) => {
+    if (guess) return;
+    guess = k; phase = 'land'; step(1); el.dataset.state = 'land'; helpBtn.hidden = false;
+    tip('한 칸씩 살펴요. 땅이 바다보다 넓은 칸을 눌러 노랑으로 칠해요.');
+    hint({ from: () => at(2, 0).t, to: () => at(2, 0).t, label: '땅이 넓은 칸을 눌러요' });
+  };
   onChoose(lab, el, {
-    guess: (k) => {
-      if (guess) return;
-      guess = k; phase = 'land'; step(1); el.dataset.state = 'land'; helpBtn.hidden = false;
-      tip('한 칸씩 살펴요. 땅이 바다보다 넓은 칸을 눌러 노랑으로 칠해요.');
-      hint({ from: () => at(2, 0).t, to: () => at(2, 0).t, label: '땅이 넓은 칸을 눌러요' });
-    },
+    guess: choose,
     again: reset,
     more: {
       help: () => {
@@ -144,6 +146,28 @@ export async function mountEarthMap(el, opts = {}) {
   stage.fitMargin = 0.99;
   stage.setView({ theta: 0, phi: 1.5, frame: [[-5.2, 0.3, -0.4], [5.2, ROWS + 0.65, 0.4]] });
   reset();
+
+  // 자동 모드: 땅이 더 넓은 칸을 노랑으로, 남은 칸을 파랑으로 칠하고 칸 수를 견준다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      if (guess === 'skip' || tiles.some((c) => c.done)) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      hint(null);
+      say('땅이 바다보다 넓은 칸을 노랑으로 칠해요.');
+      for (const c of tiles.filter((t) => t.land)) { touch(c, true); hint(null); await wait(700); }
+      say(`땅이 더 넓은 칸은 ${NLAND}칸이에요. 남은 칸은 파랑으로 칠해요.`);
+      await wait(2500);
+      // 문지르듯 한 줄씩 왔다 갔다
+      for (let j = 0; j < ROWS; j++) for (let k = 0; k < COLS; k++) {
+        const c = at(j % 2 ? COLS - 1 - k : k, j);
+        if (c.done) continue;
+        touch(c, false); await wait(260);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

@@ -1,5 +1,6 @@
 // 3-1 Ⅱ 동물의 생활 「땅 위와 땅속에 사는 동물」부터 「사막과 극지방에 사는 동물」까지
 // 동물 카드를 한 장씩 끌어 사는 곳에 놓는다. 마지막에 사막여우와 북극여우의 귀를 나란히 견준다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onFloor, shadows, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { fontReady, mover, smooth, screenXY, loadImg, photoCard } from './lab-s4212-common.js';
 import { addCss311, choice, pressed, needChoice, clearNeed, onClicks } from './lab-s311-common.js';
@@ -158,7 +159,7 @@ export async function mountAnimalHome(el, opts = {}) {
       ['fennec', 'arcticfox'].forEach((id, i) => { const c = cards.find((x) => x.id === id); c.big = true; fly(c, new THREE.Vector3(i ? 1.32 : -1.32, 2.2, 1.0), 2.05, 0.6); });
       move.add(0.7, () => {}, () => {
         busy = false; step(3); el.dataset.state = 'all';
-        tip(`사막여우는 귀가 크고 북극여우는 작아요. ${guess === 'fennec' ? '예상이 맞았어요!' : '예상과 달랐네요.'} 누르면 내려가요.`);
+        tip(`사막여우는 귀가 크고 북극여우는 작아요.${guess === 'skip' ? '' : guess === 'fennec' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'} 누르면 내려가요.`);   // 'skip': 자동 모드에서 예상을 안 누름
       });
     });
   }
@@ -207,22 +208,54 @@ export async function mountAnimalHome(el, opts = {}) {
       const c = h.c, pl = h.moved ? placeAt(c.g.position) : null;
       if (!pl) { fly(c, hold(), 1.45); tip('카드를 잡고 사는 곳까지 끌어요.'); guide(); return; }
       if (pl.id !== c.at) { fly(c, hold(), 1.45); tip(`다시 생각해 봐요. ${c.name}: ${c.note}.`); return; }
-      busy = true; c.placed = true;
-      fly(c, slotOf(c), 0.8, 0.3, () => { busy = false; if (idx >= cards.length) return; const n = now(); n.g.position.copy(hold()); n.g.scale.setScalar(1.45); });
-      tip(`맞아요! ${c.name}: ${c.note}.`);
-      idx++; rows(); show();
-      if (idx >= cards.length) finish();
+      settle(c);
     },
   });
+  function settle(c) {
+    busy = true; c.placed = true;
+    fly(c, slotOf(c), 0.8, 0.3, () => { busy = false; if (idx >= cards.length) return; const n = now(); n.g.position.copy(hold()); n.g.scale.setScalar(1.45); });
+    tip(`맞아요! ${c.name}: ${c.note}.`);
+    idx++; rows(); show();
+    if (idx >= cards.length) finish();
+  }
+  function begin(v) {
+    guess = v; pressed(el, guess); clearNeed(el); step(1); el.dataset.state = 'place';
+    tip('아래 카드를 사는 곳으로 끌어요.'); guide();
+  }
   onClicks(el, stage, (b) => {
-    if (b.dataset.guess && !guess) {
-      guess = b.dataset.guess; pressed(el, guess); clearNeed(el); step(1); el.dataset.state = 'place';
-      tip('아래 카드를 사는 곳으로 끌어요.'); guide();
-    } else if (b.dataset.act === 'again') reset();
+    if (b.dataset.guess && !guess) begin(b.dataset.guess);
+    else if (b.dataset.act === 'again') reset();
   });
   stage.update = (dt, t, raw) => { move.tick(Math.min(raw ?? dt, 0.1)); };
   stage.setView({ theta: 0, phi: 0.42, frame: [[-2.85, 0, -4.9], [2.85, 0.6, 4.95]] });
   reset();
+  // 자동 모드: 카드를 한 장씩 사는 곳에 놓아 보여 주고, 마지막에 두 여우의 귀를 견준다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      say('사막여우와 북극여우 가운데 귀가 더 큰 여우는? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) begin('skip');
+      await wait(500);
+      while (idx < cards.length) {
+        await until(() => !busy, 6e5);
+        const c = now(), pl = PLACES.find((p) => p.id === c.at);
+        hint(null); say(`${c.name}${(c.name.charCodeAt(c.name.length - 1) - 0xac00) % 28 ? '은' : '는'} ${pl.name}에 살아요.`);
+        try {
+          const from = c.g.position.clone(), s0 = c.g.scale.x, over = new THREE.Vector3(pl.x, 0.9, pl.z);
+          await tween(800, (u) => { if (!c.placed) { c.g.position.lerpVectors(from, over, u); c.g.scale.setScalar(s0 + (0.95 - s0) * u); } });
+          rings[pl.id].visible = true; await wait(200); rings[pl.id].visible = false;
+          if (!c.placed) settle(c);
+        } finally { rings[pl.id].visible = false; if (!c.placed) { c.g.position.copy(hold()); c.g.scale.setScalar(1.45); } }
+        if (idx < cards.length) { hint(null); say(`${c.name}: ${c.note}.`); }
+        await wait(1600);
+      }
+      await until(() => el.dataset.state === 'all', 6e5);
+      await wait(2500);
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return lab.rows || []; }, pause() {}, dispose: lab.dispose,

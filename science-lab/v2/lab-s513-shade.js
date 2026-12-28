@@ -1,5 +1,6 @@
 // 5-1 3단원 「진하기가 다른 황설탕물은 어떻게 다를까요?」
 // 황설탕을 1·5·10숟가락 녹인 비커 세 개. 흰 종이를 뒤에 대고 색을 견주고, 저울에 올려 무게를 잰다.
+import { autoRun } from './auto-run.js';
 import { dragger, onFloor, shadows, proxy, deskMat, clamp } from './lab-mag-common.js';
 import { board } from './lab-s42-common.js';
 import { open321, choice, onChoose, plate, need, AGAIN } from './lab-s321-common.js';
@@ -105,7 +106,7 @@ export async function mountSugarShade(el, opts = {}) {
   function finish() {
     setPhase('done'); report(); el.dataset.state = 'done';
     const ok = guess === '1';
-    tip(`색이 가장 짙고 가장 무거운 ㉡\u2060이 가장 진해요. 황설탕을 가장 많이 녹였어요. ${ok ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`색이 가장 짙고 가장 무거운 ㉡\u2060이 가장 진해요. 황설탕을 가장 많이 녹였어요. ${guess === 'skip' ? '' : ok ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
   }
   const goHome = (c) => { const from = c.g.position.clone(), to = new THREE.Vector3(X[c.i], 0, BZ); lab.tween(0.35, (u) => { c.g.position.lerpVectors(from, to, u); c.g.position.y += Math.sin(u * Math.PI) * 0.9; }); };
 
@@ -147,21 +148,23 @@ export async function mountSugarShade(el, opts = {}) {
         if (slid > 0.55) placed(); else { back(); tip('흰 종이를 비커 뒤까지 끌어요.'); }
         return;
       }
-      const x = h.g.position.x, z = h.g.position.z;
-      if (Math.abs(x - SCALE[0]) < 1.7 && Math.abs(z - SCALE[1]) < 1.4) {
-        const from = h.g.position.clone(), to = new THREE.Vector3(SCALE[0], TOP, SCALE[1] - 0.05);
-        lab.tween(0.25, (u) => h.g.position.lerpVectors(from, to, u), () => weigh(h));
-      } else { goHome(h); guide(); }
+      release(h);
     },
   });
+  // 비커를 놓은 자리가 저울 위면 올려 재고, 아니면 제자리로
+  function release(h) {
+    const x = h.g.position.x, z = h.g.position.z;
+    if (Math.abs(x - SCALE[0]) < 1.7 && Math.abs(z - SCALE[1]) < 1.4) {
+      const from = h.g.position.clone(), to = new THREE.Vector3(SCALE[0], TOP, SCALE[1] - 0.05);
+      lab.tween(0.25, (u) => h.g.position.lerpVectors(from, to, u), () => weigh(h));
+    } else { goHome(h); guide(); }
+  }
 
-  onChoose(lab, el, {
-    guess: (k) => {
-      if (papered) return;
-      guess = k; step(1); setPhase('paper'); tip('앞에 있는 흰 종이를 비커 뒤로 끌어다 대요.');
-    },
-    again: () => reset(),
-  });
+  const choose = (k) => {
+    if (papered) return;
+    guess = k; step(1); setPhase('paper'); tip('앞에 있는 흰 종이를 비커 뒤로 끌어다 대요.');
+  };
+  onChoose(lab, el, { guess: choose, again: () => reset() });
   function reset() {
     lab.clear(); guess = null; order = []; held = null; on = null; papered = false; busy = false;
     cups.forEach((c) => { c.weighed = false; c.g.position.set(X[c.i], 0, BZ); });
@@ -171,6 +174,39 @@ export async function mountSugarShade(el, opts = {}) {
     tip('황설탕을 가장 많이 녹인 비커는 어느 것일까요? 먼저 골라요.');
   }
   reset();
+
+  // 자동 모드: 흰 종이를 대어 색을 견주고, 비커 세 개의 무게를 잰다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      if (guess === 'skip' || papered || slid > 0) click('[data-act="again"]');
+      await until(() => guess, 3500);
+      if (!guess) choose('skip');
+      hint(null);
+      say('흰 종이를 비커 뒤에 대요.');
+      try {
+        await tween(1800, (u) => slide(0.95 * u));
+        placed();
+      } finally { if (!papered && !lab.canvas.classList.contains('mg-dragging')) slide(0); }
+      await until(() => phase === 'weigh', 600000);
+      say('흰 종이를 대니 색이 또렷해요. ㉠은 갈색, ㉡은 짙은 갈색, ㉢은 옅은 노란색이에요.');
+      hint(null); await wait(3000);
+      for (const c of cups) {
+        hint(null); busy = true;
+        say(`${c.name} 비커를 저울에 올려요.`);
+        const from = c.g.position.clone(), to = new THREE.Vector3(SCALE[0], TOP + 0.45, SCALE[1]);
+        let put = false;
+        try {
+          await tween(1300, (u) => { c.g.position.lerpVectors(from, to, u); c.g.position.y += Math.sin(u * Math.PI) * 0.8; });
+          put = true; busy = false; release(c);
+        } finally { if (!put) { busy = false; goHome(c); } }
+        await until(() => c.weighed && !busy, 600000);
+        hint(null);
+        if (phase !== 'done') { say(`${c.name} 비커는 ${c.grams}\u00a0g이에요. 표에 적었어요.`); await wait(2000); }
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     rows: lab.rows,

@@ -1,6 +1,7 @@
 // 4-2 Ⅰ 밤하늘 관찰 「구슬이 클수록 구덩이는 어떻게 될까요?」
 // 밀가루 위에 코코아 가루를 뿌린 상자에, 크기가 다른 구슬을 손가락으로 끌어 같은 높이(파란 선)까지 올려 놓아 떨어뜨린다.
 // 생긴 구덩이를 자로 재어 표에 적는다.
+import { autoRun } from './auto-run.js';
 import { openMagLab, dragger, onWall, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { addCss, canvasTex, mover, smooth, screenXY, FONT } from './lab-s4212-common.js';
 
@@ -156,7 +157,7 @@ export async function mountCrater(el, opts = {}) {
   }
   function finish() {
     const hit = guess === 'bigger';
-    tip(`구슬이 클수록 구덩이가 크고 깊어요. ${hit ? '내 예상이 맞았어요!' : '예상과 달랐네요!'}`); el.dataset.state = 'all'; hint(null); step(3);
+    tip(`구슬이 클수록 구덩이가 크고 깊어요.${guess === 'skip' ? '' : hit ? ' 내 예상이 맞았어요!' : ' 예상과 달랐네요!'}`); el.dataset.state = 'all'; hint(null); step(3);   // 'skip': 자동 모드에서 예상을 안 누름
   }
   function measure() {
     const b = pending; if (!b) return;
@@ -236,6 +237,38 @@ export async function mountCrater(el, opts = {}) {
   stage.setView({ theta: 0, phi: 0.74, frame: [[-3.05, 0, -1.3], [2.8, H + 0.45, 2.45]] });
   read('h', '파란 선'); el.dataset.state = 'guess';
   tip('구슬이 클수록 떨어진 자리의 구덩이는 어떻게 될까요?');
+  // 자동 모드: 처음으로 되돌린 뒤 작은 구슬부터 파란 선까지 올려 놓고, 구덩이를 재어 적는다.
+  const runner = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      flat(); lineMat.color.setHex(0x2b6be4); done.clear(); rows = []; table(rows);
+      guess = null; press(); step(0); hint(null); el.dataset.state = 'guess';
+      say('구슬이 클수록 구덩이는 어떻게 될까요? 눌러서 예상해요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; press(); start(); }
+      for (const b of balls) {
+        hint(null); hideRuler();
+        b.state = 'auto';
+        try {
+          read('ball', `${b.cm} cm`); read('wide', '?');
+          say(`지름 ${b.cm} cm 구슬을 파란 선까지 올려요.`);
+          const from = b.g.position.clone(), top = new THREE.Vector3(b.x, H, 0);
+          await tween(1600, (u) => b.g.position.lerpVectors(from, top, u));
+          lineMat.color.setHex(0xf0a020);
+          await wait(500);
+          lineMat.color.setHex(0x2b6be4); fall(b);
+        } finally {
+          if (b.state === 'auto') { b.state = 'rack'; b.g.position.copy(b.home); lineMat.color.setHex(0x2b6be4); }
+        }
+        await until(() => pending === b, 6e5);
+        await wait(1400);
+        click(measureBtn);
+        await until(() => done.has(b.cm), 6e5);
+        await wait(2200);
+      }
+    },
+  });
+  stage._cleanups.push(() => runner.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,
