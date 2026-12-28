@@ -71,6 +71,7 @@
 .md-ready i { font-style: normal; font-weight: 700; color: var(--sec); }
 .md-note { font-size: 8.8pt; font-weight: 700; color: var(--sec-d); background: var(--sec-t); border-radius: 1.4mm; padding: 1.4mm 3mm; margin-bottom: 3mm !important; }
 .md-fix li { margin-bottom: 1.6mm; } .md-fix .tb-lines { --lh: 7mm; }
+.tb-sum2 > :last-child { margin-bottom: 0; } /* 맨 끝 표의 아래 여백이 쪽 밖으로 나가지 않게 */
 .md-line { display: flex; flex-wrap: wrap; gap: .6mm 3.4mm; margin-bottom: 2.4mm; font-family: var(--serif); font-weight: 600; }
 .md-line i { font-style: normal; font-family: var(--sans); font-weight: 700; color: var(--key-d); margin-right: 1mm; }
 .md-wrong { color: var(--soft); }
