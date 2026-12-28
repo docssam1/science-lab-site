@@ -302,10 +302,10 @@ const n3Boat = () => {
 const d3Floors = () => {
   let o = '';
   [['floor-wood', '(가)', '나무 바닥'], ['floor-ice', '(나)', '얼음판'], ['floor-load', '(다)', '나무 바닥, 짐을 더 실음']].forEach(([n, k, t], i) => {
-    const y = i * 57, p = img(n, 70, y + 2, 180, 54), h = p.at('hook');
+    const y = i * 57 + 5, p = img(n, 70, y + 2, 180, 54), h = p.at('hook');
     o += p.g + LS(2, y + 20, k, { size: 13 }) + LS(2, y + 37, i === 2 ? '짐을 실음' : t, { size: 11.5 }) + (i === 2 ? LS(2, y + 51, '나무 바닥', { size: 11.5 }) : '') + force(h[0], h[1] - 9, 36, 0) + L(h[0] + 18, h[1] - 15, '2 N') + LS(254, y + 34, '정지');
   });
-  return svg(300, 170, o);
+  return svg(300, 176, o);
 };
 const d3Graph = () => {
   const g = graph({ w: 300, h: 220, xm: 8, ym: 7, xs: 1, ys: 1, xname: '아랫면의 깊이(cm)', yname: '저울 눈금(N)' });

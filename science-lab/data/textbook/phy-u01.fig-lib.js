@@ -109,7 +109,7 @@ export function graph({ x0, y0, w, h, xm, ym, xlo = 0, ylo = 0, xticks = [], yti
   for (const v of yticks) o += line(x0 - 4, Y(v), x0, Y(v), { w: 1.1 }) + TE(x0 - 7, Y(v) + size * 0.36, yfmt(v), { size, w: 600 });
   o += A(x0, ax, x0 + w + 16, ax, { w: 1.4, head: 8 }) + A(x0, y0, x0, y0 - h - 16, { w: 1.4, head: 8 });
   if (xname) o += TE(x0 + w + 16, ax + 8 + size * 2, xname, { size });
-  if (yname) o += TS(x0 - 14, y0 - h - 22, yname, { size });
+  if (yname) o += TS(x0 - 14, Math.max(size + 1, y0 - h - 22), yname, { size });
   return { g: o, X, Y };
 }
 

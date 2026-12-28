@@ -338,7 +338,7 @@ const d4Bike = () => {
 const e1Series = () => loop1('12 V', ['R₁ (8 V)', 'R₂']);
 const e1Line3 = () => svg(340, 90, dashed(30, 44, 310, 44) + charge(60, 44, '+', { r: 14, label: 'A', ly: 82 }) + charge(170, 44, '-', { r: 14, label: 'B', ly: 82 }) + charge(280, 44, '+', { r: 14, label: 'C', ly: 82 }) + dim(60, 14, 170, 14, 'd', {}) + dim(170, 14, 280, 14, 'd', {}));
 const e1Dipole = () => svg(320, 90, charge(60, 44, '+', { r: 15 }) + charge(260, 44, '-', { r: 15 }) + dashed(76, 44, 244, 44) + dot(160, 44, 4) + txt(160, 32, 'P') + dim(60, 72, 160, 72, 'd', { below: true }) + dim(160, 72, 260, 72, 'd', { below: true }));
-const e1Null = () => svg(340, 90, dashed(30, 40, 310, 40) + charge(50, 40, '+', { r: 14, label: 'A', ly: 72 }) + dot(130, 40, 4) + txt(130, 24, 'O (전기장 0)') + charge(290, 40, '?', { r: 14, label: 'B', ly: 72 }) + dim(50, 80, 130, 80, 'd', { below: true }) + dim(130, 80, 290, 80, '2d', { below: true }));
+const e1Null = () => svg(340, 100, dashed(30, 40, 310, 40) + charge(50, 40, '+', { r: 14, label: 'A', ly: 72 }) + dot(130, 40, 4) + txt(130, 24, 'O (전기장 0)') + charge(290, 40, '?', { r: 14, label: 'B', ly: 72 }) + dim(50, 80, 130, 80, 'd', { below: true }) + dim(130, 80, 290, 80, '2d', { below: true }));
 const e1Bird = () => {
   let o = line(10, 56, 330, 56, { w: 3 }) + line(10, 106, 330, 106, { w: 3 });
   const bird = x => path(`M${x} 46q16 -18 30 -2l10 2l-12 6q-6 10 -24 4z`, { fill: '#6f7b8c', c: C.ink, w: 1.2 }) + line(x + 12, 52, x + 12, 56, { w: 2 }) + line(x + 22, 52, x + 22, 56, { w: 2 });

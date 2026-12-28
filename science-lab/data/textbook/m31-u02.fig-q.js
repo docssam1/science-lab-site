@@ -148,7 +148,7 @@ const n2Dust = () => {
   [10, 14, 19, 22, 25].forEach((r, i) => { g += `<ellipse cx="${d[i][0]}" cy="${d[i][1]}" rx="${r * 2.6}" ry="${r}" fill="#d9a63a" opacity=".55"/>`; });
   for (let i = 0; i < 60; i++) { const t = (i % 30) / 30, k = Math.floor(t * 4), a = d[k], b = d[k + 1], u = t * 4 - k; g += circle(a[0] + (b[0] - a[0]) * u + ((i * 37) % 31) - 15, a[1] + (b[1] - a[1]) * u + ((i * 53) % 23) - 11, 1.8, '#9a6a14'); }
   const s = m.p(107.5, 46), k = m.p(127.8, 36.3), j = m.p(137.5, 36);
-  g += T(s[0], s[1], '사막', { size: 20, w: 800 }) + dot(k[0], k[1], 6, WARM) + T(k[0] + 4, k[1] + 34, '우리나라', { size: 18 });
+  g += T(s[0], Math.max(s[1], 20), '사막', { size: 20, w: 800 }) + dot(k[0], k[1], 6, WARM) + T(k[0] + 4, k[1] + 34, '우리나라', { size: 18 });
   return svg(460, 230, g);
 };
 const d2Lat = () => {
@@ -427,7 +427,7 @@ const e1Layers = () => {
   for (const v of [11, 50, 80]) g += line(G.X(-100), G.Y(v), G.X(40), G.Y(v), { stroke: '#4a4336', width: 1.6, dash: '3 4' });
   g += path(P(pts(G, ATM)), { stroke: '#4a2f7a', width: 3.8 });
   ['A', 'B', 'C', 'D'].forEach((s, i) => { g += T(G.X(26), G.Y([5.5, 31, 65, 92][i]) + 7, s, { size: 21, w: 800 }); });
-  return svg(360, 320, g);
+  return svg(360, 338, g);
 };
 const e2Bands = () => {
   const cx = 70, cy = 270, R = 236, at = (lat, r = R) => [cx + r * Math.cos(lat * Math.PI / 180), cy - r * Math.sin(lat * Math.PI / 180)];
