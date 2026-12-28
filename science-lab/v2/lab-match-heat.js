@@ -1,6 +1,7 @@
 // 6-2 2단원 「성냥의 머리 부분과 나무 부분 중 무엇이 먼저 탈까요?」
 // 두 조각을 철판 가운데에서 같은 거리의 자리에 끌어 놓고, 철판 가운데를 가열해 먼저 불이 붙는 쪽을 본다.
 import { open621, choice, onChoose, plate, need, AGAIN, dragger, onFloor, shadows, proxy, deskMat, clamp, reduced, FIRE_SAFE } from './lab-s621-common.js';
+import { autoRun } from './auto-run.js';
 
 const PY = 2.55, SPOT = 0.95, TOPY = PY + 0.07;
 
@@ -102,7 +103,7 @@ export async function mountMatchHeat(el, opts = {}) {
       if (wood.lit) { wood.woodMat.color.lerp(new THREE.Color(0x3a281a), 0.04); if (u >= 1) wood.woodMat.color.set(0x3a281a); }
     }, () => {
       set('done');
-      tip(`불꽃이 직접 닿지 않아도 불이 붙어요. 머리 부분이 먼저 타니, 발화점이 더 낮아요. ${guess === 'head' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`불꽃이 직접 닿지 않아도 불이 붙어요. 머리 부분이 먼저 타니, 발화점이 더 낮아요.${guess === 'skip' ? '' : guess === 'head' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);
     });
   }
   function reset() {
@@ -123,8 +124,9 @@ export async function mountMatchHeat(el, opts = {}) {
   stage.fitMargin = 0.96;
   lab.view({ theta: 0, phi: 1.14, frame: [[-2.3, 0, -1.6], [2.3, 3.4, 3.6]] });
 
+  function choose(v) { if (phase !== 'guess') return; guess = v; step(1); set('place'); tip('두 조각을 끌어 철판의 동그라미에 하나씩 놓아요. 두 자리는 가운데에서 거리가 같아요.'); }
   onChoose(lab, el, {
-    guess: (v) => { if (phase !== 'guess') return; guess = v; step(1); set('place'); tip('두 조각을 끌어 철판의 동그라미에 하나씩 놓아요. 두 자리는 가운데에서 거리가 같아요.'); },
+    guess: choose,
     again: reset,
     more: { light: () => { if (phase !== 'ready') return; step(2); heat(); } },
   });
@@ -139,20 +141,44 @@ export async function mountMatchHeat(el, opts = {}) {
       if (held !== p) return;
       const q = onFloor(THREE, ray, TOPY + 0.35); if (q) p.g.position.set(clamp(q.x, -2.2, 2.2), TOPY + 0.35, clamp(q.z, -1.2, 3.0));
     },
-    up: (p) => {
-      if (held !== p) return; held = null;
-      const other = list.find((q) => q !== p);
-      const k = [0, 1].find((i) => i !== other.spot && Math.hypot(p.g.position.x - (i ? SPOT : -SPOT), p.g.position.z) < 0.85);
-      if (k === undefined) { home(p); tip('하얀 동그라미 안에 놓아요.'); }
-      else sit(p, k);
-      if (list.every((q) => q.spot >= 0)) {
-        set('ready'); lightBtn.hidden = false; need(el, '[data-act="light"]');
-        tip('두 조각을 같은 거리에 놓았어요. 이제 불 켜기를 눌러요.');
-      } else set('place');
-    },
+    up: (p) => { if (held === p) { held = null; drop(p); } },
   });
+  function drop(p) {
+    const other = list.find((q) => q !== p);
+    const k = [0, 1].find((i) => i !== other.spot && Math.hypot(p.g.position.x - (i ? SPOT : -SPOT), p.g.position.z) < 0.85);
+    if (k === undefined) { home(p); tip('하얀 동그라미 안에 놓아요.'); }
+    else sit(p, k);
+    if (list.every((q) => q.spot >= 0)) {
+      set('ready'); lightBtn.hidden = false; need(el, '[data-act="light"]');
+      tip('두 조각을 같은 거리에 놓았어요. 이제 불 켜기를 눌러요.');
+    } else set('place');
+  }
 
   lab.probe = { head: () => head.g.position.clone(), wood: () => wood.g.position.clone(), left: () => V(-SPOT, TOPY + 0.35, 0), right: () => V(SPOT, TOPY + 0.35, 0) };
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    ctl.click('[data-act="again"]');
+    try {
+      ctl.say('어느 쪽이 먼저 탈까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      ctl.say('두 조각을 철판 가운데에서 같은 거리의 동그라미에 놓아요.');
+      for (const [p, k] of [[head, 0], [wood, 1]]) {
+        await ctl.wait(1000);
+        hint(null); p.spot = -1;
+        const a = p.g.position.clone(), b = V(k ? SPOT : -SPOT, TOPY + 0.35, 0);
+        await ctl.tween(1500, (u) => p.g.position.lerpVectors(a, b, u));
+        drop(p);
+      }
+      await ctl.wait(2000);
+      if (!ctl.click(lightBtn)) return;
+      await ctl.until(() => phase === 'done', 40000);
+    } finally {
+      // 옮기다 멈춘 조각은 제자리로
+      if (!held && phase === 'place') { list.forEach((p) => { if (p.spot < 0) home(p); }); guide(); }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: () => lab.dispose?.() };
 }

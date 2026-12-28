@@ -3,6 +3,7 @@
 import { dragger, onFloor, proxy, shadows, deskMat } from './lab-mag-common.js';
 import { onActs } from './lab-s42-common.js';
 import { openElec, clipEnd, wireLine, sagPath } from './lab-s623-common.js';
+import { autoRun } from './auto-run.js';
 
 const Y = 0.7, BX = -1.25, BZ = -1.5, S = 1.7, HZ = 1.55;
 const T = {
@@ -150,7 +151,7 @@ export async function mountBulbWire(el, opts = {}) {
   }
   function conclude() {
     const lit = recs.filter((r) => r[2] === '켜져요').length;
-    tip(`${guess === '두 극' ? '예상대로' : '예상과 달리'} ${recs.length}가지 중 ${lit}가지만 켜졌어요. (+)극 → 전구 → (−)극이 끊기지 않아야 켜져요.`);
+    tip(`${guess === 'skip' ? '' : guess === '두 극' ? '예상대로 ' : '예상과 달리 '}${recs.length}가지 중 ${lit}가지만 켜졌어요. (+)극 → 전구 → (−)극이 끊기지 않아야 켜져요.`);
   }
 
   function judge() {
@@ -205,5 +206,46 @@ export async function mountBulbWire(el, opts = {}) {
     reset,
   });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    let moving = false;
+    // 집게 하나를 끌어다 무는(to) 것처럼 옮긴다. to가 없으면 책상(aside)에 내려놓는다.
+    const bring = async (i, to, aside) => {
+      hint(null); moving = true; nodes[i] = null; show();
+      const c = clips[i], p0 = c.g.position.clone(), d0 = c.dir.clone();
+      const s = to ? T[to][Math.min(1, count(nodes, to))] : aside, p1 = v(s[0]), d1 = v(s[1]).normalize();
+      await ctl.tween(1300, (u) => {
+        const p = p0.clone().lerp(p1, u); p.y += Math.sin(Math.PI * u) * 0.8;
+        c.set(p, d0.clone().lerp(d1, u).add(v([0, 0.3 * Math.sin(Math.PI * u), 0.01]))); wire();
+      });
+      moving = false; nodes[i] = to; if (!to) loose[i] = [p1.toArray(), d1.toArray()];
+      place(); show(); say(); judge(); hint(null);
+      await ctl.wait(500);
+    };
+    const STEPS = [
+      [[0, 'P'], [2, 'M'], [1, 'side'], [3, 'tip']],
+      [[2, 'P']],
+      [[2, 'M'], [3, null, [[-2.1, 0.12, -1.0], [-1, 0, 0]]]],
+      [[3, 'glass']],
+    ];
+    reset();
+    try {
+      ctl.say('어떻게 이어야 불이 켜질까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; step(1); say(); }
+      for (let k = 0; k < STEPS.length; k++) {
+        say(); hint(null);
+        await ctl.wait(1800);
+        for (const [i, to, aside] of STEPS[k]) await bring(i, to, aside);
+        await ctl.until(() => task > k && !waiting, 30000);
+        if (task <= k) return;
+        hint(null);
+      }
+    } finally {
+      if (moving) place();
+      if (guess != null && !waiting) { show(); say(); guide(); }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return recs; }, pause() {}, dispose: lab.dispose };
 }

@@ -1,6 +1,7 @@
 // 6-1 「산과 염기」 02 — 산성 용액과 염기성 용액에 물질을 넣으면 어떤 변화가 일어날까요?
 // 물질을 고르고 예상한 뒤, 핀셋으로 집어 두 비커에 하나씩 넣고 「하루 지나기」로 견주어 본다.
 import { openKit, chip, ring, tapper, spots, dragger, onActs, onFloor, proxy, shadows, deskMat, clamp, dispose } from './lab-s611-kit.js';
+import { autoRun } from './auto-run.js';
 
 const josa = (w) => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '을' : '를');
 const BK = { hcl: { x: -1.2, name: '묽은 염산' }, naoh: { x: 1.2, name: '수산화 나트륨' } };
@@ -173,7 +174,7 @@ export async function mountS611Tweezer(el, opts = {}) {
       const right = (guess === 'hcl') === m.acid;
       const fact = m.acid ? '묽은 염산에서 기포가 나며 녹았어요.' : '수산화 나트륨 용액에서 흐물흐물해졌어요.';
       step(0); lab.choose(chips); chipState(); paint();
-      tip(rows.size === 4 ? '산성 용액은 껍데기·대리석을 녹이고, 염기성 용액은 흰자·두부를 흐물흐물하게 해요.' : `${right ? '예상이 맞았어요!' : '예상과 달랐어요.'} ${fact} 다른 물질도 골라요.`);
+      tip(rows.size === 4 ? '산성 용액은 껍데기·대리석을 녹이고, 염기성 용액은 흰자·두부를 흐물흐물하게 해요.' : `${guess === 'skip' ? '' : right ? '예상이 맞았어요! ' : '예상과 달랐어요. '}${fact} 다른 물질도 골라요.`);
     });
   }
   function reset() {
@@ -209,5 +210,31 @@ export async function mountS611Tweezer(el, opts = {}) {
   onActs(lab, el, { mat: (b) => { if (!busy) setup(+b.dataset.v); }, guess: (b) => choose(b.dataset.v), day, reset });
   spots(el, lab, (n) => (n === 'hcl' || n === 'naoh' ? beakers[n].ring : pieces[+n]?.grab || null));
   reset();
+  // 자동 모드: 네 물질을 두 비커에 넣고 하루를 보낸다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-act="guess"]',
+    script: async ({ say, wait, until }) => {
+      reset();
+      for (let i = 0; i < MAT.length; i++) {
+        setup(i);
+        say(`${MAT[i].name}: 어느 용액에서 변할까요? 눌러서 예상해 봐요.`);
+        await until(() => phase === 1, 3500);
+        if (phase === 0) choose('skip');
+        hint(null);
+        say(`${MAT[i].name}${josa(MAT[i].name)} 두 비커에 하나씩 넣어요.`);
+        await wait(700);
+        for (const [n, k] of [[0, 'hcl'], [1, 'naoh']]) {
+          put(pieces[n], k);
+          await until(() => !busy, 30000); hint(null);
+          await wait(1000);
+        }
+        day();
+        await until(() => phase === 3 && !busy, 30000);
+        await wait(3000);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
+
   return { get rows() { return data(); }, pause() {}, dispose: lab.dispose };
 }

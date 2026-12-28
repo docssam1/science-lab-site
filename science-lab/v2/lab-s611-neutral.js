@@ -1,6 +1,7 @@
 // 6-1 「산과 염기」 02 — 산성 용액과 염기성 용액을 섞으면 지시약의 색이 어떻게 변할까요?
 // 색을 예상하고, 스포이트를 비커에 끌어 같은 양을 넣은 뒤 유리 막대를 둥글게 저어 색을 적는다. 페놀프탈레인으로 거꾸로도 해 본다.
 import { openKit, chip, ring, fall, tapper, spots, dragger, onActs, onFloor, proxy, shadows, deskMat, clamp } from './lab-s611-kit.js';
+import { autoRun } from './auto-run.js';
 
 const MODE = {
   cab: {
@@ -121,7 +122,7 @@ export async function mountS611Neutral(el, opts = {}) {
         phase = 3; step(3);
         if (mode === 'cab') {
           lab.choose(chip('pp', 'go', '페놀프탈레인으로<br>거꾸로 해 보기', { cls: 'call' }));
-          tip(`붉은색에서 초록색까지! 산성이 점점 약해지고 염기성이 강해졌어요. (내 예상: ${guess === 'change' ? '변해 가요' : '그대로예요'})`);
+          tip(`붉은색에서 초록색까지! 산성이 점점 약해지고 염기성이 강해졌어요.${guess === 'skip' ? '' : ` (내 예상: ${guess === 'change' ? '변해 가요' : '그대로예요'})`}`);
         } else tip('염기성이 약해지다가 색이 없어졌어요. 섞으면 성질이 달라져요.');
       }
       paint();
@@ -200,5 +201,44 @@ export async function mountS611Neutral(el, opts = {}) {
   spots(el, lab, (name) => ({ dropper: grabD, rod: grabR, beaker: aim, surf }[name] || null));
   el.labAround = (a, r = 0.8) => { const v = new THREE.Vector3(BX + Math.cos(a) * r, LV, Math.sin(a) * r).project(stage.camera); const b = lab.canvas.getBoundingClientRect(); return { x: b.left + ((v.x + 1) / 2) * b.width, y: b.top + ((1 - v.y) / 2) * b.height }; };
   reset();
+  // 자동 모드: 같은 양을 넣고 젓기를 네 번, 이어서 페놀프탈레인으로 거꾸로 두 번
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-act="guess"]',
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      const run = async () => {
+        while (n < max()) {
+          add(); hint(null);
+          await until(() => phase === 2 && !busy, 30000); hint(null);
+          say('유리 막대로 둥글게 저어요.');
+          const from = rod.position.clone();
+          await tween(500, (u) => { rod.position.lerpVectors(from, stirAt(), u); rod.position.y += Math.sin(Math.PI * u) * 0.8; rod.rotation.z = -0.3 * u; });
+          last = null;
+          for (let a = 0; phase === 2 && a < 40; a += 0.4) {
+            const x = BX + Math.cos(a) * 0.75, z = Math.sin(a) * 0.75;
+            rod.position.set(x, 0.25, z); rod.rotation.z = -0.3;
+            if (stir(x, z)) mixed();
+            await wait(60);
+          }
+          await until(() => !busy && (phase === 1 || phase === 3), 30000); hint(null);
+          await wait(2000);
+        }
+      };
+      try {
+        say('붉은색이 어떻게 될지 눌러서 예상해 봐요.');
+        await until(() => phase === 1, 3500);
+        if (phase === 0) { guess = 'skip'; phase = 1; step(1); lab.choose(''); paint(); lab.show(); }
+        hint(null);
+        await run();
+        await wait(3000);
+        start('pp'); phase = 1; step(1); lab.choose(''); paint(); lab.show(); hint(null);
+        say('이번에는 붉은 염기성 용액에 묽은 염산을 넣어요.');
+        await wait(2000);
+        await run();
+      } finally { if (phase === 2 && !busy) { rod.position.copy(stirAt()); rod.rotation.z = -0.3; guide(); } }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
+
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

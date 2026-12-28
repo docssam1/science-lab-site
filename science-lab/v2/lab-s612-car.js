@@ -2,6 +2,7 @@
 // 차를 고르고 부채질을 한 뒤, 출발선과 도착선에서 초시계를 눌러 세 번 재고 가운데 값으로 속력을 구한다.
 import { openKit, chip, spots, onActs, shadows } from './lab-s611-kit.js';
 import { board } from './lab-s42-common.js';
+import { autoRun } from './auto-run.js';
 
 const CAR = [
   { k: 'red', name: '빨간 차', c: 0xc8453a, t: [6.1, 6.0, 5.8] },
@@ -154,5 +155,31 @@ export async function mountS612Car(el, opts = {}) {
   onActs(lab, el, { car: (b) => pickCar(+b.dataset.v), mid: (b) => mid(b.dataset.v), reset });
   spots(el, lab, (n) => (n === 'car' ? holder : null));
   reset();
+  // 자동 모드: 세 차를 세 번씩 잰다. 가운데 값 고르기는 아이가 고를 때만 적힌다.
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-act="mid"]',
+    script: async ({ say, wait, until }) => {
+      reset();
+      for (let i = 0; i < CAR.length; i++) {
+        lab.choose(carChips);
+        pickCar(i);
+        await wait(800);
+        for (let n = 0; n < 3; n++) {
+          fanOn();
+          await until(() => !run || t >= run.ramp, 60000);
+          press();
+          await until(() => !run || t - pressAt >= run.T, 60000);
+          press();
+          await until(() => state === 'ready' || state === 'mid', 30000);
+          await wait(n < 2 ? 600 : 0);
+        }
+        say('세 번 잰 시간 가운데 가운데 값을 골라 봐요.');
+        await until(() => state !== 'mid', 4000);
+        await wait(state === 'mid' ? 0 : 2500);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
+
   return { get rows() { return data(); }, pause() {}, dispose: lab.dispose };
 }

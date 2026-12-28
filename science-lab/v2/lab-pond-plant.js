@@ -2,6 +2,7 @@
 // 선반의 식물 네 가지를 끌어, 땅·물가·물 가운데 알맞게 사는 곳에 심는다. 연못 모형은 scenes/_pond.js.
 import { openMagLab, dragger, onWall, shadows, proxy, clamp, reduced } from './lab-mag-common.js';
 import { addCss, plate, mover, smooth, screenXY, setPressed, need, fontReady } from './lab-s313-common.js';
+import { autoRun } from './auto-run.js';
 
 const PLANTS = [
   { id: 'hyacinth', name: '부레옥잠', ok: ['물가', '물'], spot: 0.95, z: 0.55, place: '물 위', look: '물에 떠서 살아요' },
@@ -65,7 +66,8 @@ export async function mountPondPlant(el, opts = {}) {
   glow.position.set(0, 1.12, 1.19); glow.visible = false; glow.userData.noShadow = true; glow.userData.noFrame = true; glow.renderOrder = 5; world.add(glow);
   const SPAN = { 땅: [-2.95, -1.95], 물가: [-1.95, -0.85], 물: [-0.85, 2.7] };
 
-  let guess = null, rows = [], started = false;
+  let guess = null, rows = [], started = false, demo = false;
+  const shown = new WeakSet();   // 자동 모드가 심어 보인 줄(아이 기록으로 저장하지 않는다)
   const count = () => read('count', `${plants.filter((p) => p.done).length}/${plants.length}`);
   const shelve = (p) => { p.holder.position.copy(p.home); p.holder.scale.setScalar(p.small); if (p.id === 'lily') p.g.userData.place(0.45); p.holder.rotation.z = 0; };
   const restY = (p, x) => (p.id === 'hyacinth' ? M.SURF : M.bottomAt(x));
@@ -76,8 +78,9 @@ export async function mountPondPlant(el, opts = {}) {
     if (p.id === 'lily') p.g.userData.place(M.SURF - M.bottomAt(x));
     move.add(0.55, (u) => { const e = smooth(u); p.holder.position.lerpVectors(from, to, e); p.holder.position.y += Math.sin(Math.PI * e) * 0.3; p.holder.scale.setScalar(s0 + ((p.id === 'cattail' ? 1 : p.id === 'hydrilla' ? 1.55 : GROWN) - s0) * e); });
     started = true; count();
-    rows = [...rows, [p.name, p.place, p.look]]; table(rows); opts.onRecord?.(rows);
-    const said = p.id === 'hyacinth' ? (guess === 'float' ? '예상이 맞았어요! ' : '예상과 달랐네요. ') : '';
+    rows = [...rows, [p.name, p.place, p.look]]; table(rows);
+    if (demo) shown.add(rows.at(-1)); else opts.onRecord?.(rows.filter((r) => !shown.has(r)));
+    const said = p.id === 'hyacinth' && guess !== 'skip' ? (guess === 'float' ? '예상이 맞았어요! ' : '예상과 달랐네요. ') : '';
     if (plants.every((q) => q.done)) { shelf.visible = false; step(3); el.dataset.state = 'done'; tip('사는 곳에 따라 식물의 생김새가 달라요. 연못 식물을 모두 심었어요!'); }
     else tip(`${said}${p.name}: ${p.look}.`);
   }
@@ -146,6 +149,36 @@ export async function mountPondPlant(el, opts = {}) {
   };
   stage.setView({ theta: 0, phi: 1.12, frame: [[-2.62, 0.05, -0.8], [2.62, 4.25, 1.2]] });
   reset();
+
+  // 자동 모드: 네 식물을 알맞은 곳에 심어 보여 준다. 보여 준 것은 아이의 기록으로 저장하지 않는다.
+  // 자동 모드에서 예상할 시간이 지난 뒤에는 고르기 단추를 눌러도 기록이 바뀌지 않게 한다
+  const lock = (on) => { el.querySelector('.mg-choices').style.pointerEvents = on ? 'none' : ''; };
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset(); demo = true;
+      try {
+        say('부레옥잠은 어디에서 살까요? 눌러서 예상해 봐요.');
+        await until(() => guess, 3500);
+        if (!guess) guess = 'skip';
+        lock(true); step(1); el.dataset.state = 'go'; hint(null);
+        for (const p of plants) {
+          read('plant', p.name);
+          say(`${p.name}을 ${p.place}에 심어요.`);
+          await wait(1500);
+          const from = p.holder.position.clone(), s0 = p.holder.scale.x, over = new THREE.Vector3(p.spot, 1.9, 0.4);
+          await tween(1400, (u) => { p.holder.position.lerpVectors(from, over, u); p.holder.scale.setScalar(s0 + (1 - s0) * u); });
+          plant(p);
+          await until(() => !move.busy(), 30000);
+          await wait(2800);
+        }
+      } finally {
+        demo = false; lock(false);
+        plants.forEach((p) => { if (!p.done) shelve(p); });
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

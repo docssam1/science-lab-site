@@ -1,6 +1,7 @@
 // 6-2 2단원 「크기가 다른 통으로 덮으면 어느 촛불이 먼저 꺼질까요?」
 // 두 통을 끌어 내려 두 촛불을 함께 덮고 꺼질 때까지 걸린 시간을 잰 다음, 검지관으로 남은 산소를 잰다.
 import { open621, choice, onChoose, plate, need, AGAIN, dragger, onFloor, onWall, shadows, proxy, deskMat, clamp, reduced, FIRE_SAFE } from './lab-s621-common.js';
+import { autoRun } from './auto-run.js';
 
 const UP = 2.4, SPEED = 1.5;
 const CUPS = [
@@ -93,7 +94,7 @@ export async function mountCandleJars(el, opts = {}) {
       });
     }, () => {
       clock = null; step(2); set('ask'); o2btns(true);
-      tip(`작은 통은 14초, 큰 통은 27초에 꺼졌어요. ${guess === 'small' ? '예상이 맞았어요!' : '예상과 달랐네요.'} 꺼진 통 속에 산소가 남아 있을까요?`);
+      tip(`작은 통은 14초, 큰 통은 27초에 꺼졌어요. ${guess === 'skip' ? '' : guess === 'small' ? '예상이 맞았어요! ' : '예상과 달랐네요. '}꺼진 통 속에 산소가 남아 있을까요?`);
     });
   }
   let o2guess = null;
@@ -104,7 +105,7 @@ export async function mountCandleJars(el, opts = {}) {
     tip('검지관으로 통 속의 공기를 빨아들여요.');
     lab.tween(1.4, (u) => { fill.scale.y = 1 - 0.2 * u; fill.position.x = -0.1 * u; }, () => {
       oxygen(17); add('타기 전 산소', '약 21%'); add('꺼진 뒤 산소', '약 17%'); set('done');
-      tip(`산소가 약 17% 남아 있어요. 산소가 줄어들면, 남아 있어도 초는 더 타지 못해요. ${o2guess === 'left' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`산소가 약 17% 남아 있어요. 산소가 줄어들면, 남아 있어도 초는 더 타지 못해요.${o2guess === 'skip' ? '' : o2guess === 'left' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);
     });
   }
   function reset() {
@@ -132,16 +133,16 @@ export async function mountCandleJars(el, opts = {}) {
   stage.fitMargin = 0.97;
   lab.view({ theta: 0, phi: 1.28, frame: [[-2.45, 0, -0.6], [2.85, 5.75, 2.3]] });
 
+  function choose(v) { if (phase !== 'guess') return; guess = v; step(1); set('cover'); tip('통을 잡고 아래로 끌어 내려 두 촛불을 함께 덮어요.'); }
+  function toProbe(v) {
+    if (phase !== 'ask') return; o2guess = v; o2btns(false);
+    probe.visible = true; probeName.visible = true; oxygen(null); set('probe'); lab.show();
+    tip('검지관을 끌어 통에 대고 남은 산소를 재요.');
+  }
   onChoose(lab, el, {
-    guess: (v) => { if (phase !== 'guess') return; guess = v; step(1); set('cover'); tip('통을 잡고 아래로 끌어 내려 두 촛불을 함께 덮어요.'); },
+    guess: choose,
     again: reset,
-    more: {
-      o2: (b) => {
-        if (phase !== 'ask') return; o2guess = b.dataset.v; o2btns(false);
-        probe.visible = true; probeName.visible = true; oxygen(null); set('probe'); lab.show();
-        tip('검지관을 끌어 통에 대고 남은 산소를 재요.');
-      },
-    },
+    more: { o2: (b) => toProbe(b.dataset.v) },
   });
 
   dragger(el, lab, {
@@ -175,5 +176,34 @@ export async function mountCandleJars(el, opts = {}) {
     stick: () => probe.localToWorld(V(0.3, 0, 0)), to: () => V(cups[1].x - 0.4, 0.75, 0.6),
   };
   reset();
+
+  const auto = autoRun(el, { say: tip, keep: '[data-guess], [data-act="o2"]', script: async (ctl) => {
+    ctl.click('[data-act="again"]');
+    try {
+      ctl.say('어느 촛불이 먼저 꺼질까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      ctl.say('두 통을 함께 내려 촛불을 덮어요.');
+      await ctl.wait(1200);
+      hint(null);
+      await ctl.tween(1600, (u) => lift(UP * (1 - u)));
+      covered();
+      await ctl.until(() => phase === 'ask', 60000);
+      if (phase !== 'ask') return;
+      await ctl.until(() => phase !== 'ask', 5000);
+      toProbe('skip');
+      await ctl.wait(2000);
+      hint(null);
+      const c = cups[0], a = probe.position.clone(), b = V(c.x + 0.4, 0.75, 0.9);
+      await ctl.tween(1400, (u) => probe.position.lerpVectors(a, b, u));
+      measured(c);
+      await ctl.until(() => phase === 'done', 60000);
+      await ctl.wait(2000);
+    } finally {
+      if (!held && phase === 'cover') { lift(UP); guide(); }
+      else if (!held && phase === 'probe') { probe.position.copy(HOME); guide(); }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: () => lab.dispose?.() };
 }

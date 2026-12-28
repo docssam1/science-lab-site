@@ -2,6 +2,7 @@
 // 가장 멀리 갈 장난감을 예상하고, 태엽 장난감 셋을 동시에 출발시켜 10초 뒤 붙임쪽지를 붙이고 줄자로 잰다.
 import { openKit, chip, ring, tapper, spots, dragger, onActs, onFloor, proxy, shadows, deskMat, clamp } from './lab-s611-kit.js';
 import { board } from './lab-s42-common.js';
+import { autoRun } from './auto-run.js';
 
 const CM = 50, X0 = -1.9, END = 3.35;
 const TOYS = [
@@ -157,7 +158,7 @@ export async function mountS612Race(el, opts = {}) {
     if (toys.every((q) => q.measured)) {
       phase = 4; step(4); hint(null);
       const g = TOYS.find((q) => q.k === guess);
-      tip(`같은 10초 동안 자동차가 가장 멀리 갔어요. 그러니까 가장 빨라요! (내 예상: ${g.name})`);
+      tip(`같은 10초 동안 자동차가 가장 멀리 갔어요. 그러니까 가장 빨라요!${g ? ` (내 예상: ${g.name})` : ''}`);
     } else { guideTape(); tip(`${t.name}: ${t.cm} cm예요. 다른 쪽지까지도 재요.`); }
     paint();
   }
@@ -205,5 +206,46 @@ export async function mountS612Race(el, opts = {}) {
   });
   spots(el, lab, (n) => (n === 'note' ? grabNote : n === 'tape' ? grabTape : toys.find((t) => t.k === n)?.target || null));
   reset();
+  // 자동 모드: 출발 → 붙임쪽지 붙이기 → 줄자로 재기
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-act="guess"]',
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      try {
+        say('가장 멀리 갈 장난감을 눌러서 예상해 봐요.');
+        await until(() => phase === 1, 3500);
+        if (phase === 0) { guess = 'skip'; phase = 1; step(1); lab.choose(''); paint(); }
+        hint(null);
+        say('세 장난감을 동시에 출발시켜요.');
+        await wait(1500);
+        running = true; lab.show(); paint();
+        say('10초 동안 지켜봐요.');
+        await until(() => phase === 2, 120000); hint(null);
+        await wait(1500);
+        say('장난감이 멈춘 곳에 붙임쪽지를 붙여요.');
+        for (const t of toys) {
+          const from = loose.position.clone(), to = new THREE.Vector3(X0 + t.cm / CM, 0.3, t.z + 0.66);
+          await tween(900, (u) => { loose.position.lerpVectors(from, to, u); loose.position.y += Math.sin(Math.PI * u) * 0.6; });
+          stick(t); hint(null);
+          await wait(500);
+        }
+        say('줄자로 출발선에서 쪽지까지 재요.');
+        await wait(1000);
+        for (const t of toys) {
+          await tween(1200, (u) => {
+            setTape(X0 + (t.cm / CM) * u, t.z + 0.66);
+            if (u < 1) read(t.k, `${Math.round((tapeX - X0) * CM / 5) * 5} cm`);
+          });
+          measure(t); hint(null);
+          await wait(2200);
+        }
+      } finally {
+        if (phase === 2) { looseAt(); paint(); }
+        if (phase === 3) { const t = toys.find((q) => Math.abs(tapeZ - (q.z + 0.66)) < 0.1); if (t && !t.measured) { read(t.k, '?'); setTape(X0, tapeZ); } guideTape(); }
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
+
   return { get rows() { return data(); }, pause() {}, dispose: lab.dispose };
 }

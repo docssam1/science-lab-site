@@ -2,6 +2,7 @@
 // 페트병을 끌어 비우고 헹군 뒤, 라벨을 떼고, 위에서 눌러 납작하게 해서 알맞은 통에 넣는다. 종이·캔·유리병도 나눠 넣는다.
 import { openS523, onActs, carry, dragger, onWall, glide, proxy, shadows, deskMat } from './lab-s523-common.js';
 import { board } from './lab-s42-common.js';
+import { autoRun } from './auto-run.js';
 
 const BINS = [['paper', '종이', 0x2f6b4a], ['can', '캔', 0xd9a441], ['glass', '유리', 0x3f8f86], ['pet', '플라스틱', 0xb4512e]];
 const BX = (i) => -2.25 + i * 1.5, BZ = -0.85, LIFT = 1.9;
@@ -76,8 +77,9 @@ export async function mountPetSort(el, opts = {}) {
   });
 
   let phase = 0, guess = '', done = [], count = 0, busy = null;
+  let demo = false;   // 자동 모드가 손댄 판은 아이의 분류 기록으로 저장하지 않는다(처음부터 하면 다시 저장)
   const rows = () => done.map((t, i) => [`${i + 1}`, t]);
-  function note(text) { done.push(text); table(rows()); opts.onRecord?.(rows()); }
+  function note(text) { done.push(text); table(rows()); if (!demo) opts.onRecord?.(rows()); }
   const guides = {
     1: () => hint({ from: () => bottle.position.clone().setY(1.0), to: () => new THREE.Vector3(-1.8, 1.0, 1.15), far: 0.7, label: '개수대로 끌어요' }),
     2: () => hint({ from: () => label.position.clone(), to: () => LABEL_END.clone().setY(0.9), far: 0.7, label: '라벨을 당겨요' }),
@@ -143,7 +145,7 @@ export async function mountPetSort(el, opts = {}) {
       tip(i < 0 ? '통 위까지 끌어다 놓아요.' : `거기는 ${BINS[i][1]} 통이에요. 섞이면 재활용하기 어려워요.`); return;
     }
     o.in = true; o.sign.set(''); into(o.obj, i, 0.3); count++; read('sorted', `${count}개`); note(`${o.name} → ${BINS[i][1]} 통`);
-    if (others.every((q) => q.in)) { phase = 6; step(4); hint(null); tip(`비우고, 라벨 떼고, 납작하게, 종류별로! 분리배출 끝. (페트병 통 예상: ${guess})`); }
+    if (others.every((q) => q.in)) { phase = 6; step(4); hint(null); tip(`비우고, 라벨 떼고, 납작하게, 종류별로! 분리배출 끝. (페트병 통 예상: ${guess === 'skip' ? '—' : guess})`); }
     else { guides[5](); tip('좋아요! 남은 것도 넣어요.'); }
   }
   const clampDrag = (it, p) => { p.x = Math.max(-2.8, Math.min(2.8, p.x)); p.z = Math.max(-1.0, Math.min(1.7, p.z)); };
@@ -181,7 +183,7 @@ export async function mountPetSort(el, opts = {}) {
   });
 
   function reset() {
-    lab.clear(); busy = null; phase = 0; guess = ''; done = []; count = 0;
+    lab.clear(); busy = null; phase = 0; guess = ''; done = []; count = 0; demo = false;
     bottle.visible = true; bottle.position.copy(HOME); tilt.rotation.z = 0; squash(1); drink.visible = true; drink.scale.y = 1; drink.position.y = 0.39; stream.visible = false; pour.visible = false;
     label.visible = true; ring.visible = true; flat.visible = false; label.position.copy(LABEL_HOME); petSign.set('페트병'); sinkSign.set('');
     others.forEach((o) => { o.in = false; o.obj.visible = false; o.obj.position.copy(o.home); o.sign.set(''); });
@@ -190,5 +192,50 @@ export async function mountPetSort(el, opts = {}) {
   }
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), reset });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    const move = (obj, to, ms) => { const a = obj.position.clone(); return ctl.tween(ms, (u) => obj.position.lerpVectors(a, to, u)); };
+    const at = (x, z) => new THREE.Vector3(x, LIFT, z);
+    reset(); demo = true;
+    try {
+      ctl.say('페트병은 어느 통에 넣어야 할까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      ctl.say('먼저 개수대에서 비우고 헹궈요.');
+      await ctl.wait(1500);
+      hint(null); label.visible = false; petSign.set('');
+      await move(bottle, at(-1.8, 1.15), 1200);
+      rinse();
+      await ctl.until(() => phase === 2 && label.visible, 30000);
+      await ctl.wait(2000);
+      hint(null);
+      await move(label, new THREE.Vector3(LABEL_HOME.x + 1.1, 1.3, LABEL_HOME.z), 1000);
+      peeled();
+      await ctl.wait(2500);
+      hint(null);
+      await ctl.tween(1200, (u) => squash(1 - 0.5 * u));
+      squashed();
+      await ctl.wait(2500);
+      hint(null); petSign.set('');
+      await move(bottle, at(BX(3), BZ), 1400);
+      dropPet(bottle.position);
+      await ctl.wait(2500);
+      for (const o of others) {
+        hint(null); o.sign.set('');
+        await move(o.obj, at(BX(o.bin), BZ), 1200);
+        dropOther(o, o.obj.position);
+        await ctl.wait(1800);
+      }
+    } finally {
+      // 옮기다 멈춘 것은 제자리로
+      if (phase === 1) { bottle.position.copy(HOME); label.visible = true; petSign.set('페트병'); }
+      else if (phase === 2) label.position.copy(LABEL_HOME);
+      else if (phase === 3) squash(1);
+      else if (phase === 4) { bottle.position.copy(HOME); }
+      else if (phase === 5) others.forEach((o) => { if (!o.in) { o.obj.position.copy(o.home); o.sign.set(o.name); } });
+      guides[phase]?.();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows(); }, pause() {}, dispose: lab.dispose };
 }

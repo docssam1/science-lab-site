@@ -1,6 +1,7 @@
 // 6-2 1단원 「태양 고도, 그림자 길이, 기온은 어떻게 변할까요?」
 // 해를 끌어 동쪽에서 서쪽으로 옮기며 한 시간마다 태양 고도·그림자 길이·기온을 적고, 그래프에서 기온이 가장 높은 때를 찾는다.
 import { open621, choice, onChoose, AGAIN, dragger, shadows, proxy, deskMat, clamp, drawn } from './lab-s621-common.js';
+import { autoRun } from './auto-run.js';
 
 // 교재 표
 const DAY = [
@@ -132,7 +133,7 @@ export async function mountSunDay(el, opts = {}) {
     if (i !== HOT) { tip(`${DAY[i][0]}보다 기온이 더 높은 때가 있어요. 빨간 점을 다시 봐요.`); return; }
     set('done');
     const c = extra.querySelector(`[data-t="${i}"]`); c.setAttribute('stroke', '#243184'); c.setAttribute('stroke-width', '3'); c.setAttribute('r', '13');
-    tip(`기온은 14시 30분에 가장 높아요. 태양 고도가 가장 높은 12시\u00a030분보다 늦어요. ${guess === '14' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`기온은 14시 30분에 가장 높아요. 태양 고도가 가장 높은 12시\u00a030분보다 늦어요.${guess === 'skip' ? '' : guess === '14' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);
   }
   function reset() {
     u = -0.6; got = new Set(); guess = null; held = false; lab.rows = []; table([]);
@@ -140,13 +141,11 @@ export async function mountSunDay(el, opts = {}) {
     extra.hidden = true; extra.innerHTML = ''; place(); show(null); step(0); set('guess'); hint(null);
     tip('하루 중 기온이 가장 높은 때는 언제일까요?');
   }
-  onChoose(lab, el, {
-    guess: (v) => {
-      if (phase !== 'guess') return; guess = v; step(1); set('drag'); guide();
-      tip('해를 잡고 동쪽에서 서쪽으로 끌어요. 초록 점을 지날 때마다 표에 적혀요.');
-    },
-    again: reset,
-  });
+  function choose(v) {
+    if (phase !== 'guess') return; guess = v; step(1); set('drag'); guide();
+    tip('해를 잡고 동쪽에서 서쪽으로 끌어요. 초록 점을 지날 때마다 표에 적혀요.');
+  }
+  onChoose(lab, el, { guess: choose, again: reset });
   stage._on(extra, 'click', (e) => { const c = e.target.closest('[data-t]'); if (c) answer(Number(c.dataset.t)); });
   stage._on(extra, 'keydown', (e) => { const c = e.target.closest('[data-t]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); answer(Number(c.dataset.t)); } });
 
@@ -163,19 +162,48 @@ export async function mountSunDay(el, opts = {}) {
       if (!held) return;
       const to = nearest(ray);
       // 한 번에 멀리 건너뛰면(길의 다른 쪽) 천천히 따라간다
-      u = last + clamp(to - last, -1.2, 1.2); last = u; place();
-      let on = null;
-      DAY.forEach((_, i) => { if (Math.abs(u - i) < 0.12) on = i; });
-      // 지나온 점은 차례대로 모두 적는다
-      while (got.size < 7 && u >= got.size - 0.12) record(got.size);
-      const latest = on ?? [...got].filter((i) => i <= u + 0.12).sort((a, b) => b - a)[0];
-      show(latest ?? null);
-      if (got.size === 7 && phase === 'drag') finishDrag();
+      sunTo(last + clamp(to - last, -1.2, 1.2)); last = u;
     },
     up: () => { held = false; guide(); },
   });
+  function sunTo(v) {
+    u = v; place();
+    let on = null;
+    DAY.forEach((_, i) => { if (Math.abs(u - i) < 0.12) on = i; });
+    // 지나온 점은 차례대로 모두 적는다
+    while (got.size < 7 && u >= got.size - 0.12) record(got.size);
+    const latest = on ?? [...got].filter((i) => i <= u + 0.12).sort((a, b) => b - a)[0];
+    show(latest ?? null);
+    if (got.size === 7 && phase === 'drag') finishDrag();
+  }
 
   lab.probe = { sun: () => sun.position.clone(), path: (k) => skyPos(k) };
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    ctl.click('[data-act="again"]');
+    try {
+      ctl.say('하루 중 기온이 가장 높은 때는 언제일까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await ctl.wait(1500);
+      for (let i = 0; i < DAY.length; i++) {
+        hint(null);
+        const u0 = u;
+        await ctl.tween(1200, (k) => sunTo(u0 + (i - u0) * k));
+        if (phase === 'drag') ctl.say(`${DAY[i][0]}의 태양 고도, 그림자 길이, 기온을 표에 적었어요.`);
+        await ctl.wait(2000);
+      }
+      await ctl.until(() => phase !== 'graph', 6000);
+      if (phase === 'graph') {
+        ctl.say('빨간 선에서 14시 30분의 점이 가장 높아요. 자동 보기가 눌러요.');
+        await ctl.wait(2500);
+        answer(HOT);
+      }
+    } finally {
+      if (!held && phase === 'drag') guide();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return lab.rows || []; }, pause() {}, dispose: () => lab.dispose?.() };
 }

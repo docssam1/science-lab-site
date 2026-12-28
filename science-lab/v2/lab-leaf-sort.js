@@ -2,6 +2,7 @@
 // 분류 기준을 고르고, 돋보기로 살펴본 잎 다섯 장을 두 쟁반에 끌어 나눈다.
 import { openMagLab, dragger, onFloor, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { addCss, plate, mover, smooth, screenXY, setPressed, need, fontReady } from './lab-s313-common.js';
+import { autoRun } from './auto-run.js';
 
 const LEAVES = [
   { id: 'persimmon', name: '감나무', tooth: false, net: true, color: 0x4f8a3a, vein: 0xbfd98a },
@@ -90,7 +91,8 @@ export async function mountLeafSort(el, opts = {}) {
     return { ...L, g, grab, tag, home: new THREE.Vector3(HOME[i][0], 0.08, HOME[i][1]), at: null };
   });
 
-  let crit = null, rows = [], seen = null;
+  let crit = null, rows = [], seen = null, demo = false, mixed = false;
+  const shown = new WeakSet();   // 자동 모드가 보여 준 줄(아이 기록으로 저장하지 않는다)
   const show = (k) => {
     seen = k; big.forEach((g, i) => { g.visible = leaves[i] === k; }); look.visible = !k;
     read('leaf', k ? `${k.name} 잎` : '?');
@@ -110,12 +112,14 @@ export async function mountLeafSort(el, opts = {}) {
     move.add(0.35, (u) => { const e = smooth(u); k.g.position.lerpVectors(from, to, e); k.g.position.y += Math.sin(Math.PI * e) * 0.35; k.g.scale.setScalar(s0 + (s1 - s0) * e); });
   }
   function put(k, i) {
+    if (demo) mixed = true;
     k.at = i; trays[i].list.push(k); k.tag.visible = false;
     send(k, spot(k), 0.68); count(); hint(null);
     const C = CRITERIA[crit];
     if (leaves.every((x) => x.at != null)) {
       const names = (t) => trays[t].list.map((x) => x.name).join(', ');
-      rows = [...rows.filter((r) => r[0] !== C.short), [C.short, names(0), names(1)]]; table(rows); opts.onRecord?.(rows);
+      rows = [...rows.filter((r) => r[0] !== C.short), [C.short, names(0), names(1)]]; table(rows);
+      if (demo || mixed) shown.add(rows.at(-1)); else opts.onRecord?.(rows.filter((r) => !shown.has(r)));
       step(3); el.dataset.state = 'done';
       tip(rows.length > 1 ? '기준이 달라지면 무리도 달라져요. 기준은 누가 봐도 같아야 해요.' : '잘 나눴어요! 누가 나눠도 결과가 같으니 알맞은 분류 기준이에요.');
       el.querySelector('[data-act="next"]').hidden = rows.length > 1;
@@ -124,7 +128,7 @@ export async function mountLeafSort(el, opts = {}) {
   function clear() {
     move.clear(); trays.forEach((t) => { t.list = []; t.rim.visible = false; });
     leaves.forEach((k) => { k.at = null; k.g.position.copy(k.home); k.g.scale.setScalar(1); k.tag.visible = true; });
-    crit = null; el.querySelectorAll('[data-guess]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    crit = null; mixed = false; el.querySelectorAll('[data-guess]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     el.querySelector('[data-act="next"]').hidden = true;
     count(); step(0); hint(null); el.dataset.state = 'guess';
   }
@@ -179,6 +183,38 @@ export async function mountLeafSort(el, opts = {}) {
   stage.update = (dt, t, raw) => { move.tick(Math.min(raw ?? dt, 0.1)); };
   stage.setView({ theta: 0, phi: 0.45, frame: [[-2.35, 0, -3.7], [2.35, 0.4, 4.9]] });
   count(); reset();
+
+  // 자동 모드: 두 기준으로 나누는 모습을 보여 준다. 보여 준 것은 아이의 기록으로 저장하지 않는다.
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-none]',
+    script: async ({ say, wait, tween, until, click }) => {
+      reset(); demo = true;
+      try {
+        for (const c of ['tooth', 'net']) {
+          if (c !== 'tooth') clear();
+          const C = CRITERIA[c];
+          click(`[data-guess="${c}"]`); hint(null);
+          say(`분류 기준: ${C.label}`);
+          await wait(2000);
+          for (const k of leaves) {
+            show(k); say(`돋보기로 ${k.name} 잎의 ${C.look} 살펴봐요.`);
+            await wait(1300);
+            const i = k[C.key] ? 0 : 1, from = k.g.position.clone(), to = new THREE.Vector3(trays[i].g.position.x, 0.7, TZ);
+            await tween(800, (u) => k.g.position.lerpVectors(from, to, u));
+            put(k, i); say(`${k.name} 잎: ${i ? C.no : C.yes}.`);
+            await until(() => !move.busy(), 30000);
+            await wait(700);
+          }
+          say(rows.length > 1 ? '기준이 달라지면 무리도 달라져요. 기준은 누가 봐도 같아야 해요.' : '누가 나눠도 결과가 같으면 알맞은 분류 기준이에요.');
+          await wait(2800);
+        }
+      } finally {
+        demo = false;
+        leaves.forEach((k) => { if (k.at == null) { k.g.position.copy(k.home); k.g.scale.setScalar(1); } });
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

@@ -1,6 +1,7 @@
 // 3-2 감염병과 건강한 생활 「감염병 예방과 실천」 — 기침 예절
 // 손바닥·휴지·옷소매 안쪽으로 가리고 기침한 뒤, 친구를 끌어 문손잡이를 잡게 한다. 무엇이 옮겨 가는지 비교한다.
 import { open323, choiceBtns, soundBtn, onActs, need, dragger, onWall, shadows, proxy, deskMat, clamp, reduced, fontReady, screenXY } from './lab-s323-common.js';
+import { autoRun } from './auto-run.js';
 
 const WAYS = {
   hand: { name: '손바닥', row: ['손바닥', '손바닥', '옮겨 갔어요'] },
@@ -250,6 +251,32 @@ export async function mountCoughCover(el, opts = {}) {
 
   stage.setView({ theta: 0, phi: 1.3, frame: [[-1.95, 0, -0.2], [2.45, 3.4, 0.5]] });
   reset();
+
+  // 자동 모드: 손바닥 → 휴지 → 옷소매 안쪽을 차례로 해 본다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      say('문손잡이에도 옮겨 갈지 눌러서 예상해 봐요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; phase = 'result'; step(1); el.dataset.state = 'go'; guide(); }
+      hint(null);
+      for (const k of ORDER) {
+        choose(k); hint(null);
+        await wait(2000);
+        cough(); await until(() => !anim, 30000); hint(null);
+        await wait(2000);
+        if (phase === 'wash') { wash(); await until(() => !anim, 30000); hint(null); await wait(1500); }
+        say('친구를 문손잡이 앞까지 데려가요.');
+        const x0 = pos;
+        await tween(1300, (u) => { pos = x0 + (AT - x0) * u; grab.position.x = pos; poses[pose].position.x = pos; });
+        touch();
+        await until(() => !anim, 30000); hint(null);
+        await wait(3000);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() { sound.stop(); }, dispose: lab.dispose,

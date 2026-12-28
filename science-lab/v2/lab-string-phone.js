@@ -1,6 +1,7 @@
 // 3-2 소리의 성질 「실로도 소리가 전달될까요?」
 // 오른쪽 친구를 끌어 실을 팽팽하게·느슨하게 하고, 왼쪽 친구를 눌러 「안녕!」 말한다. 실 가운데를 손으로 잡아 보기도 한다.
 import { open323, choiceBtns, soundBtn, onActs, need, dragger, onWall, shadows, proxy, deskMat, clamp, reduced, fontReady, screenXY } from './lab-s323-common.js';
+import { autoRun } from './auto-run.js';
 
 const H = Math.PI / 2, Y = 2.02, KX = 2.65, CUP = 1.45, LEN = (KX - CUP) * 2, NEAR = 1.6;
 const ROWS = { tight: ['팽팽하게', '잘 들려요'], loose: ['느슨하게', '잘 안 들려요'], pinch: ['가운데를 손으로 잡고', '잘 안 들려요'] };
@@ -186,6 +187,34 @@ export async function mountStringPhone(el, opts = {}) {
 
   stage.setView({ theta: 0, phi: 1.34, frame: [[-3.05, 0, -0.3], [3.05, 3.4, 0.3]] });
   reset();
+
+  // 자동 모드: 느슨한 실 → 팽팽한 실 → 가운데를 잡은 실로 말한다
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until }) => {
+      reset();
+      const talkOnce = async () => { speak(); await until(() => !talk, 30000); hint(null); await wait(3500); };
+      say('잘 들릴지 눌러서 예상해 봐요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; phase = 'go'; step(1); el.dataset.state = 'go'; }
+      hint(null);
+      say('느슨한 실로 "안녕!" 하고 말해요.');
+      await wait(2000);
+      await talkOnce();
+      say('오른쪽 친구를 뒤로 보내 실을 팽팽하게 해요.');
+      quiet();
+      const x0 = right.position.x;
+      await tween(1500, (u) => { right.position.x = x0 + (KX - x0) * u; changed(); });
+      await wait(1800);
+      say('팽팽한 실로 "안녕!" 하고 말해요.');
+      await wait(1200);
+      await talkOnce();
+      pinch(); hint(null);
+      await wait(2500);
+      await talkOnce();
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() { sound.stop(); }, dispose: lab.dispose,

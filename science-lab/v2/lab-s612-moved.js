@@ -1,6 +1,7 @@
 // 6-1 「물체의 운동」 01 — 운동하는 물체는 무엇이 같을까요?
 // 1초 뒤 모습을 본 뒤 위치가 바뀐 것을 눌러 고르고, 눈금으로 처음 위치와 나중 위치를 읽는다.
 import { openKit, chip, ring, tapper, spots, onActs, proxy, shadows } from './lab-s611-kit.js';
+import { autoRun } from './auto-run.js';
 
 const M = 0.32, X = (m) => (m - 11) * M;
 const OBJ = [
@@ -60,7 +61,7 @@ export async function mountS612Moved(el, opts = {}) {
   // 처음 자리 표시: 1초 뒤에 견주어 볼 수 있게 눈금 앞에 점을 남긴다
   const flags = things.filter((o) => o.move).map((o) => { const f = P.grp(root, X(o.from), 0, o.z + (o.k === 'kid' ? 0.35 : 0.55)); P.cyl(f, 0.12, 0.12, 0.04, P.paint(0xf0a020), 0, 0.04, 0); f.visible = false; return f; });
 
-  let phase = 0, time = 0, busy = false, seen = false, rows = [];
+  let phase = 0, time = 0, busy = false, seen = false, rows = [], demo = false, shownPick = false;
   const paint = () => {
     for (const o of things) { o.mark.visible = o.picked; o.mark.position.x = o.g.position.x; }
     el.querySelector('[data-act="go"]').hidden = !(time === 0);
@@ -89,6 +90,7 @@ export async function mountS612Moved(el, opts = {}) {
   }
   function toggle(o) {
     if (phase !== 1 || busy) return;
+    if (demo) shownPick = true;
     o.picked = !o.picked; paint(); guide();
     const n = things.filter((x) => x.picked).length;
     tip(n ? `${n}개를 골랐어요. 「처음 모습 보기」로 견주어 보고 확인을 눌러요.` : '위치가 바뀐 것을 모두 눌러요.');
@@ -102,13 +104,13 @@ export async function mountS612Moved(el, opts = {}) {
     }
     phase = 2; step(2); hint(null);
     rows = ORDER.map((k) => things.find((o) => o.k === k)).map((o) => [o.name, `${o.from} m`, `${o.to} m`, o.move ? '운동해요' : '안 해요']);
-    table(rows); opts.onRecord?.(rows);
+    table(rows); if (!demo && !shownPick) opts.onRecord?.(rows);
     if (time !== 1) run(true);
     paint();
     tip('시간이 지남에 따라 위치가 바뀌면 운동한다고 해요. 표를 살펴봐요.');
   }
   function reset() {
-    lab.clear(); busy = false; phase = 0; time = 0; seen = false; rows = [];
+    lab.clear(); busy = false; phase = 0; time = 0; seen = false; rows = []; shownPick = false;
     for (const o of things) { o.picked = false; o.g.position.x = X(o.from); }
     step(0); table([]); hint(null); paint();
     tip('지금 위치를 잘 보고 「1초 뒤 보기」를 눌러요.');
@@ -118,5 +120,34 @@ export async function mountS612Moved(el, opts = {}) {
   onActs(lab, el, { go: () => run(true), back: () => run(false), check, reset });
   spots(el, lab, (n) => things.find((o) => o.k === n)?.grab || null);
   reset();
+  // 자동 모드: 1초 앞뒤를 견주어 바뀐 것을 고르는 모습을 보여 준다. 보여 준 것은 아이의 기록으로 저장하지 않는다.
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until }) => {
+      reset(); demo = true;
+      try {
+        const settle = async () => { await until(() => !busy, 30000); hint(null); };
+        say('지금 위치를 잘 봐요.');
+        await wait(2500);
+        run(true); await settle();
+        say('1초 뒤예요.');
+        await wait(2500);
+        run(false); await settle();
+        say('처음 모습과 견주어 봐요.');
+        await wait(2000);
+        run(true); await settle();
+        await wait(1500);
+        for (const o of things.filter((x) => x.move)) {
+          toggle(o); hint(null);
+          say(`${o.name}: 위치가 바뀌었어요.`);
+          await wait(2000);
+        }
+        check();
+        await settle();
+      } finally { demo = false; }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
+
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }

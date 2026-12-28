@@ -2,6 +2,7 @@
 // 새 배추 잎을 끌어다 주면 날이 지나 애벌레가 자라고, 돋보기에서 모습과 몸길이를 본다.
 import { openMagLab, dragger, onFloor, shadows, proxy, deskMat, clamp, reduced } from './lab-mag-common.js';
 import { addCss, canvasTex, plate, mover, smooth, screenXY, setPressed, need, fontReady } from './lab-s313-common.js';
+import { autoRun } from './auto-run.js';
 
 const MM = 0.07;
 const STAGES = [
@@ -264,6 +265,38 @@ export async function mountCabbageButterfly(el, opts = {}) {
   };
   stage.setView({ theta: 0, phi: 0.55, frame: [[-2.55, 0, -4.55], [2.55, 0.6, 3.45]] });
   reset();
+
+  // 자동 모드: 새 잎을 끌어다 주며 알에서 나비까지 지켜본다
+  // 자동 모드에서 예상할 시간이 지난 뒤에는 고르기 단추를 눌러도 기록이 바뀌지 않게 한다
+  const lock = (on) => { el.querySelector('.mg-choices').style.pointerEvents = on ? 'none' : ''; };
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, tween, until, click }) => {
+      reset();
+      try {
+        say('애벌레가 다 자라면 무엇이 될까요? 눌러서 예상해 봐요.');
+        await until(() => guess, 3500);
+        if (!guess) { guess = 'skip'; step(1); el.dataset.state = 's0'; record(); tip(STAGES[0].tip); }
+        lock(true); hint(null);
+        await wait(3000);
+        for (let n = 0; n < 4 && at < 4; n++) {
+          const from = fresh.position.clone(), over = new THREE.Vector3(0, 0.85, 0), on = new THREE.Vector3(0, 0.45, 0);
+          await tween(1000, (u) => fresh.position.lerpVectors(from, over, u));
+          await tween(400, (u) => fresh.position.lerpVectors(over, on, u));
+          fresh.position.copy(FHOME); next();
+          await until(() => !move.busy(), 30000); hint(null);
+          await wait(3000);
+        }
+        for (let n = 0; n < 2 && at < 6; n++) {
+          const before = at;
+          click('[data-act="wait"]');
+          await until(() => at > before && !move.busy(), 30000);
+          await wait(3500);
+        }
+      } finally { lock(false); if (!move.busy()) fresh.position.copy(FHOME); }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() {}, dispose: lab.dispose,

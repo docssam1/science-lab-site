@@ -3,6 +3,7 @@
 // 짝과 씻는 친구는 교재 활동의 규칙(scenes/glitter-model.js)을 그대로 쓴다.
 import { open323, choiceBtns, soundBtn, onActs, need, dragger, onFloor, shadows, proxy, clamp, reduced, fontReady, screenXY } from './lab-s323-common.js';
 import { ROUNDS, WASHERS, FRIENDS, glitterAfter } from '../scenes/glitter-model.js';
+import { autoRun } from './auto-run.js';
 
 const R = 2.3, K = 0.84;
 const SPOT = FRIENDS.map((_, i) => { const a = Math.PI / 2 + (i * Math.PI) / 3; return [-Math.cos(a) * R, -Math.sin(a) * R]; });
@@ -211,6 +212,29 @@ export async function mountGlitterShake(el, opts = {}) {
 
   stage.setView({ theta: 0, phi: 0.78, frame: [[-R - 0.45, 0, -R - 0.25], [R + 0.45, 2.3, R + 0.45]] });
   reset();
+
+  // 자동 모드: 그냥 악수 세 번, 세 친구가 씻고 악수 세 번
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until }) => {
+      reset();
+      say('몇 명에게 묻을지 눌러서 예상해 봐요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; phase = 'shake'; step(1); el.dataset.state = 'go'; record(); guide(); }
+      hint(null);
+      for (let r = 0; r < 2; r++) {
+        if (r) { wash(); hint(null); await wait(2500); }
+        for (let n = 0; n < 3; n++) {
+          if (r) { wash(); await until(() => washed, 30000); hint(null); await wait(1000); }
+          shake();
+          await until(() => !anim, 30000); hint(null);
+          await wait(2200);
+        }
+        await wait(1000);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return out; }, pause() { sound.stop(); }, dispose: lab.dispose,

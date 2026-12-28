@@ -1,6 +1,7 @@
 // 5-2 날씨와 우리 생활 02 — 바닷가의 낮 바람과 밤 바람
 // 해(달)를 끌어 시각을 바꾸면 육지와 바다의 기온이 바뀐다. 바람 방향을 골라 손수건이 날리는 쪽을 본다. (기온은 교재 그래프의 값)
 import { openS523, onActs, need, carry, glide, proxy, shadows, reduced } from './lab-s523-common.js';
+import { autoRun } from './auto-run.js';
 import { board } from './lab-s42-common.js';
 
 const T = [6, 9, 12, 15, 18, 21, 24], LAND = [19, 23, 27, 29, 24, 20, 19], SEA = [21, 21.5, 22, 23, 23, 22.5, 22];
@@ -153,7 +154,7 @@ export async function mountSeaBreeze(el, opts = {}) {
     buttons().forEach((b) => { b.disabled = true; });
     const why = windOf(at) === 'in' ? '육지가 더 따뜻해 바다에서 육지로 불어요(해풍).' : '바다가 더 따뜻해 육지에서 바다로 불어요(육풍).';
     if (phase === 1) { phase = 2; step(2); tip(`손수건 방향을 봐요! ${why} 이제 밤 시각으로 끌어요.`); guideTo(6); }
-    else if (phase === 2) { phase = 3; step(3); tip(`${why} 낮과 밤의 바람 방향이 반대예요! (내 예상: 낮에는 ${guess})`); }
+    else if (phase === 2) { phase = 3; step(3); tip(`${why} 낮과 밤의 바람 방향이 반대예요! (내 예상: ${guess === 'skip' ? '—' : `낮에는 ${guess}`})`); }
     else tip(why);
   }
   const nearest = (p) => { let best = 0; for (let i = 1; i < T.length; i++) if (Math.abs(p.x - PX(i)) < Math.abs(p.x - PX(best))) best = i; return best; };
@@ -178,5 +179,40 @@ export async function mountSeaBreeze(el, opts = {}) {
   }
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), in: () => answer('in'), out: () => answer('out'), reset });
   reset();
+
+  const auto = autoRun(el, { say: tip, keep: '[data-guess], [data-act="in"], [data-act="out"]', script: async (ctl) => {
+    reset();
+    let moving = -1;   // 해를 옮기는 중이면 가려는 시각
+    const drop = (i) => { moving = -1; ball.position.set(PX(i), PY(i), SZ); show(i); arrive(); };
+    try {
+      ctl.say('낮에는 바람이 어느 쪽으로 불까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await ctl.wait(1200);
+      for (const i of [3, 6]) {
+        const f0 = at;
+        moving = i; hint(null); calm(); buttons().forEach((b) => { b.disabled = true; });
+        ctl.say(i < 5 ? '해를 15시로 옮겨요.' : '밤 24시까지 옮겨요.');
+        await ctl.tween(1800, (u) => {
+          const f = f0 + (i - f0) * u, k = Math.max(0, Math.min(5, Math.floor(f)));
+          ball.position.set(PX(f), PY(k) + (PY(k + 1) - PY(k)) * (f - k), SZ);
+          if (Math.round(f) !== at) show(Math.round(f));
+        });
+        drop(i); hint(null);
+        await ctl.until(() => done.has(i), 5000);
+        if (!done.has(i)) {
+          ctl.say(windOf(i) === 'in' ? '육지가 더 따뜻해요. 자동 보기가 「바다 → 육지」를 눌러요.' : '바다가 더 따뜻해요. 자동 보기가 「육지 → 바다」를 눌러요.');
+          await ctl.wait(2200);
+          answer(windOf(i));
+        }
+        hint(null);
+        await ctl.wait(4000);
+      }
+    } finally {
+      if (moving >= 0 && phase) drop(at);
+      else if (phase === 1 || phase === 2) guideTo(phase === 1 ? 3 : 6);
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows(); }, pause() {}, dispose: () => { sceneObj.background = oldBg; lab.dispose(); } };
 }

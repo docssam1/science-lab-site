@@ -1,6 +1,7 @@
 // 3-2 감염병과 건강한 생활 「감염병 예방과 실천」 — 손 씻기
 // 손을 손가락으로 문질러 반짝이를 씻어 낸다. 물로만 씻을 때와 비누로 구석구석 씻을 때를 비교한다.
 import { open323, choiceBtns, soundBtn, onActs, need, dragger, shadows, proxy, clamp, reduced, fontReady, screenXY } from './lab-s323-common.js';
+import { autoRun } from './auto-run.js';
 
 const FINGERS = [[-0.45, 1.46], [-0.15, 1.66], [0.16, 1.58], [0.46, 1.36]];
 const PARTS = [['palm', '손바닥'], ['back', '손등'], ['gap', '손가락 사이'], ['thumb', '엄지'], ['tip', '손톱 밑·손끝']];
@@ -254,6 +255,40 @@ export async function mountHandWash(el, opts = {}) {
 
   stage.setView({ theta: 0, phi: 0.5, frame: [[-1.25, -0.3, -1.6], [1.25, 0.5, 1.45]] });
   reset();
+
+  // 자동 모드: 물로만 문지르기 → 비누로 앞뒤를 문지르기 → 헹구기
+  const auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until }) => {
+      reset();
+      say('물로만 씻으면 어떻게 될지 눌러서 예상해 봐요.');
+      await until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; phase = 'water'; mode = 'water'; step(1); el.dataset.state = 'water'; flow(true); counts(); guide(); }
+      hint(null);
+      say('먼저 물로만 손을 문질러 씻어요.');
+      await wait(1500);
+      const near = () => dots.filter((d) => !d.gone && d.side === side());
+      const front = near();
+      for (let n = 0; phase === 'water' && n < 90; n++) { rub(front[Math.floor(n / 2) % front.length].m.position.clone()); hint(null); await wait(110); }
+      await wait(3000);
+      soap(); hint(null);
+      await wait(2000);
+      for (let round = 0; round < 4 && phase === 'soap' && remaining() > 0; round++) {
+        if (!near().length) { turn(); await until(() => !flip, 30000); hint(null); await wait(1000); }
+        for (const d of near()) {
+          if (d.gone) continue;
+          const p = d.m.position.clone();
+          rub(p); rub(p); hint(null);
+          await wait(200);
+        }
+        await wait(1200);
+      }
+      startRinse();
+      await until(() => !rinse, 30000); hint(null);
+      await wait(2500);
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
 
   return {
     get rows() { return rows; }, pause() { sound.stop(); }, dispose: lab.dispose,

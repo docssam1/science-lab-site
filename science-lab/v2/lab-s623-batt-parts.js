@@ -3,6 +3,7 @@
 import { dragger, onFloor, proxy, shadows, deskMat, reduced } from './lab-mag-common.js';
 import { onActs, board, need } from './lab-s42-common.js';
 import { openElec, clipEnd, wireLine, sagPath, tapWatch } from './lab-s623-common.js';
+import { autoRun } from './auto-run.js';
 
 const AX = -1.36, BX = 1.36, HZ = 1.15, WAIT = [1.36, 2.85], SW = [-1.45, -1.35], PT = [1.35, -1.35];
 const PARTS = [['bulb', '전구'], ['motor', '전동기'], ['buzzer', '버저'], ['led', '발광 다이오드']];
@@ -169,7 +170,7 @@ export async function mountBattParts(el, opts = {}) {
     if (guess == null) return tip('전지 두 개를 직렬연결하면 전구는 어떻게 될까요?');
     const next = nextCell();
     if (!next) return tip('전지를 늘리면 더 세져요. 방향을 바꾸면 전동기는 반대로 돌고, 버저와 발광 다이오드는 안 돼요.');
-    if (has('bulb', 1) && part === 'bulb' && got.size === 2) return tip(`${guess === '더 밝아져요' ? '예상대로' : '예상과 달리'} 더 밝아졌어요. 이제 위에서 다른 부품을 골라요.`);
+    if (has('bulb', 1) && part === 'bulb' && got.size === 2) return tip(`${guess === 'skip' ? '' : guess === '더 밝아져요' ? '예상대로 ' : '예상과 달리 '}더 밝아졌어요. 이제 위에서 다른 부품을 골라요.`);
     const [p, c] = next, wantN = c === 0 ? 1 : 2, wantFlip = c === 2;
     if (p !== part) return tip(`위에서 「${name[p]}」를 골라요.`);
     if (n !== wantN) return tip(wantN === 2 ? '아래 전지를 끌어다 빈자리에 이어요.' : '이어 놓은 전지를 아래로 끌어 빼요.');
@@ -251,5 +252,41 @@ export async function mountBattParts(el, opts = {}) {
   stage._on(document, 'visibilitychange', () => { if (document.hidden) quiet(); });
   stage._cleanups.push(() => { quiet(); audio?.close?.(); });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    let moving = false;
+    const settle = () => holderB.position.set(n === 2 ? BX : WAIT[0], 0, n === 2 ? HZ : WAIT[1]);
+    // 결과를 적는 동안(busy)은 기다렸다가 다음 조작을 한다
+    const next = async () => { await ctl.until(() => !busy, 30000); await ctl.wait(1200); hint(null); need(el, null); };
+    const battery = async (want) => {
+      if (n === want) return;
+      moving = true; hint(null); need(el, null);
+      if (n === 2) { n = 1; draw(); beep(); }
+      const a = holderB.position.clone(), b = v(want === 2 ? [BX, 0, HZ] : [WAIT[0], 0, WAIT[1]]);
+      link.mesh.visible = false;
+      await ctl.tween(1000, (u) => { holderB.position.lerpVectors(a, b, u); holderB.position.y = Math.sin(Math.PI * u) * 0.5; });
+      moving = false; n = want; change();
+      await next();
+    };
+    const turn = async (want) => { if (flip === want) return; ctl.click('[data-act="flip"]'); await next(); };
+    reset();
+    try {
+      ctl.say('전지 두 개를 직렬연결하면 전구는 어떻게 될까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) { guess = 'skip'; step(1); change(); }
+      await next();
+      ctl.click('[data-act="switch"]'); await next();
+      // 전구 → 전동기 → 버저 → 발광 다이오드. 바꾸는 손이 적게 가는 차례로 세 가지씩 알아본다.
+      for (const [p, forward] of [['bulb', true], ['motor', false], ['buzzer', true], ['led', false]]) {
+        if (part !== p) { ctl.click(`[data-part="${p}"]`); await next(); }
+        if (forward) { await battery(1); await turn(false); await battery(2); await turn(true); }
+        else { await battery(2); await turn(true); await turn(false); await battery(1); }
+      }
+    } finally {
+      if (moving) { settle(); draw(); }
+      if (guess != null && !busy) { say(); guide(); }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return recs; }, pause() { quiet(); }, dispose: lab.dispose };
 }

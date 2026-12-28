@@ -1,6 +1,7 @@
 // 5-2 자원과 에너지 02 — 효율적으로 에너지를 이용하는 집 모형의 효과 탐구하기
 // 창에 필름을 (가) 한 겹, (나) 두 겹 끌어 붙이고 얼음 팩을 넣은 뒤 5분마다 온도를 잰다. (온도는 교재 표의 값)
 import { openS523, onActs, need, carry, glide, proxy, shadows, deskMat } from './lab-s523-common.js';
+import { autoRun } from './auto-run.js';
 
 const X = [-1.45, 1.45], NAME = ['(가)', '(나)'], LAYERS = [1, 2];
 const TEMP = [[12, 15, 17], [12, 13, 14]];
@@ -125,7 +126,7 @@ export async function mountIceHouse(el, opts = {}) {
       busy = null; t = from + 1; clockSign.set(`${t * 5}분`);
       read('a', `${TEMP[0][t]} ℃`); read('b', `${TEMP[1][t]} ℃`); table(rows()); opts.onRecord?.(rows());
       if (t < 2) { b.disabled = false; need(el, '[data-act="wait"]'); tip('5분 뒤의 온도를 적었어요. 한 번 더 기다려요.'); }
-      else { phase = 4; step(4); tip(`(나)는 온도가 덜 올랐어요! 창 사이의 공기층이 바깥의 열이 들어오는 것을 늦췄어요. (내 예상: ${guess})`); }
+      else { phase = 4; step(4); tip(`(나)는 온도가 덜 올랐어요! 창 사이의 공기층이 바깥의 열이 들어오는 것을 늦췄어요. (내 예상: ${guess === 'skip' ? '—' : guess})`); }
     });
   }
   carry(el, lab, {
@@ -154,5 +155,40 @@ export async function mountIceHouse(el, opts = {}) {
   }
   onActs(lab, el, { guess: (b) => choose(b.dataset.guess), wait, reset });
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    const move = (obj, to, ms) => { const a = obj.position.clone(); return ctl.tween(ms, (u) => obj.position.lerpVectors(a, to, u)); };
+    reset();
+    try {
+      ctl.say('어느 집의 온도가 덜 오를까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      for (const i of [0, 1, 1]) {   // (가) 한 겹, (나) 두 겹
+        await ctl.wait(1500);
+        hint(null); filmSign.set('');
+        await move(film, new THREE.Vector3(X[i], 0.82, FHOME.z), 1100);
+        dropFilm(film.position);
+      }
+      for (const i of [0, 1]) {
+        await ctl.wait(1800);
+        const pk = packs[i];
+        hint(null); pk.sign.set('');
+        await move(pk.obj, new THREE.Vector3(X[i], 1.9, 0), 1200);
+        dropPack(pk, pk.obj.position);
+      }
+      await ctl.until(() => phase >= 3, 30000);
+      for (let k = 0; k < 2; k++) {
+        await ctl.wait(2500);
+        const was = t;
+        ctl.click('[data-act="wait"]');
+        await ctl.until(() => t > was, 30000);
+      }
+    } finally {
+      // 옮기다 멈춘 것은 제자리로
+      if (phase === 1) { film.position.copy(FHOME); filmSign.set('필름'); guideFilm(); }
+      else if (phase === 2) { packs.forEach((p) => { if (!p.used) p.obj.position.copy(p.home); }); guidePack(); }
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return t || phase >= 3 ? rows() : []; }, pause() {}, dispose: lab.dispose };
 }

@@ -1,6 +1,7 @@
 // 6-2 1단원 「지구본의 자전축을 기울이면 무엇이 달라질까요?」
 // 전등(태양) 둘레로 지구본을 끌어 한 바퀴 돌리며 (가)~(라) 자리의 남중 고도를 잰다. 자전축을 세우고 한 번, 기울이고 한 번.
 import { open621, choice, onChoose, need, AGAIN, dragger, onFloor, proxy, deskMat, drawn } from './lab-s621-common.js';
+import { autoRun } from './auto-run.js';
 
 const RX = 2.7, RZ = 2.2, Y = 1.2, GR = 0.86, D = Math.PI / 180, TILT = 23.5;
 const SPOTS = [
@@ -112,7 +113,7 @@ export async function mountGlobeTilt(el, opts = {}) {
       tip('자전축을 세우면 네 자리 모두 52°로 같아요. 이제 자전축을 기울여요.');
     } else {
       set('done');
-      tip(`기울이면 (가)는 76°, (다)는 29°로 달라져요. (가)는 여름, (다)는 겨울이에요. ${guess === 'vary' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+      tip(`기울이면 (가)는 76°, (다)는 29°로 달라져요. (가)는 여름, (다)는 겨울이에요.${guess === 'skip' ? '' : guess === 'vary' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);
     }
   }
   function reset() {
@@ -125,11 +126,12 @@ export async function mountGlobeTilt(el, opts = {}) {
   stage.fitMargin = 0.96;
   lab.view({ theta: 0, phi: 0.78, frame: [[-3.5, 0, -2.9], [3.5, 2.55, 3.55]] });
 
+  function choose(v) {
+    if (phase !== 'guess') return; guess = v; step(1); set('up'); record(0); show();
+    tip('자전축을 똑바로 세웠어요. 지구본을 끌어 전등 둘레를 한 바퀴 돌려요.');
+  }
   onChoose(lab, el, {
-    guess: (v) => {
-      if (phase !== 'guess') return; guess = v; step(1); set('up'); record(0); show();
-      tip('자전축을 똑바로 세웠어요. 지구본을 끌어 전등 둘레를 한 바퀴 돌려요.');
-    },
+    guess: choose,
     again: reset,
     more: {
       tilt: () => {
@@ -173,5 +175,32 @@ export async function mountGlobeTilt(el, opts = {}) {
 
   lab.probe = { earth: () => earth.position.clone(), orbit: (a) => V(Math.cos(a) * RX, Y, Math.sin(a) * RZ) };
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    ctl.click('[data-act="again"]');
+    try {
+      ctl.say('남중 고도는 자리마다 어떻게 될까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      for (const turn of [0, 1]) {
+        if (turn === 1) {
+          await ctl.wait(2500);
+          ctl.click('[data-act="tilt"]');
+          await ctl.until(() => phase === 'tilted', 30000);
+          if (phase !== 'tilted') return;
+        }
+        for (const i of [1, 2, 3]) {   // (가)에서 시작해 (나)·(다)·(라)로
+          await ctl.wait(2000);
+          hint(null);
+          const from = ang, d = wrap(SPOTS[i].a - from);
+          await ctl.tween(1500, (u) => { ang = wrap(from + d * u); place(); show(); });
+          ang = SPOTS[i].a; place(); record(i); show(); lap();
+        }
+      }
+    } finally {
+      if (!held) guide();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return lab.rows || []; }, pause() {}, dispose: () => lab.dispose?.() };
 }

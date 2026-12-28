@@ -1,6 +1,7 @@
 // 6-2 2단원 「초가 타면 무게는 어떻게 될까요?」
 // 초와 받침을 저울에 올려 처음 무게를 재고, 불을 붙인 뒤 시계를 5분씩 돌려 무게를 적는다.
 import { open621, choice, onChoose, plate, need, AGAIN, board, dragger, onFloor, onWall, shadows, proxy, deskMat, clamp, reduced, FIRE_SAFE } from './lab-s621-common.js';
+import { autoRun } from './auto-run.js';
 
 const WEIGHT = [45.0, 44.5, 44.0, 43.5], TALL = [1.3, 1.18, 1.06, 0.94];
 
@@ -95,7 +96,7 @@ export async function mountCandleWeigh(el, opts = {}) {
     read('time', `${got * 5}분`); show(v); add(`${got * 5}분 뒤`, `${v.toFixed(1)} g`);
     if (got < 3) { tip(`${got * 5}분 뒤 ${v.toFixed(1)} g이에요. 초가 짧아졌어요. ${got * 5 + 5}분까지 더 돌려요.`); guide(); return; }
     held = null; set('done');
-    tip(`무게가 점점 줄어들었어요. 초가 타면서 생긴 물(수증기)과 이산화 탄소가 공기 중으로 날아갔기 때문이에요. ${guess === 'less' ? '예상이 맞았어요!' : '예상과 달랐네요.'}`);
+    tip(`무게가 점점 줄어들었어요. 초가 타면서 생긴 물(수증기)과 이산화 탄소가 공기 중으로 날아갔기 때문이에요.${guess === 'skip' ? '' : guess === 'less' ? ' 예상이 맞았어요!' : ' 예상과 달랐네요.'}`);
   }
   function placed() {
     candle.position.set(SX, sc.top, 0); nameC.visible = false; show(WEIGHT[0]); add('처음', `${WEIGHT[0].toFixed(1)} g`);
@@ -113,8 +114,16 @@ export async function mountCandleWeigh(el, opts = {}) {
   stage.fitMargin = 0.97;
   lab.view({ theta: 0, phi: 1.2, frame: [[-2.45, 0, -0.8], [2.7, 3.75, 1.9]] });
 
+  function choose(v) { if (phase !== 'guess') return; guess = v; step(1); set('put'); tip('먼저 처음 무게를 재요. 초와 받침을 끌어 저울에 올려요.'); }
+  // 시곗바늘을 m분까지 돌린다(이번에 잴 시각까지만)
+  function turnTo(m) {
+    const next = got * 5 + 5;
+    at(Math.min(next, m));
+    read('time', `${Math.floor(mins)}분`); show(Math.round((45 - mins * 0.1) * 10) / 10);
+    if (mins >= next - 0.25) { at(next); record(); }
+  }
   onChoose(lab, el, {
-    guess: (v) => { if (phase !== 'guess') return; guess = v; step(1); set('put'); tip('먼저 처음 무게를 재요. 초와 받침을 끌어 저울에 올려요.'); },
+    guess: choose,
     again: reset,
     more: {
       light: () => {
@@ -147,10 +156,7 @@ export async function mountCandleWeigh(el, opts = {}) {
       // 시계 방향으로만 간다. 한 번에 크게 건너뛴 값은 버린다
       let d = m - (mins % 60); if (d < -30) d += 60; if (d > 30) d -= 60;
       if (d <= 0 || d > 14) return;
-      const next = got * 5 + 5;
-      at(Math.min(next, mins + d));
-      read('time', `${Math.floor(mins)}분`); show(Math.round((45 - mins * 0.1) * 10) / 10);
-      if (mins >= next - 0.25) { at(next); record(); }
+      turnTo(mins + d);
     },
     up: (h) => {
       if (held !== h) return; held = null;
@@ -168,5 +174,32 @@ export async function mountCandleWeigh(el, opts = {}) {
     clock: (m) => V(CL.x + Math.sin(m / 60 * Math.PI * 2) * 0.72, CL.y + Math.cos(m / 60 * Math.PI * 2) * 0.72, CL.z + 0.12),
   };
   reset();
+
+  const auto = autoRun(el, { say: tip, script: async (ctl) => {
+    ctl.click('[data-act="again"]');
+    try {
+      ctl.say('초와 받침의 무게는 어떻게 될까요? 골라 봐요.');
+      await ctl.until(() => guess, 3500);
+      if (!guess) choose('skip');
+      await ctl.wait(1500);
+      hint(null);
+      const a = candle.position.clone(), b = V(SX, sc.top, 0);
+      await ctl.tween(1500, (u) => { candle.position.lerpVectors(a, b, u); candle.position.y += Math.sin(Math.PI * u) * 0.6; });
+      placed();
+      await ctl.wait(2500);
+      if (!ctl.click(lightBtn)) return;
+      for (let k = 0; k < 3; k++) {
+        await ctl.wait(2500);
+        hint(null);
+        const from = mins, to = k * 5 + 5;
+        ctl.say(`시곗바늘을 ${to}분까지 돌려요.`);
+        await ctl.tween(2200, (u) => { if (phase === 'turn' && got === k) turnTo(from + (to - from) * u); });
+      }
+    } finally {
+      if (!held && phase === 'put') candle.position.copy(HOME);
+      if (!held && (phase === 'put' || phase === 'turn')) guide();
+    }
+  } });
+  stage._cleanups.push(() => auto.stop());
   return { get rows() { return rows; }, pause() {}, dispose: () => lab.dispose?.() };
 }

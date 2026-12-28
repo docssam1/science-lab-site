@@ -1,6 +1,7 @@
 // 6-1 「물체의 운동」 02 — 속력과 교통안전.
 // 같은 선에서 브레이크를 눌러, 느린 차와 빠른 차가 멈추기까지 더 간 거리를 견준다.
 import { openKit, chip, spots, onActs, shadows } from './lab-s611-kit.js';
+import { autoRun } from './auto-run.js';
 
 const START = -2.3, LINE = -0.55, WALK = [1.05, 2.15], SC = 0.42;
 const RUN = [
@@ -114,5 +115,28 @@ export async function mountS612Brake(el, opts = {}) {
   onActs(lab, el, { guess: pick, reset });
   spots(el, lab, (n) => (n === 'car' ? holder : null));
   reset();
+  // 자동 모드: 느린 차와 빠른 차를 같은 선에서 멈춘다
+  const auto = autoRun(el, {
+    say: tip, keep: '[data-act="guess"]',
+    script: async ({ say, wait, until }) => {
+      reset();
+      say('어느 차가 더 멀리 갈지 눌러서 예상해 봐요.');
+      await until(() => state !== 'guess', 3500);
+      if (state === 'guess') pick({ dataset: { v: 'skip' } });
+      for (let k = 0; k < 2; k++) {
+        await until(() => state === 'ready' && i === k, 30000);
+        say(k ? '이번에는 빠른 차를 출발시켜요.' : '먼저 느린 차를 출발시켜요.');
+        await wait(1500);
+        start();
+        say('앞머리가 노란 선에 닿을 때 브레이크를 밟아요.');
+        await until(() => !run || run.x >= LINE - 0.4, 30000);
+        brake();
+        await until(() => !run, 30000);
+        await wait(2500);
+      }
+    },
+  });
+  stage._cleanups.push(() => auto.stop());
+
   return { get rows() { return rows; }, pause() {}, dispose: lab.dispose };
 }
