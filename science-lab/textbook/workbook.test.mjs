@@ -13,6 +13,9 @@ for (const f of fs.readdirSync(dir).filter(f => /^s[0-9]+-u[0-9]+\.js$/.test(f))
       assert.ok(L.predict?.q && L.predict?.a, L.lab);
       assert.ok(L.table?.head?.length >= 2 && L.table?.rows?.length, L.lab);
       for (const r of L.table.rows) assert.equal(r.length, L.table.head.length, `${L.lab} 표 칸 수: ${r[0]}`);
+      // 첫 칸은 그대로 찍히므로 답('?…')을 두면 학생용에 보인다. 예상 답의 「예)」는 틀이 붙인다.
+      for (const r of L.table.rows) assert.ok(!String(r[0]).startsWith('?'), `${L.lab} 첫 칸에 답: ${r[0]}`);
+      assert.doesNotMatch(L.predict.a, /^예\)/, L.lab);
       assert.ok(L.ask?.length >= 1 && L.ask.every(([q, a]) => q && a), L.lab);
       assert.match(L.learn, /\{\{.+?\}\}/, L.lab);
     }
