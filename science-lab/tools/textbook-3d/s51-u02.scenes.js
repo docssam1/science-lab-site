@@ -42,7 +42,7 @@ const holes = (p, mid = 0, { ray = true } = {}) => {
 };
 const shadow = (p, { x = 0, side = false } = {}) => {
   const lp = [-3.1, 1.75, 0], xs = 2.7; box(p, 0.5, 1.45, 0.5, paint(0x5b5140), -4.1, 0.73, 0, 0.05); flashlight(p, lp[0], lp[1], 0, 0, { s: 0.9 }); K.screen(p, xs + 0.04, { w: 4.2, h: 3.6 });
-  const g = grp(p); box(g, 0.7, 0.75, 0.7, matte(0xdba765), x, 0.375, 0, 0.03); duck(g, x, 0.75, 0, 0.8, { ry: side ? 0 : H }); K.shadowOn(p, g, lp, xs - 0.01);
+  const g = grp(p); box(g, 0.7, 0.75, 0.7, matte(0xdba765), x, 0.375, 0, 0.03); duck(g, x, 0.75, 0, 0.8, { ry: side ? 0 : H }); K.shadowOn(p, g, lp, xs - 0.01, { floor: 0.14 });
   for (const [a, b] of [[2.35, 0.75], [1.0, -0.75]]) { const t = (xs - lp[0]) / (0 - lp[0]); beam(p, [lp, [xs - 0.03, lp[1] + (a - lp[1]) * t, b * t]], { color: SUN, r: 0.022, opacity: 0.9, heads: [[0, 0.35]] }); }
   return { lamp: [-3.9, 2.0, 0], toy: [x, 1.9, 0], sh: [xs, 2.6, 0.9], scr: [xs, 3.65, 0] };
 };

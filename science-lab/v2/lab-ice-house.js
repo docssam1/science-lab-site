@@ -1,5 +1,5 @@
 // 5-2 자원과 에너지 02 — 효율적으로 에너지를 이용하는 집 모형의 효과 탐구하기
-// 창에 필름을 (가) 한 겹, (나) 두 겹 끌어 붙이고 얼음 팩을 넣은 뒤 5분마다 온도를 잰다. (온도는 교재 표의 값)
+// 창에 필름을 (가) 한 겹, (나) 두 겹 끌어 붙이고 얼음 팩으로 식힌 뒤 꺼내고 5분마다 온도를 잰다. (온도는 교재 표의 값)
 import { openS523, onActs, need, carry, glide, proxy, shadows, deskMat } from './lab-s523-common.js';
 import { autoRun } from './auto-run.js';
 
@@ -104,16 +104,21 @@ export async function mountIceHouse(el, opts = {}) {
     }
     pk.used = true; houses[i].pack = pk; hint(null);
     glide(lab, pk.obj, new THREE.Vector3(X[i], 1.9, 0), 0.2, () => glide(lab, pk.obj, new THREE.Vector3(X[i], 0.1, 0), 0.4, () => {
-      if (houses.every((h) => h.pack)) close(); else guidePack();
+      if (houses.every((h) => h.pack)) cool(); else guidePack();
     }));
+  }
+  // 두 집을 12 ℃로 식힌 뒤 얼음 팩을 꺼낸다. 그래야 그 뒤에 바깥의 열이 들어와 온도가 오른다.
+  function cool() {
+    hint(null); tip('얼음 팩으로 두 집 안을 12 ℃까지 식혀요. 그다음 얼음 팩을 꺼내요.');
+    lab.tween(2.4, () => {}, () => packs.forEach((p, k) => glide(lab, p.obj, new THREE.Vector3(p.obj.position.x, 1.9, 0), 0.5, () => glide(lab, p.obj, p.home, 0.45, k ? close : undefined))));
   }
   function close() {
     phase = 3; step(3); hint(null);
-    houses.forEach((h, i) => { h.open.visible = false; h.closed.visible = true; h.pack.obj.visible = false; h.sign.set(`${NAME[i]} ${i ? '두' : '한'} 겹`); });
+    houses.forEach((h, i) => { h.open.visible = false; h.closed.visible = true; h.sign.set(`${NAME[i]} ${i ? '두' : '한'} 겹`); });
     thermos.forEach((q, i) => { q.g.visible = true; q.set(TEMP[i][0]); });
     read('a', '12 ℃'); read('b', '12 ℃'); clockSign.set('0분'); table(rows()); opts.onRecord?.(rows());
     el.querySelector('[data-act="wait"]').disabled = false; need(el, '[data-act="wait"]');
-    tip('지붕을 덮었어요. 처음 온도는 둘 다 12 ℃예요. 「5분 기다리기」를 눌러요.');
+    tip('얼음 팩을 꺼내고 지붕을 덮었어요. 처음 온도는 둘 다 12 ℃예요. 「5분 기다리기」를 눌러요.');
   }
   function wait() {
     if (phase !== 3 || busy || t >= 2) return;

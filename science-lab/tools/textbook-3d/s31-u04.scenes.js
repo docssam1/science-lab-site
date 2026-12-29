@@ -37,6 +37,14 @@ const germ = (p, kind) => {
 const germWater = p => germ(p, 'water');
 const germDry = p => germ(p, 'dry');
 const germWet = p => germ(p, 'wet');
+// 상자를 덮는 중인 젖은 솜 접시(앞을 들어 속이 보이게)
+const germBoxed = p => {
+  germ(p, 'wet');
+  const g = grp(p, 0, 0, -1.75); g.rotation.x = -0.9; const c = matte(0xc99b62), dark = matte(0xb58a55);
+  box(g, 3.5, 0.1, 3.4, c, 0, 1.5, 1.7, 0.03); box(g, 3.5, 1.5, 0.1, dark, 0, 0.75, 0.05, 0.03); box(g, 3.5, 1.5, 0.1, c, 0, 0.75, 3.35, 0.03);
+  for (const k of [-1, 1]) box(g, 0.1, 1.5, 3.4, dark, k * 1.7, 0.75, 1.7, 0.03);
+  return {};
+};
 // 앞이 열린 냉장고 칸 속에 둔 젖은 솜 접시
 const germCold = p => {
   const shell = paint(0xf6f8fa, { roughness: 0.28 }), inner = matte(0xd9eef7);
@@ -118,6 +126,7 @@ export const SCENES = {
   'germ-water': one(germWater, { elev: 0.62, view: [4.6, 3.4], look: [0, 0.2, 0] }),
   'germ-dry': one(germDry, { elev: 0.62, view: [4.6, 3.4], look: [0, 0.2, 0] }),
   'germ-wet': one(germWet, { elev: 0.62, view: [4.6, 3.4], look: [0, 0.2, 0] }),
+  'germ-boxed': one(germBoxed, { elev: 0.5, turn: -0.25, view: [8.2, 7.2], look: [0, 1.5, -0.3] }),
   'germ-cold': one(germCold, { elev: 0.34, turn: -0.3, view: [11, 9], look: [0.6, 0.6, 0.9], ground: 0 }),
   'pot-boxed': one(potBoxed, { view: [5.4, 5], look: [0, 1.7, 0] }),
   'pot-good': one(potGood, { view: [5.4, 5], look: [0, 1.7, 0] }),

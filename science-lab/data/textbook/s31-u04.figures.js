@@ -41,7 +41,7 @@ export const FIG = {
   seedsFig: () => { const p = put.fit('seeds4', 4, 0, 472, 78); return svg(480, 98, p.g + [['bean', '강낭콩'], ['corn', '옥수수'], ['sun', '해바라기'], ['balsam', '봉선화']].map(([k, t]) => label(p.at(k)[0], 94, t)).join('')); },
   seedCutFig: () => { const p = put.fit('seed-cut', 58, 20, 364, 100); return svg(480, 146, `${p.g}${label(240, 12, '물에 불린 강낭콩 씨를 반으로 나눈 모습', { fill: C.soft, w: 600, size: 12.5 })}${lead(p.at('coat'), 66, 56)}${label(62, 61, '겉껍질', { anchor: 'end', size: 14 })}${lead(p.at('embryo'), 232, 126)}${label(240, 141, '싹과 뿌리가 될 부분', { size: 14 })}${lead(p.at('coty'), 424, 56)}${label(429, 61, '떡잎', { anchor: 'start', size: 14 })}`); },
   germFig: () => svg(480, 148, [['germ-dry', '(가) 마른 솜'], ['germ-water', '(나) 젖은 솜'], ['germ-cold', '(다) 젖은 솜, 냉장고']].map(([n, t], i) => { const x = i * 164; return panel(x, 0, 152, 148) + put.fit(n, x + 6, 6, 140, 112).g + label(x + 76, 139, t); }).join('')),
-  germTempQ: () => two('germ-wet', 'germ-cold', { w: 390, h: 140 }),
+  germTempQ: () => two('germ-boxed', 'germ-cold', { w: 390, h: 140 }),
   germQ: () => two('germ-dry', 'germ-wet', { w: 390, h: 140 }),
   waterPots: () => two('pot-good', 'pot-dry', { w: 320, h: 150, ma: '', mb: '', ta: '물을 준 화분', tb: '물을 주지 않은 화분' }),
   sunPots: () => two('pot-good', 'pot-dark', { w: 320, h: 150, ma: '', mb: '', ta: '햇빛을 받음', tb: '상자로 가렸다가 꺼냄' }),

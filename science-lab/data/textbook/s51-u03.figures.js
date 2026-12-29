@@ -55,7 +55,7 @@ export const FIG = {
   hydroEss: () => level([['hydro-3'], ['hydro-1'], ['hydro-2']], { w: 360, h: 156, k: 34, keys: true, foot: 4 }),
   // ── 생활
   lifeSols: () => row([['life-ion', '이온 음료'], ['life-hand', '손 소독제'], ['life-ringer', '링거액'], ['life-wash', '세탁 세제'], ['life-sea', '바닷물'], ['life-vinegar', '식초']], { h: 124, gap: 6, size: 11 }),
-  lifeQ: () => level([['life-ion'], ['life-hand'], ['life-ringer'], ['life-wash']], { w: 300, h: 110, k: 19, keys: true, foot: 4 }),
+  lifeQ: () => level([['life-ion', '이온 음료'], ['life-hand', '손 소독제'], ['life-ringer', '링거액'], ['life-wash', '세탁 세제']], { w: 300, h: 128, k: 19, keys: true }),
   // ── 단원 정리: 답이 되는 글자를 넣지 않는다
   sumScale: () => svg(300, 104, [['weigh-before', 0], ['weigh-after', 154]].map(([n, x]) => panel(x, 0, 146, 104) + put.fit(n, x + 8, 5, 130, 94).g).join('') ),
   sumLife: () => svg(300, 92, ['life-ion', 'life-hand', 'life-ringer', 'life-wash'].map((n, i) => panel(i * 76, 0, 72, 92) + put.fit(n, i * 76 + 6, 6, 60, 80).g).join('')),
