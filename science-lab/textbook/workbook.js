@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const teacher = params.get('mode') === 'teacher';
-const V = '4';
+const V = '5';
 const $root = document.getElementById('tb');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ans = a => teacher ? `<em class="wb-a">${esc(a)}</em>` : '';
@@ -44,6 +44,7 @@ function cover() {
   </section>`);
 }
 function guide() {
+  const G = W.guide;   // 단원마다 다른 것: 좋은 기록 예시, 만나는 것 그림, 지킬 것
   page('쓰는 법', `<span>이 노트를 쓰는 방법</span>`, `
     <ol class="wb-flow">
       <li><b>예상하기</b><p>실험하기 전에 먼저 적어요. 틀려도 괜찮아요. 예상은 지우지 않아요.</p></li>
@@ -53,13 +54,11 @@ function guide() {
     </ol>
     ${num(['이렇게 적으면 좋아요'], 1)}
     <table class="tb-table wb-table wb-good"><thead><tr><th>아쉬운 기록</th><th>좋은 기록</th></tr></thead><tbody>
-      <tr><td>클립이 많이 붙었다.</td><td>막대자석 왼쪽 끝에 클립이 9개 붙었다.</td></tr>
-      <tr><td>자석이 움직였다.</td><td>N극을 N극에 가까이 하니 연필 위 자석이 반대쪽으로 밀려났다.</td></tr>
-      <tr><td>예상이 틀려서 지웠다.</td><td>예상과 달랐다. 알루미늄 캔은 금속인데 붙지 않았다.</td></tr>
+      ${G.good.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}
     </tbody></table>
-    ${num(['이 단원에서 만나는 자석'], 2)}<figure class="wb-fig wb-kinds">${W.figs.kinds()}</figure>
-    ${num(['실험할 때 지킬 것'], 3)}
-    <aside class="wb-safety"><ul><li>자석과 클립을 입에 넣지 않아요.</li><li>자석을 휴대 전화, 컴퓨터, 카드 가까이에 두지 않아요.</li><li>센 자석은 손가락이 끼이지 않게 천천히 다뤄요.</li><li>실험이 끝나면 클립의 수를 세어 제자리에 둬요.</li></ul></aside>`, 'c-navy');
+    ${G.meet ? `${num([G.meet.title], 2)}<figure class="wb-fig wb-kinds">${W.figs[G.meet.fig]()}</figure>` : ''}
+    ${num(['실험할 때 지킬 것'], G.meet ? 3 : 2)}
+    <aside class="wb-safety"><ul>${G.safety.map(t => `<li>${esc(t)}</li>`).join('')}</ul></aside>`, 'c-navy');
 }
 function toc(start) {
   const rows = [...W.labs.map((L, i) => [pad(i + 1), L.lab, start + i * 2]), ['만들기', book.make.title, start + W.labs.length * 2], ['나의 탐구', '내가 정한 탐구', start + W.labs.length * 2 + 2]];
