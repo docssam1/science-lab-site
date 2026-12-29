@@ -1,5 +1,6 @@
 // 생물과 환경 실험실 — 풀밭 먹이 관계(풀 → 토끼 → 여우). 바꿀 것 하나를 고르고 「몇 해 지켜보기」 → 3년 뒤 풀·토끼·여우의 수를 읽고 표에 적는다.
 // 수는 경향을 보여 주려고 정한 모형 값이다(scenes/meadow-model.js). 실제 풀밭의 조사값이 아니다.
+import { autoRun } from './auto-run.js';
 import { CHANGES, SPECIES, YEARS, BASE, meadowAt, meadowRow } from '../scenes/meadow-model.js';
 export { CHANGES, meadowRow };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -10,6 +11,7 @@ export async function mountMeadow(el, opts = {}) {
   try { const [E, M] = await Promise.all([import('../engine.js'), import('../scenes/meadow-field.js')]); engine = E; rig = M; if (opts.force2D || !E.Stage.canWebGL()) rig = null; } catch { rig = null; }
   if (!el.isConnected) return {};
   const rows = (opts.rows || []).slice();
+  let auto = null;
   let change = CHANGES[0], running = false, t = 0, dead = false, timer = null, seen = false, written = false;
   el.innerHTML = `<div class="modes" role="group" aria-label="바꿀 것">${CHANGES.map((c) => `<button type="button" data-change="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <div class="lab3d">${rig ? '<canvas aria-label="풀밭 먹이 관계 3D. 풀 포기·토끼·여우가 모형 수만큼 놓여 있고, 몇 해가 지나며 수가 달라져요."></canvas>'
@@ -55,9 +57,27 @@ export async function mountMeadow(el, opts = {}) {
   el.querySelectorAll('[data-change]').forEach((b) => { b.onclick = () => pick(b.dataset.change); });
   let idle = 0;
   if (stage) stage.update = (dt) => { if (dead || (opts.isActive && !opts.isActive())) return; if (running) step(dt); else { idle += dt; model.userData.set({ t: idle }); } };
-  const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
+  const dispose = () => { if (dead) return; dead = true; auto?.dispose(); clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
-  pick(opts.change ?? CHANGES[0]); drawRows(); return { rows, dispose };
+  pick(opts.change ?? CHANGES[0]); drawRows();
+  // 자동 모드: 화면의 단추를 대신 눌러 조건을 하나씩 바꾸며 표를 채운다. 두 팀 대결에는 넣지 않는다.
+  if (!(opts.lowPower && opts.personal === false)) auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      const one = async (ready) => {
+        await wait(900);
+        click(run);
+        await until(() => !running && ready(), 120000);
+        await wait(1800);
+        click(record);
+        await wait(900);
+      };
+      await until(() => !running, 120000);
+      for (let i = 0; i < CHANGES.length; i++) { click(el.querySelectorAll('[data-change]')[i]); await one(() => seen); }
+      say('「그대로」인 풀밭과 견주어 풀·토끼·여우의 수가 어떻게 달라졌는지 표에서 비교해 봐요.');
+    },
+  });
+  return { rows, dispose };
 }
 export async function mountMeadow2D(el, opts = {}) { return mountMeadow(el, { ...opts, force2D: true }); }

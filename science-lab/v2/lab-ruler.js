@@ -1,5 +1,6 @@
 // 소리의 성질 실험실 — 책상 끝 자 튕기기. 내민 길이와 튕기는 세기를 고르고 「튕기기」 → 떨림을 보고 소리를 들은 뒤 표에 적는다.
 // 들리는 소리는 높낮이·세기 차이를 귀로 느끼게 만든 모형 소리다(scenes/ruler-model.js). 실제 자의 소리와 진동수가 같지 않다.
+import { autoRun } from './auto-run.js';
 import { LENGTHS, STRENGTHS, rulerRow, rulerModel } from '../scenes/ruler-model.js';
 export { LENGTHS, STRENGTHS, rulerRow };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -20,6 +21,7 @@ export async function mountRuler(el, opts = {}) {
   try { const [E, M] = await Promise.all([import('../engine.js'), import('../scenes/ruler-desk.js')]); engine = E; rig = M; if (opts.force2D || !E.Stage.canWebGL()) rig = null; } catch { rig = null; }
   if (!el.isConnected) return {};
   const rows = (opts.rows || []).slice();
+  let auto = null;
   let len = 10, strength = '세게', running = false, t = 0, hold = 0, dead = false, timer = null, ran = false, written = false, sound = opts.mode !== 'battle', snd = null;
   el.innerHTML = `<div class="modes" role="group" aria-label="내민 길이"><span class="lab-lbl">내민 길이</span>${LENGTHS.map((v) => `<button type="button" data-len="${v}">${v} cm</button>`).join('')}</div>
     <div class="modes" role="group" aria-label="튕기는 세기"><span class="lab-lbl">세기</span>${STRENGTHS.map((v) => `<button type="button" data-str="${v}">${v}</button>`).join('')}
@@ -65,9 +67,29 @@ export async function mountRuler(el, opts = {}) {
   el.querySelectorAll('[data-len]').forEach((b) => { b.onclick = () => { len = Number(b.dataset.len); pick(); }; });
   el.querySelectorAll('[data-str]').forEach((b) => { b.onclick = () => { strength = b.dataset.str; pick(); }; });
   if (stage) stage.update = (dt) => { if (dead || (opts.isActive && !opts.isActive())) return; if (running) step(dt); };
-  const dispose = () => { if (dead) return; dead = true; clearInterval(timer); snd?.stop(); stage?.dispose(); };
+  const dispose = () => { if (dead) return; dead = true; auto?.dispose(); clearInterval(timer); snd?.stop(); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
-  pick(); drawRows(); return { rows, dispose };
+  pick(); drawRows();
+  // 자동 모드: 화면의 단추를 대신 눌러 조건을 하나씩 바꾸며 표를 채운다. 두 팀 대결에는 넣지 않는다.
+  if (!(opts.lowPower && opts.personal === false)) auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      const one = async (ready) => {
+        await wait(900);
+        click(run);
+        await until(() => !running && ready(), 120000);
+        await wait(1800);
+        click(record);
+        await wait(900);
+      };
+      await until(() => !running, 120000);
+      click('[data-str="세게"]');
+      for (const v of LENGTHS) { click(`[data-len="${v}"]`); await one(() => ran); }
+      click(`[data-len="${LENGTHS[1]}"]`); click('[data-str="약하게"]'); await one(() => ran);
+      say('내민 길이를 바꿀 때와 세기를 바꿀 때 무엇이 달라지는지 표에서 비교해 봐요.');
+    },
+  });
+  return { rows, dispose };
 }
 export async function mountRuler2D(el, opts = {}) { return mountRuler(el, { ...opts, force2D: true }); }
