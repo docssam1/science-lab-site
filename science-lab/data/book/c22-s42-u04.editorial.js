@@ -1,5 +1,5 @@
 import {prepareEditorialQuestions,paginateEditorialAnswers} from './editorial-order.js?v=3';
-import { chapter as source } from './c22-s42-u04.book.js';
+import { chapter as source } from './c22-s42-u04.records-book.js';
 const T=text=>({type:'text',text}), H=text=>({type:'heading',text}), L=items=>({type:'list',items});
 const Photo=(file,alt,caption='')=>({type:'photo',src:'../assets/book/'+file,alt,caption});
 const Q=(...ids)=>({type:'questions',ids}), Table=(heads,rows)=>({type:'table',heads,rows});
