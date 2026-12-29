@@ -1,5 +1,6 @@
 // 지구와 바다 실험실 — 증발 접시 두 개(바닷물·수돗물). 물의 양을 고르고 「가열하기」 → 물이 다 날아간 뒤 남은 것을 읽고 표에 적는다.
 // 남는 양은 모형 값이다(scenes/seawater-model.js — 바닷물 약 3.5 %). 실제 바닷물은 장소에 따라 조금씩 다르다.
+import { autoRun } from './auto-run.js';
 import { WATERS, AMOUNTS, evapRow } from '../scenes/seawater-model.js';
 export { WATERS, AMOUNTS, evapRow };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -10,6 +11,7 @@ export async function mountSeawater(el, opts = {}) {
   try { const [E, M] = await Promise.all([import('../engine.js'), import('../scenes/evap-dishes.js')]); engine = E; rig = M; if (opts.force2D || !E.Stage.canWebGL()) rig = null; } catch { rig = null; }
   if (!el.isConnected) return {};
   const rows = (opts.rows || []).slice();
+  let auto = null;
   let ml = 20, running = false, t = 0, dead = false, timer = null, ran = false, written = false;
   el.innerHTML = `<div class="modes" role="group" aria-label="물의 양"><span class="lab-lbl">물의 양</span>${AMOUNTS.map((v) => `<button type="button" data-ml="${v}">${v} mL</button>`).join('')}</div>
     <div class="lab3d">${rig ? '<canvas aria-label="증발 접시 두 개 3D. 왼쪽 바닷물, 오른쪽 수돗물을 같은 양 담아 가열해요."></canvas>'
@@ -51,9 +53,27 @@ export async function mountSeawater(el, opts = {}) {
     if (dead || (opts.isActive && !opts.isActive())) return;
     if (running) step(dt); else if (model) model.userData.set({ t: (model.userData.state.t || 0) + dt });
   };
-  const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
+  const dispose = () => { if (dead) return; dead = true; auto?.dispose(); clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
-  pick(opts.ml ?? 20); drawRows(); return { rows, dispose };
+  pick(opts.ml ?? 20); drawRows();
+  // 자동 모드: 화면의 단추를 대신 눌러 조건을 하나씩 바꾸며 표를 채운다. 두 팀 대결에는 넣지 않는다.
+  if (!(opts.lowPower && opts.personal === false)) auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      const one = async (ready) => {
+        await wait(900);
+        click(run);
+        await until(() => !running && ready(), 120000);
+        await wait(1800);
+        click(record);
+        await wait(900);
+      };
+      await until(() => !running, 120000);
+      for (const v of AMOUNTS) { click(`[data-ml="${v}"]`); await one(() => ran); }
+      say('물의 양을 바꾸어 가며 가열했어요. 표에서 두 접시에 남은 것을 비교해 봐요.');
+    },
+  });
+  return { rows, dispose };
 }
 export async function mountSeawater2D(el, opts = {}) { return mountSeawater(el, { ...opts, force2D: true }); }

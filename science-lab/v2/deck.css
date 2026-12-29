@@ -348,3 +348,9 @@
 .dk-mc.learned.done { grid-template-columns: 1fr 1fr; gap: .4cqw; margin: .6cqw 0; } .dk-mc.learned.done button { font-size: 1.4cqw; padding: .4cqw .9cqw; }
 .dk-lsum .dk-points.big li { font-size: 1.9cqw; margin: .3cqw 0; } .dk-lsum .dk-sub { margin-top: .4cqw; }
 @media (max-width: 760px) { .dk-mc.learned.done { grid-template-columns: 1fr; } .dk-mc.learned.done button { font-size: 14px; } .dk-lsum .dk-points.big li { font-size: 16px; } }
+
+/* 3-2·4-2 실험 일곱 종: 오른쪽 칸의 줄을 내용 높이만큼 두어 안내 글이 다음 칸과 겹치지 않게 하고, 넘치면 그 칸 안에서 밀어 본다. */
+@media (min-width: 761px) {
+  .dk-labwrap .dk-3d[data-mount=lab]:has(.mt-read, .sw-read, .rl-read, .gl-read, .mo-read, .md-read, .sea-read) { grid-auto-rows: max-content; overflow-y: auto; min-height: 0; }
+}
+@media (min-width: 761px) { .dk-labwrap .dk-3d[data-mount=lab] .md-read { grid-template-columns: repeat(3, 1fr); } .dk-labwrap .dk-3d[data-mount=lab] .md-read li { padding: 4px 8px; } }

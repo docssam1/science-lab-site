@@ -1,5 +1,6 @@
 // 밤하늘과 우리 실험실 — 같은 시각 달 관찰. 음력 날짜를 고르고 「관찰하기」 → 그날 정한 시각(저녁 7시쯤·새벽 6시쯤)의 달 모양과 방향을 읽고 표에 적는다.
 // 적어 둔 날의 달은 같은 시각 하늘에 작게 남아 위치가 서쪽에서 동쪽으로 옮겨 가는 것을 비교할 수 있다. 값은 대표적인 모형 값(scenes/moon-model.js)이다.
+import { autoRun } from './auto-run.js';
 import { DAYS, moonRow, moonModel } from '../scenes/moon-model.js';
 export { DAYS, moonRow };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -10,6 +11,7 @@ export async function mountMoon(el, opts = {}) {
   try { const [E, M] = await Promise.all([import('../engine.js'), import('../scenes/moon-sky.js')]); engine = E; rig = M; if (opts.force2D || !E.Stage.canWebGL()) rig = null; } catch { rig = null; }
   if (!el.isConnected) return {};
   const rows = (opts.rows || []).slice();
+  let auto = null;
   let day = 3, running = false, t = 0, dead = false, timer = null, seen = false, written = false;
   el.innerHTML = `<div class="modes" role="group" aria-label="관찰할 날(음력)"><span class="lab-lbl">음력</span>${DAYS.map((d) => `<button type="button" data-day="${d}" title="${esc(moonModel(d).time)}">${d}일</button>`).join('')}</div>
     <div class="lab3d">${rig ? '<canvas aria-label="같은 시각 달 관찰 3D. 남쪽을 바라보고 동쪽(왼쪽)에서 서쪽(오른쪽)까지 펼친 하늘에 그날 정한 시각의 달이 떠요."></canvas>'
@@ -51,9 +53,27 @@ export async function mountMoon(el, opts = {}) {
   $('[data-reset]').onclick = () => { rows.length = 0; drawRows(); pick(day); };
   el.querySelectorAll('[data-day]').forEach((b) => { b.onclick = () => pick(Number(b.dataset.day)); });
   if (stage) stage.update = (dt) => { if (dead || (opts.isActive && !opts.isActive())) return; if (running) step(dt); };
-  const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
+  const dispose = () => { if (dead) return; dead = true; auto?.dispose(); clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
-  pick(opts.day ?? 3); drawRows(); return { rows, dispose };
+  pick(opts.day ?? 3); drawRows();
+  // 자동 모드: 화면의 단추를 대신 눌러 조건을 하나씩 바꾸며 표를 채운다. 두 팀 대결에는 넣지 않는다.
+  if (!(opts.lowPower && opts.personal === false)) auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      const one = async (ready) => {
+        await wait(900);
+        click(run);
+        await until(() => !running && ready(), 120000);
+        await wait(1800);
+        click(record);
+        await wait(900);
+      };
+      await until(() => !running, 120000);
+      for (const d of DAYS) { click(`[data-day="${d}"]`); await one(() => seen); }
+      say('같은 시각에 본 달의 모양과 방향이 날마다 어떻게 달라지는지 표에서 비교해 봐요.');
+    },
+  });
+  return { rows, dispose };
 }
 export async function mountMoon2D(el, opts = {}) { return mountMoon(el, { ...opts, force2D: true }); }

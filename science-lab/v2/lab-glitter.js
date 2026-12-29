@@ -1,5 +1,6 @@
 // 감염병과 건강한 생활 실험실 — 반짝이 가루 손 모형. 손 씻기 규칙을 고르고 「악수하기」로 한 차례씩 진행 → 반짝이가 묻은 친구를 세어 표에 적는다.
 // 짝·규칙은 교재 종이 카드 활동과 같다(scenes/glitter-model.js). 반짝이는 병원체가 아니라 표식이고, 손 씻기 규칙은 학습용이다.
+import { autoRun } from './auto-run.js';
 import { RULES, ROUNDS, FRIENDS, glitterModel } from '../scenes/glitter-model.js';
 export { RULES, glitterModel };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -11,6 +12,7 @@ export async function mountGlitter(el, opts = {}) {
   try { const [E, M] = await Promise.all([import('../engine.js'), import('../scenes/glitter-hands.js')]); engine = E; rig = M; if (opts.force2D || !E.Stage.canWebGL()) rig = null; } catch { rig = null; }
   if (!el.isConnected) return {};
   const rows = (opts.rows || []).slice();
+  let auto = null;
   let rule = 0, round = 0, running = false, t = 0, dead = false, timer = null, recorded = new Set();
   el.innerHTML = `<div class="modes" role="group" aria-label="손 씻기 규칙"><span class="lab-lbl">손 씻기</span>${SHORT.map((v, i) => `<button type="button" data-rule="${i}" title="${esc(RULES[i])}">${esc(v)}</button>`).join('')}</div>
     <div class="lab3d">${rig ? '<canvas aria-label="반짝이 가루 손 모형 3D. 여섯 친구가 차례로 악수할 때 반짝이가 묻은 친구를 세어요."></canvas>'
@@ -58,9 +60,29 @@ export async function mountGlitter(el, opts = {}) {
     if (dead || (opts.isActive && !opts.isActive())) return;
     if (running) step(dt); else { t += dt; show(round, t); }
   };
-  const dispose = () => { if (dead) return; dead = true; clearInterval(timer); stage?.dispose(); };
+  const dispose = () => { if (dead) return; dead = true; auto?.dispose(); clearInterval(timer); stage?.dispose(); };
   if (engine) engine.watchDetached(el, dispose);
   else { const ob = new MutationObserver(() => { if (!el.isConnected) { ob.disconnect(); dispose(); } }); ob.observe(document.body, { childList: true, subtree: true }); }
-  rule = opts.rule ? 1 : 0; reset(); drawRows(); return { rows, dispose };
+  rule = opts.rule ? 1 : 0; reset(); drawRows();
+  // 자동 모드: 화면의 단추를 대신 눌러 조건을 하나씩 바꾸며 표를 채운다. 두 팀 대결에는 넣지 않는다.
+  if (!(opts.lowPower && opts.personal === false)) auto = autoRun(el, {
+    say: tip,
+    script: async ({ say, wait, until, click }) => {
+      await until(() => !running, 120000);
+      for (let r = 0; r < RULES.length; r++) {
+        click(`[data-rule="${r}"]`);
+        for (let k = 1; k <= 3; k++) {
+          await wait(900);
+          click(run);
+          await until(() => !running && round === k, 120000);
+          await wait(1500);
+          click(record);
+        }
+        await wait(1200);
+      }
+      say('손을 씻지 않았을 때와 씻었을 때, 반짝이가 묻은 친구를 표에서 비교해 봐요.');
+    },
+  });
+  return { rows, dispose };
 }
 export async function mountGlitter2D(el, opts = {}) { return mountGlitter(el, { ...opts, force2D: true }); }
