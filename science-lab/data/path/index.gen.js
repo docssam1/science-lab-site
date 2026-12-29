@@ -9,7 +9,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "아침밥의 에너지는 어떻게 몸을 움직이고, 나와 숲의 생물은 어떻게 이어져 있을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/bio-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "생명 현상의 특성",
    "바이러스와 생물·비생물",
@@ -104,7 +104,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "달려도, 춥고 더워도 몸속은 어떻게 일정하게 지켜질까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/bio-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "뉴런의 구조와 종류",
    "흥분과 막전위",
@@ -200,7 +200,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "한 생명의 설계도는 어떻게 다음 세대로 이어지고, 어떻게 이토록 다양해졌을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/bio-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "염색체의 구조",
    "DNA·유전자·유전체",
@@ -297,7 +297,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "보이지 않는 분자의 수를 어떻게 저울로 셀 수 있을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/chem-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "화학의 발전과 식량",
    "화학과 건강",
@@ -375,7 +375,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "분자의 모양은 어떻게 정해지고, 그 모양은 물질의 성질을 어떻게 바꿀까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/chem-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "전기 전도성과 결합의 종류",
    "물의 전기 분해",
@@ -466,7 +466,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "갈색 기체의 색은 왜 어느 순간부터 더 변하지 않을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/chem-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "가역 반응",
    "동적 평형",
@@ -559,7 +559,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "산과 염기가 만나면 무엇이 얼마만큼 일어나며, 그 양은 어떻게 알아낼까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/chem-u04/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "물의 자동 이온화",
    "물의 이온화 상수와 액성",
@@ -649,7 +649,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "태풍은 왜 바다에서 태어나고, 먼 태평양의 수온은 어떻게 세계의 날씨를 바꿀까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/earth-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "해수의 수온 분포",
    "해수의 염분",
@@ -730,7 +730,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "암석 한 조각으로 수억 년 전의 일을 어떻게 알아낼 수 있을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/earth-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "동일 과정 원리와 지사학 법칙",
    "지층의 대비",
@@ -824,7 +824,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "하늘의 움직임과 별빛에서 우주의 과거를 어떻게 읽어 낼까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/earth-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "일식과 월식",
    "행성의 겉보기 운동",
@@ -935,7 +935,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "원자에서 은하까지, 눈으로 볼 수 없는 것을 어떻게 재고 알아낼까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/h1-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "규모의 비교",
    "길이·시간 측정 방법",
@@ -1002,7 +1002,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "지구와 내 몸을 이루는 원소는 어디에서 와서 어떻게 물질이 되었을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/h1-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "스펙트럼의 종류",
    "별빛에서 원소 찾기",
@@ -1101,7 +1101,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "지구와 물체, 세포는 무엇을 주고받으며 하나의 시스템을 이룰까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/h1-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "지구시스템의 구성",
    "권역의 상호작용",
@@ -1201,7 +1201,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "지구와 생명, 그리고 우리 곁의 물질은 어떻게 변해 왔을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/h2-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "화석의 이용",
    "지질시대의 환경과 생물",
@@ -1298,7 +1298,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "우리가 쓰는 에너지는 어디에서 오고, 지구의 생태계와 기후를 어떻게 바꿀까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/h2-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "생태계 구성 요소",
    "환경과 생물의 적응",
@@ -1395,7 +1395,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "과학기술은 미래 사회의 문제를 어떻게 풀고, 우리는 무엇을 함께 정해야 할까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/h2-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "병원체와 감염",
    "감염병의 진단",
@@ -1464,7 +1464,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "과학은 우리의 물음에 어떻게 답하고, 미래를 위해 무엇을 할 수 있을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m11-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "탐구 과정의 차례",
    "가설",
@@ -1524,7 +1524,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "생물의 몸은 무엇으로 이루어지며, 지구에는 왜 이렇게 다양한 생물이 살까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m11-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "세포 소기관의 기능",
    "동물 세포와 식물 세포 비교",
@@ -1614,7 +1614,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "뜨거운 국은 왜 식고, 여름과 겨울에 다리 이음매의 틈은 왜 달라질까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m11-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "온도와 입자 운동",
    "열의 이동과 열평형",
@@ -1698,7 +1698,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "물질을 이루는 입자는 상태가 바뀔 때 어떻게 달라지고, 열은 어디로 옮겨 갈까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m11-u04/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "확산",
    "증발",
@@ -1772,7 +1772,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "물체에 작용하는 힘을 어떻게 나타내고, 그 힘은 운동을 어떻게 바꿀까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m12-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "힘의 뜻과 효과",
    "힘의 표시",
@@ -1864,7 +1864,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "보이지 않는 기체는 어떻게 벽을 밀고, 누르거나 데우면 부피는 어떻게 달라질까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m12-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "압력의 뜻과 비교",
    "압력 계산과 생활",
@@ -1938,7 +1938,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "태양계의 천체는 어떤 특징이 있고, 지구와 달의 운동은 하늘에서 어떻게 보일까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m12-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "행성의 특징",
    "지구형·목성형 행성 비교",
@@ -2033,7 +2033,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "겉모습이 비슷한 물질을 무엇으로 구별하고, 섞인 물질은 어떻게 나눌까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m21-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "순물질과 혼합물 분류",
    "가열·냉각 곡선으로 구별",
@@ -2114,7 +2114,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "우리가 밟고 있는 땅은 왜 지금의 모습이 되었을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m21-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "지구계 구성과 상호작용",
    "지권의 층상 구조",
@@ -2204,7 +2204,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "호수에 비친 무대, 색이 바뀌는 조명, 멀리까지 퍼지는 음악. 빛과 소리는 어떻게 우리에게 올까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m21-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "물체를 보는 과정",
    "반사 법칙",
@@ -2289,7 +2289,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "물질은 무엇으로 이루어져 있으며, 그 가장 작은 알갱이는 어떻게 나타낼까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m21-u04/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "원소와 화합물의 구별",
    "원소 기호와 화학식",
@@ -2380,7 +2380,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "식물은 빛을 받아 무엇을 만들고, 만든 것은 어떻게 쓸까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m22-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "광합성의 물질과 장소",
    "광합성 산물 확인 실험",
@@ -2441,7 +2441,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "먹은 음식과 들이마신 공기는 어떻게 우리가 쓰는 에너지가 될까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m22-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "영양소와 검출",
    "소화 과정과 효소",
@@ -2537,7 +2537,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "전기를 띤 물체와 전류는 어떤 힘을 만들고, 그 힘은 어떻게 쓰일까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m22-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "마찰 전기와 전자 이동",
    "전기력",
@@ -2632,7 +2632,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "멀리 있는 별의 거리와 밝기는 어떻게 알 수 있고, 우주는 어떻게 변하고 있을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m22-u04/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "연주 시차",
    "거리와 밝기",
@@ -2709,7 +2709,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "마그네슘이 타서 재가 될 때, 원자는 사라졌을까, 어디에 가 있을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m31-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "물리 변화와 화학 변화 구별",
    "변화의 입자 모형",
@@ -2798,7 +2798,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "하루의 날씨와 오랜 세월의 기후는 어떻게 만들어지고, 왜 변할까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m31-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "대기권의 구조",
    "복사 평형",
@@ -2891,7 +2891,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "지구의 물은 어디에 얼마나 있고, 바닷물은 어떻게 흐르며 기후에 어떤 영향을 줄까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m31-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "수권의 분포",
    "물 자원과 지하수",
@@ -2966,7 +2966,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "물체의 운동을 어떻게 나타내고, 운동하는 동안 에너지는 어떻게 바뀔까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m31-u04/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "등속 운동",
    "시간-거리 그래프",
@@ -3050,7 +3050,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "날아오는 공을 보고 방망이를 휘두르기까지, 우리 몸속에서는 어떤 일이 일어날까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m32-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "눈의 구조와 기능",
    "밝기와 거리에 따른 눈의 조절",
@@ -3131,7 +3131,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "몸은 어떻게 자라고, 부모의 특징은 어떻게 자녀에게 전해질까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m32-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "표면적과 부피",
    "염색체와 유전자",
@@ -3229,7 +3229,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "과학 원리를 알면 재해·재난의 피해를 어떻게 줄일 수 있을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m32-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "재해·재난의 분류",
    "원인과 피해 분석",
@@ -3287,7 +3287,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "내가 하고 싶은 일에는 어떤 과학이 숨어 있을까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/m32-u04/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "직업과 과학 분야",
    "미래 직업의 변화",
@@ -3327,7 +3327,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "다리는 왜 무너지지 않고, 로켓은 무엇을 밀고 날아갈까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/phy-u01/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "알짜힘과 힘의 평형",
    "돌림힘의 크기와 평형",
@@ -3419,7 +3419,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "교통 카드에는 전지가 없는데 어떻게 작동할까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/phy-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "전하와 전기력",
    "전기장",
@@ -3513,7 +3513,7 @@ export const UNITS = [
   "stage": "middle",
   "question": "비눗방울은 왜 무지갯빛이고, 빛은 어떻게 사진이 될까?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/phy-u03/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "파동의 중첩과 간섭",
    "이중 슬릿 간섭무늬",
@@ -3619,7 +3619,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "밀고 당기고, 무게를 재고, 도구를 쓰면 무엇이 달라질까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s31-u01/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "밀기와 당기기 구분",
    "물체의 무게와 밀 때 드는 힘",
@@ -3682,7 +3682,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "동물은 생김새가 왜 저마다 다를까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s31-u02/ph-chipmunk.jpg",
-  "ready": false,
+  "ready": true,
   "topics": [
    "동물을 관찰하는 방법과 기록",
    "동물 몸의 생김새 살펴보기",
@@ -3739,7 +3739,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "식물의 잎은 어떻게 다를까요? 식물은 사는 곳에 따라 어떻게 생겼을까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s31-u03/ph-opener.jpg",
-  "ready": false,
+  "ready": true,
   "topics": [
    "잎의 부분 이름과 잎맥",
    "잎을 채집·관찰하고 기록하기",
@@ -3796,7 +3796,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "작은 알과 씨는 어떻게 자라서 다시 알과 씨를 남길까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s31-u04/ph-opener.jpg",
-  "ready": false,
+  "ready": true,
   "topics": [
    "배추흰나비 한살이의 차례",
    "곤충을 기르며 관찰하고 기록하기",
@@ -3852,7 +3852,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "우리 둘레의 물체는 무엇으로 만들어졌고, 어떤 상태일까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s32-u01/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "물체와 물질 구별하기",
    "물질의 성질 비교하기",
@@ -3913,7 +3913,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "지구의 겉면과 바닷가는 어떤 모습일까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s32-u02/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "지구를 둘러싼 대기",
    "육지와 바다의 모습과 넓이 비교",
@@ -3970,7 +3970,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "소리는 어떻게 생기고, 어떻게 우리 귀까지 올까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s32-u03/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "소리가 나는 물체의 떨림",
    "떨림이 멈추면 멈추는 소리",
@@ -4029,7 +4029,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "감염병은 어떤 길로 퍼지고, 우리는 어떻게 몸을 지킬까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s32-u04/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "감염병의 뜻과 사례",
    "감염병의 위험성과 서로 돕는 태도",
@@ -4090,7 +4090,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "자석은 무엇을 끌어당기고, 자석끼리는 어떻게 밀고 당길까요?",
   "cover": "assets/book/s41-u01-photo-preparation.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "자석에 붙는 물체와 붙지 않는 물체 가리기",
    "떨어져 있거나 사이에 물체가 있어도 작용하는 자석의 힘",
@@ -4148,7 +4148,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "얼음이 녹고, 물이 마르고, 컵에 물방울이 맺힐 때 물에는 어떤 일이 일어날까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s41-u02/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "물의 세 가지 상태와 특징",
    "우리 주변의 상태 변화 찾기",
@@ -4209,7 +4209,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "산과 강, 우리가 딛고 선 땅은 늘 같은 모습일까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s41-u03/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "흐르는 물의 침식·운반·퇴적",
    "흙 언덕에 물 흘려보내기 실험",
@@ -4272,7 +4272,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "동물도 식물도 아닌 생물은 어디에서 어떻게 살아갈까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s41-u04/ph-opener.jpg",
-  "ready": false,
+  "ready": true,
   "topics": [
    "균류의 생김새와 사는 곳",
    "원생생물의 특징과 사는 곳",
@@ -4335,7 +4335,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "밤하늘에서 빛나는 달, 행성, 별은 서로 어떻게 다를까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s42-u01/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "달 표면의 모습",
    "충돌 구덩이 만들기 실험",
@@ -4397,7 +4397,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "한곳에 사는 생물들은 서로 어떻게 이어져 있을까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s42-u02/ph-opener.jpg",
-  "ready": false,
+  "ready": true,
   "topics": [
    "생태계와 생물 요소·비생물 요소",
    "양분을 얻는 방법으로 생물 나누기",
@@ -4459,7 +4459,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "눈에 보이지 않는 기체에도 무게가 있고, 크기가 달라질까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s42-u03/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "기체의 무게",
    "누르는 힘에 따른 기체의 부피 변화",
@@ -4521,7 +4521,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "달라지는 기후 속에서 우리는 무엇을 할 수 있을까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s42-u04/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "날씨와 기후 구별",
    "평년과 견주어 기온 변화 읽기",
@@ -4578,7 +4578,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "층층이 쌓인 암석과 그 속의 화석은 어떤 옛이야기를 알려 줄까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s51-u01/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "지층의 특징과 여러 모양",
    "지층이 쌓인 순서 알기",
@@ -4639,7 +4639,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "빛은 어디에서 와서 어떤 길로 우리 눈까지 올까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s51-u02/open.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "광원과 물체가 보이는 까닭",
    "빛의 직진과 그림자",
@@ -4701,7 +4701,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "물에 녹아 보이지 않는 설탕은 어디로 갔을까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s51-u03/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "용해와 용액, 용질과 용매",
    "용해 전과 후의 무게",
@@ -4761,7 +4761,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "몸을 움직이고 먹고 숨 쉴 때, 몸속에서는 어떤 일이 일어날까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s51-u04/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "뼈의 생김새와 하는 일",
    "뼈와 근육이 몸을 움직이는 원리",
@@ -4820,7 +4820,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "섞여 있는 물질에서 필요한 것만 어떻게 골라낼까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s52-u01/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "혼합물의 뜻과 분리하는 까닭",
    "알갱이 크기를 이용한 분리의 예",
@@ -4879,7 +4879,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "열은 어디에서 어디로, 어떤 길로 움직일까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s52-u02/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "온도의 뜻과 손의 느낌",
    "온도계 고르고 바르게 읽기",
@@ -4939,7 +4939,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "날씨는 무엇으로 나타내고, 바람은 왜 불까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s52-u03/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "기상 요소 알고 나타내기",
    "비의 양 재기",
@@ -4997,7 +4997,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "우리가 쓰는 자원과 에너지는 어디에서 오고, 어떻게 써야 오래 쓸 수 있을까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s52-u04/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "자원의 뜻과 종류",
    "물건에 든 자원과 원료",
@@ -5058,7 +5058,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "색이 비슷한 용액들은 무엇으로 나눌 수 있을까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s61-u01/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "겉보기 성질로 용액 분류하기",
    "지시약의 뜻과 쓰임",
@@ -5115,7 +5115,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "누가 더 빠른지 어떻게 정확하게 말할 수 있을까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s61-u02/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "운동의 뜻 알기",
    "위치·시간·거리로 운동 나타내기",
@@ -5179,7 +5179,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "식물의 몸은 어떻게 생겼고, 부분마다 어떤 일을 할까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s61-u03/ph-opener.jpg",
-  "ready": false,
+  "ready": true,
   "topics": [
    "세포의 뜻과 식물 세포의 구조",
    "현미경으로 세포 관찰하기",
@@ -5236,7 +5236,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "태양과 별은 왜 움직여 보이고, 계절마다 보이는 별자리는 왜 달라질까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s61-u04/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "하루 동안 태양의 위치 변화",
    "하룻밤 동안 별자리의 위치 변화",
@@ -5292,7 +5292,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "여름에는 덥고 겨울에는 추운 까닭은 무엇일까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s62-u01/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "태양 고도의 뜻과 재는 방법",
    "태양의 위치와 그림자",
@@ -5353,7 +5353,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "타고 난 초는 어디로 갔을까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s62-u02/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "성질이 달라지는 변화와 달라지지 않는 변화",
    "연소할 때 나타나는 현상과 산소",
@@ -5414,7 +5414,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "스위치를 누르면 왜 불이 켜질까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s62-u03/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "불이 켜지는 전기 회로의 특징",
    "전기가 통하는 물질과 부품",
@@ -5476,7 +5476,7 @@ export const UNITS = [
   "stage": "elementary",
   "question": "내가 하고 싶은 일에는 어떤 과학이 들어 있을까요?",
   "cover": "https://docssam1.github.io/science-lab-assets/textbook/s62-u04/opener.webp",
-  "ready": false,
+  "ready": true,
   "topics": [
    "자료를 근거로 미래 사회의 문제 예상하기",
    "인구 변화로 생기는 문제",
