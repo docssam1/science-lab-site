@@ -29,7 +29,7 @@ export const FIG = {
   resTypes: () => row([['res-water', '물'], ['res-forest', '산림 자원'], ['res-mine', '광물 자원'], ['res-fossil', '화석 연료']], { h: 112 }),
   resQ: () => marked(['res-water', 'res-forest', 'res-mine', 'res-fossil'], ['(가)', '(나)', '(다)', '(라)'], { w: 260, h: 184, cols: 2 }),
   phone: () => { const p = put.fit('phone-open', 150, 4, 168, 172); const side = (k, x, y, a, b) => { const left = x < 240; return lead(p.at(k), x + (left ? 4 : -4), y - 4) + label(x, y, a, { anchor: left ? 'end' : 'start' }) + label(x, y + 14, b, { anchor: left ? 'end' : 'start', size: 11, w: 500, fill: C.soft }); }; return svg(480, 180, `${p.g}${side('screen', 340, 26, '화면 유리', '모래')}${side('board', 340, 78, '회로판', '구리, 금, 석유 원료')}${side('battery', 340, 126, '배터리', '리튬 같은 금속')}${side('back', 132, 150, '뒤판', '석유 원료, 알루미늄')}`); },
-  phoneQ: () => { const p = put.fit('phone-open', 70, 4, 160, 176); return svg(300, 184, `${p.g}${[['screen', 262, 24, '㉠'], ['board', 262, 80, '㉡'], ['back', 40, 156, '㉢']].map(([k, x, y, t]) => lead(p.at(k), x + (x < 150 ? 10 : -10), y) + tag(x, y, t)).join('')}`); },
+  phoneQ: () => { const p = put.fit('phone-open', 70, 4, 160, 176); return svg(300, 184, `${p.g}${[['screen', 262, 24, '㉠'], ['board', 262, 80, '㉡'], ['back', 40, 156, '㉢']].map(([k, x, y, t]) => lead(k === 'board' ? [201, 86] : p.at(k), x + (x < 150 ? 10 : -10), y) + tag(x, y, t)).join('')}`); },
   things: () => row([['it-paper', '종이'], ['it-desk', '나무 책상'], ['it-can', '알루미늄 캔'], ['it-glass', '유리'], ['it-pet', '페트병']], { h: 96, gap: 6 }),
   raws: () => row([['raw-log', '나무'], ['raw-bauxite', '보크사이트'], ['raw-sand', '모래'], ['raw-oil', '석유']], { h: 90 }),
   canQ: () => one('it-can', 150, 112),

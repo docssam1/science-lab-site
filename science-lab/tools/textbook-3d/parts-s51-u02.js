@@ -158,9 +158,9 @@ export function periscope(p, { h = 4.4, w = 1.25, mirrors = true, front = false,
 }
 
 // 물체(content)가 만드는 그림자를 가림막(x = xs)에 그린다. 빛은 한 점 light에서 곧게 나아간다.
-export function shadowOn(p, content, light, xs, { color = 0x4a4438, opacity = 0.9 } = {}) {
+export function shadowOn(p, content, light, xs, { color = 0x4a4438, opacity = 0.9, floor = -Infinity } = {}) {
   content.updateWorldMatrix(true, true); const m = flat(color, { side: THREE.DoubleSide, transparent: true, opacity: 1 }), v = new THREE.Vector3(); let i = 0;
-  content.traverse(o => { if (!o.isMesh) return; const g = o.geometry.clone().applyMatrix4(o.matrixWorld), a = g.attributes.position; for (let k = 0; k < a.count; k++) { v.fromBufferAttribute(a, k); const t = (xs - light[0]) / (v.x - light[0]); a.setXYZ(k, xs - 0.002 * (i % 7), light[1] + (v.y - light[1]) * t, light[2] + (v.z - light[2]) * t); } p.add(quiet(order(new THREE.Mesh(g, m), 6))); i++; });
+  content.traverse(o => { if (!o.isMesh) return; const g = o.geometry.clone().applyMatrix4(o.matrixWorld), a = g.attributes.position; for (let k = 0; k < a.count; k++) { v.fromBufferAttribute(a, k); const t = (xs - light[0]) / (v.x - light[0]); a.setXYZ(k, xs - 0.002 * (i % 7), Math.max(floor, light[1] + (v.y - light[1]) * t), light[2] + (v.z - light[2]) * t); } p.add(quiet(order(new THREE.Mesh(g, m), 6))); i++; });
 }
 // 글자 위에 볼록 렌즈를 놓은 모습. 렌즈 안쪽에는 같은 글자를 k배로 크게 그린다. 글자판 가운데가 렌즈 가운데
 export function page(p, rows, { w = 4.2, h = 3, k = 200, size = 40 } = {}) {

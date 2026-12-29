@@ -88,7 +88,7 @@ export const FIG = {
   mudLife: () => row([['ph-crab', '흰발농게'], ['ph-goby', '짱뚱어'], ['ph-clam', '바지락'], ['ph-saltwort', '퉁퉁마디']], { h: 108 }),
   values: () => row([['v-birds', '새의 쉼터'], ['v-harvest', '먹을거리'], ['v-filter', '물 깨끗이'], ['v-storm', '파도 막기']], { h: 100 }),
   birdsS: () => { const p = put.fit('v-birds', 40, 2, 220, 140); return svg(300, 144, p.g); },
-  valueQ: () => quad(['v-birds', 'v-harvest', 'v-kids', 'p-trash']),
+  valueQ: () => quad(['v-birds', 'v-harvest', 'v-kids', 'v-filter']),
   // ── 지키기와 알리기
   threats: () => row([['p-reclaim', '흙으로 메우기'], ['p-trash', '버려진 쓰레기']], { w: 480, h: 122 }),
   reclaimS: () => { const p = put.fit('p-reclaim', 20, 2, 260, 134); return svg(300, 138, p.g); },

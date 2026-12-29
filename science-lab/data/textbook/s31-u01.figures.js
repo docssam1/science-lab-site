@@ -25,7 +25,8 @@ export const FIG = {
   // ── 밀기와 당기기
   pushPull: () => svg(480, 176, [['push-cart', 0, '밀기'], ['pull-wagon', 244, '당기기']].map(([n, x, t]) => panel(x, 0, 236, 176) + put.fit(n, x + 6, 24, 224, 122).g + txt(x + 118, 18, t, { size: 13, w: 800, fill: GD }) + arrow(x + 52, 162, x + 136, 162, { color: RED, width: 3 }) + label(x + 146, 166, '움직이는 쪽', { size: 10.5, fill: C.soft, anchor: 'start' })).join('')),
   examples: () => quad([['ex-door', '문 열기'], ['ex-drawer', '서랍 열기'], ['ex-kick', '공 차기'], ['ex-sled', '썰매 끌기']], { w: 360, h: 226 }),
-  exQ: () => quad([['ex-door', ''], ['ex-drawer', ''], ['ex-kick', ''], ['ex-sled', '']], { h: 200 }),
+  // 화살표는 물체가 움직이는 방향(문·공은 몸에서 멀어지고, 서랍·썰매는 당기는 사람 쪽)
+  exQ: () => quad([['ex-door', ''], ['ex-drawer', ''], ['ex-kick', ''], ['ex-sled', '']], { h: 200 }).replace('</svg>', [[119, 33, 93, 25], [214, 16, 243, 14], [103, 160, 132, 158], [187, 186, 229, 178]].map(([x1, y1, x2, y2]) => { const t = Math.atan2(y2 - y1, x2 - x1), h = (d, k) => `${(x2 - d * Math.cos(t) + k * Math.sin(t)).toFixed(1)} ${(y2 - d * Math.sin(t) - k * Math.cos(t)).toFixed(1)}`; return `<path d="M${x1} ${y1}L${h(6, 0)}" stroke="#b4512e" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M${x2} ${y2}L${h(9, 5)}L${h(9, -5)}Z" fill="#b4512e"/>`; }).join('') + '</svg>'),
   pushLab: () => two('push-light', 'push-heavy', { w: 480, h: 150, ma: '빈 수레', mb: '짐을 실은 수레' }),
   pushQ: () => two('push-light', 'push-heavy', { w: 300, h: 110, size: 14 }),
   carts3: () => { const p = put.fit('carts3', 2, 2, 476, 150); return svg(480, 204, `${p.g}${[['a', '(가)', '조금 힘들었어요'], ['b', '(나)', '거의 안 힘들었어요'], ['c', '(다)', '아주 힘들었어요']].map(([k, t, f]) => { const x = p.at(k)[0]; return label(x, 166, t, { size: 14 }) + panel(x - 68, 174, 136, 28) + label(x, 193, f, { size: 13 }); }).join('')}`); },

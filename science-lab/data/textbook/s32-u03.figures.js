@@ -48,7 +48,7 @@ export const FIG = {
   tank: () => { const p = put.fit('tank', 40, 18, 400, 148); return svg(480, 170, `${p.g}${side(p, 'speaker', 132, 13, '물속 방수 소리 장치')}${side(p, 'water', 268, 13, '물')}${side(p, 'ear', 396, 13, '듣는 사람')}`); },
   phone: () => { const p = put.fit('phone', 30, 22, 420, 108); return svg(480, 150, `${p.g}${side(p, 'cup', 120, 14, '종이컵')}${side(p, 'string', 250, 14, '실')}${label(p.at('mouth')[0] - 14, 146, '말하기')}${label(p.at('ear')[0] + 14, 146, '듣기')}`); },
   phoneStates: () => stack([['ph-tight', '팽팽함'], ['ph-loose', '느슨함'], ['ph-pinch', '붙잡음']], { w: 240, ch: 78 }),
-  cups: () => { const p = put.fit('cups', 62, 6, 190, 98); return svg(330, 112, `${p.g}${side(p, 'cup', 48, 30, '종이컵 2개')}${side(p, 'string', 270, 30, '실')}${side(p, 'clip', 270, 100, '클립 2개')}`); },
+  cups: () => { const p = put.fit('cups', 62, 6, 190, 98); return svg(330, 112, `${p.g}${side(p, 'cup', 62, 30, '종이컵 2개')}${side(p, 'string', 270, 30, '실')}${side(p, 'clip', 270, 100, '클립 2개')}`); },
   // ── 소음
   roadWall: () => { const p = put.fit('road-wall', 56, 4, 290, 170); return svg(400, 178, `${p.g}${side(p, 'house', 354, 30, '집')}${side(p, 'wall', 354, 78, '방음벽')}${side(p, 'car', 62, 128, '자동차')}`); },
   noiseWays: () => row([['chair-cap', '의자 다리 덮개'], ['mat', '바닥 매트'], ['window-curtain', '두꺼운 커튼']], { h: 134 }),
