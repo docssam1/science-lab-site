@@ -49,7 +49,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -108,7 +108,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -172,7 +172,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -226,7 +226,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "contact",
@@ -250,7 +250,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -305,7 +305,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "conduction",
@@ -327,7 +327,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -410,7 +410,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -474,7 +474,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -522,7 +522,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "water",
@@ -544,7 +544,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -611,7 +611,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -659,7 +659,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "air",
@@ -683,7 +683,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -747,7 +747,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -811,7 +811,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -881,7 +881,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -952,7 +952,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1015,7 +1015,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1096,7 +1096,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1164,7 +1164,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "contact",
@@ -1188,7 +1188,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1253,7 +1253,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1315,7 +1315,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1380,7 +1380,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1444,7 +1444,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1529,7 +1529,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1614,7 +1614,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1685,7 +1685,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1739,7 +1739,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "water",
@@ -1761,7 +1761,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1826,7 +1826,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1886,7 +1886,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -1940,7 +1940,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "air",
@@ -1962,7 +1962,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2030,7 +2030,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2084,7 +2084,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "air",
@@ -2106,7 +2106,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2172,7 +2172,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2236,7 +2236,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2300,7 +2300,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2364,7 +2364,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2453,7 +2453,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2513,7 +2513,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2593,7 +2593,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2662,7 +2662,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "contact",
@@ -2687,7 +2687,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2777,7 +2777,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2841,7 +2841,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2905,7 +2905,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -2969,7 +2969,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3032,7 +3032,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3090,7 +3090,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3150,7 +3150,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3204,7 +3204,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "insulation",
@@ -3226,7 +3226,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3291,7 +3291,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3362,7 +3362,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3422,7 +3422,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3470,7 +3470,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "insulation",
@@ -3492,7 +3492,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3547,7 +3547,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "measure",
@@ -3569,7 +3569,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3634,7 +3634,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3700,7 +3700,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3771,7 +3771,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3835,7 +3835,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3899,7 +3899,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -3984,7 +3984,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4052,7 +4052,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "contact",
@@ -4079,7 +4079,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4144,7 +4144,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4198,7 +4198,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "insulation",
@@ -4220,7 +4220,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4285,7 +4285,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4348,7 +4348,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4418,7 +4418,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4482,7 +4482,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4542,7 +4542,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4606,7 +4606,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4670,7 +4670,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4718,7 +4718,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "water",
@@ -4740,7 +4740,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4812,7 +4812,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4872,7 +4872,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4936,7 +4936,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -4984,7 +4984,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "air",
@@ -5010,7 +5010,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -5079,7 +5079,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -5143,7 +5143,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",
@@ -5191,7 +5191,7 @@ export const similar = [
     "photoLabels": [
       "설명용 배치 · 사진에서 정답 수치/실제 결과를 읽지 않아요"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "air",
@@ -5213,7 +5213,7 @@ export const similar = [
       "answerFromOwnConditions": true
     },
     "evidence": {
-      "checkedBy": "짝 자체 발문/자료/응답/실사형 표시 대조",
+      "checkedBy": "짝 자체 발문/자료/응답/사진 자료 표시 대조",
       "date": "2026-10-18",
       "gates": [
         "science",

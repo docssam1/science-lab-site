@@ -3,7 +3,7 @@ const date={key:'date',label:'활동 날짜 · 아직 하지 않았다면 계획
 const states=['직접 활동하고 확인함','직접 했으나 일부 불분명함','교사 시범을 관찰함','제공 자료를 살펴봄','앞으로 할 계획 · 아직 미실행'];
 const status=(options=states)=>({key:'status',label:'실제 활동·시범·자료·계획 구별',required:true,options});
 const f=(key,label)=>({key,label,required:true});
-const picture=key=>({figureHtml:art[key],showPhotosInNotebook:true,photoLabel:'AI 실사형 설명 자료'});
+const picture=key=>({figureHtml:art[key],showPhotosInNotebook:true,photoLabel:'설명 자료'});
 export const inquiry={unit:'c22-s52-u04',title:'자원과 에너지',activities:[
  {id:'resources',title:'생활 물건·재료에서 자원 찾기',standard:'6과08-01',phase:'resources',question:'공책·물병·숟가락을 얻고 쓰는 과정에는 어떤 자원이 관련될까요?',intro:'직접 확인한 물건의 재료 표시와 읽은 본문을 연결해요. 물·산림·광물 자원과 가공한 재료를 나누고 사진 속 암석의 광물 종류나 함량은 추측으로 확정하지 않아요.',
  steps:['교사와 안전하고 깨끗한 물건 세 가지를 정하고 관찰만 할지 자료를 읽을지 나누어요. 깨지거나 날카로운 물건을 분해하지 않아요.','물건의 이름·재료 표시와 직접 본 부분을 남겨요. 겉모습만으로 재료를 확정하기 어렵다면 미확인으로 써요.','물·산림·광물 자원과 재료의 관계를 실제 본문에서 찾아 제목/기관·쪽/주소·확인 날짜를 적어요.','물건→재료→관련 자원→얻고 만드는 과정을 연결해요. 주재료와 생산 과정에 필요한 물/에너지를 구별해요.','확인한 사실·내 추론·더 확인할 내용을 나눠 설명해요. 물건 하나가 한 자원만 이용한다고 단정하지 않아요.'],

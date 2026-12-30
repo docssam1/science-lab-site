@@ -1,5 +1,5 @@
-// 새 도해는 실사형 설명 이미지로 구성하고 정확한 조건/명칭은 사진 밖에 조판한다.
-const photo=(key,alt,note)=>`<div class="ed-photo ed-acid-photo"><img src="../assets/activities/c22-s61-u01/${key}.webp" width="1536" height="1024" alt="${alt}" decoding="async"><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">AI 실사형 설명 이미지 · 실제 실험/측정/환경 조사 사진 아님</small></div>`;
+// 새 도해는 사진 자료 설명 이미지로 구성하고 정확한 조건/명칭은 사진 밖에 조판한다.
+const photo=(key,alt,note)=>`<div class="ed-photo ed-acid-photo"><img src="../assets/activities/c22-s61-u01/${key}.webp" width="1536" height="1024" alt="${alt}" decoding="async"><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">설명 자료 그림 · 실제 실험/측정/환경 조사 사진 아님</small></div>`;
 export const art={
 observe:photo('observe','같은 모양의 닫힌 시료병 세 개에 맑은 무색·옅은 노란색·옅은 푸른색 액체가 따로 담긴 설명 장면.','색과 투명함을 살피는 설명이에요. 이 사진만으로 시료의 이름·산성/염기성·안전성을 정하지 않아요.'),
 litmus:photo('litmus','마른 붉고 푸른 리트머스 종이와 핀셋·흰 관찰판을 준비한 설명 장면.','사용 전 도구와 두 종류의 종이예요. 실제 젖은 종이의 결과가 아니며 처음/나중 색은 따로 기록해요.'),

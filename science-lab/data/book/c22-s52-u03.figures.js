@@ -1,5 +1,5 @@
-// 실사형 설명용. 사진 안 수치/풍향/측정 결과를 판정 근거로 쓰지 않는다.
-const photo=(key,alt,labels,note)=>`<div class="ed-photo ed-weather-photo"><img src="../assets/activities/c22-s52-u03/${key}.webp" width="1536" height="1024" alt="${alt}" decoding="async"><div class="ed-photo-labels" style="--photo-cols:${labels.length}">${labels.map(t=>`<div>${t}</div>`).join('')}</div><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님</small></div>`;
+// 사진 자료 설명용. 사진 안 수치/풍향/측정 결과를 판정 근거로 쓰지 않는다.
+const photo=(key,alt,labels,note)=>`<div class="ed-photo ed-weather-photo"><img src="../assets/activities/c22-s52-u03/${key}.webp" width="1536" height="1024" alt="${alt}" decoding="async"><div class="ed-photo-labels" style="--photo-cols:${labels.length}">${labels.map(t=>`<div>${t}</div>`).join('')}</div><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">설명 자료 그림 · 실제 관측/실험/측정 사진 아님</small></div>`;
 export const art={
  observationDew:photo('dew','두 컵 중 오른쪽 외벽에 물방울이 보이는 설명 장면.',['왼쪽 컵','오른쪽 컵'],'제시 조건과 함께 해석하는 설명 이미지이며 내 실제 관찰 기록이 아니에요.'),
  observationFogModel:photo('fog-model','투명한 병의 물과 위쪽 냉각 주머니를 배치한 설명 장면.',['병 안쪽 공간','위쪽 주머니'],'장치 설명용 이미지예요. 물방울이나 흐림의 실제 발생 여부는 별도 기록으로 확인해요.'),

@@ -170,7 +170,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -687,7 +687,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "urinary",
@@ -957,7 +957,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -1214,7 +1214,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "breathing",
@@ -1291,7 +1291,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "breathing",
@@ -1571,7 +1571,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "urinary",
@@ -1960,7 +1960,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "torso",
@@ -2472,7 +2472,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "heart",
@@ -2671,7 +2671,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "urinary",
@@ -3253,7 +3253,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "breathing",
@@ -3388,7 +3388,7 @@ export const similar = [
     "photoLabels": [
       "설명용 교육 모형/자세"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 기관/측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "torso",

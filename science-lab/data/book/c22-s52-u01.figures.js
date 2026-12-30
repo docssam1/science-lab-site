@@ -1,5 +1,5 @@
 // 사진에 정확한 문자/측정값을 생성하지 않고 바깥에 조판한다.
-const photo=(key,alt,labels,note)=>`<div class="ed-photo ed-mixture-photo"><img src="../assets/activities/c22-s52-u01/${key}-photo-v1.png" width="1448" height="1086" alt="${alt}" decoding="async"><div class="ed-photo-labels" style="--photo-cols:${labels.length}">${labels.map(t=>`<div>${t}</div>`).join('')}</div><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님</small></div>`;
+const photo=(key,alt,labels,note)=>`<div class="ed-photo ed-mixture-photo"><img src="../assets/activities/c22-s52-u01/${key}-photo-v1.png" width="1448" height="1086" alt="${alt}" decoding="async"><div class="ed-photo-labels" style="--photo-cols:${labels.length}">${labels.map(t=>`<div>${t}</div>`).join('')}</div><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">설명 자료 그림 · 실제 실험·측정 사진 아님</small></div>`;
 export const art={
 mixture:photo('mixture','낮은 쟁반에 작은 모래와 큰 회색 자갈이 섞여 있고 옆 접시에 각각의 재료가 놓인 설명 장면.',['작은 모래와 큰 자갈의 혼합물'],'크기·모양을 보고 두 재료를 구별해요. 사진 속 개수·크기를 측정 자료로 쓰지 않아요.'),
 sieve:photo('sieve','받침 위의 금속 체에는 큰 자갈이 남고 아래 받침에 모래가 모인 설명 장면.',['체 위: 큰 자갈','받침: 통과한 모래'],'구멍은 작은 알갱이보다 크고 큰 알갱이보다 작아야 해요. 실제 재료는 모양·물기·막힘도 확인해요.'),

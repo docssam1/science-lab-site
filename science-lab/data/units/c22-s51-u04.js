@@ -7,7 +7,7 @@ export const unit = {
   "elements": [
     "뼈와 근육·움직임 모형",
     "소화와 흡수·음식물 경로",
-    "호흡 기관·공기 길·모형",
+    "호흡 기관·공기의 이동·모형",
     "순환 기능·펌프 조건",
     "배설 기능·오줌 경로",
     "기관 협력·몸의 변화 관찰",
@@ -5382,7 +5382,7 @@ export const items = [
       "concept": "관찰 근거·자료 제작·실제 소통과 보완",
       "inquirySkill": "관찰 근거·자료 제작·실제 소통과 보완"
     },
-    "prompt": "AI 실사형 호흡 모형 사진을 보고 내 실험 결과라고 기록했습니다. 무엇을 고쳐야 하나요?",
+    "prompt": "설명 자료 호흡 모형 사진을 보고 내 실험 결과라고 기록했습니다. 무엇을 고쳐야 하나요?",
     "givens": null,
     "choices": null,
     "responseContract": "written-explanation",

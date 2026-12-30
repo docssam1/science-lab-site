@@ -3,7 +3,7 @@ const date={key:'date',label:'활동 날짜 · 미실행이면 계획 날짜',ty
 const states=['직접 활동하고 관찰함','직접 했으나 일부 불분명함','교사 시범을 관찰함','제공 사진·기록 자료를 살펴봄','앞으로 할 계획 · 아직 미실행'];
 const status=(options=states)=>({key:'status',label:'실제 수행·자료·계획 구별',required:true,options});
 const f=(key,label)=>({key,label,required:true});
-const picture=key=>({figureHtml:art[key],showPhotosInNotebook:true,photoLabel:'AI 실사형 설명 자료'});
+const picture=key=>({figureHtml:art[key],showPhotosInNotebook:true,photoLabel:'설명 자료'});
 export const inquiry={unit:'c22-s52-u03',title:'날씨와 우리 생활',activities:[
  {id:'observe',title:'기상 요소·같은 기준의 실제 관측',standard:'6과06-01',phase:'observe',question:'언제 어디서 어떤 조건으로 관측해야 날씨의 변화를 비교할 수 있을까요?',intro:'교사와 안전한 관측 장소·도구·시각을 정해요. 기온·습도·바람·구름의 양·강수량 중 실제 확인한 것을 남기고 사진이나 예상에서 수치를 만들지 않아요.',
  steps:['교사와 참여 방법·장소/시각·관측할 요소와 도구의 사용 범위/단위를 정해요. 위험한 날씨에는 학교 안내에 따라 실내/제공 자료로 바꾸고 밖에 나가지 않아요.','기온/습도 도구의 감지 부분·고정/노출·표시가 안정된 때를 확인해요. 햇빛에 달궈진 벽/바닥·빗물·사람 몸 가까이 등 달랐던 조건을 남겨요.','실제 읽은 날짜/시각·위치·값과 단위를 적어요. 풍향은 방위와 불어오는 쪽, 풍속은 도구/단위, 구름은 관찰 시야, 강수는 측정 구간을 함께 써요.','같은 기준으로 다른 시각/날짜에 반복해요. 관측하지 않은 값은 미측정과 이유로 남기고0이나 그럴듯한 중간값으로 채우지 않아요.','처음 기록을 보존하고 비교할 수 있는 조건/범위와 오류 가능성을 설명해요. 자료를 대신 읽었다면 지역·시각·출처와 직접 관측 아님을 밝혀요.'],

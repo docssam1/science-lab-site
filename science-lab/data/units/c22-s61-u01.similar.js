@@ -44,7 +44,7 @@ export const similar = [
       "닫힌 시료병",
       "실제 결과는 제공 표를 사용"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정/환경 조사 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정/환경 조사 사진 아님",
     "responseContract": "multi-choice",
     "answerContract": {
       "type": "multi-choice",
@@ -560,7 +560,7 @@ export const similar = [
       "껍데기 표본",
       "별도 돌 표본"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정/환경 조사 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정/환경 조사 사진 아님",
     "responseContract": "short-text",
     "answerContract": {
       "type": "short-text",
@@ -1326,7 +1326,7 @@ export const similar = [
       "교사가 준비한 추출액",
       "식힌 액체와 거름장치"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정/환경 조사 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정/환경 조사 사진 아님",
     "responseContract": "short-text",
     "answerContract": {
       "type": "short-text",
@@ -1527,7 +1527,7 @@ export const similar = [
       "별도 흰자 표본",
       "별도 두부 표본"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정/환경 조사 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정/환경 조사 사진 아님",
     "responseContract": "single-choice",
     "answerContract": {
       "type": "single-choice",

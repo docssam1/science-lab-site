@@ -5386,7 +5386,7 @@ export const items = [
       "concept": "지속가능한 기술·조사와 공유",
       "inquirySkill": "자료 해석·근거의 범위"
     },
-    "prompt": "실사형 설명 사진을 붙여 “내가 오늘 실험하여 나온 결과”라고 썼습니다. 기록을 고치세요.",
+    "prompt": "설명 자료 사진을 붙여 “내가 오늘 실험하여 나온 결과”라고 썼습니다. 기록을 고치세요.",
     "givens": null,
     "choices": null,
     "responseContract": "written-explanation",

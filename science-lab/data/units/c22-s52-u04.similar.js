@@ -107,7 +107,7 @@ export const similar = [
       "모형 A",
       "모형 B"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정/실천 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정/실천 사진 아님",
     "responseContract": "single-choice",
     "answerContract": {
       "type": "single-choice",
@@ -421,7 +421,7 @@ export const similar = [
       "지붕의 장치",
       "빛과 가려짐 조건"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정/실천 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정/실천 사진 아님",
     "responseContract": "short-text",
     "answerContract": {
       "type": "short-text",
@@ -619,7 +619,7 @@ export const similar = [
       "자료를 준비하는 모습",
       "실제 실천/전달은 별도 확인"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정/실천 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정/실천 사진 아님",
     "responseContract": "single-choice",
     "answerContract": {
       "type": "single-choice",
@@ -690,7 +690,7 @@ export const similar = [
       "모형 A",
       "모형 B"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정/실천 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정/실천 사진 아님",
     "responseContract": "single-choice",
     "answerContract": {
       "type": "single-choice",

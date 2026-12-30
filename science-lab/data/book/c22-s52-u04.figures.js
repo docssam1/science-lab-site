@@ -1,5 +1,5 @@
 // 새 설명 사진은 내장 ImageGen으로 생성. 원본 시험 그림과 실제 수행 증거를 구별한다.
-const photo=(key,alt,labels,note)=>`<div class="ed-photo ed-energy-photo"><img src="../assets/activities/c22-s52-u04/${key}.webp" width="1536" height="1024" alt="${alt}" decoding="async"><div class="ed-photo-labels" style="--photo-cols:${labels.length}">${labels.map(t=>`<div>${t}</div>`).join('')}</div><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">AI 실사형 설명 이미지 · 실제 실험/측정/실천 사진 아님</small></div>`;
+const photo=(key,alt,labels,note)=>`<div class="ed-photo ed-energy-photo"><img src="../assets/activities/c22-s52-u04/${key}.webp" width="1536" height="1024" alt="${alt}" decoding="async"><div class="ed-photo-labels" style="--photo-cols:${labels.length}">${labels.map(t=>`<div>${t}</div>`).join('')}</div><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">설명 자료 그림 · 실제 실험·측정·실천 사진 아님</small></div>`;
 export const art={
  resources:photo('resources','물 든 투명 용기·나무 조각·암석 표본과 금속 숟가락을 분리해 놓은 설명 장면.',['물 자원','산림 자원','광물 자원'],'생활 물건의 재료와 자원을 연결해요. 암석은 설명 표본이며 사진만으로 광물 종류나 금속 함량을 확인하지 않아요.'),
  solar:photo('solar','학교 건물 지붕에 여러 장의 검푸른 판이 고정된 설명 장면.',['빛을 받는 장치','설치할 곳의 조건'],'빛으로 전기를 얻는 태양 전지판을 설명해요. 실제 발전량이나 비용 절감 결과가 아니며 지붕에 올라가 조사하지 않아요.'),

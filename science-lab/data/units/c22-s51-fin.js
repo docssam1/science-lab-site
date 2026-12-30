@@ -73,7 +73,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -145,7 +145,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -211,7 +211,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -278,7 +278,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -940,7 +940,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1012,7 +1012,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1078,7 +1078,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1146,7 +1146,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1222,7 +1222,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -1294,7 +1294,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -1360,7 +1360,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -1427,7 +1427,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -1503,7 +1503,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -1575,7 +1575,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -1641,7 +1641,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -1708,7 +1708,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -1795,11 +1795,11 @@ export const items = [
       "그릇을 빼고 쟀다고 단정한다."
     ],
     "figure": "assets/activities/c22-s51-u03/mass-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mass",
@@ -1882,11 +1882,11 @@ export const items = [
       "사진 밝기를 질량으로 환산한다."
     ],
     "figure": "assets/activities/c22-s51-u03/mass-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mass",
@@ -1963,11 +1963,11 @@ export const items = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/mass-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mass",
@@ -2045,11 +2045,11 @@ export const items = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/mass-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mass",
@@ -2120,12 +2120,12 @@ export const items = [
       "같은 물 양이면 진하기도 항상 같다.",
       "사진만으로 정확한 농도를 계산한다."
     ],
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -2192,12 +2192,12 @@ export const items = [
       "용액마다 다른 종류의 용질을 섞는다.",
       "기포와 벽·바닥 접촉을 확인한다."
     ],
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -2258,12 +2258,12 @@ export const items = [
       "자료": "가상 관찰: 같은 종류의 설탕을 물 90 g씩에 A는 5 g, B는 15 g 녹였다. 모두 녹았고 온도를 맞췄다. 같은 토마토를 차례로 넣어 기포·벽/바닥 접촉 없이 관찰했다."
     },
     "choices": null,
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -2325,12 +2325,12 @@ export const items = [
       "자료": "가상 관찰: 같은 종류의 설탕을 물 90 g씩에 A는 5 g, B는 15 g 녹였다. 모두 녹았고 온도를 맞췄다. 같은 토마토를 차례로 넣어 기포·벽/바닥 접촉 없이 관찰했다."
     },
     "choices": null,
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -2402,11 +2402,11 @@ export const items = [
       "출처를 적었으니 모든 내용을 직접 관찰했다."
     ],
     "figure": "assets/activities/c22-s51-u03/communication-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "communication",
@@ -2474,11 +2474,11 @@ export const items = [
       "실제 받은 의견 또는 미수신"
     ],
     "figure": "assets/activities/c22-s51-u03/communication-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "communication",
@@ -2540,11 +2540,11 @@ export const items = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/communication-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "communication",
@@ -2608,11 +2608,11 @@ export const items = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/communication-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "communication",
@@ -2688,7 +2688,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -2760,7 +2760,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -2826,7 +2826,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -2892,7 +2892,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -2991,7 +2991,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "torso",
@@ -3086,7 +3086,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "torso",
@@ -3175,7 +3175,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "torso",
@@ -3265,7 +3265,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "torso",
@@ -3360,7 +3360,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "health",
@@ -3451,7 +3451,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "health",
@@ -3536,7 +3536,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "health",
@@ -3623,7 +3623,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "health",
@@ -3699,7 +3699,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -3771,7 +3771,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -3837,7 +3837,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -3904,7 +3904,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -4632,7 +4632,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4719,7 +4719,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4800,7 +4800,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4881,7 +4881,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4957,7 +4957,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -5029,7 +5029,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -5095,7 +5095,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -5162,7 +5162,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -5238,7 +5238,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
@@ -5310,7 +5310,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
@@ -5376,7 +5376,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
@@ -5444,7 +5444,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
@@ -5535,11 +5535,11 @@ export const items = [
       "어느 온도에서도 불가능하다."
     ],
     "figure": "assets/activities/c22-s51-u03/temperature-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "temperature",
@@ -5626,11 +5626,11 @@ export const items = [
       "Q 12 g은45 ℃의 제시 물 양에 모두 녹일 수 있다."
     ],
     "figure": "assets/activities/c22-s51-u03/temperature-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "temperature",
@@ -5711,11 +5711,11 @@ export const items = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/temperature-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "temperature",
@@ -5797,11 +5797,11 @@ export const items = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/temperature-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "temperature",
@@ -5872,12 +5872,12 @@ export const items = [
       "P는 설탕이 전혀 없는 물이다.",
       "Q가 P보다 상대적으로 더 진하다."
     ],
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -5944,12 +5944,12 @@ export const items = [
       "만들 때 쓴 물과 설탕 양을 함께 기록한다.",
       "P에 없던 결과를 성공으로 보충한다."
     ],
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -6010,12 +6010,12 @@ export const items = [
       "자료": "같은 물체를 같은 종류·같은 온도의 설탕 용액에 차례로 넣었다. P에서는 바닥에 닿았고 Q에서는 벽·바닥 접촉 없이 수면 가까이에 떴다. 기포가 없는지 확인했다. 각 용액을 만들 때 쓴 물의 양은 기록하지 않았다."
     },
     "choices": null,
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -6076,12 +6076,12 @@ export const items = [
       "자료": "같은 물체를 같은 종류·같은 온도의 설탕 용액에 차례로 넣었다. P에서는 바닥에 닿았고 Q에서는 벽·바닥 접촉 없이 수면 가까이에 떴다. 기포가 없는지 확인했다. 각 용액을 만들 때 쓴 물의 양은 기록하지 않았다."
     },
     "choices": null,
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -6153,11 +6153,11 @@ export const items = [
       "의견을 전혀 받지 않았다."
     ],
     "figure": "assets/activities/c22-s51-u03/communication-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "communication",
@@ -6225,11 +6225,11 @@ export const items = [
       "자료 출처와 직접 확인한 범위"
     ],
     "figure": "assets/activities/c22-s51-u03/communication-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "communication",
@@ -6291,11 +6291,11 @@ export const items = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/communication-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "communication",
@@ -6359,11 +6359,11 @@ export const items = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/communication-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "communication",
@@ -6439,7 +6439,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -6511,7 +6511,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -6577,7 +6577,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -6643,7 +6643,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "arm",
@@ -6719,7 +6719,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "pulse",
@@ -6791,7 +6791,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "pulse",
@@ -6857,7 +6857,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "pulse",
@@ -6923,7 +6923,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "pulse",
@@ -7018,7 +7018,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "health",
@@ -7109,7 +7109,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "health",
@@ -7194,7 +7194,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "health",
@@ -7280,7 +7280,7 @@ export const items = [
     "photoLabels": [
       "교육 모형·자세 참고 · 실제 기관/측정 사진 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "health",

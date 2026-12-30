@@ -71,7 +71,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -143,7 +143,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -215,7 +215,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -281,7 +281,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -349,7 +349,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -415,7 +415,7 @@ export const items = [
     "photoLabels": [
       "층의 모양 참고 · 문항 기호·수치와 일대일 대응 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "strata",
@@ -1459,7 +1459,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1546,7 +1546,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1633,7 +1633,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1714,7 +1714,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1797,7 +1797,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1878,7 +1878,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -1954,7 +1954,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2026,7 +2026,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2098,7 +2098,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2164,7 +2164,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2231,7 +2231,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2297,7 +2297,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2373,7 +2373,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2445,7 +2445,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2517,7 +2517,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2583,7 +2583,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2650,7 +2650,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -2718,7 +2718,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -4106,7 +4106,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4197,7 +4197,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4288,7 +4288,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4373,7 +4373,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4460,7 +4460,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4545,7 +4545,7 @@ export const items = [
     "photoLabels": [
       "준비된 장치 외형 · 내부 관찰 결과는 제시 기록 기준"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "darkbox",
@@ -4621,7 +4621,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -4693,7 +4693,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -4765,7 +4765,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -4831,7 +4831,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -4897,7 +4897,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -4964,7 +4964,7 @@ export const items = [
     "photoLabels": [
       "평면거울 쓰임 참고 · 각도·실제 크기 측정 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mirror",
@@ -5040,7 +5040,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
@@ -5112,7 +5112,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
@@ -5184,7 +5184,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
@@ -5250,7 +5250,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
@@ -5316,7 +5316,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
@@ -5382,7 +5382,7 @@ export const items = [
     "photoLabels": [
       "도구 준비 모습 · 실제 작동/측정 결과 아님"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "lens",
