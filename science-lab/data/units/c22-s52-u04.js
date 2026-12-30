@@ -532,7 +532,7 @@ export const items = [
       "용기와 나무 조각",
       "아래쪽 암석 표본"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 실험/측정/실천 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 실험/측정/실천 사진 아님",
     "responseContract": "short-text",
     "answerContract": {
       "type": "short-text",

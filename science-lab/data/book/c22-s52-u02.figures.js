@@ -1,5 +1,5 @@
-// 실사형 설명 장면. 정확한 이름·조건·수치는 이미지 바깥에 조판한다.
-const photo=(key,alt,labels,note)=>`<div class="ed-photo ed-heat-photo"><img src="../assets/activities/c22-s52-u02/${key}-photo-v1.webp" width="1536" height="1024" alt="${alt}" decoding="async"><div class="ed-photo-labels" style="--photo-cols:${labels.length}">${labels.map(t=>`<div>${t}</div>`).join('')}</div><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">AI 실사형 설명 이미지 · 실제 실험/측정 사진 아님</small></div>`;
+// 사진 자료 설명 장면. 정확한 이름·조건·수치는 이미지 바깥에 조판한다.
+const photo=(key,alt,labels,note)=>`<div class="ed-photo ed-heat-photo"><img src="../assets/activities/c22-s52-u02/${key}-photo-v1.webp" width="1536" height="1024" alt="${alt}" decoding="async"><div class="ed-photo-labels" style="--photo-cols:${labels.length}">${labels.map(t=>`<div>${t}</div>`).join('')}</div><p class="ed-photo-note">${note}</p><small class="ed-photo-credit">설명 자료 그림 · 실제 실험·측정 사진 아님</small></div>`;
 export const art={
  measure:photo('measure','물속 중앙에 온도 탐침이 고정되어 벽·바닥과 떨어져 있는 설명 장면.',['감지 부분: 물속','벽·바닥과 떨어뜨림'],'도구의 감지 부분·사용 범위를 교사와 확인해요. 표시가 안정된 뒤 읽으며, 사진에서 온도값을 추정하지 않아요.'),
  contact:photo('contact','큰 비커의 물 안에 작은 금속 컵이 있고 두 물에 각각 온도 탐침이 놓인 설명 장면.',['안쪽 컵의 물','컵 바깥 비커의 물'],'두 물이 섞이지 않아도 금속 벽을 통해 열이 전달될 수 있어요. 실제로는 컵 고정·두 감지 부분의 잠김/비접촉을 교사와 점검해요. 온도·양은 실측값이 아니에요.'),

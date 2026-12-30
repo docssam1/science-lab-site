@@ -1285,7 +1285,7 @@ export const items = [
       "왼쪽 컵",
       "오른쪽 컵"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "written-explanation",
     "answerContract": {
       "type": "written-explanation",
@@ -1644,7 +1644,7 @@ export const items = [
       "병 안쪽 공간",
       "위쪽 주머니"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "written-explanation",
     "answerContract": {
       "type": "written-explanation",

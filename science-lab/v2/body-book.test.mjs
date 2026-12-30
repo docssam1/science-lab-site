@@ -36,7 +36,7 @@ test('우리 몸 문항: 8형식의 실제 응답 구조와 선택지·정답·�
 test('우리 몸 사진과 연습값: 설명 자료·실제 기록을 구별하고 기관 경로를 보존한다',()=>{
  const photos=Object.values(art).filter(h=>h.includes('<img'));
  assert.equal(photos.length,7);assert.equal(bodyConcepts.length,7);
- assert(photos.every(h=>h.includes('AI 실사형 설명 이미지 · 실제 기관/측정 사진 아님')&&!h.includes('<svg')));
+ assert(photos.every(h=>h.includes('설명 자료 그림 · 실제 기관/측정 사진 아님')&&!h.includes('<svg')));
  assert(art.arm.includes('grid-template-columns:2fr 1fr'));
  assert.deepEqual(model.urineRoute,['콩팥','오줌관','방광','요도','몸 밖']);
  assert.deepEqual(model.foodRoute,['입','식도','위','작은창자','큰창자','항문']);

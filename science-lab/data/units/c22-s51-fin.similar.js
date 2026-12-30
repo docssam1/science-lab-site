@@ -38,11 +38,11 @@ export const similar = [
       "차 잎: 잎이 떠 있음"
     ],
     "figure": "assets/activities/c22-s51-u03/mixing-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mixing",
@@ -241,11 +241,11 @@ export const similar = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/residue-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "residue",
@@ -382,11 +382,11 @@ export const similar = [
       "교사가 물을 줄여 20 ℃ 물 25 mL만 남긴다."
     ],
     "figure": "assets/activities/c22-s51-u03/temperature-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "temperature",
@@ -516,11 +516,11 @@ export const similar = [
     "givens": null,
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/concentration-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "concentration",
@@ -593,12 +593,12 @@ export const similar = [
       "자료": "ㄱ: 토마토가 벽·바닥에 닿지 않고 수면 가까이 뜸. ㄴ: 같은 토마토가 바닥에 내려앉음. 기포는 제거함."
     },
     "choices": null,
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -974,11 +974,11 @@ export const similar = [
     "givens": null,
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/mass-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mass",
@@ -1071,11 +1071,11 @@ export const similar = [
       "P는 물을 아무리 늘려도 더 녹지 않는다."
     ],
     "figure": "assets/activities/c22-s51-u03/residue-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "residue",
@@ -1341,11 +1341,11 @@ export const similar = [
       "모든 실험 용액은 맛보아야 진하기를 비교할 수 있다."
     ],
     "figure": "assets/activities/c22-s51-u03/concentration-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "concentration",
@@ -1412,12 +1412,12 @@ export const similar = [
       "자료": "ㄱ: 바닥에 닿음. ㄴ: 수면 가까이에 자유롭게 뜸. ㄷ: 중간에 자유롭게 뜸. 같은 물체를 차례로 쓰고 기포를 없앴으며 벽에 닿지 않음."
     },
     "choices": null,
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -1685,11 +1685,11 @@ export const similar = [
       "설탕이 녹으면 전체 질량은 물의 질량보다 작아진다."
     ],
     "figure": "assets/activities/c22-s51-u03/mass-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mass",
@@ -1763,11 +1763,11 @@ export const similar = [
       "설탕이 작아지면 물의 양도 반드시 늘어난다."
     ],
     "figure": "assets/activities/c22-s51-u03/mixing-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mixing",
@@ -1903,11 +1903,11 @@ export const similar = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/residue-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "residue",
@@ -2043,11 +2043,11 @@ export const similar = [
     },
     "choices": null,
     "figure": "assets/activities/c22-s51-u03/temperature-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "temperature",
@@ -2322,12 +2322,12 @@ export const similar = [
       ]
     },
     "choices": null,
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",
@@ -2649,11 +2649,11 @@ export const similar = [
       "76 g"
     ],
     "figure": "assets/activities/c22-s51-u03/mass-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "mass",
@@ -2890,12 +2890,12 @@ export const similar = [
       "자료": "온도를 맞추고 같은 토마토를 차례로 넣었다. ㄱ: 수면 가까이에 자유롭게 뜸. ㄴ: 중간에 자유롭게 뜸. 기포 없음·벽/바닥 접촉 없음."
     },
     "choices": null,
-    "figure": "assets/activities/c22-s51-u03/floating-photo-v1.webp",
-    "figureNote": "용해와 용액 탐구의 실사형 설명 장면. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
+    "figure": "assets/activities/c22-s51-u03/floating-photo-v3.png",
+    "figureNote": "용해와 용액 탐구의 설명 자료 그림. 수치는 사진에서 읽지 않고 제시 자료를 이용한다.",
     "photoLabels": [
       "탐구 맥락 참고 · 제시 자료와 실제 측정 구별"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 현장/실험측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 현장/실험측정 사진 아님",
     "visualModel": {
       "kind": "photo-explanation",
       "model": "floating",

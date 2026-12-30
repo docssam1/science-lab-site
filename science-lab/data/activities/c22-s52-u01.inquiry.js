@@ -3,7 +3,7 @@ const date={key:'date',label:'활동 날짜 · 미실행이면 계획 날짜',ty
 const states=['직접 활동하고 관찰함','직접 했으나 일부 불분명함','교사 시범을 관찰함','제공 사진·기록 자료를 살펴봄','앞으로 할 계획 · 아직 미실행'];
 const status=(options=states)=>({key:'status',label:'실제 수행·자료·계획 구별',required:true,options});
 const f=(key,label)=>({key,label,required:true});
-const picture=key=>({figureHtml:art[key],showPhotosInNotebook:true,photoLabel:'AI 실사형 설명 자료'});
+const picture=key=>({figureHtml:art[key],showPhotosInNotebook:true,photoLabel:'설명 자료'});
 export const inquiry={unit:'c22-s52-u01',title:'혼합물의 분리',activities:[
  {id:'materials',title:'혼합물의 재료·성질·분리 목적 관찰',standard:'6과05-01',phase:'materials',question:'섞여 있는 물질의 어떤 차이가 분리의 단서가 될까요?',intro:'교사가 준비한 모래·자갈·소금·물·식용유를 눈으로 살피거나 제공 자료를 읽어요. 사진을 본 것과 직접 확인한 것을 구별하고 재료를 맛보지 않아요.',
  steps:['교사와 직접/시범/자료 참여 방법, 재료와 처리 장소를 정해요. 미실행이면 계획이라고 적어요.','모래와 자갈의 크기·모양 등 실제 확인한 특징을 비교해요. 소금·모래와 물/식용유는 확인한 성질과 아직 예상인 성질을 나누어요.','각 혼합물에서 얻으려는 물질과 이유를 정해요. 망 위의 건더기를 쓸 때와 통과한 국물을 쓸 때처럼 목적에 맞는 쪽이 달라요.','두 재료의 차이에 맞는 도구와 순서를 예상해요. 실제로 해 보지 않은 분리 결과는 미확인으로 남겨요.','관찰한 특징·자료의 설명·내 예상을 구별해 이름표와 근거를 붙이고 다음 탐구의 질문을 정해요.'],

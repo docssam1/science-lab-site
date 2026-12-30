@@ -308,7 +308,7 @@ export const similar = [
       "왼쪽 컵",
       "오른쪽 컵"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "single-choice",
     "answerContract": {
       "type": "single-choice",
@@ -377,7 +377,7 @@ export const similar = [
       "높은 공중",
       "아래쪽 지표"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "single-choice",
     "answerContract": {
       "type": "single-choice",
@@ -1149,7 +1149,7 @@ export const similar = [
       "위쪽 냉각 위치",
       "아래쪽 물과 공기 공간"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "single-choice",
     "answerContract": {
       "type": "single-choice",
@@ -1219,7 +1219,7 @@ export const similar = [
       "지표 가까운 부분",
       "위로 드러난 나무"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "short-text",
     "answerContract": {
       "type": "short-text",
@@ -1923,7 +1923,7 @@ export const similar = [
       "왼쪽 컵",
       "오른쪽 컵"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "short-text",
     "answerContract": {
       "type": "short-text",
@@ -2060,7 +2060,7 @@ export const similar = [
       "높은 공중",
       "아래쪽 지표"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "single-choice",
     "answerContract": {
       "type": "single-choice",
@@ -2129,7 +2129,7 @@ export const similar = [
       "위쪽 냉각 위치",
       "아래쪽 물과 공기 공간"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "short-text",
     "answerContract": {
       "type": "short-text",
@@ -2966,7 +2966,7 @@ export const similar = [
       "높은 공중",
       "아래쪽 지표"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "short-text",
     "answerContract": {
       "type": "short-text",
@@ -3035,7 +3035,7 @@ export const similar = [
       "왼쪽 컵",
       "오른쪽 컵"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "short-text",
     "answerContract": {
       "type": "short-text",
@@ -3104,7 +3104,7 @@ export const similar = [
       "위쪽 냉각 위치",
       "아래쪽 물과 공기 공간"
     ],
-    "photoCredit": "AI 실사형 설명 이미지 · 실제 관측/실험/측정 사진 아님",
+    "photoCredit": "설명 자료 그림 · 실제 관측/실험/측정 사진 아님",
     "responseContract": "single-choice",
     "answerContract": {
       "type": "single-choice",

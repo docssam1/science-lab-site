@@ -25,7 +25,7 @@ test('모든 짝은 원문 없이 자체 조건으로 풀며 펌프의1회량/�
  const positions=[0,0,0,0,0];for(const q of similar.filter(q=>q.responseContract==='single-choice'))positions[q.answerContract.answer]++;assert.deepEqual(positions,[7,6,6,6,6]);
  const pump=similar.find(q=>q.id.endsWith('p2-10'));assert.deepEqual(pump.answerContract.answers,[0,2]);assert.equal(pump.givens['표']['행'][0][3],pump.givens['표']['행'][1][3]);assert.match(pump.explanation,/18mL/);assert.match(pump.explanation,/36mL/);
  const pair=similar.find(q=>q.id.endsWith('p3-11'));assert.equal(pair.choices[pair.answerContract.answer],'50mL에서70mL로 늘어난다.');assert.match(pair.givens['자료'],/실제 측정 아님/);
- for(const q of similar.filter(q=>q.figure)){assert.match(q.photoCredit,/AI 실사형/);assert(!q.figure.endsWith('.svg'));assert.equal(q.visualModel.actualStudentEvidence,false);assert(q.photoLabels.length>0);}
+ for(const q of similar.filter(q=>q.figure)){assert.match(q.photoCredit,/설명 자료 그림/);assert(!q.figure.endsWith('.svg'));assert.equal(q.visualModel.actualStudentEvidence,false);assert(q.photoLabels.length>0);}
  const naming=source.find(q=>q.id.endsWith('o2-11'));assert(!/배설|콩팥/.test(naming.figureNote));
  assert.equal(items.filter(q=>q.bookResponseForm==='draw').length,4);assert.equal(items.filter(q=>q.bookResponseForm==='blank').length,18);assert.equal(items.find(q=>q.workbookRef.no===86).answerContract.answer,'2일');
 });
