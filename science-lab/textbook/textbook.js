@@ -370,6 +370,8 @@ async function main() {
   tools.querySelector('button').onclick = () => window.print();
   // 초등 단원은 실험노트(교재와 따로 인쇄하는 워크북)가 있다.
   if (/^s\d\d-u\d\d$/.test(unit)) tools.querySelector('button').insertAdjacentHTML('beforebegin', `<a href="workbook.html?unit=${unit}&mode=${mode === 'teacher' ? 'teacher' : 'student'}">실험노트</a>`);
+  // 중·고등 단원은 화면에서 한 장씩 공부하는 「스스로 공부하기」가 있다(study/).
+  if (book.stage === 'middle' && !compose) tools.querySelector('button').insertAdjacentHTML('beforebegin', `<a href="../study/?unit=${unit}">스스로 공부하기</a>`);
   fit(); window.addEventListener('resize', fit);
 }
 main();
