@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const mode = ['student', 'teacher', 'answers'].includes(params.get('mode')) ? params.get('mode') : 'student';
-const V = '25';
+const V = '26';
 const teacher = mode === 'teacher';
 // 교재 만들기(path/book.js)가 여러 단원을 한 권으로 묶을 때만 쓰는 값. compose=1이 없으면 아무것도 달라지지 않는다.
 const compose = params.get('compose') === '1';
@@ -352,7 +352,7 @@ async function main() {
   if (middle) {
     BOGI = 'ㄱㄴㄷㄹㅁ'; document.body.classList.add('is-middle'); if (teacher) document.body.classList.add('is-teacher');
     await document.fonts.ready;
-    middle.use({ book, mode, teacher, esc, pad, fmt, fig, figure, tableHtml, block, page, pages, mark, at, ends, fillPageNumbers, lines, checkItem, answerText, pathHtml, conceptPage, railItem, $root, startLesson() { hNo = 0; quickNo = 0; }, want });
+    middle.use({ unit, book, mode, teacher, esc, pad, fmt, fig, figure, tableHtml, block, page, pages, mark, at, ends, fillPageNumbers, lines, checkItem, answerText, pathHtml, conceptPage, railItem, $root, startLesson() { hNo = 0; quickNo = 0; }, want });
   }
   if (mode !== 'answers') { if (middle) middle.build(); else build(); }
   $root.innerHTML = pages.join('');
@@ -370,6 +370,8 @@ async function main() {
   tools.querySelector('button').onclick = () => window.print();
   // 초등 단원은 실험노트(교재와 따로 인쇄하는 워크북)가 있다.
   if (/^s\d\d-u\d\d$/.test(unit)) tools.querySelector('button').insertAdjacentHTML('beforebegin', `<a href="workbook.html?unit=${unit}&mode=${mode === 'teacher' ? 'teacher' : 'student'}">실험노트</a>`);
+  // 중·고등 단원은 화면에서 한 장씩 공부하는 「스스로 공부하기」가 있다(study/).
+  if (book.stage === 'middle' && !compose) tools.querySelector('button').insertAdjacentHTML('beforebegin', `<a href="../study/?unit=${unit}">스스로 공부하기</a>`);
   fit(); window.addEventListener('resize', fit);
 }
 main();

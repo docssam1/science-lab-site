@@ -276,3 +276,9 @@ button.mp-lane:hover span { text-decoration: underline; }
   body.gf-printing, html:has(body.gf-printing) { background: #fff; margin: 0; }
   body.gf-printing .mp-sheet { position: static; left: auto; break-inside: avoid; overflow: hidden; }
 }
+
+/* 지금 과정 밖의 단원 */
+.mp-node.is-out, .mp-mini.is-out, .mp-brief button.is-out { opacity: .42; }
+.mp-node.is-out:hover, .mp-node.is-out:focus-visible, .mp-node.is-out.sel, .mp-mini.is-out:hover, .mp-mini.is-out:focus-visible, .mp-brief button.is-out:hover, .mp-brief button.is-out:focus-visible { opacity: 1; }
+.mp-node.is-out.dim { opacity: .2; }
+.mp-outkey { display: inline-block; width: 22px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--navy); border-radius: 4px; background: #fff; opacity: .42; }

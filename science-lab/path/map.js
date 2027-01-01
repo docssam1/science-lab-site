@@ -1,5 +1,5 @@
 // 계통 연계도. 마디 자리는 학년(가로)과 줄(세로)로 계산하고, 화살표는 마디 사이 빈 길로만 다닌다.
-import * as G from './graph.js';
+import * as G from './graph.js?v=2';
 
 const { esc } = G;
 const $ = (s, el = document) => el.querySelector(s);
@@ -335,7 +335,13 @@ function round(points, r) {
 
 export async function mount(el, { params, go, state }) {
   await G.useCss('map');
+  const moved = G.migrateState(state.get());
+  if (moved) state.set(moved);
   const saved = state.get();
+  // 지금 과정이 있으면 그 범위 밖의 단원은 흐리게(숨기지 않는다)
+  const course = G.currentCourse(saved);
+  const inCourse = course && new Set(G.courseUnits(course));
+  const fades = () => !!inCourse && (strand === 'all' || strand === course.strand);
   const wantUnit = params.get('unit');
   const info0 = wantUnit && G.nodeInfo(wantUnit);
   let strand = params.get('strand') || info0?.strand || saved.strand || 'phy';
@@ -370,7 +376,8 @@ export async function mount(el, { params, go, state }) {
     const st = math == null
       ? '<span class="mp-leg mp-hint">지금 수학 진도를 고르면 배운 수학인지 화살표에 보여요.</span>'
       : `<span class="mp-leg">${Object.entries(G.STATUS_TEXT).map(([k, t]) => `<span><svg width="30" height="8" aria-hidden="true"><path class="mp-edge k-${k}" d="M0 4H30"/></svg>${t}</span>`).join('')}</span>`;
-    $('.mp-legend', el).innerHTML = deg + st;
+    const range = fades() ? `<span class="mp-leg"><span><i class="mp-outkey" aria-hidden="true"></i>흐린 단원은 지금 과정(${esc(G.courseName(course))}) 밖이에요.</span></span>` : '';
+    $('.mp-legend', el).innerHTML = deg + st + range;
   }
 
   function nodeButton(it) {
@@ -498,6 +505,7 @@ export async function mount(el, { params, go, state }) {
       else { keepUp = new Set([sel, ...G.ancestors(sel)]); keepDown = new Set([sel, ...G.descendants(sel)]); }
     }
     canvas.classList.toggle('has-sel', !!keepUp);
+    for (const n of canvas.querySelectorAll('.mp-node[data-id], .mp-mini[data-id], .mp-brief button[data-id]')) n.classList.toggle('is-out', fades() && !inCourse.has(n.dataset.id));
     for (const n of canvas.querySelectorAll('.mp-node')) {
       const id = n.dataset.id;
       n.classList.toggle('dim', !!keepUp && !keepUp.has(id) && !keepDown.has(id));
@@ -573,6 +581,7 @@ export async function mount(el, { params, go, state }) {
         <div class="mp-actions">
           <button type="button" class="pt-btn primary" data-plan="${sel}">여기까지 설계하기</button>
           ${i.ready ? `<a class="pt-btn" href="../textbook/?unit=${i.unit}">이 단원 교재 보기</a>` : ''}
+          ${i.ready && !/^s\d\d-u\d\d$/.test(i.unit) ? `<a class="pt-btn" href="../study/?unit=${i.unit}">스스로 공부하기</a>` : ''}
           <button type="button" class="pt-btn" data-dict="${i.unit}">이 단원 낱말 보기</button>
         </div>
         <label class="mp-check"><input type="checkbox"${isDone ? ' checked' : ''}> 끝낸 단원이에요</label>

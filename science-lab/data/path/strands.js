@@ -26,6 +26,11 @@ export const PLACE = {
   's32-u02': ['earth', 1], 's52-u03': ['earth', 1], 'm31-u02': ['earth', 1], 'm31-u03': ['earth', 1],
   's42-u01': ['earth', 2], 's61-u04': ['earth', 2], 's62-u01': ['earth', 2], 'm12-u03': ['earth', 2], 'm22-u04': ['earth', 2],
   's32-u04': ['soc', 0], 's42-u04': ['soc', 0], 's52-u04': ['soc', 0], 's62-u04': ['soc', 0], 'm11-u01': ['soc', 0], 'm32-u03': ['soc', 0], 'm32-u04': ['soc', 0],
+  // 고2 선택 과목
+  'phy-u01': ['phy', 0], 'phy-u02': ['phy', 2], 'phy-u03': ['phy', 3],
+  'chem-u01': ['chem', 2], 'chem-u02': ['chem', 2], 'chem-u03': ['chem', 2], 'chem-u04': ['chem', 1],
+  'bio-u01': ['bio', 2], 'bio-u02': ['bio', 2], 'bio-u03': ['bio', 3],
+  'earth-u01': ['earth', 1], 'earth-u02': ['earth', 0], 'earth-u03': ['earth', 2],
 };
 
 // 아직 원고가 없는 단원(준비 중으로 보인다). 원고가 생기면 index.gen.js의 것이 먼저다.
@@ -48,18 +53,18 @@ export const PLANNED = {
   'h2-u03': { sem: '통합과학2', no: 3, title: '과학과 미래 사회', domain: '통합' },
 };
 
-// 고1 갈래(계통도 고1 칸에 놓는 마디). unit은 PLANNED의 단원.
+// 고1 갈래(계통도 고1 칸에 놓는 마디). unit은 PLANNED의 단원, lessons는 그 교재에서 이 갈래를 다루는 차시 번호.
 export const HIGH = [
-  { id: 'h-force', unit: 'h1-u03', strand: 'phy', lane: 0, title: '역학 시스템', what: '중력을 받는 물체의 운동, 운동량과 충격량' },
-  { id: 'h-energy', unit: 'h2-u02', strand: 'phy', lane: 2, title: '전기 에너지와 발전', what: '전자기 유도, 에너지 전환과 효율' },
-  { id: 'h-bond', unit: 'h1-u02', strand: 'chem', lane: 2, title: '원소의 규칙성과 결합', what: '주기율, 이온 결합과 공유 결합' },
-  { id: 'h-react', unit: 'h2-u01', strand: 'chem', lane: 1, title: '산화·환원과 산·염기', what: '전자의 이동, 중화 반응' },
-  { id: 'h-life', unit: 'h1-u03', strand: 'bio', lane: 2, title: '생명 시스템', what: '세포막, 효소, 유전 정보의 흐름' },
-  { id: 'h-evo', unit: 'h2-u01', strand: 'bio', lane: 3, title: '진화와 생물다양성', what: '변이와 자연 선택' },
-  { id: 'h-eco', unit: 'h2-u02', strand: 'bio', lane: 0, title: '생태계와 환경', what: '생태계 평형과 환경 변화' },
-  { id: 'h-earth', unit: 'h1-u03', strand: 'earth', lane: 0, title: '지구시스템', what: '지구시스템의 상호작용과 판의 경계' },
-  { id: 'h-climate', unit: 'h2-u02', strand: 'earth', lane: 1, title: '지구 환경 변화', what: '온난화, 엘니뇨와 사막화' },
-  { id: 'h-origin', unit: 'h1-u02', strand: 'earth', lane: 2, title: '우주 초기와 원소', what: '빅뱅과 별에서 만들어진 원소' },
+  { id: 'h-force', unit: 'h1-u03', strand: 'phy', lane: 0, title: '역학 시스템', what: '중력을 받는 물체의 운동, 운동량과 충격량', lessons: ['02', '03'] },
+  { id: 'h-energy', unit: 'h2-u02', strand: 'phy', lane: 2, title: '전기 에너지와 발전', what: '전자기 유도, 에너지 전환과 효율', lessons: ['03', '04'] },
+  { id: 'h-bond', unit: 'h1-u02', strand: 'chem', lane: 2, title: '원소의 규칙성과 결합', what: '주기율, 이온 결합과 공유 결합', lessons: ['03'] },
+  { id: 'h-react', unit: 'h2-u01', strand: 'chem', lane: 1, title: '산화·환원과 산·염기', what: '전자의 이동, 중화 반응', lessons: ['03', '04'] },
+  { id: 'h-life', unit: 'h1-u03', strand: 'bio', lane: 2, title: '생명 시스템', what: '세포막, 효소, 유전 정보의 흐름', lessons: ['04'] },
+  { id: 'h-evo', unit: 'h2-u01', strand: 'bio', lane: 3, title: '진화와 생물다양성', what: '변이와 자연 선택', lessons: ['02'] },
+  { id: 'h-eco', unit: 'h2-u02', strand: 'bio', lane: 0, title: '생태계와 환경', what: '생태계 평형과 환경 변화', lessons: ['01'] },
+  { id: 'h-earth', unit: 'h1-u03', strand: 'earth', lane: 0, title: '지구시스템', what: '지구시스템의 상호작용과 판의 경계', lessons: ['01'] },
+  { id: 'h-climate', unit: 'h2-u02', strand: 'earth', lane: 1, title: '지구 환경 변화', what: '온난화, 엘니뇨와 사막화', lessons: ['02'] },
+  { id: 'h-origin', unit: 'h1-u02', strand: 'earth', lane: 2, title: '우주 초기와 원소', what: '빅뱅과 별에서 만들어진 원소', lessons: ['01', '02'] },
 ];
 
 // 이어짐: [앞, 뒤, 무엇이 이어지는지, 갈래] — 갈래: 'main' 같은 줄기, 'cross' 다른 줄기의 내용이 꼭 쓰임
@@ -162,6 +167,29 @@ export const EDGES = [
   ['m21-u04', 'm22-u03', '전자를 알아야 전류를 설명한다', 'cross'],
   ['m21-u03', 'm32-u01', '빛과 소리에서 눈과 귀로', 'cross'],
   ['m12-u02', 'm22-u02', '가슴 속 압력이 달라져 숨이 드나든다', 'cross'],
+  // 고2 선택 과목
+  ['h-force', 'phy-u01', '운동량과 충격량에서 평형, 등가속도 운동, 일과 에너지로', 'main'],
+  ['h-energy', 'phy-u02', '전자기 유도를 전기장과 회로부터 다시 따진다', 'main'],
+  ['m21-u03', 'phy-u03', '빛과 파동에서 간섭, 렌즈, 빛의 이중성으로', 'main'],
+  ['h-bond', 'chem-u01', '주기율과 결합을 안 뒤 물질의 양을 몰로 센다', 'main'],
+  ['m31-u01', 'chem-u01', '반응식의 계수에서 몰의 양적 관계로', 'main'],
+  ['h-bond', 'chem-u02', '이온 결합과 공유 결합에서 극성과 분자 구조로', 'main'],
+  ['chem-u01', 'chem-u02', '화학식과 반응식에서 분자의 생김새로', 'main'],
+  ['chem-u02', 'chem-u03', '물질의 구조를 본 다음 반응이 멈춘 듯 보이는 까닭으로', 'main'],
+  ['chem-u01', 'chem-u03', '반응식의 계수를 알아야 평형 상수를 쓴다', 'main'],
+  ['h-react', 'chem-u04', '중화 반응에서 pH와 중화 적정의 계산으로', 'main'],
+  ['chem-u01', 'chem-u04', '몰을 알아야 몰 농도를 구한다', 'cross'],
+  ['chem-u03', 'chem-u04', '화학 평형에서 물의 자동 이온화로', 'cross'],
+  ['h-life', 'bio-u01', '세포의 물질대사에서 에너지 전환과 기관계로', 'main'],
+  ['h-eco', 'bio-u01', '생태계와 평형에서 개체군과 군집으로', 'cross'],
+  ['m32-u01', 'bio-u02', '신경과 호르몬에서 신호의 전도와 항상성으로', 'main'],
+  ['bio-u01', 'bio-u02', '대사성 질환에서 본 혈당이 항상성 조절로 이어진다', 'main'],
+  ['m32-u02', 'bio-u03', '생식과 유전에서 염색체와 생식세포 형성으로', 'main'],
+  ['h-evo', 'bio-u03', '변이와 자연 선택에서 진화와 계통수로', 'main'],
+  ['h-climate', 'earth-u01', '지구 환경 변화에서 해수, 악기상, 엘니뇨의 분석으로', 'main'],
+  ['h-earth', 'earth-u02', '판의 경계에서 마그마와 암석, 지질 시대로', 'main'],
+  ['h-origin', 'earth-u03', '별에서 만든 원소에서 별의 진화와 팽창 우주로', 'main'],
+  ['m22-u04', 'earth-u03', '별의 밝기와 우리은하에서 H-R도와 은하의 분류로', 'main'],
 ];
 
 // 필요한 수학. grade는 배우는 학년. 차례(order)가 곧 진도 차례다.
@@ -212,6 +240,11 @@ export const NEEDS = {
   'h-force': { must: ['linear', 'expression', 'quadratic'], help: ['root'] }, 'h-energy': { must: ['percent', 'expression'] },
   'h-bond': { must: ['integer', 'lcm'] }, 'h-react': { must: ['proportion', 'integer'] }, 'h-life': { must: ['chance'] }, 'h-evo': { must: ['percent'] },
   'h-eco': { must: ['percent'] }, 'h-earth': { must: ['ratio'] }, 'h-climate': { must: ['linear'] }, 'h-origin': { must: ['power', 'ratio'] },
+  // 고2: 교재 원고의 셈·그래프 문항에서 쓰는 것
+  'phy-u01': { must: ['expression', 'linear', 'root'], help: ['quadratic'] }, 'phy-u02': { must: ['power', 'expression', 'inverse'], help: ['root'] }, 'phy-u03': { must: ['ratio', 'expression'], help: ['power'] },
+  'chem-u01': { must: ['proportion', 'power', 'expression'] }, 'chem-u02': { help: ['angle'] }, 'chem-u03': { must: ['power', 'expression', 'root'] }, 'chem-u04': { must: ['proportion', 'power', 'log'] },
+  'bio-u01': { must: ['percent'], help: ['ratio', 'line-graph'] }, 'bio-u02': { must: ['line-graph', 'ratio'] }, 'bio-u03': { must: ['power', 'chance'], help: ['percent'] },
+  'earth-u01': { must: ['line-graph', 'ratio'], help: ['percent'] }, 'earth-u02': { must: ['power'], help: ['percent'] }, 'earth-u03': { must: ['power', 'expression', 'inverse', 'root'], help: ['trig'] },
 };
 
 // 대회: 우리 대회 교실의 영역과 이어지는 단원. 영역 이름은 각 교실의 분류 그대로.

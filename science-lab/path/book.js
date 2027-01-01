@@ -1,11 +1,11 @@
 // 책 한 권 묶기. 고른 단원의 교재를 숨은 창에서 열어 지면을 가져오고, 표지·차례·계통도·수학 징검다리·사전·정답을 붙여
 // 쪽 번호를 처음부터 다시 매긴다. 고른 것은 localStorage 'gf-path-v1'.bind (bind.js 가 저장).
 // ?vol=2 나눈 권, ?print=dict&… 낱말만 인쇄, ?cfg=JSON 확인용.
-import { STRANDS, PLACE, NEEDS } from '../data/path/strands.js';
-import { column, colLabel, strandGraph, nodeInfo } from './graph.js?v=1';
-import { normalize, classesFor, mathTopics, coverHtml, bookNames, unitData, stageOf } from './bind.js?v=1';
-import { loadWords, filterWords, unitInfo } from './words.js?v=1';
-import { dictPages } from './dict.js?v=1';
+import { STRANDS, PLACE, NEEDS } from '../data/path/strands.js?v=2';
+import { column, colLabel, strandGraph, nodeInfo, nodesOfBook, unitOfNode } from './graph.js?v=2';
+import { normalize, classesFor, mathTopics, coverHtml, bookNames, unitData, stageOf } from './bind.js?v=2';
+import { loadWords, filterWords, unitInfo } from './words.js?v=2';
+import { dictPages } from './dict.js?v=2';
 
 const params = new URLSearchParams(location.search);
 const $tb = document.getElementById('tb'), $frames = document.getElementById('bk-frames');
@@ -143,7 +143,7 @@ function wrapText(text, max) {
 }
 function mapPage(sid, ids, names) {
   const g = strandGraph(sid), inBook = new Set(ids);
-  const nodes = g.nodes.filter(n => column(n.id) <= 10);
+  const nodes = g.nodes.filter(n => column(n.id) <= 11);
   const cols = [...new Set(nodes.map(n => column(n.id)))].sort((a, b) => a - b);
   const W = 180, LEFT = 13, rowH = Math.min(34, 226 / cols.length), boxH = 12, at = new Map();
   // 갈래마다 세로 자리를 정해 두면 같은 갈래의 화살표가 곧게 선다. 한 학년에 같은 갈래가 둘이면 고르게 늘어놓는다.
@@ -171,7 +171,11 @@ function mapPage(sid, ids, names) {
       + lines.map((t, i) => `<text x="${n.x}" y="${n.y + boxH / 2 + 1.1 + (i - (lines.length - 1) / 2) * 3.9}" text-anchor="middle" font-size="3.15" font-weight="${on ? 700 : 500}" fill="${on ? '#fff' : '#2a241c'}" ${t.length * 3 > n.w - 2 ? `textLength="${n.w - 2.4}" lengthAdjust="spacingAndGlyphs"` : ''}>${esc(t)}</text>`).join('');
     const must = (NEEDS[n.id]?.must || []);
     if (must.length && g.edges.some(e => e.to === n.id)) {
-      const names2 = mathTopicNames(must), text = wrapText(`수학: ${names2.join(', ')}`, Math.floor((n.w + 3) / 2.3));
+      // 학년 칸이 많으면 사이가 좁아 이름표는 세 줄까지만. 넘치면 「외 ○가지」
+      const names2 = mathTopicNames(must), wrap = k => wrapText(`수학: ${names2.slice(0, k).join(', ')}${k < names2.length ? ` 외 ${names2.length - k}가지` : ''}`, Math.floor((n.w + 3) / 2.3));
+      let keep = names2.length;
+      while (keep > 1 && wrap(keep).length > 3) keep--;
+      const text = wrap(keep);
       text.forEach((t, i, all) => { const y = n.y - 4.3 - (all.length - 1 - i) * 2.9; labels += `<text x="${n.x}" y="${y}" text-anchor="middle" font-size="2.5" font-weight="700" fill="#8f4222" stroke="#fff" stroke-width="1.3" paint-order="stroke">${esc(t)}</text>`; });
     }
   }
@@ -186,6 +190,17 @@ function mapPage(sid, ids, names) {
 }
 let mathNames = null;
 const mathTopicNames = ids => ids.map(id => mathNames.get(id) || id);
+
+// ── 미리 알고 오기: 과정보다 앞 학년 단원의 이름과 낱말
+function beforeBlocks(ids, words) {
+  return ids.map(id => {
+    const info = nodeInfo(id), unit = unitOfNode(id), high = unit !== id;
+    // 고1 교재는 여러 줄기가 섞여 있어 그 줄기의 낱말만 고른다
+    const list = filterWords(words, high ? { unit, strand: info.strand } : { unit }).slice(0, 8).map(w => w.w);
+    const keys = list.length ? list : (unitData(unit)?.topics || []).slice(0, 4);
+    return div('bk-before', `<h3><i>${high ? '고1' : colLabel(column(id))}</i>${esc(info.title)}</h3>${keys.length ? `<p>${keys.map(esc).join(', ')}</p>` : ''}`);
+  });
+}
 
 // ── 수학 징검다리
 function mathBlocks(topics, STEPS) {
@@ -228,6 +243,7 @@ function resolveRefs(pages) {
 function tocRows(cfg, units, extras) {
   const rows = [];
   const row = (cls, label, title, target) => { if (target) rows.push({ el: div(`bk-row-t ${cls}`, `${label ? `<b>${esc(label)}</b>` : ''}<span>${esc(title)}</span><u></u><em></em>`), target }); };
+  row('unit', '', '미리 알고 오기', extras.before);
   row('unit', '', '계통도 한 장', extras.map);
   row('unit', '', '수학 징검다리', extras.math);
   for (const u of units) {
@@ -306,18 +322,26 @@ async function makeBook() {
   say('차례와 더할 쪽을 만드는 중이에요.');
   const ids = units.map(u => u.id), names = bookNames(cfg, ids);
   brand = names.title;
-  const [{ STEPS }, words, { MATH }] = await Promise.all([import('../data/path/math-steps.js').catch(() => ({ STEPS: {} })), loadWords(), import('../data/path/strands.js'), fonts()]);
+  const [{ STEPS }, words, { MATH }] = await Promise.all([import('../data/path/math-steps.js').catch(() => ({ STEPS: {} })), loadWords(), import('../data/path/strands.js?v=2'), fonts()]);
   mathNames = new Map(MATH.map(m => [m.id, m.name]));
   if (units.some(u => stageOf(u.id) === 'middle')) document.body.classList.add('bk-has-middle');
   const temp = document.createElement('div'); $tb.append(temp); // 높이를 재는 자리
-  const extras = { mapPages: [], mathPages: [], dict: [], mathAns: [] };
+  const extras = { beforePages: [], mapPages: [], mathPages: [], dict: [], mathAns: [] };
+  const marks = nodesOfBook(units);
+  if (cfg.extras.before && cfg.before.length) {
+    extras.beforePages = flow(beforeBlocks(cfg.before, words), i => {
+      const p = shell('미리 알고 오기', names.title, { color: 'green', cls: 'bk-beforep' });
+      if (!i) p.querySelector('.tb-body').innerHTML = '<h2 class="bk-head">미리 알고 오기</h2><p>이 과정보다 앞 학년에서 배운 단원이에요. 낱말의 뜻이 떠오르는지 하나씩 확인해 보세요.</p>';
+      return p;
+    }, temp);
+  }
   if (cfg.extras.map) {
     // 이 책의 단원이 많은 줄기부터, 단원이 있는 줄기마다 한 장
-    const count = new Map(); ids.forEach(id => { const s = PLACE[id]?.[0]; if (s) count.set(s, (count.get(s) || 0) + 1); });
-    for (const [sid] of [...count].sort((a, b) => b[1] - a[1])) { const p = mapPage(sid, ids, names.title); temp.append(p); extras.mapPages.push(p); }
+    const count = new Map(); marks.forEach(id => { const s = nodeInfo(id)?.strand; if (s) count.set(s, (count.get(s) || 0) + 1); });
+    for (const [sid] of [...count].sort((a, b) => b[1] - a[1])) { const p = mapPage(sid, marks, names.title); temp.append(p); extras.mapPages.push(p); }
   }
   if (cfg.extras.math) {
-    const topics = mathTopics(ids).filter(m => STEPS[m.id]);
+    const topics = mathTopics(marks).filter(m => STEPS[m.id]);
     if (topics.length) {
       const m = mathBlocks(topics, STEPS);
       extras.mathPages = flow(m.questions, () => shell('수학 징검다리', '과학에 필요한 수학', { color: 'green', cls: 'bk-mathp' }), temp);
@@ -335,7 +359,7 @@ async function makeBook() {
 
   // 3. 차례: 줄을 담아 보며 쪽을 나눈다
   const answerPages = [...extras.mathAns, ...units.flatMap(u => u.answers)];
-  const rows = tocRows(cfg, units, { map: extras.mapPages[0], math: extras.mathPages[0], dict: extras.dict[0], answers: answerPages[0] });
+  const rows = tocRows(cfg, units, { before: extras.beforePages[0], map: extras.mapPages[0], math: extras.mathPages[0], dict: extras.dict[0], answers: answerPages[0] });
   const tocPages = flow(rows.map(r => r.el), i => { const p = shell('차례', names.title, { cls: 'bk-toc' }); if (!i) p.querySelector('.tb-body').innerHTML = '<h2>차례</h2>'; return p; }, temp);
 
   // 4. 한 문서로 묶기
@@ -344,7 +368,7 @@ async function makeBook() {
   cover.innerHTML = coverHtml(cfg, ids, { vol, vols: vols.length });
   cover.querySelectorAll('img').forEach(i => i.addEventListener('error', () => i.remove()));
   $tb.textContent = '';
-  $tb.append(cover, ...tocPages, ...extras.mapPages, ...extras.mathPages);
+  $tb.append(cover, ...tocPages, ...extras.beforePages, ...extras.mapPages, ...extras.mathPages);
   for (const u of units) {
     const wrap = list => {
       const box = div(`bk-unit ${stageOf(u.id) === 'middle' ? 'is-middle' : ''}`, '');
