@@ -1,7 +1,7 @@
 // 독쌤의 과학사전 낱말: 손질한 중요 낱말(data/path/words-a·b.js)과 교재 원고의 낱말 풀이(RAW_WORDS)를 낱말마다 하나로 합친다.
 // 합치기·찾기·거르기·차례는 순수 함수(words.test.mjs). 화면과 인쇄 쪽은 여기만 쓴다.
 import { UNITS, RAW_WORDS } from '../data/path/index.gen.js';
-import { PLACE, PLANNED, HIGH } from '../data/path/strands.js';
+import { PLACE, PLANNED, HIGH } from '../data/path/strands.js?v=2';
 
 const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 export const INITIALS = [...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ', 'A'];
@@ -19,15 +19,19 @@ export const initialOf = w => { const c = choseong(String(w).trim())[0] || ''; r
 const ALL = {};
 for (const u of UNITS) ALL[u.id] = { id: u.id, sem: u.sem, no: u.no, title: u.title, stage: u.stage, ready: u.ready };
 for (const [id, u] of Object.entries(PLANNED || {})) ALL[id] ??= { id, ...u, stage: /^h/.test(id) ? 'high' : /^m/.test(id) ? 'middle' : 'elementary', ready: false };
+const ELECTIVE = ['phy', 'chem', 'bio', 'earth']; // 고2 선택 과목 단원의 앞머리
+const electiveAt = id => ELECTIVE.indexOf(String(id).split('-')[0]);
 const gradeOf = u => u.stage === 'high' || /^h/.test(u.id) ? 1 : Number(String(u.sem)[0]) || 9;
 export const unitInfo = id => {
   const u = ALL[id]; if (!u) return null;
+  if (electiveAt(id) >= 0) return { ...u, stage: 'high', label: '고2' };
   const high = /^h/.test(id), grade = gradeOf(u), label = high ? '고1' : `${/^m/.test(id) ? '중' : '초'}${grade}`;
   return { ...u, stage: high ? 'high' : u.stage, label };
 };
-// 배우는 때 차례: 초3 → … → 중3 → 고1
+// 배우는 때 차례: 초3 → … → 중3 → 고1 → 고2
 export const unitOrder = id => {
   const u = ALL[id]; if (!u) return 9999;
+  if (electiveAt(id) >= 0) return 4000 + electiveAt(id) * 10 + Number(id.slice(-2));
   if (/^h/.test(id)) return 3000 + Number(id[1]) * 10 + Number(id.slice(-2));
   return (/^m/.test(id) ? 2000 : 1000) + gradeOf(u) * 100 + (Number(String(u.sem).split('-')[1]) || 0) * 10 + (u.no || 0);
 };

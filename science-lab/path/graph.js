@@ -1,13 +1,13 @@
 // 계통 연계도와 학습 설계가 함께 쓰는 것. 위쪽 계산은 DOM을 만지지 않는 순수 함수이고(graph.test.mjs로 검사), 맨 아래에 두 화면 공용 도우미(고르기 목록, CSS 붙이기, 인쇄)가 있다.
 import { UNITS } from '../data/path/index.gen.js';
-import { STRANDS, PLACE, PLANNED, HIGH, EDGES, MATH, NEEDS, CONTESTS } from '../data/path/strands.js';
+import { STRANDS, PLACE, PLANNED, HIGH, EDGES, MATH, NEEDS, CONTESTS } from '../data/path/strands.js?v=2';
 
 export { STRANDS, PLACE, EDGES, MATH, HIGH, CONTESTS };
 
-// 학년 열: 3~6 초등, 7~9 중학교, 10 고1, 11 대회
+// 학년 열: 3~6 초등, 7~9 중학교, 10 고1, 11 고2(선택 과목), 12 대회
 export const COLUMNS = [
   { col: 3, label: '초3' }, { col: 4, label: '초4' }, { col: 5, label: '초5' }, { col: 6, label: '초6' },
-  { col: 7, label: '중1' }, { col: 8, label: '중2' }, { col: 9, label: '중3' }, { col: 10, label: '고1' }, { col: 11, label: '대회' },
+  { col: 7, label: '중1' }, { col: 8, label: '중2' }, { col: 9, label: '중3' }, { col: 10, label: '고1' }, { col: 11, label: '고2' }, { col: 12, label: '대회' },
 ];
 export const colLabel = col => COLUMNS.find(c => c.col === col)?.label || '';
 
@@ -46,8 +46,11 @@ export function nodeInfo(id) {
 }
 
 // 학년 열 번호
+const ELECTIVE = /^(phy|chem|bio|earth)-u(\d\d)$/;
+const SUBJECTS = ['phy', 'chem', 'bio', 'earth'];
 export function column(id) {
-  if (CON.has(id)) return 11;
+  if (CON.has(id)) return 12;
+  if (ELECTIVE.test(id)) return 11;
   if (HI.has(id) || /^h\d/.test(id)) return 10;
   const m = id.match(/^([sm])(\d)/);
   return m ? Number(m[2]) + (m[1] === 'm' ? 6 : 0) : 0;
@@ -55,7 +58,9 @@ export function column(id) {
 
 // 배우는 때: 작을수록 먼저
 export function timeKey(id) {
-  if (CON.has(id)) return 11000 + CONTESTS.indexOf(CON.get(id));
+  if (CON.has(id)) return 12000 + CONTESTS.indexOf(CON.get(id));
+  const el = id.match(ELECTIVE);
+  if (el) return 11000 + SUBJECTS.indexOf(el[1]) * 100 + Number(el[2]);
   const unit = HI.get(id)?.unit || id;
   const m = unit.match(/^([smh])(\d)(\d)?-u(\d\d)/);
   if (!m) return 99999;
@@ -191,14 +196,122 @@ export function lessonDates(start, days, n) {
 export const perLesson = stage => (stage === 'elementary' ? 2 : 3);
 export const sessionsOf = info => (info.written ? info.lessons.length * perLesson(info.stage) + 1 : 0);
 
-export function buildPlan({ goal, strand, math = null, days = [], start = '', done = [] }) {
-  const finished = new Set(done);
-  const ids = pathTo(goal, strand);
+/* ───────── 과정: 무엇을(줄기, 파트) · 어디부터 · 어디까지 ───────── */
+
+export const COURSE_COLS = COLUMNS.filter(c => c.col <= 11);
+// 파트 이름: long 은 고르는 칸, short 는 과정 이름. 학원에서 쓰는 말이 있는 곳만 괄호를 붙인다
+const FAMILIAR = { 'phy:0': '역학', 'phy:2': '전자기' };
+export const laneLabel = (strand, lane) => {
+  const name = strandById(strand).lanes[lane], word = FAMILIAR[`${strand}:${lane}`];
+  return word ? `${name}(${word})` : name;
+};
+// 고를 수 있는 「무엇을」: 과목 전체와 그 파트. 과학과 사회는 통째로만
+export const courseParts = () => STRANDS.flatMap(s => [
+  { strand: s.id, lane: null, label: s.id === 'soc' ? s.name : `${s.name} 전체` },
+  ...(s.id === 'soc' ? [] : s.lanes.map((_, lane) => ({ strand: s.id, lane, label: laneLabel(s.id, lane) }))),
+]);
+export function courseName({ strand, lane = null, from, to }) {
+  const s = strandById(strand);
+  const what = lane != null ? `${s.name} ${FAMILIAR[`${strand}:${lane}`] || s.lanes[lane]}` : strand === 'soc' ? s.name : `${s.name} 전체`;
+  return `${what} · ${from === to ? colLabel(from) : `${colLabel(from)}~${colLabel(to)}`}`;
+}
+const partNodes = (strand, lane) => [
+  ...Object.keys(PLACE).filter(id => PLACE[id][0] === strand && (lane == null || PLACE[id][1] === lane)),
+  ...HIGH.filter(h => h.strand === strand && (lane == null || h.lane === lane)).map(h => h.id),
+];
+// 학년 차례를 지키고, 같은 학년 안에서는 이어짐을 따른다
+const byGrade = ids => [...new Set(ids.map(column))].sort((a, b) => a - b).flatMap(c => orderNodes(ids.filter(id => column(id) === c)));
+export const courseUnits = ({ strand, lane = null, from, to }) => byGrade(partNodes(strand, lane).filter(id => column(id) >= from && column(id) <= to));
+// 「미리 알고 오기」: 같은 파트에서 「어디부터」보다 앞 학년의 단원
+export const courseBefore = ({ strand, lane = null, from }) => byGrade(partNodes(strand, lane).filter(id => column(id) < from));
+
+// 고1 갈래는 그 교재의 몇 차시이므로, 과정에서는 그 차시만 가진 단원으로 본다
+export function courseInfo(id) {
+  const info = nodeInfo(id);
+  if (info?.kind !== 'high') return info;
+  const u = unitInfo(info.unit), pick = HI.get(id).lessons || [];
+  return { ...info, lessons: u.lessons.filter(l => pick.includes(l.no)), written: u.written, ready: u.ready, stage: u.stage };
+}
+// 마디 → 책에 넣을 단원과 차시. 한 단원의 갈래가 둘이면 차시를 합친다
+export function bookUnits(ids) {
+  const out = new Map();
+  for (const id of ids) {
+    const h = HI.get(id), unit = h?.unit || id;
+    if (!unitInfo(unit)) continue;
+    const old = out.get(unit);
+    const lessons = h && old?.lessons !== null ? [...new Set([...(old?.lessons || []), ...h.lessons])].sort() : null;
+    out.set(unit, { id: unit, lessons });
+  }
+  return [...out.values()];
+}
+export const unitOfNode = id => HI.get(id)?.unit || id;
+// 책의 단원과 차시 → 마디. 고1 교재는 고른 차시가 닿는 갈래만
+export const nodesOfBook = list => list.flatMap(u => (PLACE[u.id] ? [u.id]
+  : HIGH.filter(h => h.unit === u.id && (!u.lessons || h.lessons.some(n => u.lessons.includes(n)))).map(h => h.id)));
+
+// a 과정에서 b 과정으로 바꾸면 달라지는 것
+export function courseDiff(a, b, done = []) {
+  const finished = new Set(done), before = courseUnits(a), after = courseUnits(b);
+  const had = new Set(before), has = new Set(after);
+  const added = after.filter(id => !had.has(id) && !finished.has(id));
+  const old = new Set(before.flatMap(id => needsOf(id).must));
+  const math = [...new Set(added.flatMap(id => needsOf(id).must))].filter(t => !old.has(t)).sort((x, y) => MT.get(x).order - MT.get(y).order);
+  return { added, removed: before.filter(id => !has.has(id)), kept: after.filter(id => had.has(id)), math };
+}
+
+// 수학 진도를 따로 고르지 않았으면 「어디부터」 학년 앞까지 배운 것으로 본다
+export const defaultMath = from => MATH_ORDERED.filter(m => m.order < Math.min(from, 10)).at(-1)?.order ?? 0;
+const gradeNo = g => (g === '고등' ? 10 : Number(g.slice(1)) + (g[0] === '중' ? 6 : 0));
+// 꼭 필요한 수학이 지금 진도보다 두 학년 넘게 앞서 있는가
+export function mathGap(id, current) {
+  if (current == null || current === '') return false;
+  const at = MATH_ORDERED.filter(m => m.order <= Number(current)).at(-1);
+  const now = at ? gradeNo(at.grade) : 2;
+  return needsOf(id).must.some(t => gradeNo(MT.get(t).grade) - now > 2);
+}
+
+// 저장해 둔 과정 하나를 읽을 수 있는 꼴로. 못 쓰는 것은 null
+export function cleanCourse(c) {
+  const s = strandById(c?.what?.[0]);
+  const from = Number(c?.from), to = Number(c?.to), ok = n => COURSE_COLS.some(x => x.col === n);
+  if (!s || !ok(from) || !ok(to) || from > to) return null;
+  const lane = c.what[1] != null && s.lanes[c.what[1]] && s.id !== 'soc' ? Number(c.what[1]) : null;
+  return {
+    id: String(c.id || 'c1'), what: [s.id, lane], strand: s.id, lane, from, to, deep: !!c.deep,
+    days: Array.isArray(c.days) ? c.days.map(Number) : [1, 3, 5], start: typeof c.start === 'string' ? c.start : '',
+    skip: Array.isArray(c.skip) ? c.skip : [], made: c.made || '',
+  };
+}
+export const storeCourse = ({ strand, lane, ...rest }) => ({ ...rest, what: [strand, lane] });
+export const coursesOf = saved => (Array.isArray(saved?.courses) ? saved.courses : []).map(cleanCourse).filter(Boolean);
+export function currentCourse(saved) {
+  if (saved?.contest) return null;
+  const list = coursesOf(saved);
+  return list.find(c => c.id === saved.course) || list.at(-1) || null;
+}
+// 예전에 저장한 설계(state.plan)를 과정이나 대회 준비로 옮긴다. 옮길 것이 없으면 null
+export function migrateState(saved = {}) {
+  const old = saved.plan;
+  if (saved.courses || saved.contest || !old?.goal) return null;
+  if (CON.has(old.goal)) return { contest: old.goal, courses: [] };
+  const target = old.goal === 'high' ? null : nodeInfo(old.goal);
+  const strand = target?.strand || old.strand;
+  const to = target ? column(old.goal) : 10;
+  const cols = [...(Array.isArray(old.units) ? old.units : [])].map(column).filter(c => c >= 3 && c <= to);
+  const lane = target?.lane ?? null;
+  const course = cleanCourse({ id: 'c1', what: [strand, lane], from: cols.length ? Math.min(...cols) : to, to, days: old.days, start: old.start });
+  return course ? { courses: [storeCourse(course)], course: course.id } : null;
+}
+
+export function buildPlan({ goal, strand, course = null, math = null, days = [], start = '', done = [] }) {
+  const finished = new Set(done), skipped = new Set(course?.skip || []);
+  const ids = course ? courseUnits(course) : pathTo(goal, strand);
+  if (course) strand = course.strand;
   const bridged = new Set();
   const rows = [];
   for (const id of ids) {
-    const info = nodeInfo(id);
-    if (finished.has(id)) { rows.push({ type: 'unit', id, info, done: true, n: 0 }); continue; }
+    const info = course ? courseInfo(id) : nodeInfo(id);
+    if (finished.has(id) || skipped.has(id)) { rows.push({ type: 'unit', id, info, done: true, skipped: !finished.has(id), n: 0 }); continue; }
     for (const m of unitMath(id, math).must) {
       if (!m.status || m.status === 'ready' || bridged.has(m.id)) continue;
       bridged.add(m.id);
@@ -237,7 +350,7 @@ export function mathOptions(current) {
   return `<option value="">고르지 않았어요</option>${grades.map(gr => `<optgroup label="${gr === '고등' ? '고등학교' : gr}">${MATH_ORDERED.filter(m => m.grade === gr).map(m => `<option value="${m.order}"${on(m.order)}>${gr === '고등' ? '고등' : gr} ${m.name}까지</option>`).join('')}</optgroup>`).join('')}`;
 }
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-export function useCss(name, v = '1') {
+export function useCss(name, v = '2') {
   const href = new URL(`./${name}.css?v=${v}`, import.meta.url).href;
   let link = document.querySelector(`link[data-view-css="${name}"]`);
   if (!link) { link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href }); link.dataset.viewCss = name; document.head.append(link); }

@@ -1,6 +1,6 @@
 // 「계통으로 공부하기」 껍데기: 주소(#/map · #/dict · #/plan · #/bind)에 따라 화면 하나를 붙인다.
 // 화면 모듈은 mount(el, { route, params, go, state }) 를 내보내고, 치울 것이 있으면 함수를 돌려준다.
-const V = '1';
+const V = '2';
 const VIEWS = { map: '계통 연계도', dict: '독쌤의 과학사전', plan: '학습 설계', bind: '교재 만들기' };
 const KEY = 'gf-path-v1';
 

@@ -62,6 +62,8 @@ test('단원 차례와 이름', () => {
   assert.ok(unitOrder('s62-u04') < unitOrder('m11-u01') && unitOrder('m32-u01') < unitOrder('h1-u01'));
   assert.equal(unitInfo('s52-u01').label, '초5');
   assert.equal(unitInfo('m21-u01').label, '중2');
+  assert.equal(unitInfo('phy-u01').label, '고2');
+  assert.ok(unitOrder('h2-u03') < unitOrder('phy-u01'));
 });
 test('실제 자료: 빈 뜻 없음, 열쇠 겹침 없음, 함께 볼 낱말·그림 확인', async () => {
   const all = await loadWords();
