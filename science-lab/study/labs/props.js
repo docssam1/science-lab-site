@@ -25,7 +25,7 @@
 //   testTubeRack({ n=4, h=1.05, r=0.1, tints=[…], level=0.5 }) → tubes[i](testTube)
 //   flask({ kind='erlenmeyer'|'volumetric', h=1.2, level=0, tint, opacity=0.4 }) → setLevel(y), setTint, level, floor, h
 //   graduatedCylinder({ h=1.5, r=0.17, max=100, level=0, tint, opacity }) → setLevel(y), setMl(ml), yOf(ml), setTint
-//   dropper({ tint, level=0.5 }) → setLevel(0..1), setSqueeze(0..1), tip(끝, 원점)
+//   dropper({ tint, level=0.5 }) → setLevel(0..1), setSqueeze(0..1), setTint(color), tip(끝, 원점)
 //   pipette({ tint, level=0, h=1.6 }) → setLevel(0..1), tip(끝, 원점)
 // 가열·온도
 //   alcoholLamp({ flame=0 }) → setFlame(0..1, t), wick
@@ -37,7 +37,7 @@
 //   syringe({ ml=60, volume }) → setVolume(ml), port, axisY   (주둥이가 -x)
 //   pressureGauge({ max=200, unit='kPa', value=101 }) → setValue(v), port
 // 전기
-//   battery({ text='1.5 V' }) → plus, minus
+//   battery({ text='1.5 V' }) → plus, minus, terminals[2](plus, minus)
 //   powerSupply({ reading='0.0 V' }) → setReading(글), setKnob(0..1), terminals[2]
 //   bulb({ on=0 }) → setOn(0..1), terminals[2]
 //   switchKnife({ closed=false }) → setClosed(bool | 0..1), terminals[2]
@@ -678,6 +678,7 @@ export function dropper({ tint = 0x4fa8e8, level = 0.5 } = {}) {
   g.add(bulbShape);
   g.tip = V(0, 0, 0);
   g.setLevel = (k) => liquid.set(0.015 + clamp01(k) * 0.56);
+  g.setTint = (color) => liquid.tint(color);
   g.setSqueeze = (k) => { bulbShape.scale.set(1 - clamp01(k) * 0.34, 1, 1 - clamp01(k) * 0.34); };
   g.setLevel(level);
   return g;
@@ -1040,6 +1041,7 @@ export function battery({ text: mark = '1.5 V' } = {}) {
   g.add(nub);
   g.minus = V(-L / 2 - 0.1, 0.24, 0);
   g.plus = V(L / 2 + 0.1, 0.24, 0);
+  g.terminals = [g.plus, g.minus];
   return g;
 }
 
@@ -1519,12 +1521,14 @@ export function opticalBench({ len = 3.6, cm = Math.round(len * 10) } = {}) {
   g.add(rbox(len, 0.08, 0.22, 0.015, metal(0xcdd4df, 0.34), 0, top - 0.04, 0));
   g.add(mesh(new THREE.BoxGeometry(len - 0.04, 0.006, 0.07), matte(0x57657f), 0, top + 0.001, 0));
   [-len / 2 + 0.12, len / 2 - 0.12].forEach((x) => {
-    g.add(rbox(0.14, 0.05, 0.46, 0.018, paint(0x2f3b55), x, 0.025, 0));
+    // 받침은 뒤로 물려 앞쪽 눈금 띠를 가리지 않게 한다.
+    g.add(rbox(0.14, 0.05, 0.46, 0.018, paint(0x2f3b55), x, 0.025, -0.09));
     const foot = knob(0.05, 0.05, paint(0x22262f));
-    foot.position.set(x, 0, 0.23);
+    foot.position.set(x, 0, -0.32);
     g.add(foot);
   });
-  const CW = 2048, CH = 64, pad = 30;
+  // 눈금 띠의 그림 비율을 실제 띠와 맞춰 숫자가 옆으로 늘어나지 않게 한다.
+  const SH = 0.15, CH = 80, CW = Math.min(4096, Math.round((CH * (len - 0.02)) / SH)), pad = (CW * 30) / 2048;
   const tex = canvasTex(CW, CH, (c) => {
     c.fillStyle = '#fff3c4';
     c.fillRect(0, 0, CW, CH);
@@ -1535,13 +1539,14 @@ export function opticalBench({ len = 3.6, cm = Math.round(len * 10) } = {}) {
       c.lineWidth = big ? 4 : 2;
       c.beginPath();
       c.moveTo(x, 0);
-      c.lineTo(x, big ? 24 : i % 5 === 0 ? 18 : 10);
+      c.lineTo(x, big ? 26 : i % 5 === 0 ? 20 : 12);
       c.stroke();
-      if (big) text(c, i, x, 44, 34);
+      if (big) text(c, i, Math.max(32, Math.min(CW - 32, x)), 54, 56);
     }
   });
-  const strip = plane(len - 0.02, 0.065, dialMat(tex));
-  strip.position.set(0, top - 0.042, 0.112);
+  const strip = plane(len - 0.02, SH, dialMat(tex));
+  strip.position.set(0, 0.08, 0.16);
+  strip.rotation.x = -0.6;
   g.add(strip);
   const L = len - 0.02;
   g.topY = top;

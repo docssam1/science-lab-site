@@ -13,7 +13,7 @@ a { color: var(--blue); }
 .st-count { flex: none; font-variant-numeric: tabular-nums; }
 .st-progress { max-width: 828px; margin: 0 auto; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
 .st-progress i { display: block; height: 100%; background: var(--blue); border-radius: 99px; transition: width .25s; }
-.st-main { max-width: 860px; margin: 0 auto; padding: 18px 16px 120px; outline: none; }
+.st-main { max-width: 860px; margin: 0 auto; padding: 18px 16px calc(120px + env(safe-area-inset-bottom)); outline: none; }
 .st-main h1 { font-size: 30px; line-height: 1.3; margin: 6px 0 10px; }
 .st-main h1 b { color: var(--blue); margin-right: 10px; font-variant-numeric: tabular-nums; }
 .st-h { font-size: 22px; line-height: 1.4; margin: 4px 0 10px; }
@@ -108,7 +108,8 @@ a { color: var(--blue); }
 .st-lab .modes button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 700; cursor: pointer; }
 .st-lab .modes button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
 .st-lab .lab3d { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-.st-lab canvas { display: block; width: 100%; height: min(52vh, 420px); min-height: 260px; touch-action: pan-y; }
+/* --lab-fit: lab-frame.js가 잰 「아래 단추 줄에 가리지 않는」 높이 */
+.st-lab canvas { display: block; width: 100%; height: min(52vh, 420px, var(--lab-fit, 100vh)); min-height: 220px; touch-action: pan-y; }
 .st-lab .lab3d-none { margin: 8px 12px; color: var(--sub); }
 .st-lab .lab3d-tip { font-size: 16px; font-weight: 700; color: var(--navy2); min-height: 3.2em; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--blue); border-radius: 12px; padding: 8px 12px; }
 .st-lab .lab-read { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
@@ -130,12 +131,24 @@ a.st-btn { display: inline-flex; align-items: center; justify-content: center; t
   .st-main.k-lab { max-width: 1240px; }
   .st-main.k-lab .st-lab { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
   .st-main.k-lab .st-lab .lab-side { margin-top: 0; }
-  .st-main.k-lab .st-lab canvas { height: min(56vh, 520px); }
+  .st-main.k-lab .st-lab canvas { height: min(56vh, 520px, var(--lab-fit, 100vh)); }
 }
-.st-lab.is-tall canvas { height: min(66vh, 620px); }
+.st-lab.is-tall canvas { height: min(66vh, 620px, var(--lab-fit, 100vh)); }
 @media (min-width: 1000px) {
   .st-main.k-lab .st-lab.is-tall { grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); }
-  .st-main.k-lab .st-lab.is-tall canvas { height: min(66vh, 620px); }
+  .st-main.k-lab .st-lab.is-tall canvas { height: min(66vh, 620px, var(--lab-fit, 100vh)); }
+}
+/* 키가 작은 휴대폰: 3D 화면이 첫 화면에 다 들어오게 위쪽을 촘촘히 */
+@media (max-width: 600px) and (max-height: 700px) {
+  .st-top { padding-top: 6px; padding-bottom: 2px; }
+  .st-main.k-lab { padding-top: 8px; }
+  .st-main.k-lab .st-h { font-size: 17px; line-height: 1.35; margin: 0 0 4px; }
+  .st-main.k-lab .st-h + .st-p { font-size: 14px; line-height: 1.45; margin-bottom: 6px; }
+  .st-main.k-lab .st-how { margin-bottom: 6px; padding-top: 0; padding-bottom: 0; font-size: 14px; }
+  .st-lab .modes { gap: 4px; margin-bottom: 4px; }
+  .st-lab .lab-lbl { min-width: 44px; }
+  .st-lab .modes button { padding: 0 10px; min-width: 44px; font-size: 15px; }
+  .st-nav { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 600px) { body { font-size: 16px; } .st-main h1 { font-size: 25px; } .st-qt { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .st-nav .pulse { animation: none; } .st-progress i { transition: none; } }
