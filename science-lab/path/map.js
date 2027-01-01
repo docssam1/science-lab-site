@@ -581,6 +581,7 @@ export async function mount(el, { params, go, state }) {
         <div class="mp-actions">
           <button type="button" class="pt-btn primary" data-plan="${sel}">여기까지 설계하기</button>
           ${i.ready ? `<a class="pt-btn" href="../textbook/?unit=${i.unit}">이 단원 교재 보기</a>` : ''}
+          ${i.ready && !/^s\d\d-u\d\d$/.test(i.unit) ? `<a class="pt-btn" href="../study/?unit=${i.unit}">스스로 공부하기</a>` : ''}
           <button type="button" class="pt-btn" data-dict="${i.unit}">이 단원 낱말 보기</button>
         </div>
         <label class="mp-check"><input type="checkbox"${isDone ? ' checked' : ''}> 끝낸 단원이에요</label>

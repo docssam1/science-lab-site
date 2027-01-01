@@ -1,5 +1,8 @@
 // 중등 과학 교재(중1~중3) 쪽 짜기. 공용 도구는 textbook.js가 use()로 넘겨 준다. 설계는 TEXTBOOK-MIDDLE.md 4~6절.
 // 단원: 열기 2 → 중단원마다 [개념(바로 확인) · 탐구 활동 · 유형 익히기 · 내신 다지기 · 실력 높이기] → 고등으로 한 걸음 → 융합 읽기 → 단원 정리 → 대단원 평가 → 도전 문제
+import { PLAN } from '../study/labs/plan.js';
+import { inquiries } from '../study/slides.js';
+
 let T;
 export const use = tools => { T = tools; };
 const mm = 96 / 25.4;
@@ -77,12 +80,20 @@ function essay(it, n) {
 }
 const any = (it, n) => it.rubric ? essay(it, n) : item(it, n);
 
+// 3D 실험이 있는 탐구(study/labs/plan.js)는 머리 오른쪽에 그 실험을 여는 QR을 싣는다. k = 단원 안에서 몇 번째 탐구인가.
+function labQr(Q) {
+  const { unit } = T, k = inquiries(T.book).find(x => x.Q === Q)?.k;
+  if (!PLAN[unit]?.includes(k)) return '';
+  return `<div class="md-inq-qr"><img src="../assets/qr/${unit}-lab${k}.svg" alt="3D 실험 QR"><b>3D 실험</b><small>휴대폰 카메라로 비춰요</small></div>`;
+}
 // ── 탐구 활동 한 쪽
 function inquiry(L, Q) {
   const part = (label, inner) => inner ? `<section class="md-inq-part"><h4>${label}</h4><div>${inner}</div></section>` : '';
   const ol = a => a ? `<ol class="tb-ol">${a.map(t => `<li>${T.fmt(t)}</li>`).join('')}</ol>` : '';
   const ul = a => a ? `<ul class="tb-ul">${a.map(t => `<li>${T.fmt(t)}</li>`).join('')}</ul>` : '';
-  T.page('inq', `<div class="md-inq"><div class="md-inq-head"><small>탐구 ${Q.no}</small><h2>${T.fmt(Q.title)}</h2><p>${T.fmt(Q.goal)}</p></div>
+  const head = `<small>탐구 ${Q.no}</small><h2>${T.fmt(Q.title)}</h2><p>${T.fmt(Q.goal)}</p>`;
+  const qr = labQr(Q);
+  T.page('inq', `<div class="md-inq"><div class="md-inq-head${qr ? ' has-qr' : ''}">${qr ? `<div>${head}</div>${qr}` : head}</div>
     ${part('과정', `<div class="${Q.fig ? 'md-side' : ''}"><div>${Q.kit ? `<p class="md-kit"><b>준비물</b> ${T.fmt(Q.kit)}</p>` : ''}${ol(Q.steps)}</div>${Q.fig ? T.figure(Q.fig, Q.cap) : ''}</div>${Q.safe ? `<p class="md-safe"><b>안전</b> ${T.fmt(Q.safe)}</p>` : ''}`)}
     ${part('결과', (Q.table || Q.resultFig ? `<div class="${Q.table && Q.resultFig ? 'md-side' : ''}">${Q.table ? T.tableHtml(Q.table) : ''}${Q.resultFig ? T.figure(Q.resultFig, Q.resultCap) : ''}</div>` : '') + ul(Q.result))}
     ${part('해석', ul(Q.read))}
