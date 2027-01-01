@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3D 기구 모음 · 지필드 과학</title>
+  <meta name="theme-color" content="#141B5D">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../assets/fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=1">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f6fd; color: #1b2340; font: 16px/1.6 "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; }
+    header { max-width: 1240px; margin: 0 auto; padding: 16px 16px 4px; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav button, .ctl button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e0e9f8; background: #fff; font: inherit; font-weight: 700; color: #243184; cursor: pointer; }
+    nav button[aria-pressed="true"] { background: #141b5d; border-color: #141b5d; color: #fff; }
+    main { max-width: 1240px; margin: 0 auto; padding: 10px 16px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+    .card { background: #fff; border: 1px solid #e0e9f8; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 16px rgba(30,99,200,.1); }
+    .card canvas { display: block; width: 100%; height: 280px; touch-action: pan-y; }
+    .card h2 { font-size: 16px; margin: 8px 12px 0; }
+    .card code { display: block; margin: 0 12px; font-size: 12px; color: #5a6788; overflow-wrap: anywhere; }
+    .ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 12px 10px; min-height: 52px; }
+    .ctl label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #5a6788; flex: 1 1 140px; }
+    .ctl input { flex: 1; min-width: 0; }
+  </style>
+</head>
+<body>
+  <header><h1>3D 기구 모음</h1><nav id="pages" aria-label="쪽"></nav></header>
+  <main id="cards"></main>
+  <script type="module" src="./props-gallery.js?v=1"></script>
+</body>
+</html>

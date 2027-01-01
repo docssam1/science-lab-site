@@ -25,6 +25,8 @@ export async function mountLabFrame(el, spec, opts = {}) {
       <div class="lab-result"><table class="lab-table"><thead><tr>${spec.columns.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody></tbody></table>${spec.after ? '<div class="lab-after" data-after></div>' : ''}</div>
     </div>`;
 
+  // 세로로 긴 장치(스탠드·낙하)는 화면을 세로로 길게 쓴다
+  el.classList.toggle('is-tall', spec.shape === 'tall');
   const $ = (q) => el.querySelector(q), tip = (s) => { $('[data-tip]').textContent = s; };
   const run = $('[data-run]'), record = $('[data-record]');
 

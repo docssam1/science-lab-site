@@ -132,5 +132,10 @@ a.st-btn { display: inline-flex; align-items: center; justify-content: center; t
   .st-main.k-lab .st-lab .lab-side { margin-top: 0; }
   .st-main.k-lab .st-lab canvas { height: min(56vh, 520px); }
 }
+.st-lab.is-tall canvas { height: min(66vh, 620px); }
+@media (min-width: 1000px) {
+  .st-main.k-lab .st-lab.is-tall { grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); }
+  .st-main.k-lab .st-lab.is-tall canvas { height: min(66vh, 620px); }
+}
 @media (max-width: 600px) { body { font-size: 16px; } .st-main h1 { font-size: 25px; } .st-qt { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .st-nav .pulse { animation: none; } .st-progress i { transition: none; } }

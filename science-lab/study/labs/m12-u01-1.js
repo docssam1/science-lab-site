@@ -3,59 +3,60 @@ import { mountLabFrame } from '../lab-frame.js';
 import { clamp, smooth, rodMesh, arrowMesh, swapLabel } from './util.js';
 
 const DUR = 2.4;
+// 실이 저울 고리에 닿는 x(카드 가운데에서)
+const HAND = 0.76;
 // 조건마다 다른 것: 두 실이 카드에 매인 자리(z). 눈금·결과 글은 교재 표에서 읽는다.
 const SETUP = [{ zl: 0, zr: 0, shift: 0 }, { zl: 0, zr: 0, shift: 0.38 }, { zl: -0.2, zr: 0.2, shift: 0 }];
 const newton = (s) => parseFloat(s) || 0;
 
 export function spec(Q) {
-  const R = Q.table.rows;   // [조건, 왼쪽, 오른쪽, 두 실, 카드]
-  const build = ({ THREE, mat, label, roundedBoxGeometry, labTable }) => {
+  // [조건, 왼쪽, 오른쪽, 두 실, 카드]
+  const R = Q.table.rows;
+  const build = ({ THREE, mat, glossMat, label, roundedBoxGeometry, labTable, springScale }) => {
     const g = new THREE.Group();
-    g.add(labTable(4.4, 2.2));
-    const cv = document.createElement('canvas'); cv.width = 760; cv.height = 360; const c = cv.getContext('2d');
-    c.fillStyle = '#fbfcff'; c.fillRect(0, 0, 760, 360); c.strokeStyle = '#c9d6ee'; c.lineWidth = 2;
-    for (let x = 0; x <= 760; x += 38) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 360); c.stroke(); }
-    for (let y = 0; y <= 360; y += 36) { c.beginPath(); c.moveTo(0, y); c.lineTo(760, y); c.stroke(); }
+    g.add(labTable(5, 2.3));
+    // 모눈종이
+    const cv = document.createElement('canvas'); cv.width = 920; cv.height = 360; const c = cv.getContext('2d');
+    c.fillStyle = '#fbfcff'; c.fillRect(0, 0, 920, 360);
+    for (let x = 0, i = 0; x <= 920; x += 23, i++) { c.strokeStyle = i % 4 ? '#dbe5f5' : '#a9bede'; c.lineWidth = i % 4 ? 1.5 : 2.5; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 360); c.stroke(); }
+    for (let y = 0, i = 0; y <= 360; y += 22.5, i++) { c.strokeStyle = i % 4 ? '#dbe5f5' : '#a9bede'; c.lineWidth = i % 4 ? 1.5 : 2.5; c.beginPath(); c.moveTo(0, y); c.lineTo(920, y); c.stroke(); }
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-    const paper = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 1.8), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }));
+    const paper = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.8), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, envMapIntensity: 0.35 }));
     paper.rotation.x = -Math.PI / 2; paper.position.y = 0.006; paper.receiveShadow = true; g.add(paper);
 
+    // 카드와 실을 매는 고리 구멍
     const card = new THREE.Group(); g.add(card);
-    const board = new THREE.Mesh(roundedBoxGeometry(0.86, 0.05, 0.56, 0.02), mat(0xf4d35e, { roughness: 0.6 })); board.position.y = 0.04; board.castShadow = true; card.add(board);
-    for (const x of [-0.36, 0.36]) for (const z of [-0.2, 0, 0.2]) { const h = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.008, 8, 20), mat(0x8a6d1d)); h.rotation.x = -Math.PI / 2; h.position.set(x, 0.07, z); card.add(h); }
+    const board = new THREE.Mesh(roundedBoxGeometry(0.86, 0.05, 0.56, 0.022), glossMat(0xf5c93c, { roughness: 0.4 })); board.position.y = 0.04; board.castShadow = true; board.receiveShadow = true; card.add(board);
+    const inner = new THREE.Mesh(roundedBoxGeometry(0.44, 0.006, 0.34, 0.003), mat(0xffe38a, { roughness: 0.55 })); inner.position.y = 0.067; card.add(inner);
+    const ringMat = mat(0xcfd6e2, { metalness: 0.8, roughness: 0.25 });
+    for (const x of [-0.36, 0.36]) for (const z of [-0.2, 0, 0.2]) { const h = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.01, 10, 24), ringMat); h.rotation.x = -Math.PI / 2; h.position.set(x, 0.07, z); h.castShadow = true; card.add(h); }
 
-    const scale = (color) => {
-      const s = new THREE.Group();
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.62, 32), mat(color, { roughness: 0.35 })); body.rotation.z = Math.PI / 2; body.position.y = 0.11; body.castShadow = true; s.add(body);
-      const window_ = new THREE.Mesh(roundedBoxGeometry(0.42, 0.015, 0.09, 0.005), mat(0xffffff)); window_.position.y = 0.212; s.add(window_);
-      for (let i = 0; i <= 5; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.004, i % 5 ? 0.04 : 0.07), mat(0x1b2340)); m.position.set(-0.18 + i * 0.072, 0.222, 0); s.add(m); }
-      const needle = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.012, 0.085), mat(0xc2452d)); needle.position.y = 0.226; s.add(needle);
-      s.needle = needle; g.add(s); return s;
-    };
-    const left = scale(0x2456c4), right = scale(0x1f8a5b);
-    const string = mat(0x4a4f5c, { roughness: 0.9 });
-    const sl = rodMesh(THREE, string, 0.01), sr = rodMesh(THREE, string, 0.01); g.add(sl, sr);
-    const fl = arrowMesh(THREE, 0x2456c4, 0.03), fr = arrowMesh(THREE, 0x1f8a5b, 0.03); g.add(fl, fr);
-    const nl = swapLabel(THREE, label, { size: 0.17 }), nr = swapLabel(THREE, label, { size: 0.17 }); g.add(nl, nr);
-    const hold = label('카드를 잡고 있어요', { size: 0.15 }); hold.position.set(0, 0.42, -0.45); g.add(hold);
+    // 눕혀 놓은 용수철저울 두 개(갈고리가 카드 쪽)
+    const left = springScale({ lying: true, dir: 1, w: 0.66, h: 0.9, color: 0x2456c4 });
+    const right = springScale({ lying: true, dir: -1, w: 0.66, h: 0.9, color: 0x1f8a5b });
+    g.add(left, right);
+    const string = mat(0x3d424f, { roughness: 0.9 });
+    const sl = rodMesh(THREE, string, 0.012), sr = rodMesh(THREE, string, 0.012); g.add(sl, sr);
+    const fl = arrowMesh(THREE, 0x2456c4, 0.032), fr = arrowMesh(THREE, 0x1f8a5b, 0.032); g.add(fl, fr);
+    const nl = swapLabel(THREE, label, { size: 0.19 }), nr = swapLabel(THREE, label, { size: 0.19 }); g.add(nl, nr);
+    const hold = label('카드를 잡고 있어요', { size: 0.16 }); hold.position.set(0, 0.2, -0.86); g.add(hold);
 
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
     g.userData.set = (state, t, { running, ran }) => {
       const S = SETUP[state.c], row = R[state.c], k = ran ? 1 : running ? smooth(0.3, DUR - 0.3, t) : 0;
-      const HAND = 1.06;   // 실이 저울 고리에 닿는 x
       const dx = -S.shift * k;
       // 어긋난 실: 두 고리를 잇는 직선 위에 두 매듭이 올 때까지 카드가 돈다
       const a0 = Math.atan2(S.zr - S.zl, 0.72), a1 = Math.atan2(S.zr - S.zl, HAND * 2), turn = (a0 - a1) * k;
       card.position.x = dx; card.rotation.y = turn;
       const knot = (x, z) => V(dx + x * Math.cos(turn) + z * Math.sin(turn), 0.08, -x * Math.sin(turn) + z * Math.cos(turn));
       const pl = knot(-0.36, S.zl), pr = knot(0.36, S.zr);
-      const hl = V(dx - HAND, 0.11, S.zl), hr = V(dx + HAND, 0.11, S.zr);
-      left.position.set(hl.x - 0.31, 0, S.zl); right.position.set(hr.x + 0.31, 0, S.zr);
+      const hl = V(dx - HAND, left.hook.y, S.zl), hr = V(dx + HAND, right.hook.y, S.zr);
+      left.position.set(hl.x - left.hook.x, 0, S.zl); right.position.set(hr.x - right.hook.x, 0, S.zr);
       sl.set(pl, hl); sr.set(pr, hr);
       const L = newton(row[1]), Rr = newton(row[2]);
-      left.needle.position.x = -0.18 + L * 0.072; right.needle.position.x = 0.18 - Rr * 0.072;
+      left.setValue(L); right.setValue(Rr);
       nl.set(row[1]); nr.set(row[2]);
-      nl.position.set(left.position.x, 0.46, S.zl); nr.position.set(right.position.x, 0.46, S.zr);
+      nl.position.set(left.position.x, 0.3, S.zl - 0.6); nr.position.set(right.position.x, 0.3, S.zr - 0.6);
       // 힘 화살표(길이는 눈금에 비례). 매듭에서 고리 쪽으로
       const show = ran || (running && t > 0.15);
       fl.set(V(pl.x, 0.3, pl.z), V(hl.x - pl.x, 0, hl.z - pl.z), show ? L * 0.16 : 0);
@@ -68,7 +69,7 @@ export function spec(Q) {
     aria: '두 용수철저울로 카드를 양쪽에서 당기는 3D. 손을 놓으면 카드가 움직이는지 살펴봐요.',
     controls: [{ key: 'c', label: '당기는 방법', options: R.map((r, i) => [i, r[0]]) }],
     initial: { c: 0 },
-    scene: { build, view: { theta: 0, phi: 0.7, frame: [[-1.8, 0, -0.75], [1.8, 0.55, 0.75]] } },
+    scene: { build, view: { theta: 0, phi: 0.56, frame: [[-2.12, 0, -0.74], [2.12, 0.35, 0.5]] } },
     readouts: [['l', '왼쪽 눈금'], ['r', '오른쪽 눈금'], ['line', '두 실'], ['card', '카드']],
     read: (s) => ({ l: R[s.c][1], r: R[s.c][2], line: R[s.c][3], card: R[s.c][4] }),
     live: (s) => ({ l: R[s.c][1], r: R[s.c][2], line: SETUP[s.c].zl === SETUP[s.c].zr ? '일직선' : '어긋남', card: '?' }),
