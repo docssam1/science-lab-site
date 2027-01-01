@@ -535,6 +535,8 @@ const BOOKS = { 'c22-s61-u01':()=>import('../data/book/c22-s61-u01.editorial.js?
 // 3D 실험 수업 단원 11개. 실험노트·문제집 지면(workbook)은 예전 기록 교재를 바탕으로 만든 것이라 따로 읽는다.
 const LESSON_UNITS = new Set(['s41-u01','s41-u02','s41-u03','s41-u04',...['c22-s32-u01','c22-s32-u02','c22-s32-u03','c22-s32-u04','c22-s42-u01','c22-s42-u02','c22-s42-u04','s41-u04'].filter((u) => u !== 's41-u04')]);
 const PAPER_BOOKS = { ...RECORDS_BOOKS, 'c22-s42-u04': () => import('../data/book/c22-s42-u04.editorial.js?v=9') };
+// 수업 화면(스스로 공부·가르치기)은 수업 차례(plan)가 필요하다 — 새 인쇄 교재(editorial)에 차례가 없는 단원은 수업용 파일을 읽는다.
+const LESSON_BOOKS = { 'c22-s51-u01': () => import('../data/book/c22-s51-u01.book.js'), 'c22-s52-u03': () => import('../data/book/c22-s52-u03.book.js') };
 // 교재·수업 화면 위쪽: 모드를 다시 고르는 메뉴는 두지 않는다(첫 화면에서 이미 골랐다). 처음으로 + 필요하면 인쇄만.
 function labBar(u, { print = false } = {}) {
   return `<div class="bk-bar no-print"><a class="btn" href="#/${u}/start">‹ 처음으로</a>${print ? '<button class="btn primary" onclick="print()">A4 인쇄</button>' : ''}</div>`;
@@ -678,7 +680,7 @@ async function pageLabBook(u, mod, mode, pageNo = 1, seg = 'lab-book') {
 }
 async function pageLabClass(u, mod, L, mode, idx) {
   if (!BOOKS[u]) { $app.innerHTML = '<main class="wrap"><p>이 단원의 수업 자료는 준비 중이에요.</p></main>'; return; }
-  const bookMod = await BOOKS[u]().catch(() => null);
+  const bookMod = await (LESSON_BOOKS[u] || BOOKS[u])().catch(() => null);
   if (!bookMod) { $app.innerHTML = '<main class="wrap"><p>이 단원의 수업 자료는 준비 중이에요.</p></main>'; return; }
   const [{ chapter, art, plan, media }, { renderDeck }, ix] = await Promise.all([bookMod, import('./deck.js'), import(`../data/book/${u}.interact.js`).then((m) => m.interact).catch(() => null)]);
   const I = Object.fromEntries([...(mod.similar || []), ...(mod.items || [])].map((x) => [x.id, x]));
