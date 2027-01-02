@@ -1,9 +1,8 @@
 // 6-1 2단원 「물체의 운동」 「G-Science 실험노트」 — 교재와 따로 인쇄하는 책.
 // 탐구 제목과 과정은 교재 자료(data/textbook/s61-u02.js)의 탐구에서 그대로 가져오고, 여기에는 적는 칸을 둔다.
 // '?답' = 아이가 쓰는 칸(교사용에만 답이 빨간 글씨로 나온다). 그림은 결과가 보이지 않는 「하기 전 모습」만 쓴다.
-import { C, svg, txt, shots } from '../../textbook/figures.js';
+import { C, svg, txt, arrow, shots } from '../../textbook/figures.js';
 import { SHOTS } from '../textbook/s61-u02.shots.js';
-import { FIG } from '../textbook/s61-u02.figures.js';
 
 const put = shots('s61-u02', SHOTS);
 const label = (x, y, t, o = {}) => txt(x, y, t, { size: 11, w: 700, fill: C.ink, ...o });
@@ -16,6 +15,17 @@ const first = () => scene([['car-red', 46, 18], ['cyclist', 160, 14], ['walker',
 const second = () => scene([['car-red', 112, 18], ['cyclist', 208, 14], ['walker', 282, 13]]);
 // 출발선에 나란히 놓은 장난감
 const startLine = () => svg(480, 130, [30, 68, 106].map((y, i) => line(70, y + 8, 440, y + 8, C.line) + put.fit(['papercar-gold', 'papercar-red', 'papercar-side'][i], 8, y - 26, 62, 36).g).join('') + line(72, 4, 72, 118, C.n, 2) + label(72, 128, '출발선') + label(260, 128, '줄자를 펴 놓아요', { fill: C.soft }));
+
+const labRun = () => {
+  const p = put.fit('lab-run', 60, 4, 360, 140);
+  const [sx, sy] = p.at('start'), [ex, ey] = p.at('end'), [wx, wy] = p.at('watch'), [cx, cy] = p.at('car');
+  const name = (x, y, t, o = {}) => label(x, y, t, { size: 21, ...o });
+  // 「3 m」는 두 선 사이 화살표 가운데에 넣는다.
+  const x1 = sx + 40, x2 = ex - 40, y1 = sy + 20, y2 = ey + 20, at = x => y1 + (y2 - y1) * (x - x1) / (x2 - x1), mid = (x1 + x2) / 2;
+  return svg(520, 172, p.g + name(sx, sy + 27, '출발선') + name(ex, ey + 27, '도착선')
+    + line(x1, y1, mid - 28, at(mid - 28), C.ink, 1.4) + arrow(mid + 28, at(mid + 28), x2, y2, { color: C.ink, width: 1.4 })
+    + name(mid, at(mid) + 7, '3 m') + line(wx, wy, 438, 30) + name(452, 24, '초시계') + line(cx + 6, cy - 4, cx + 46, 28) + name(cx + 46, 22, '종이 자동차'));
+};
 
 export const workbook = {
   unit: 's61-u02', title: 'G-Science 실험노트', lead: '예상하고, 직접 해 보고, 본 대로 적어요.',
@@ -51,7 +61,7 @@ export const workbook = {
       tip: '나누어떨어지지 않으면 소수 둘째 자리에서 반올림해요.',
       kit: ['종이 자동차 3대', '부채', '초시계', '줄자', '색 테이프'],
       safe: '친구 얼굴 가까이에서 부채질하지 않아요.',
-      fig: () => FIG.labRun(),
+      fig: labRun,
       predict: { q: '세 자동차 가운데 속력이 가장 큰 것은 어느 것일까요? 왜 그렇게 생각하나요?', a: '가벼운 자동차가 바람에 더 잘 밀려서 가장 빠를 것 같아요.' },
       table: { head: ['자동차', '1회 (초)', '2회 (초)', '3회 (초)', '가운데 값 (초)', '속력 (m/s)'], rows: [['빨간 차', '?잰 값', '?잰 값', '?잰 값', '?가운데', '?3 ÷ 가운데'], ['초록 차', '?잰 값', '?잰 값', '?잰 값', '?가운데', '?3 ÷ 가운데'], ['노란 차', '?잰 값', '?잰 값', '?잰 값', '?가운데', '?3 ÷ 가운데']] },
       ask: [['속력은 어떻게 구했나요?', '이동 거리 3 m를 걸린 시간의 가운데 값으로 나누었어요.'], ['세 번 재어 가운데 값을 쓰는 까닭은 무엇인가요?', '잴 때마다 조금씩 달라서, 너무 크거나 작은 값을 피하려고요.']],

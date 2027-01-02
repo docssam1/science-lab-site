@@ -1,7 +1,8 @@
 // 6-1 4단원 「지구의 운동」 「G-Science 실험노트」 — 교재와 따로 인쇄하는 책.
 // 탐구 제목과 과정은 교재 자료(data/textbook/s61-u04.js)의 탐구에서 그대로 가져오고, 여기에는 적는 칸을 둔다.
 // '?답' = 아이가 쓰는 칸(교사용에만 답이 빨간 글씨로 나온다). 그림은 결과가 보이지 않는 「하기 전 모습」만 쓴다.
-import { C, svg, txt } from '../../textbook/figures.js';
+import { C, svg, txt, arrow, shots } from '../../textbook/figures.js';
+import { SHOTS } from '../textbook/s61-u04.shots.js';
 import { FIG } from '../textbook/s61-u04.figures.js';
 
 const label = (x, y, t, o = {}) => txt(x, y, t, { size: 11, w: 700, fill: C.ink, ...o });
@@ -19,7 +20,22 @@ const cards = () => svg(480, 122, `<ellipse cx="240" cy="61" rx="96" ry="38" fil
 // 공전 실험을 차린 모습
 const spots = () => svg(480, 150, `<ellipse cx="240" cy="74" rx="150" ry="52" fill="none" stroke="${C.soft}" stroke-width="1.2" stroke-dasharray="5 4"/>${sun(240, 74, 17)}` + label(240, 108, '전등')
   + [['봄', 240, 22, 240, 12], ['여름', 90, 74, 52, 78], ['가을', 240, 126, 240, 146], ['겨울', 390, 74, 428, 78]].map(([t, x, y, lx, ly]) => `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="${C.ink}" stroke-width="1.3"/>` + label(lx, ly, t)).join(''));
-const screen = () => svg(480, 130, `<rect x="150" y="6" width="180" height="98" rx="7" fill="#232b4d" stroke="${C.ink}" stroke-width="2"/><path d="M222 104h36l6 16h-48z" fill="#c3cad5" stroke="${C.ink}"/><path d="M160 90H320" stroke="#8b97c4"/>` + label(240, 101, '남', { size: 10, fill: '#fff' }) + label(240, 48, '저녁 9시', { size: 14, fill: '#fff' }));
+const screen = () => svg(480, 130, `<rect x="150" y="6" width="180" height="98" rx="7" fill="#232b4d" stroke="${C.ink}" stroke-width="2"/><path d="M222 104h36l6 16h-48z" fill="#c3cad5" stroke="${C.ink}"/><path d="M160 90H320" stroke="#8b97c4"/>` + label(240, 102, '남', { size: 12.6, fill: '#fff' }) + label(240, 48, '저녁 9시', { size: 14, fill: '#fff' }));
+
+// 교재 FIG.sunwatch · FIG.chairExp와 같은 그림. 실험노트 칸은 낮아서 이름을 옆에 두고 크게 적는다.
+const put = shots('s61-u04', SHOTS);
+const lead = ([x, y], tx, ty) => `<path d="M${x} ${y}L${tx} ${ty}" stroke="${C.ink}" stroke-width=".9" fill="none"/><circle cx="${x}" cy="${y}" r="1.7" fill="${C.ink}"/>`;
+const sunwatch = () => {
+  const p = put.fit('sunwatch', 70, 22, 340, 224), name = (x, y, t, o = {}) => label(x, y, t, { size: 29, ...o });
+  return svg(560, 250, p.g + name(254, 40, '남 (바라보는 쪽)', { anchor: 'start' }) + arrow(240, 70, 240, 30, { color: '#2f6b4a', width: 2.6 })
+    + name(30, 155, '동') + arrow(108, 144, 52, 144, { color: C.ink, width: 2 }) + name(450, 155, '서') + arrow(372, 144, 428, 144, { color: C.ink, width: 2 })
+    + lead(p.at('glass'), 330, 80) + name(334, 90, '태양 관측 안경', { anchor: 'start' }) + lead(p.at('compass'), 404, 214) + name(408, 224, '나침반', { anchor: 'start' }));
+};
+const chairExp = () => {
+  const p = put.fit('chair', 100, 4, 360, 180), name = (x, y, t, anchor) => label(x, y, t, { size: 23, anchor });
+  const s = p.at('shelf'), q = p.at('plant'), a = p.at('arrow');
+  return svg(680, 190, p.g + lead(s, 94, s[1]) + name(88, s[1] + 8, '책장', 'end') + lead(q, 466, q[1]) + name(472, q[1] + 8, '화분', 'start') + lead(a, 466, 170) + name(472, 178, '의자를 돌리는 방향', 'start'));
+};
 
 export const workbook = {
   unit: 's61-u04', title: 'G-Science 실험노트', lead: '예상하고, 직접 해 보고, 본 대로 적어요.',
@@ -34,7 +50,7 @@ export const workbook = {
       tip: '늘 같은 자리에 서서, 같은 건물과 나무를 기준으로 표시해요.',
       kit: ['태양 관측 안경', '나침반', '관찰 기록지', '연필', '시계'],
       safe: '태양을 맨눈으로 보지 않아요. 태양 관측 안경을 쓰고 어른과 함께 해요.',
-      fig: () => FIG.sunwatch(),
+      fig: sunwatch,
       predict: { q: '태양은 아침부터 오후까지 어느 쪽에서 어느 쪽으로 움직일까요?', a: '동쪽에서 떠서 남쪽을 지나 서쪽으로 갈 것 같아요.' },
       draw: { title: '남쪽을 보고 시각마다 태양의 위치를 그려요', boxes: [['남쪽 하늘', southSky]] },
       table: { head: ['관찰한 시각', '태양이 보인 쪽', '태양의 높이'], rows: [['오전 8시 30분', '?동쪽', '?낮아요'], ['오전 10시 30분', '?남동쪽', '?더 높아져요'], ['낮 12시 30분', '?남쪽', '?가장 높아요'], ['오후 2시 30분', '?남서쪽', '?낮아져요'], ['오후 4시 30분', '?서쪽', '?낮아요']] },
@@ -57,7 +73,7 @@ export const workbook = {
       tip: '의자는 천천히, 늘 같은 방향으로 돌려요.',
       kit: ['회전의자', '화분', '책장 같은 큰 물건'],
       safe: '둘레의 물건을 치우고 천천히 돌려요. 의자가 다 멈춘 다음에 일어나요.',
-      fig: () => FIG.chairExp(),
+      fig: chairExp,
       predict: { q: '의자를 시계 반대 방향으로 돌리면 화분과 책장은 어느 쪽으로 지나갈까요?', a: '의자와 반대 방향으로 지나가는 것처럼 보일 것 같아요.' },
       draw: { title: '위에서 본 모습이에요. 의자가 도는 방향과 화분이 지나가 보이는 방향을 화살표로 그려요', boxes: [['위에서 본 교실', room]] },
       table: { head: ['실험에서', '본 것', '실제로는'], rows: [['앉은 친구', '?의자와 함께 돌아요', '?지구의 관측자'], ['화분과 책장', '?반대 방향으로 지나가요', '?태양과 별'], ['의자가 도는 방향', '?시계 반대 방향', '?지구의 자전 방향']] },

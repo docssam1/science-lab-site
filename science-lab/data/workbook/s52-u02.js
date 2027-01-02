@@ -1,7 +1,8 @@
 // 5-2 2단원 「열과 우리 생활」 「G-Science 실험노트」 — 교재와 따로 인쇄하는 책.
 // 탐구 제목과 과정은 교재 자료(data/textbook/s52-u02.js)의 탐구에서 그대로 가져오고, 여기에는 적는 칸을 둔다.
 // '?답' = 아이가 쓰는 칸(교사용에만 답이 빨간 글씨로 나온다). 그림은 결과가 보이지 않는 「하기 전 모습」만 쓴다.
-import { C, svg, txt } from '../../textbook/figures.js';
+import { C, svg, txt, shots } from '../../textbook/figures.js';
+import { SHOTS } from '../textbook/s52-u02.shots.js';
 import { FIG } from '../textbook/s52-u02.figures.js';
 
 const label = (x, y, t, o = {}) => txt(x, y, t, { size: 11, w: 700, fill: C.ink, ...o });
@@ -20,6 +21,17 @@ const tank = () => svg(220, 124, `<path d="M30 8V88Q30 96 38 96H182Q190 96 190 8
 const chart = () => svg(520, 124, `${[60, 50, 40, 30, 20, 10].map((v, i) => `<path d="M46 ${12 + i * 18}H496" stroke="#d8ccb0" stroke-width=".9"/>${label(38, 16 + i * 18, v, { size: 11, anchor: 'end' })}`).join('')}${[0, 2, 4, 6, 8, 10].map((v, i) => `<path d="M${46 + i * 88} 12V102" stroke="#e6dcc4" stroke-width=".9"/>${label(46 + i * 88, 118, v, { size: 11 })}`).join('')}<path d="M46 6V102H500" fill="none" stroke="${C.ink}" stroke-width="1.3"/>${label(12, 9, '℃', { size: 11 })}${label(512, 118, '분', { size: 11 })}`);
 
 const read = '?잰 값';
+
+const put = shots('s52-u02', SHOTS);
+const contactSet = () => {
+  const p = put.fit('contact', 132, 2, 156, 164);
+  const lead = (k, x, y) => { const [a, b] = p.at(k); return `<path d="M${a} ${b}L${x} ${y}" stroke="${C.ink}" stroke-width=".9" fill="none"/><circle cx="${a}" cy="${b}" r="1.7" fill="${C.ink}"/>`; };
+  const name = (x, y, t, anchor, o = {}) => label(x, y, t, { size: 21, anchor, ...o }), soft = { w: 500, fill: C.soft };
+  return svg(420, 170, p.g
+    + lead('cold', 126, 112) + name(122, 114, '찬물', 'end') + name(122, 138, '100 mL', 'end', soft)
+    + lead('warm', 296, 112) + name(300, 114, '따뜻한 물', 'start') + name(300, 138, '200 mL', 'start', soft)
+    + lead('tc0', 126, 22) + name(122, 29, '온도계', 'end') + lead('tw0', 296, 22) + name(300, 29, '온도계', 'start'));
+};
 
 export const workbook = {
   unit: 's52-u02', title: 'G-Science 실험노트', lead: '예상하고, 직접 해 보고, 본 대로 적어요.',
@@ -45,7 +57,7 @@ export const workbook = {
       tip: '두 온도계는 벽과 바닥에 닿지 않게 하고 같은 때에 읽어요.',
       kit: ['큰 비커, 작은 비커', '따뜻한 물 200 mL', '찬물 100 mL', '온도계 2개', '초시계'],
       safe: '따뜻한 물은 선생님이 부어 줘요. 유리 온도계로 젓지 않아요.',
-      fig: FIG.contactLab,
+      fig: contactSet,
       predict: { q: '시간이 지나면 두 물의 온도는 어떻게 바뀔까요?', a: '찬물은 올라가고 따뜻한 물은 내려가 비슷해질 것 같아요.' },
       draw: { title: '두 물의 온도를 꺾은선그래프로 그려요', boxes: [['색을 달리해서 그려요', chart]] },
       table: { head: ['시간(분)', '0', '2', '4', '6', '8', '10'], rows: [['작은 비커 ℃', read, read, read, read, read, read], ['큰 비커 ℃', read, read, read, read, read, read]] },

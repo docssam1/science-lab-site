@@ -1,7 +1,8 @@
 // 6-2 2단원 「물질의 연소」 「G-Science 실험노트」 — 교재와 따로 인쇄하는 책.
 // 탐구 제목과 과정은 교재 자료(data/textbook/s62-u02.js)의 탐구에서 그대로 가져오고, 여기에는 적는 칸을 둔다.
 // '?답' = 아이가 쓰는 칸(교사용에만 답이 빨간 글씨로 나온다). 그림은 결과가 보이지 않는 「하기 전 모습」만 쓴다.
-import { C, svg, txt } from '../../textbook/figures.js';
+import { C, svg, txt, shots } from '../../textbook/figures.js';
+import { SHOTS } from '../textbook/s62-u02.shots.js';
 import { FIG } from '../textbook/s62-u02.figures.js';
 
 const label = (x, y, t, o = {}) => txt(x, y, t, { size: 11, w: 700, fill: C.ink, ...o });
@@ -19,6 +20,13 @@ const card = () => svg(440, 116, `<rect x="6" y="6" width="428" height="104" rx=
 const mix = () => svg(480, 132, beaker(34, 24, 50) + heap(150, 106) + label(66, 124, '물') + label(150, 124, '소금') + beaker(290, 24, 34, '#f3e9c4') + heap(410, 106) + label(322, 124, '식초') + label(410, 124, '베이킹 소다') + label(108, 14, '(가)') + label(366, 14, '(나)'));
 const unlit = () => svg(480, 140, `<ellipse cx="140" cy="110" rx="46" ry="9" fill="#d9b25c" stroke="${C.ink}"/><rect x="122" y="40" width="36" height="70" rx="4" fill="#f6f0dc" stroke="${C.ink}" stroke-width="1.3"/>` + line(140, 40, 140, 30, C.ink, 2)
   + `<path d="M296 66q-34 12-34 36q0 12 14 12h88q14 0 14-12q0-24-34-36z" fill="#eaf4fa" stroke="${C.ink}" stroke-width="1.3"/><path d="M264 94h112q4 20-12 20h-88q-16 0-12-20z" fill="#cfe6f3"/><rect x="304" y="52" width="32" height="14" rx="3" fill="#d9b25c" stroke="${C.ink}"/>` + line(320, 52, 320, 40, C.ink, 3) + label(140, 134, '양초') + label(320, 134, '알코올램프'));
+
+const put = shots('s62-u02', SHOTS);
+const match = () => {
+  const p = put.fit('match', 150, 2, 260, 214);
+  const side = (k, x, y, t) => { const [a, b] = p.at(k), end = x < a; return `<path d="M${a} ${b}L${x + (end ? 4 : -4)} ${y - 8}" stroke="${C.ink}" stroke-width=".9" fill="none"/><circle cx="${a}" cy="${b}" r="1.7" fill="${C.ink}"/>` + label(x, y, t, { size: 27, anchor: end ? 'end' : 'start' }); };
+  return svg(580, 218, p.g + side('head', 142, 42, '머리 부분') + side('wood', 422, 40, '나무 부분') + side('plate', 432, 102, '철판') + side('lamp', 422, 186, '알코올램프'));
+};
 
 export const workbook = {
   unit: 's62-u02', title: 'G-Science 실험노트', lead: '예상하고, 직접 해 보고, 본 대로 적어요.',
@@ -68,7 +76,7 @@ export const workbook = {
       tip: '두 조각을 철판 가운데에서 같은 거리에 놓는지 살펴봐요.',
       kit: ['성냥', '철판', '삼발이', '알코올램프', '가위', '점화기', '보안경'],
       safe: '선생님 시범이에요. 멀리서 보고, 뜨거워진 철판은 만지지 않아요.',
-      fig: () => FIG.match(),
+      fig: match,
       predict: { q: '성냥의 머리 부분과 나무 부분 가운데 무엇에 먼저 불이 붙을까요?', a: '머리 부분에 먼저 붙을 것 같아요. 성냥을 켜면 머리에 불이 붙기 때문이에요.' },
       table: { head: ['부분', '불이 붙은 차례', '불꽃이 직접 닿았나요?'], rows: [['머리 부분', '?먼저', '?아니요'], ['나무 부분', '?나중', '?아니요']] },
       ask: [['머리 부분에 먼저 불이 붙은 까닭은 무엇인가요?', '머리 부분의 발화점이 나무보다 낮아요.'], ['연소가 일어나려면 무엇이 모두 있어야 하나요?', '탈 물질, 산소, 발화점 이상의 온도예요.']],
