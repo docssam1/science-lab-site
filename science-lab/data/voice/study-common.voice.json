@@ -1,0 +1,10 @@
+{
+  "note": "중·고등 스스로 공부하기의 고정 독쌤 말풍선(study/study.js). 단원마다 다른 대사는 data/voice/<단원>.voice.json",
+  "lines": [
+    { "id": "smc-cover", "text": "오늘은 한 장에 한 가지씩만 해요. 천천히 가도 괜찮아요." },
+    { "id": "smc-wrap", "text": "실험에서 본 것과 견줘 보며 읽어요." },
+    { "id": "smc-result-weak", "text": "약한 유형은 개념에서 한 번 더 읽어 보면 좋아요." },
+    { "id": "smc-result-clear", "text": "모두 맞았어요. 정말 잘했어요!" },
+    { "id": "smc-result-none", "text": "문제를 풀면 어떤 부분이 약한지 알려 줄게요." }
+  ]
+}
