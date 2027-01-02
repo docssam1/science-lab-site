@@ -68,10 +68,18 @@ function name(svg) {
     svg.dataset.crop = '1';
   }
   const named = texts.filter(t => t.textContent.trim() && !t.children.length && dark(t));
-  const list = named.map(t => ({ t, s: parseFloat(getComputedStyle(t).fontSize), y: +t.getAttribute('y'), x: t.getAttribute('x'), text: t.textContent, k: t.getScreenCTM().a }))
-    .filter(l => l.s * l.k < NINE);
+  const all = named.map(t => ({ t, s: parseFloat(getComputedStyle(t).fontSize), y: +t.getAttribute('y'), x: t.getAttribute('x'), text: t.textContent, k: t.getScreenCTM().a }));
+  const keep = l => { l.t.dataset.o = l.text; l.t.dataset.y = l.y; };
+  // 「실험하기 전 모습」은 그림이 크게 늘어나도 이름표가 9pt를 넘지 않는다(글줄 가운데는 그 자리).
+  if (svg.closest('.wb-before')) for (const l of all.filter(l => l.s * l.k > NINE)) {
+    const px = NINE / l.k;
+    keep(l);
+    l.t.style.fontSize = `${px}px`;
+    if (!/central|middle/.test(getComputedStyle(l.t).dominantBaseline)) l.t.setAttribute('y', l.y - (l.s - px) * .35);
+  }
+  const list = all.filter(l => l.s * l.k < NINE);
   if (!list.length) return true;
-  list.forEach(l => { l.t.dataset.o = l.text; l.t.dataset.y = l.y; });
+  list.forEach(keep);
   const marks = [...svg.querySelectorAll('path,rect,circle,ellipse,line,polygon,polyline,image,use,text')].filter(e => !e.closest('defs,marker,clipPath'));
   const frame = (svg.closest('figure') || svg.parentElement).getBoundingClientRect();
   const touching = () => { const box = marks.map(e => e.getBoundingClientRect()); return list.map(l => { const r = l.t.getBoundingClientRect(); return new Set(marks.flatMap((e, i) => e !== l.t && meet(r, box[i]) ? [i] : [])); }); };
@@ -162,7 +170,16 @@ function memo(pg, label = '궁금한 점') {
   if (!fits(body)) return el.remove();
   for (let k = 0; k < 30; k++) { addLine(box); if (!fits(body)) { dropLine(box); break; } }
 }
-// 실험·만들기·나의 탐구는 늘 왼쪽 쪽(짝수)에서 시작한다. 홀수 쪽 수로 끝나면 생각을 적는 쪽을 덧붙인다.
+// 탐구가 홀수 쪽 수로 끝나면 덧붙는 「한 걸음 더」 쪽(STEP은 넷뿐이라 번호 제목). 교사용도 빈 칸이다.
+function morePage(badge, title) {
+  const write = (t, n, k, cap = k) => `${num([t], n)}<div class="wb-lines" data-cap="${cap}" style="--n:${k}">${'<i></i>'.repeat(k)}</div>`;
+  const pg = page(badge, title, `<div class="wb-more-top"><h2 class="wb-sub">한 걸음 더<small>하나만 바꿔서 다시 해 봐요</small></h2><div class="wb-bubble right"><b>독쌤</b><p>한 가지만 바꾸고, 나머지는 똑같이 해요.</p></div>${doc('B4-encourage', 24, [15, 645, 640])}</div>
+    ${write('바꿔 보고 싶은 것', 1, 2)}${write('나의 예상', 2, 2)}
+    ${num(['해 본 모습'], 3)}${drawBox('그림이나 사진으로 남겨요', 60)}
+    ${write('알게 된 점', 4, 3, 4)}`, 'wb-more');
+  fill(pg);
+}
+// 실험·만들기·나의 탐구는 늘 왼쪽 쪽(짝수)에서 시작한다. 홀수 쪽 수로 끝나면 적는 쪽을 덧붙인다.
 function evenUp(badge, title, cls) {
   if ($root.children.length % 2 === 1) return;   // 다음 쪽이 짝수
   const pg = page(badge, title, `<div class="wb-free">${tag('궁금한 점')}<div class="wb-lines" data-cap="9"></div></div><div class="wb-free">${tag('더 해 보고 싶은 것')}<div class="wb-lines" data-cap="30"></div></div>`, cls);
@@ -257,7 +274,7 @@ function labPages(L, i, src) {
   // 세 쪽을 넘는 탐구는 STEP 3 쪽의 남는 자리에 「더 본 것」 줄을 둔다.
   if (pages.length > 2) memo(pages[1], '더 본 것');
   memo(pages.at(-1));
-  evenUp(labBadge(no), L.short);
+  if ($root.children.length % 2 === 0) morePage(labBadge(no), L.short);
 }
 function makePages() {
   const M = book.make, cells = r => `<tr><th>${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join('')}</tr>`;
