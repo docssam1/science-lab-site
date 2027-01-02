@@ -164,14 +164,22 @@ test('중·고등 갈래 표(NOTES)가 탐구 166개를 빠짐없이 갖는다',
     list.forEach((Q, i) => {
       const e = NOTES[id][i + 1], where = `${id}-${i + 1}`;
       assert.ok(['exp', 'obs', 'data', 'talk'].includes(e.kind), where);
-      assert.deepEqual(Object.keys(e).filter(k => !['kind', 'given', 'graph'].includes(k)), [], where);
+      assert.deepEqual(Object.keys(e).filter(k => !['kind', 'given', 'graph', 'show', 'table'].includes(k)), [], where);
       if (e.graph !== undefined) assert.equal(e.graph, true, where);
+      if (e.show !== undefined) { assert.equal(e.show, true, where); assert.ok(Q.resultFig, `${where} 결과 그림이 없는데 show`); }
+      if (e.table !== undefined) {
+        assert.ok(!Q.table, `${where} 교재에 표가 있는데 table`);
+        assert.equal(e.given, 'all', `${where} table은 given: 'all'`);
+        assert.ok(e.table.head.length >= 2 && e.table.rows.length, `${where} table`);
+        for (const r of e.table.rows) assert.equal(r.length, e.table.head.length, `${where} 표 칸 수: ${r[0]}`);
+      }
       if (e.given === undefined) return;
-      assert.ok(Q.table, `${where} 표가 없는데 given`);
+      const data = Q.table || e.table;
+      assert.ok(data, `${where} 표가 없는데 given`);
       if (e.given === 'all') return;
       const keys = Object.keys(e.given);
       assert.ok(keys.length === 1 && ['cols', 'rows'].includes(keys[0]), where);
-      const max = keys[0] === 'cols' ? Q.table.head.length : Q.table.rows.length;
+      const max = keys[0] === 'cols' ? data.head.length : data.rows.length;
       for (const n of e.given[keys[0]]) assert.ok(Number.isInteger(n) && n >= (keys[0] === 'cols' ? 1 : 0) && n < max, `${where} 범위 ${n}`);
     });
   }
@@ -227,13 +235,14 @@ test('중·고등 42단원: 탐구가 모두 있고, 답은 교사용에만, 3D 
             L.qr ||= !!pg.querySelector('.wb-qr');
             L.cells.push(...[...pg.querySelectorAll('.wbm-table td')].map(e => ({ text: e.textContent, given: e.classList.contains('wbm-g') })));
             L.graph = (L.graph || 0) + pg.querySelectorAll('.wbm-graph').length;
+            L.src = (L.src || 0) + pg.querySelectorAll('.wbm-src figure > svg').length;
             L.vars = (L.vars || 0) + pg.querySelectorAll('.wbm-vars').length;
             L.check = pg.querySelector('.wb-check b')?.textContent || L.check;
             labs.set(no, L);
           }
           const cover = t.querySelector('.wb-cover');
           const cz = [...t.querySelectorAll('.wb-cz')].map(e => ({ text: e.textContent.replace(/\s/g, ''), blanks: [...e.querySelectorAll('.wb-blank')].map(b => b.textContent.replace(/\s/g, '')) }));
-          return { cz, pages: t.querySelectorAll('.tb-page').length, say: cover.querySelector('.wb-talk p').textContent, lead: [...cover.querySelectorAll('.wb-lead span')].map(e => e.textContent), photo: [...cover.querySelectorAll('.wb-photo img')].map(e => [e.getAttribute('src').split('/').slice(-2).join('/'), e.naturalWidth > 0]), labs: [...labs.values()], rows: t.querySelectorAll('.wb-toc li').length, text: t.textContent.replace(/\s/g, ''), answers: t.querySelectorAll('.wbm-a,.wbm-ex,.wb-a,.wbm-rub,.wbm-cz-red').length };
+          return { cz, pages: t.querySelectorAll('.tb-page').length, say: cover.querySelector('.wb-talk p').textContent, lead: [...cover.querySelectorAll('.wb-lead span')].map(e => e.textContent), photo: [...cover.querySelectorAll('.wb-photo img')].map(e => [e.getAttribute('src').split('/').slice(-2).join('/'), e.naturalWidth > 0]), labs: [...labs.values()], rows: t.querySelectorAll('.wb-toc li').length, text: t.textContent.replace(/\s/g, ''), answers: t.querySelectorAll('.wbm-a,.wbm-ex:not(.wbm-src),.wb-a,.wbm-rub,.wbm-cz-red').length };
         });
         await page.close();
       }
@@ -251,12 +260,13 @@ test('중·고등 42단원: 탐구가 모두 있고, 답은 교사용에만, 3D 
       assert.deepEqual(student.lead, ['Predict.', 'Test.', 'Explain.']);
       assert.deepEqual(student.photo, [[`${id}/${COVERS[id].img || 'open'}.webp`, true]], `${id} 표지 그림`);
       // 교재가 학생에게 보이는 글(물음·과정 등)에 같은 말이 있으면 견주지 않는다.
-      const shown = plain(JSON.stringify(list.map(q => [q.title, q.goal, q.kit, q.safe, q.steps, q.cap, q.table?.head, q.table?.rows.map(r => r[0]), q.table?.rows.map((r, ri) => r.filter((_, ci) => givenCell(NOTES[id][list.indexOf(q) + 1].given, ri, ci))), q.items.map(i => [i.q, i.choices, i.table, i.parts?.map(p => p[0])])])));
+      const shown = plain(JSON.stringify(list.map(q => [q.title, q.goal, q.kit, q.safe, q.steps, q.cap, NOTES[id][list.indexOf(q) + 1].table, q.table?.head, q.table?.rows.map(r => r[0]), q.table?.rows.map((r, ri) => r.filter((_, ci) => givenCell(NOTES[id][list.indexOf(q) + 1].given, ri, ci))), q.items.map(i => [i.q, i.choices, i.table, i.parts?.map(p => p[0])])])));
       list.forEach((Q, i) => {
-        const cells = (Q.table?.rows || []).flatMap(r => r.slice(1));
-        const note = NOTES[id][i + 1], S = student.labs[i];
+        const note = NOTES[id][i + 1], S = student.labs[i], rows = (Q.table || note.table)?.rows || [];
+        const cells = rows.flatMap(r => r.slice(1));
+        assert.deepEqual([S.src, teacher.labs[i].src], [note.show ? 1 : 0, 0], `${id} 학생용 자료 그림 ${Q.title}`);
         assert.deepEqual(teacher.labs[i].cells.map(c => plain(c.text)), cells.map(plain), `${id} 교사용 표 ${Q.title}`);
-        const given = (Q.table?.rows || []).flatMap((r, ri) => r.slice(1).map((c, ci) => (givenCell(note.given, ri, ci + 1) ? plain(c) : null)));
+        const given = rows.flatMap((r, ri) => r.slice(1).map((c, ci) => (givenCell(note.given, ri, ci + 1) ? plain(c) : null)));
         assert.deepEqual(S.cells.map(c => (c.given ? plain(c.text) : null)), given, `${id} 학생용에 찍은 칸 ${Q.title}`);
         assert.ok(S.cells.every(c => c.given || c.text === ''), `${id} 학생용 빈칸에 값 ${Q.title}`);
         assert.equal(S.graph, note.graph ? 1 : 0, `${id} 그래프 칸 ${Q.title}`);

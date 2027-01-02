@@ -3,7 +3,7 @@
 import { PLAN } from '../study/labs/plan.js';
 import { inquiries } from '../study/slides.js';
 // 탐구 갈래·표에 찍을 칸·그래프 여부, 표지의 독쌤 말·그림은 단원마다 손으로 정한 표를 쓴다(어림 규칙 없음).
-import { NOTES, COVERS } from '../data/workbook/middle-notes.js?v=11';
+import { NOTES, COVERS } from '../data/workbook/middle-notes.js?v=12';
 
 // 교재(textbook.js)의 수·단위 붙이기 규칙
 const UNIT = /(\d) (?=(?:kg|mg|g|km|cm|mm|m|N|J|W|V|A|Ω|Hz|Pa|kcal|cal|℃|°C|mL|L|kWh|hPa|psu|기압|cm³|cm²|m²)(?![a-zA-Z]))/g;
@@ -162,12 +162,15 @@ export async function build(T) {
     const pool = TIP_SET[note.kind];
     const tip = `<div class="wb-tip"><div class="wb-bubble right"><b>독쌤 한마디</b><p>${TIPS[pool[index % pool.length]]}</p></div>${T.doc('B2-thinking', 20, [100, 520, 500])}</div>`;
     const seen = note.kind === 'data' ? '자료에서 눈에 띄는 점' : '';
+    const data = Q.table || note.table;   // 교재에 표가 없으면 갈래 표의 자료 표
     // 예시 결과가 있는 탐구는 학생용도 같은 높이의 빈 칸을 둔다(쪽 나눔이 같고, 그릴 자리가 된다).
     const result = [].concat(Q.result || []);
     const sample = result.length || Q.resultFig
       ? `<div class="wbm-ex"><b>예시 결과</b><div>${result.length ? `<div>${result.map(t => `<p>${fmt(t)}</p>`).join('')}</div>` : ''}${figure(Q.resultFig, Q.resultCap, '', 'wbm-result')}</div></div>` : '';
-    const need = sample ? measure(sample) : 0;
-    const example = teacher ? sample : '';
+    // show: 그림을 보아야 물음을 푸는 탐구는 학생용에도 결과 그림만 「자료」로 찍는다. 칸 높이는 두 판 가운데 큰 쪽.
+    const source = note.show ? `<div class="wbm-ex wbm-src"><b>자료</b><div>${figure(Q.resultFig, Q.resultCap, '', 'wbm-result')}</div></div>` : '';
+    const need = Math.max(0, ...[sample, source].filter(Boolean).map(measure));
+    const example = teacher ? sample : source;
     const see = (label, h) => `<div class="wb-box wb-see" style="height:${Math.max(h, need)}mm" data-max="${filled ? Math.max(60, need) : 200}"><b>${label}</b>${example}</div>`;
     const conclude = `<div class="wb-learn wbm-end"><div>${tag('결론')}${z.concl ? blanks(z.concl) : lines(2)}</div>${T.doc('B3-praise', 19, [130, 560, 440])}</div>
       <p class="wb-check"><b>${exp ? '내 가설과 결과는' : '내 처음 생각과 결과는'}</b><span><u></u>같았다</span><span><u></u>달랐다</span><span class="w">다른 까닭</span><i></i></p>`;
@@ -176,7 +179,7 @@ export async function build(T) {
       `${step(2)}<div class="wb-guess"><p class="wb-ask wb-big">${exp ? '이 탐구의 결과를 예상하여 쓰시오.' : '탐구하기 전에 내 생각을 쓰시오.'}</p>${T.lines(3, '', 3)}<p class="wb-ask">그렇게 생각한 까닭</p>${exp ? T.lines(2, '', 3) : `<div class="wbm-why">${T.lines(2, '', 3)}${tip}</div>`}</div>`,
       exp ? `<div class="wbm-var-row"><div class="wbm-vars">${tag('변인 정리')}<table class="tb-table wb-table"><tbody>${['다르게 한 조건', '같게 한 조건', '측정한 것'].map(n => `<tr><th>${n}</th><td></td></tr>`).join('')}</tbody></table></div>${tip}</div>` : '',
       // STEP 3의 표와 관찰 칸은 한 쪽에 둔다.
-      Q.table ? `${step(3)}${table(Q.table, note.given)}${see(seen || '관찰한 것 · 잰 값에서 눈에 띄는 점', level > 1 ? 19 : level ? 24 : 30)}` : `${step(3)}${see(seen || '관찰한 것', withGraph ? 19 : level ? 45 : 55)}`,
+      data ? `${step(3)}${table(data, note.given)}${see(seen || '관찰한 것 · 잰 값에서 눈에 띄는 점', level > 1 ? 19 : level ? 24 : 30)}` : `${step(3)}${see(seen || '관찰한 것', withGraph ? 19 : level ? 45 : 55)}`,
       withGraph ? `<div class="wbm-graph"><p class="wb-ask">그래프로 나타내기</p><p class="wbm-axis"><span>가로축 이름</span><i></i><span>세로축 이름</span><i></i></p>${T.graph().replace('class="wb-graph"', 'class="wb-graph" data-max="90" style="height:46mm"')}</div>` : '',
       `${step(4)}<div class="wbm-read"><p class="wb-ask">결과 해석</p>${z.read?.some(Boolean) ? said.map((s, i) => z.read[i] ? blanks(z.read[i]) : redOnly(s)).join('') : lines(rowsFor([read], level > 1 ? 1 : 2), read && `<p>${fmt(read)}</p>`)}</div>`,
       ...Q.items.map((it, i) => question(it, i, z.items?.[i])),
