@@ -1,8 +1,8 @@
 // 개념 계통: data/path/concepts/<줄기>.js 를 모아 읽는 곳. DOM을 만지지 않는다(concepts.test.mjs로 검사).
 // 줄기 파일은 STRAND_FILES 차례로 읽는다. 검사할 때 CONCEPT_STRANDS=phy,chem 처럼 주면 그 줄기만 읽는다(여럿이 나란히 쓸 때).
 import { UNITS } from '../data/path/index.gen.js';
-import { PLACE, HIGH, MATH, timeKey, column } from './graph.js';
-import { NEEDS } from '../data/path/strands.js?v=2';
+import { PLACE, HIGH, MATH, timeKey, column } from './graph.js?v=3';
+import { NEEDS } from '../data/path/strands.js?v=3';
 
 export const STRAND_FILES = ['phy', 'chem', 'bio', 'earth', 'soc'];
 const only = typeof process !== 'undefined' && process.env?.CONCEPT_STRANDS ? process.env.CONCEPT_STRANDS.split(',') : null;
@@ -15,7 +15,12 @@ for (const k of STRAND_FILES) {
 const all = key => Object.values(SOURCES).flatMap(s => s[key]);
 export const CHAINS = all('CHAINS');
 export const NODES = all('NODES');
-export const EDGES = all('EDGES');
+// 줄기 사이를 잇는 길은 cross.js 에 모아 둔다. 양 끝 줄기가 모두 읽혔을 때만 넣는다.
+const known = new Set(NODES.map(n => n.id));
+let cross = [];
+try { cross = (await import('../data/path/concepts/cross.js')).EDGES; } catch { /* 아직 없으면 줄기 안 이어짐만 */ }
+export const CROSS = cross.filter(e => known.has(e[0]) && known.has(e[1]));
+export const EDGES = [...all('EDGES'), ...CROSS];
 
 const UNIT = new Map(UNITS.map(u => [u.id, u]));
 const NODE = new Map(NODES.map(n => [n.id, n]));

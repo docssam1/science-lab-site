@@ -1,8 +1,8 @@
 // 책 한 권 묶기. 고른 단원의 교재를 숨은 창에서 열어 지면을 가져오고, 표지·차례·계통도·수학 징검다리·사전·정답을 붙여
 // 쪽 번호를 처음부터 다시 매긴다. 고른 것은 localStorage 'gf-path-v1'.bind (bind.js 가 저장).
 // ?vol=2 나눈 권, ?print=dict&… 낱말만 인쇄, ?cfg=JSON 확인용.
-import { STRANDS, PLACE, NEEDS } from '../data/path/strands.js?v=2';
-import { column, colLabel, strandGraph, nodeInfo, nodesOfBook, unitOfNode } from './graph.js?v=2';
+import { STRANDS, PLACE, NEEDS } from '../data/path/strands.js?v=3';
+import { column, colLabel, strandGraph, nodeInfo, nodesOfBook, unitOfNode } from './graph.js?v=3';
 import { normalize, classesFor, mathTopics, coverHtml, bookNames, unitData, stageOf } from './bind.js?v=2';
 import { loadWords, filterWords, unitInfo } from './words.js?v=2';
 import { dictPages } from './dict.js?v=2';
@@ -322,7 +322,7 @@ async function makeBook() {
   say('차례와 더할 쪽을 만드는 중이에요.');
   const ids = units.map(u => u.id), names = bookNames(cfg, ids);
   brand = names.title;
-  const [{ STEPS }, words, { MATH }] = await Promise.all([import('../data/path/math-steps.js').catch(() => ({ STEPS: {} })), loadWords(), import('../data/path/strands.js?v=2'), fonts()]);
+  const [{ STEPS }, words, { MATH }] = await Promise.all([import('../data/path/math-steps.js').catch(() => ({ STEPS: {} })), loadWords(), import('../data/path/strands.js?v=3'), fonts()]);
   mathNames = new Map(MATH.map(m => [m.id, m.name]));
   if (units.some(u => stageOf(u.id) === 'middle')) document.body.classList.add('bk-has-middle');
   const temp = document.createElement('div'); $tb.append(temp); // 높이를 재는 자리

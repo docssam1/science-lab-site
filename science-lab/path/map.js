@@ -1,5 +1,5 @@
 // 계통 연계도. 마디 자리는 학년(가로)과 줄(세로)로 계산하고, 화살표는 마디 사이 빈 길로만 다닌다.
-import * as G from './graph.js?v=2';
+import * as G from './graph.js?v=3';
 
 const { esc } = G;
 const $ = (s, el = document) => el.querySelector(s);
@@ -10,7 +10,7 @@ const dots = n => (n ? `<span class="mp-dots" aria-hidden="true">${[1, 2, 3].map
 const DEGREE_TEXT = ['', '알면 쉬워요', '꼭 한 가지', '꼭 두 가지 이상'];
 const gradeName = g => (g === '고등' ? '고등' : g);
 // 마디 위에서는 짧은 이름으로 읽히게 한다. 온전한 이름은 옆 칸에 보인다
-const SHORT = { 'expression': '일차방정식', 'inverse': '정비례, 반비례', 'linear': '일차함수', 'quadratic': '이차함수', 'root': '제곱근', 'decimal-div': '소수 나눗셈', 'volume': '부피', 'area': '넓이', 'integer': '정수와 유리수', 'chance': '확률', 'pie': '원그래프' };
+const SHORT = { 'expression': '일차방정식', 'inverse': '정비례, 반비례', 'linear': '일차함수', 'quadratic': '이차함수', 'root': '제곱근', 'decimal-div': '소수 나눗셈', 'volume': '부피', 'area': '넓이', 'integer': '정수와 유리수', 'chance': '확률', 'pie': '원그래프', 'frac-decimal': '분수, 소수', 'simultaneous': '연립방정식', 'calculus': '미분, 적분' };
 const nodeSub = i => (i.kind === 'high' ? '통합과학' : i.kind === 'contest' ? '우리 대회 교실' : i.sem);
 
 // 마디 위에 얹는 수학 문. 필요한 수학이 없으면 만들지 않는다

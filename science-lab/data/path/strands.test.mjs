@@ -43,3 +43,19 @@ test('고1 갈래의 차시는 그 교재에 있는 차시다', async () => {
     assert.ok(h.lessons.length && h.lessons.every(n => nos.includes(n)), h.id);
   }
 });
+
+test('수학의 after 는 있는 주제이고 차례가 앞이며 돌지 않는다', () => {
+  assert.equal(math.size, MATH.length, 'id 가 겹친다');
+  assert.equal(new Set(MATH.map(m => m.order)).size, MATH.length, 'order 가 겹친다');
+  for (const m of MATH) {
+    assert.ok(Array.isArray(m.after) && m.after.length <= 3 && new Set(m.after).size === m.after.length, m.id);
+    for (const a of m.after) { assert.ok(math.has(a), `${m.id} ← ${a}`); assert.ok(math.get(a).order < m.order, `${m.id} ← ${a}`); }
+  }
+  const done = new Set(), walk = (id, seen) => {
+    assert.ok(!seen.has(id), `돈다: ${[...seen, id].join(' → ')}`);
+    if (done.has(id)) return;
+    for (const a of math.get(id).after) walk(a, new Set([...seen, id]));
+    done.add(id);
+  };
+  for (const m of MATH) walk(m.id, new Set());
+});

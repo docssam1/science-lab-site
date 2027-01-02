@@ -1,5 +1,5 @@
 // 학습 설계. 무엇을, 어디부터, 어디까지 셋을 고르면 과정이 되고 차례표가 놓인다. 계산은 graph.js.
-import * as G from './graph.js?v=2';
+import * as G from './graph.js?v=3';
 
 const { esc } = G;
 const $ = (s, el = document) => el.querySelector(s);

@@ -1,5 +1,5 @@
 // 독쌤의 과학사전 화면. 왼쪽 찾기와 목록, 오른쪽 낱말 펼침(좁으면 목록 → 낱말). 주소: #/dict?w=밀도 · ?unit=m21-u01 · ?strand=phy
-import { STRANDS, MATH } from '../data/path/strands.js?v=2';
+import { STRANDS, MATH } from '../data/path/strands.js?v=3';
 import { loadWords, filterWords, findWord, unitInfo, unitOrder, initialOf, INITIALS, LEVELS } from './words.js?v=2';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

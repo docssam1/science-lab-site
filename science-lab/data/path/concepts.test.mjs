@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { UNITS } from './index.gen.js';
-import { STRANDS, HIGH, MATH, NEEDS } from './strands.js?v=2';
+import { STRANDS, HIGH, MATH, NEEDS } from './strands.js?v=3';
 import { PLAN } from '../../study/labs/plan.js';
 import { timeKey } from '../../path/graph.js';
 import { SOURCES, CHAINS, NODES, EDGES, strandUnits, uncovered, nodeById, chainNodes, nodesAt, needsBefore, nextOf, nodeTime, nodeMath, unitMathFromNodes } from '../../path/concepts.js';

@@ -47,3 +47,13 @@ test('분수와 위첨자 표시의 짝이 맞는다', () => {
   assert.equal((text.match(/\[\[/g) || []).length, (text.match(/\[\[[^\[\]\/]+\/[^\[\]\/]+\]\]/g) || []).length);
   assert.equal((text.match(/[\^_]\{/g) || []).length, (text.match(/[\^_]\{[^{}]+\}/g) || []).length);
 });
+
+test('sem 은 학기 꼴이고 학년과 맞으며 차례를 거스르지 않는다', () => {
+  const key = s => ({ 초: 0, 중: 6, 고: 9 })[s[0]] * 2 + Number(s[1]) * 2 + Number(s[3]);
+  for (const m of MATH) {
+    assert.match(m.sem, /^(초[3-6]|중[1-3]|고[123])-[12]$/, m.id);
+    assert.ok(m.grade === '고등' ? m.sem[0] === '고' : m.sem.startsWith(m.grade), `${m.id} ${m.grade} ${m.sem}`);
+  }
+  const ordered = [...MATH].sort((a, b) => a.order - b.order);
+  ordered.slice(1).forEach((m, i) => assert.ok(key(ordered[i].sem) <= key(m.sem), m.id));
+});

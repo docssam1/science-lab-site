@@ -1,7 +1,7 @@
 // 독쌤의 과학사전 낱말: 손질한 중요 낱말(data/path/words-a·b.js)과 교재 원고의 낱말 풀이(RAW_WORDS)를 낱말마다 하나로 합친다.
 // 합치기·찾기·거르기·차례는 순수 함수(words.test.mjs). 화면과 인쇄 쪽은 여기만 쓴다.
 import { UNITS, RAW_WORDS } from '../data/path/index.gen.js';
-import { PLACE, PLANNED, HIGH } from '../data/path/strands.js?v=2';
+import { PLACE, PLANNED, HIGH } from '../data/path/strands.js?v=3';
 
 const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 export const INITIALS = [...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ', 'A'];

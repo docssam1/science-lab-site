@@ -1,8 +1,8 @@
 // 교재 만들기 화면. 위에서 아래로 고르면 옆의 표지·차례·예상 쪽수가 바로 바뀐다. 고른 것은 state.bind.
 // book.js 가 함께 쓰는 것(꼭지 칩, 설정 정리, 표지, 권 나누기)도 여기서 내보낸다.
 import { UNITS } from '../data/path/index.gen.js';
-import { STRANDS, PLACE, NEEDS, MATH } from '../data/path/strands.js?v=2';
-import * as G from './graph.js?v=2';
+import { STRANDS, PLACE, NEEDS, MATH } from '../data/path/strands.js?v=3';
+import * as G from './graph.js?v=3';
 import { unitInfo, unitOrder, loadWords } from './words.js?v=2';
 
 export const MAX_PAGES = 250;

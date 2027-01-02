@@ -1,6 +1,6 @@
 // 계통 연계도와 학습 설계가 함께 쓰는 것. 위쪽 계산은 DOM을 만지지 않는 순수 함수이고(graph.test.mjs로 검사), 맨 아래에 두 화면 공용 도우미(고르기 목록, CSS 붙이기, 인쇄)가 있다.
 import { UNITS } from '../data/path/index.gen.js';
-import { STRANDS, PLACE, PLANNED, HIGH, EDGES, MATH, NEEDS, CONTESTS } from '../data/path/strands.js?v=2';
+import { STRANDS, PLACE, PLANNED, HIGH, EDGES, MATH, NEEDS, CONTESTS } from '../data/path/strands.js?v=3';
 
 export { STRANDS, PLACE, EDGES, MATH, HIGH, CONTESTS };
 

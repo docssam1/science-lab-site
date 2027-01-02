@@ -29,7 +29,7 @@ for (const { unit, lessons } of strandUnits(sid)) {
     console.log(`\n### ${l.no} ${l.title}`);
     l.heads.forEach((h, i) => console.log(`  [${i}] ${h}`));
     if (inquiry.length) console.log(`  탐구: ${inquiry.join(' / ')}`);
-    const topics = (book.topics || []).filter(t => t.lesson === l.no);
+    const topics = (book.topics || []).filter(t => String(t.lesson).padStart(2, '0') === l.no);
     if (topics.length) console.log(`  유형: ${topics.map(t => `${t.id} ${t.name}`).join(' / ')}`);
     const words = [...new Set(RAW_WORDS.filter(w => w.u === unit && w.l === l.no).map(w => w.w))];
     if (words.length) console.log(`  낱말: ${words.join(', ')}`);
