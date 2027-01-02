@@ -53,7 +53,11 @@ export async function mountLabFrame(el, spec, opts = {}) {
     const box = $('.lab3d');
     if (dead || !el.isConnected || !box) return;
     const bar = document.querySelector('.st-nav')?.offsetHeight ?? 0;
-    const room = innerHeight - (box.getBoundingClientRect().top + scrollY) - bar - 8;
+    const measure = () => innerHeight - (box.getBoundingClientRect().top + scrollY) - bar - 8;
+    let room = measure();
+    // 가장 작은 3D 화면도 못 들어가면 독쌤 말풍선을 3D 화면 아래(할 일 칸 맨 위)로 옮긴다
+    const talk = el.parentElement?.querySelector(':scope > .st-talk.slim');
+    if (room < 220 && talk) { $('.lab-side').prepend(talk); room = measure(); }
     el.style.setProperty('--lab-fit', `${Math.max(220, Math.floor(room))}px`);
     seen = [innerWidth, innerHeight];
   };

@@ -1,5 +1,6 @@
 // 중·고등 「스스로 공부하기」 화면. 한 장에 한 행동. 주소: study/?unit=m12-u01&lesson=03
 import { buildSlides, inquiries, answerKind, checkShort, checkChoice, summarize } from './slides.js';
+import { createVoice, loadLines } from './voice.js?v=1';
 
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 'm12-u01';
@@ -8,7 +9,7 @@ const labOnly = Number(params.get('lab')) || 0;   // 교재 QR: 그 실험 하�
 const V = '34';   // 교재 자료 판(textbook.js와 맞춘다)
 const $root = document.getElementById('st');
 const NUM = '①②③④⑤⑥';
-let book, FIG, LABS = {}, BOGI = '㉠㉡㉢㉣㉤';
+let book, FIG, LABS = {}, BOGI = '㉠㉡㉢㉣㉤', lines, voice;
 const labSet = () => new Set(Object.keys(LABS).map(Number));
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -29,7 +30,9 @@ const fig = (name) => {
 };
 const figure = (name, cap) => (name ? `<figure class="st-fig">${fig(name)}${cap ? `<figcaption>${fmt(cap)}</figcaption>` : ''}</figure>` : '');
 const table = (t) => (t ? `<div class="st-tablewrap"><table class="st-table"><thead><tr>${t.head.map((h) => `<th>${fmt(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 && t.rowHead !== false ? `<th>${fmt(c)}</th>` : `<td>${fmt(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>` : '');
-const docssam = (text, mood = 'B2-thinking') => `<div class="st-talk"><img src="../assets/docssam-${mood}.webp" alt="독쌤"><p>${fmt(text)}</p></div>`;
+// 독쌤이 말하는 자리. 녹음이 있으면 voice.attach가 「다시 듣기」를 켠다.
+const docssam = (text, mood = 'B2-thinking', cls = '') => `<div class="st-talk${cls}"><img src="../assets/docssam-${mood}.webp" alt="독쌤"><div class="st-say"><p>${fmt(text)}</p><button type="button" class="st-replay" disabled></button></div></div>`;
+const voiceButton = '<button type="button" class="st-voice"></button>';
 
 function block(b) {
   if (b.p) return `<p class="st-p">${fmt(b.p)}</p>`;
@@ -156,9 +159,10 @@ function questionView(slide, rec, onMark) {
 
 // ── 3D 실험 한 장. 돌려주는 것의 dispose()로 정리한다.
 function labView(main, Q, k, opts, alive = () => true) {
+  const guide = lines.lab(k);
   main.insertAdjacentHTML('beforeend', `<h2 class="st-h">탐구 ${Q.no}. ${fmt(Q.title)}</h2><p class="st-p">${fmt(Q.goal)}</p>
     <details class="st-how"><summary>실제 실험은 이렇게 해요</summary>${Q.kit ? `<p><b>준비물</b> ${fmt(Q.kit)}</p>` : ''}<ol class="st-list">${(Q.steps || []).map((t) => `<li>${fmt(t)}</li>`).join('')}</ol>${Q.safe ? `<p class="st-safe"><b>안전</b> ${fmt(Q.safe)}</p>` : ''}${figure(Q.fig, Q.cap)}</details>
-    <div class="st-lab"><p class="st-hint">실험실을 켜는 중이에요…</p></div>`);
+    ${guide ? docssam(guide.text, 'B2-thinking', ' slim') : ''}<div class="st-lab"><p class="st-hint">실험실을 켜는 중이에요…</p></div>`);
   const host = main.querySelector('.st-lab');
   let handle = null, dead = false;
   LABS[k]().then((m) => {
@@ -174,9 +178,12 @@ function labView(main, Q, k, opts, alive = () => true) {
 function labPage() {
   const x = inquiries(book).find((i) => i.k === labOnly);
   if (!x || !LABS[labOnly]) return chooser();
-  $root.innerHTML = `<header class="st-top"><a class="st-back" href="../textbook/?unit=${unit}">교재</a><span class="st-where">${esc(book.title)} · 3D 실험</span></header>
+  $root.innerHTML = `<header class="st-top"><a class="st-back" href="../textbook/?unit=${unit}">교재</a><span class="st-where">${esc(book.title)} · 3D 실험</span>${voiceButton}</header>
     <main class="st-main k-lab"></main><footer class="st-nav"><a class="st-btn" href="?unit=${unit}&lesson=${x.lesson.no}">이 중단원 공부하기 ›</a></footer>`;
+  voice.toggle($root.querySelector('.st-voice'));
+  const fresh = voice.enter(`lab${labOnly}`);
   labView($root.querySelector('.st-main'), x.Q, labOnly, {});
+  voice.attach($root.querySelector('.st-talk'), lines.lab(labOnly), fresh);
 }
 
 // ── 덱
@@ -190,10 +197,12 @@ function deck() {
   const marks = () => Object.fromEntries(Object.entries(S.recs).filter(([, r]) => r.mark != null).map(([i, r]) => [i, r.mark]));
   let labHandle = null, token = 0;
 
-  $root.innerHTML = `<header class="st-top"><a class="st-back" href="?unit=${unit}">중단원</a><span class="st-where"></span><span class="st-count"></span></header>
+  $root.innerHTML = `<header class="st-top"><a class="st-back" href="?unit=${unit}">중단원</a><span class="st-where"></span><span class="st-count"></span>${voiceButton}</header>
     <div class="st-progress"><i></i></div><main class="st-main" tabindex="-1"></main>
     <footer class="st-nav"><button type="button" class="st-btn ghost" data-prev>‹ 이전</button><button type="button" class="st-btn" data-next>다음 ›</button></footer>`;
   const $ = (q) => $root.querySelector(q), main = $('.st-main'), next = $('[data-next]'), prev = $('[data-prev]');
+
+  voice.toggle($('.st-voice'));
 
   const go = (i) => { S.at = Math.max(0, Math.min(slides.length - 1, i)); save(); render(); };
 
@@ -209,17 +218,20 @@ function deck() {
     next.textContent = s.kind === 'cover' ? '시작하기 ›' : '다음 ›';
     next.classList.remove('pulse');
     const add = (html) => main.insertAdjacentHTML('beforeend', html);
+    const fresh = voice.enter(`${i}`);
+    let said = null;   // 이 장의 말풍선 대사
 
     if (s.kind === 'cover') {
       const count = (k) => slides.filter((x) => x.kind === k).length;
       add(`<p class="st-kicker">${esc(book.sem)} ${book.no}단원 ${esc(book.title)}</p><h1><b>${L.no}</b>${esc(L.title)}</h1>
         <ul class="st-plan"><li><b>개념</b> 읽고 바로 확인해요</li>${count('lab') ? `<li><b>3D 실험</b> ${count('lab')}가지를 직접 해 봐요</li>` : ''}<li><b>문제</b> ${count('q')}개를 풀어요</li></ul>
-        ${docssam('오늘은 한 장에 한 가지씩만 해요. 천천히 가도 괜찮아요.')}`);
+        ${docssam((said = lines.cover(L.no))?.text ?? '오늘은 한 장에 한 가지씩만 해요. 천천히 가도 괜찮아요.')}`);
+      said ||= lines.common('cover');
     } else if (s.kind === 'read') {
       add(`${s.title ? `<h2 class="st-h">${fmt(s.title)}</h2>` : ''}${s.blocks.map(block).join('')}`);
       if (s.words?.length) add(`<div class="st-words">${s.words.map((w) => `<details><summary>${esc(w.word)}</summary><p>${w.hanja ? `${esc(w.hanja)} · ` : ''}${fmt(w.mean)}</p></details>`).join('')}</div>`);
       if (s.plus?.length) add(`<div class="st-plus">${s.plus.map((p) => `<details><summary>${esc(p.plus)}</summary><p>${fmt(p.text)}</p></details>`).join('')}</div>`);
-      if (s.tips?.length) add(docssam(s.tips[0]));
+      if (s.tips?.length) { add(docssam(s.tips[0])); said = lines.tip(s.tips[0]); }
     } else if (s.kind === 'q') {
       if (s.type) add(`<p class="st-kicker">유형 · ${esc(s.type.name)}</p>`);
       if (s.inquiry) add(`<p class="st-kicker">탐구 ${s.inquiry.no} · ${esc(s.inquiry.title)}</p>${table(s.inquiry.table)}${figure(s.inquiry.resultFig, s.inquiry.resultCap)}`);
@@ -227,6 +239,7 @@ function deck() {
       main.appendChild(questionView(s, rec, () => save()));
       if (rec.done) next.classList.add('pulse');
     } else if (s.kind === 'lab') {
+      said = lines.lab(s.k);
       labHandle = labView(main, s.inquiry, s.k, { rows: S.rows[s.k], onRecord: (rows) => { S.rows[s.k] = rows; save(); if (rows.length >= 2) next.classList.add('pulse'); } }, () => mine === token);
     } else if (s.kind === 'inquiry') {
       const Q = s.inquiry, has = Q.table || Q.resultFig || (Q.result || []).length;
@@ -237,6 +250,7 @@ function deck() {
       if (open) open.onclick = () => { main.querySelector('.st-result').hidden = false; open.remove(); next.classList.add('pulse'); };
     } else if (s.kind === 'wrap') {
       add(`<h2 class="st-h">탐구 ${s.inquiry.no} 정리</h2><div class="st-key">${s.inquiry.read.map((t) => `<p>${fmt(t)}</p>`).join('')}</div>${docssam('실험에서 본 것과 견줘 보며 읽어요.', 'B3-praise')}`);
+      said = lines.common('wrap');
     } else if (s.kind === 'example') {
       const E = s.type.ex, key = [].concat(s.type.key || []);
       add(`<p class="st-kicker">유형 · ${esc(s.type.name)}</p>${key.length ? `<div class="st-key">${key.map((k) => `<p>${fmt(k)}</p>`).join('')}</div>` : ''}
@@ -258,7 +272,10 @@ function deck() {
         <p class="st-links"><a href="?unit=${unit}">다른 중단원</a> <a href="../textbook/?unit=${unit}">교재 보기</a> <button type="button" class="st-link" data-restart>처음부터 다시</button></p>`);
       main.querySelectorAll('[data-jump]').forEach((b) => { b.onclick = () => go(Number(b.dataset.jump)); });
       main.querySelector('[data-restart]').onclick = () => { S.recs = {}; S.rows = {}; go(0); };
+      // 화면 글에는 유형 이름이 끼지만 소리는 이름 없는 공통 줄
+      said = lines.common(R.weak.length ? 'result-weak' : R.done ? 'result-clear' : 'result-none');
     }
+    voice.attach(main.querySelector('.st-talk'), said, fresh);
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
   }
@@ -282,6 +299,7 @@ async function main() {
   if (book.stage === 'middle') BOGI = 'ㄱㄴㄷㄹㅁ';
   document.title = `${book.title} 스스로 공부 · 지필드 과학`;
   LABS = await import(`./labs/${unit}.js?v=${V}`).then((m) => m.LABS).catch(() => ({}));
+  if (labOnly || lessonNo) { lines = await loadLines(unit); voice = createVoice(); }
   if (labOnly) labPage(); else if (lessonNo) deck(); else chooser();
 }
 main();
