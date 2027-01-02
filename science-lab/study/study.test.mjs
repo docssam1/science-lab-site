@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { PLAN } from './labs/plan.js';
 import { buildSlides, inquiries, answerKind, checkShort, checkChoice, summarize } from './slides.js';
+import { lineFinder } from './voice.js';
 
 const DIR = new URL('../data/textbook/', import.meta.url);
 const UNITS = fs.readdirSync(DIR).filter((f) => /^(m\d\d|h\d|phy|chem|bio|earth)-u\d\d\.js$/.test(f)).map((f) => f.slice(0, -3));
@@ -87,3 +88,50 @@ test('계획한 실험은 표가 있는 탐구다', async () => {
   }
   assert.equal(n, 93);
 });
+
+// ── 독쌤 음성
+const VOICE = new URL('../data/voice/', import.meta.url);
+const common = JSON.parse(fs.readFileSync(new URL('study-common.voice.json', VOICE), 'utf8')).lines;
+const source = fs.readFileSync(new URL('./study.js', import.meta.url), 'utf8');
+
+test('공통 대사는 소리 내어 읽을 수 있는 글이다', () => {
+  assert.equal(new Set(common.map((l) => l.id)).size, common.length);
+  for (const l of common) {
+    assert.match(l.id, /^smc-[a-z-]+$/);
+    assert.match(l.text, /^[가-힣 .,?!]+$/, l.id);
+    assert.match(l.text, /요[.?!]$/, `${l.id} 「~해요」체`);
+    assert.ok(l.text.length >= 8 && l.text.length <= 95 && !l.text.includes('  '), `${l.id} 길이`);
+  }
+});
+
+test('고정 말풍선마다 공통 대사 줄이 있다', () => {
+  const find = lineFinder('m12-u01', [], common);
+  const used = [...source.matchAll(/lines\.common\(([^;]+)\);/g)].flatMap((m) => [...m[1].matchAll(/'([a-z-]+)'/g)].map((x) => x[1]));
+  assert.deepEqual(used.map((n) => `smc-${n}`).sort(), common.map((l) => l.id).sort());
+  for (const n of used) assert.ok(find.common(n), n);
+  // 글이 박힌 말풍선은 화면 글과 소리 글이 같다
+  const fixed = [...source.matchAll(/(?:docssam\(|\?\? )'([^']+요[.!?])'/g)].map((m) => m[1]);
+  assert.ok(fixed.length >= 2);
+  for (const t of fixed) assert.ok(common.some((l) => l.text === t), `공통 줄 없음: ${t}`);
+  for (const name of ['cover', 'wrap', 'result-clear', 'result-none']) assert.ok(source.includes(find.common(name).text), name);
+});
+
+test('대사 줄 찾는 법', () => {
+  const find = lineFinder('m12-u01', [{ id: 'sm-m12u01-c01', text: '가' }, { id: 'sm-m12u01-lab2', text: '나' }, { id: 'sm-m12u01-t01', text: '다', for: '교재 글' }], common);
+  assert.equal(find.cover('01').text, '가'); assert.equal(find.lab(2).text, '나'); assert.equal(find.tip('교재 글').text, '다');
+  assert.equal(find.cover('02'), null); assert.equal(find.lab(1), null); assert.equal(find.tip('다른 글'), null);
+});
+
+for (const u of ['m12-u01', 'phy-u01']) {
+  const file = new URL(`${u}.voice.json`, VOICE);
+  test(`${u}: 표지·실험·한마디가 대사 줄을 찾는다`, { skip: !fs.existsSync(file) && '대사 파일이 아직 없다' }, async () => {
+    const book = await load(u), find = lineFinder(u, JSON.parse(fs.readFileSync(file, 'utf8')).lines, common);
+    for (const L of book.lessons) {
+      assert.ok(find.cover(L.no), `${u} 차시 ${L.no}`);
+      for (const s of buildSlides(book, L.no, new Set(PLAN[u]))) {
+        if (s.kind === 'lab') assert.ok(find.lab(s.k), `${u} 실험 ${s.k}`);
+        if (s.kind === 'read' && s.tips?.length) assert.ok(find.tip(s.tips[0]), `${u} 한마디 ${s.tips[0]}`);
+      }
+    }
+  });
+}

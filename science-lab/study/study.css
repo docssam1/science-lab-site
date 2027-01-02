@@ -52,7 +52,32 @@ a { color: var(--blue); }
 .st-safe { color: var(--no); font-size: 15px; }
 .st-talk { display: flex; gap: 10px; align-items: flex-end; margin: 16px 0 0; }
 .st-talk img { width: 62px; height: 62px; object-fit: cover; object-position: top; border-radius: 50%; background: var(--card); border: 2px solid var(--line); flex: none; }
-.st-talk p { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 15px; font-weight: 600; }
+.st-say { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 15px; font-weight: 600; }
+.st-say p { margin: 0; }
+.st-replay { display: none; align-items: center; gap: 5px; min-height: 36px; margin: 6px 0 -2px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); color: var(--navy2); font-size: 13px; font-weight: 800; cursor: pointer; }
+.st-replay.ready { display: inline-flex; }
+.st-replay svg { flex: none; }
+.st-replay:focus-visible, .st-voice:focus-visible { outline: 3px solid #7c9be0; outline-offset: 2px; }
+.st-talk.is-playing img { border-color: var(--blue); animation: st-ring 1.5s ease-out infinite; }
+@keyframes st-ring { 0% { box-shadow: 0 0 0 0 rgba(36,86,196,.38); } 100% { box-shadow: 0 0 0 10px rgba(36,86,196,0); } }
+/* 실험 장의 말풍선: 실험 틀 위에 얇게. 높이를 미리 잡아 단추가 나중에 켜져도 3D 화면이 밀리지 않는다 */
+.st-talk.slim { align-items: center; gap: 8px; height: 54px; margin: 0 0 8px; }
+.st-talk.slim img { width: 40px; height: 40px; }
+.st-talk.slim .st-say { flex: 1; display: flex; align-items: center; gap: 8px; height: 54px; padding: 4px 6px 4px 12px; border-radius: 14px; font-size: 14px; line-height: 1.45; }
+.st-tx { flex: 1; min-width: 0; position: relative; }
+.st-talk.slim .st-say p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.st-more { display: none; position: absolute; right: 0; bottom: 0; padding-left: 18px; background: linear-gradient(90deg, transparent, var(--card) 16px); color: var(--blue); font-size: 12px; font-weight: 800; }
+.st-talk.is-cut .st-tx { cursor: pointer; }
+.st-talk.is-cut .st-more { display: block; }
+.st-talk.is-cut p:focus-visible { outline: 3px solid #7c9be0; outline-offset: 2px; }
+/* 펼치면 아래 3D 화면 위에 떠서 덮는다(자리를 밀지 않는다) */
+.st-talk.slim.is-open { align-items: flex-start; }
+.st-talk.slim.is-open .st-say { position: relative; z-index: 5; height: auto; min-height: 100%; box-shadow: 0 8px 20px rgba(27,35,64,.18); }
+.st-talk.slim.is-open p { display: block; overflow: visible; }
+.st-talk.slim.is-open .st-more { position: static; display: block; padding: 0; background: none; text-align: right; }
+.st-talk.slim .st-replay { flex: none; min-height: 44px; margin: 0; }
+.st-voice { flex: none; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--navy2); font-size: 13px; font-weight: 800; cursor: pointer; }
+.st-voice[aria-pressed="false"] { color: var(--sub); background: var(--bg); }
 .st-plan { list-style: none; padding: 0; display: grid; gap: 8px; }
 .st-plan li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
 .st-plan b { display: inline-block; min-width: 72px; color: var(--blue); }
@@ -149,6 +174,11 @@ a.st-btn { display: inline-flex; align-items: center; justify-content: center; t
   .st-lab .lab-lbl { min-width: 44px; }
   .st-lab .modes button { padding: 0 10px; min-width: 44px; font-size: 15px; }
   .st-nav { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .st-talk.slim { height: 48px; margin-bottom: 4px; }
+  .st-talk.slim img { width: 32px; height: 32px; }
+  .st-talk.slim .st-say { height: 48px; padding: 2px 2px 2px 10px; font-size: 13px; line-height: 1.4; }
 }
-@media (max-width: 600px) { body { font-size: 16px; } .st-main h1 { font-size: 25px; } .st-qt { font-size: 17px; } }
-@media (prefers-reduced-motion: reduce) { .st-nav .pulse { animation: none; } .st-progress i { transition: none; } }
+@media (max-width: 600px) { body { font-size: 16px; } .st-main h1 { font-size: 25px; } .st-qt { font-size: 17px; }
+  .st-top { gap: 6px; padding-left: 12px; padding-right: 12px; } .st-top .st-back, .st-voice { padding: 0 10px; }
+  .st-talk.slim .st-replay { width: 44px; justify-content: center; padding: 0; } .st-talk.slim .st-replay span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (prefers-reduced-motion: reduce) { .st-nav .pulse, .st-talk.is-playing img { animation: none; } .st-talk.is-playing img { box-shadow: 0 0 0 3px rgba(36,86,196,.35); } .st-progress i { transition: none; } }
