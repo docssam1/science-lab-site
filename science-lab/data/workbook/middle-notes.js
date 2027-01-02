@@ -1,9 +1,11 @@
 // 중·고등 「G-Science 실험노트」의 탐구 갈래 표. 교재 자료(data/textbook/<단원>.js)의 탐구를 읽고 손으로 나눈 것 — 제목·낱말로 어림하지 않는다.
-// NOTES[단원][k] = { kind, given, graph }  (k = 단원 안 탐구 차례, 1부터)
+// NOTES[단원][k] = { kind, given, graph, show, table }  (k = 단원 안 탐구 차례, 1부터)
 //   kind  'exp' 조건을 바꾸어 가며 하는 실험 · 'obs' 관찰·측정·만들기 · 'data' 주어진 자료 해석 · 'talk' 조사·토의·설계·계획
 //   given 표에서 학생용에도 찍는 칸: 'all' | { cols: [...] } | { rows: [...] } (0부터, 첫 열은 늘 찍힘). 없으면 첫 열만.
 //         학생이 실험·관찰·계산으로 얻는 값과 물음의 답이 되는 칸은 비운다.
 //   graph 학생이 그래프를 그려야 하는 탐구(모눈 칸을 넣는다)
+//   show  학생용에도 결과 그림(resultFig·resultCap)을 「자료」로 찍는다(그 그림을 보아야 물음을 풀 수 있는 탐구)
+//   table 교재에 표가 없을 때 실험노트에만 찍는 자료 표 { head, rows } (given: 'all'과 함께)
 export const NOTES = {
   'bio-u01': {
     1: { kind: 'data' },
@@ -25,7 +27,7 @@ export const NOTES = {
     5: { kind: 'talk' },
   },
   'chem-u01': {
-    1: { kind: 'talk' },
+    1: { kind: 'talk', show: true },
     2: { kind: 'obs', given: 'all' },
     3: { kind: 'exp' },
   },
@@ -49,7 +51,7 @@ export const NOTES = {
   },
   'earth-u01': {
     1: { kind: 'data', given: 'all', graph: true },
-    2: { kind: 'data' },
+    2: { kind: 'data', show: true },
     3: { kind: 'data', given: 'all', graph: true },
   },
   'earth-u02': {
@@ -108,7 +110,7 @@ export const NOTES = {
   },
   'm11-u01': {
     1: { kind: 'exp', given: { rows: [0] } },
-    2: { kind: 'talk', given: { cols: [1, 2, 3] } },
+    2: { kind: 'talk', given: { cols: [1, 2, 3] }, show: true },
   },
   'm11-u02': {
     1: { kind: 'obs' },
@@ -153,7 +155,7 @@ export const NOTES = {
     2: { kind: 'obs' },
     3: { kind: 'obs' },
     4: { kind: 'exp' },
-    5: { kind: 'data' },
+    5: { kind: 'data', show: true },
   },
   'm21-u03': {
     1: { kind: 'exp' },
@@ -202,7 +204,7 @@ export const NOTES = {
     2: { kind: 'data', given: 'all' },
     3: { kind: 'data', given: { cols: [1] } },
     4: { kind: 'exp' },
-    5: { kind: 'data' },
+    5: { kind: 'data', show: true },
   },
   'm31-u03': {
     1: { kind: 'talk', given: 'all', graph: true },
@@ -219,7 +221,7 @@ export const NOTES = {
     1: { kind: 'obs' },
     2: { kind: 'exp' },
     3: { kind: 'obs' },
-    4: { kind: 'data', graph: true },
+    4: { kind: 'data', graph: true, given: 'all', table: { head: ['시간(분)', '0', '30', '60', '90', '120', '180'], rows: [['혈당량(mg/100 mL)', '90', '130', '140', '120', '100', '90'], ['인슐린(상댓값)', '10', '40', '55', '35', '20', '10']] } },
   },
   'm32-u02': {
     1: { kind: 'exp' },
@@ -229,7 +231,7 @@ export const NOTES = {
     5: { kind: 'data', given: 'all' },
   },
   'm32-u03': {
-    1: { kind: 'data', graph: true },
+    1: { kind: 'data', graph: true, given: 'all', table: { head: ['때', '1~2월', '3~4월', '5~6월', '7~8월', '9~10월', '11~12월'], rows: [['호우(회)', '0', '1', '8', '31', '9', '0'], ['태풍(회)', '0', '0', '0', '9', '6', '0'], ['대설(회)', '12', '0', '0', '0', '0', '7']] } },
     2: { kind: 'talk', given: { cols: [1] } },
   },
   'm32-u04': {

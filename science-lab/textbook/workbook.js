@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const teacher = params.get('mode') === 'teacher';
-const V = '13';
+const V = '14';
 // 아이가 쓰는 줄 간격·표 칸 높이(mm): 3·4학년 11, 5·6학년 10. 쪽이 모자라 줄여도 LINE_MIN 아래로는 안 내린다.
 const LINE_MIN = 10;
 const LINE = /^s[34]/.test(unit) ? 11 : LINE_MIN;
