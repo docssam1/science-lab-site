@@ -34,6 +34,28 @@ const table = (t) => (t ? `<div class="st-tablewrap"><table class="st-table"><th
 const docssam = (text, mood = 'B2-thinking', cls = '') => `<div class="st-talk${cls}"><img src="../assets/docssam-${mood}.webp" alt="독쌤"><div class="st-say"><p>${fmt(text)}</p><button type="button" class="st-replay" disabled></button></div></div>`;
 const voiceButton = '<button type="button" class="st-voice"></button>';
 
+// 얇은 말풍선(실험 장)의 글이 잘렸으면 눌러서 펼친다. 펼친 글은 아래 화면 위에 떠서 자리를 밀지 않는다.
+function expandable(talk) {
+  const p = talk.querySelector('p');
+  const box = document.createElement('div'); box.className = 'st-tx';
+  const more = document.createElement('span'); more.className = 'st-more'; more.setAttribute('aria-hidden', 'true');
+  p.before(box); box.append(p, more);
+  const open = () => talk.classList.contains('is-open');
+  const set = (on) => { talk.classList.toggle('is-open', on); p.setAttribute('aria-expanded', String(on)); more.textContent = on ? '접기' : '더 보기'; };
+  const check = () => {
+    if (open()) return;
+    const cut = p.scrollHeight > p.clientHeight + 2;
+    talk.classList.toggle('is-cut', cut);
+    if (cut) { p.setAttribute('role', 'button'); p.tabIndex = 0; set(false); }
+    else ['role', 'tabindex', 'aria-expanded'].forEach((a) => p.removeAttribute(a));
+  };
+  const flip = () => { if (talk.classList.contains('is-cut')) set(!open()); };
+  box.onclick = flip;
+  p.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+  new ResizeObserver(check).observe(p);
+  document.fonts?.ready.then(check);
+}
+
 function block(b) {
   if (b.p) return `<p class="st-p">${fmt(b.p)}</p>`;
   if (b.ul) return `<ul class="st-list">${b.ul.map((t) => `<li>${fmt(t)}</li>`).join('')}</ul>`;
@@ -164,6 +186,7 @@ function labView(main, Q, k, opts, alive = () => true) {
     <details class="st-how"><summary>실제 실험은 이렇게 해요</summary>${Q.kit ? `<p><b>준비물</b> ${fmt(Q.kit)}</p>` : ''}<ol class="st-list">${(Q.steps || []).map((t) => `<li>${fmt(t)}</li>`).join('')}</ol>${Q.safe ? `<p class="st-safe"><b>안전</b> ${fmt(Q.safe)}</p>` : ''}${figure(Q.fig, Q.cap)}</details>
     ${guide ? docssam(guide.text, 'B2-thinking', ' slim') : ''}<div class="st-lab"><p class="st-hint">실험실을 켜는 중이에요…</p></div>`);
   const host = main.querySelector('.st-lab');
+  if (guide) expandable(main.querySelector('.st-talk.slim'));
   let handle = null, dead = false;
   LABS[k]().then((m) => {
     if (dead || !alive()) return null;
