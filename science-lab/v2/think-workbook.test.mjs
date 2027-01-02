@@ -1,10 +1,10 @@
-// 교과 연결 사고력 편집 교재(문제집형 A4) — 4-2 Ⅳ 기후변화(c22-s42-u04) · 3-2 Ⅳ 감염병(c22-s32-u04).
+// 교과 연결 사고력 편집 교재(문제집형 A4, 사이트가 실제로 쓰는 revised-workbook-paper.js로 그린다) — 4-2 Ⅳ 기후변화(c22-s42-u04) · 3-2 Ⅳ 감염병(c22-s32-u04).
 // 지킬 것: ① 학생용에 정답·해설이 없다 ② 교사용은 모든 문항 아래 정답 + 정답·해설 쪽 ③ 빠른 정답표가 모든 문항을 덮는다
 // ④ 문항 형식이 다양하고 객관식 정답 자리가 고르다 ⑤ 그림 파일이 모두 있다 ⑥ 모형 수치가 3D 실험실과 같다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { makeWorkbookPaper } from './think-workbook-paper.js';
+import { makeWorkbookPaper } from './revised-workbook-paper.js';
 import { seaModel } from '../scenes/sealevel-model.js';
 import { glitterModel } from '../scenes/glitter-model.js';
 

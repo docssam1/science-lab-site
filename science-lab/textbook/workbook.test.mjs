@@ -26,3 +26,14 @@ for (const f of fs.readdirSync(dir).filter(f => /^s[0-9]+-u[0-9]+\.js$/.test(f))
   });
   test(`${id} 만든 사람의 말이 없다`, () => assert.doesNotMatch(JSON.stringify(W), /모형 값|모형 그림|가상|나만의|실제와 다를 수|안쌤|줄기과학/));
 }
+
+// 칸 크기 규칙(실제 높이는 tools/textbook-check/workbook.mjs가 잰다)
+test('쓰는 줄·표 칸은 3·4학년 11mm, 5·6학년 10mm이고 줄여도 10mm', () => {
+  const js = fs.readFileSync(new URL('workbook.js', import.meta.url), 'utf8'), css = fs.readFileSync(new URL('workbook.css', import.meta.url), 'utf8');
+  assert.match(js, /const LINE_MIN = 10;/);
+  const rule = js.match(/const LINE = (.+);/)[1], line = unit => new Function('unit', 'LINE_MIN', `return ${rule}`)(unit, 10);
+  assert.deepEqual(['s31-u01', 's42-u04', 's51-u01', 's62-u04'].map(line), [11, 11, 10, 10]);
+  assert.match(css, /\.wb-lines > i, \.wb-memo > i \{[^}]*height: var\(--line\)/);
+  assert.match(css, /\.wb-table tbody td \{ height: var\(--line\)/);
+  assert.doesNotMatch(css, /8\.6mm/);
+});
