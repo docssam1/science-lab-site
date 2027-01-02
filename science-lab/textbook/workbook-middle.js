@@ -28,7 +28,7 @@ export async function load(unit, V) {
   const [t, f] = await Promise.all([import(`../data/textbook/${unit}.js?v=${V}`), import(`../data/textbook/${unit}.figures.js?v=${V}`)]);
   const book = { ...t.book, sem: subject(unit, t.book) };
   // 빈칸 문장은 중학교만 있다. 파일이 없는 단원은 줄.
-  const cloze = /^m/.test(unit) ? await import(`../data/workbook/cloze/${unit}.js?v=${V}`).then(m => m.cloze, () => ({})) : {};
+  const cloze = await import(`../data/workbook/cloze/${unit}.js?v=${V}`).then(m => m.cloze, () => ({}));
   return { book, W: { title: 'G-Science 실험노트', figs: f.FIG, src: t.book, cloze } };
 }
 
@@ -84,7 +84,7 @@ export async function build(T) {
     </section>`);
   }
   function guide() {
-    const how = ['목표와 과정을 읽고 준비물을 챙겨요.', '하기 전에 결과를 예상하고 까닭을 적어요. 지우지 않아요.', '잰 값은 단위와 함께, 본 것은 본 대로 적어요.', high ? '표를 근거로 물음에 답하고 결론을 한두 문장으로 써요.' : '표를 근거로 빈칸을 채워 해석과 결론을 완성해요.'];
+    const how = ['목표와 과정을 읽고 준비물을 챙겨요.', '하기 전에 결과를 예상하고 까닭을 적어요. 지우지 않아요.', '잰 값은 단위와 함께, 본 것은 본 대로 적어요.', high ? '표를 근거로 빈칸을 채우고, 결론은 내 말로 써요.' : '표를 근거로 빈칸을 채워 해석과 결론을 완성해요.'];
     const good = [['용수철이 많이 늘어났다.', '추 2개를 매달았을 때 용수철이 6 cm 늘어났다.'], ['온도가 올라갔다.', '3분 동안 물의 온도가 22 ℃에서 31 ℃로 올라갔다.'], ['가설이 틀려서 지웠다.', '가설과 달랐다. 까닭은 마찰을 생각하지 못했기 때문이다.']];
     const safety = ['보안경과 실험복을 갖추고, 선생님 안내에 따라 실험해요.', '시약은 맛보거나 직접 냄새 맡지 않아요.', '깨진 유리와 쓰고 남은 시약은 정해진 곳에 버려요.', '잰 값을 고치지 않아요. 이상한 값은 다시 재요.'];
     T.page(T.badge('쓰는', '법'), '이 노트를 쓰는 방법', `

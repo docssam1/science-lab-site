@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const teacher = params.get('mode') === 'teacher';
-const V = '11';
+const V = '12';
 // 아이가 쓰는 줄 간격·표 칸 높이(mm): 3·4학년 11, 5·6학년 10. 쪽이 모자라 줄여도 LINE_MIN 아래로는 안 내린다.
 const LINE_MIN = 10;
 const LINE = /^s[34]/.test(unit) ? 11 : LINE_MIN;
@@ -206,9 +206,10 @@ function memo(pg, label = '궁금한 점') {
 }
 // 빈칸 문장 탐구: 줄이 줄어 남는 자리는 물음·단계 사이 간격으로 고르게 나눈다(빈 줄은 덧붙이지 않는다). 한 곳에 most(mm)까지.
 // 관찰 칸·그래프·변인 표 위 간격은 그러고도 38mm 넘게 빌 때만 벌린다.
+// 단계 제목 바로 아래(결과 해석)는 벌리지 않는다. 제목이 내용과 떨어져 보인다.
 function spread(pg, most = 20) {
   const body = bodyOf(pg);
-  for (const sel of ['.wb-qa, .wb-learn, .wb-step, .wbm-read, .wb-more-top, .wb-h, .wb-guess > .wb-big ~ .wb-ask', '.wb-see, .wb-drawn, .wbm-graph, .wbm-var-row']) {
+  for (const sel of ['.wb-qa, .wb-learn, .wb-step, .wb-more-top, .wb-h, .wb-guess > .wb-big ~ .wb-ask', '.wb-see, .wb-drawn, .wbm-graph, .wbm-var-row']) {
     const gaps = [...body.querySelectorAll(sel)].filter(e => e !== body.firstElementChild);
     const base = gaps.map(e => parseFloat(getComputedStyle(e).marginTop));
     const set = mm => gaps.forEach((e, i) => e.style.setProperty('margin-top', `${base[i] + mm * MM}px`, 'important'));
