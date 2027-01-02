@@ -23,7 +23,9 @@ const items = () => {
     `<path d="M-17 1l9-8h25l-9 8z" ${s}/><path d="M-17 1H8v20h-25z" fill="#fdf6e3" stroke="${C.ink}" stroke-width="1"/><path d="M8 1l9-8v20l-9 8z" fill="#f1e7cc" stroke="${C.ink}" stroke-width="1"/>`,
   ];
   const names = ['달걀 껍데기', '대리석 조각', '삶은 달걀흰자', '두부'];
-  return svg(480, 128, put.fit('sol-hcl', 2, 4, 96, 100).g + label(50, 120, '묽은 염산') + names.map((t, i) => `<g transform="translate(${138 + i * 68} 58)">${art[i]}</g>` + label(138 + i * 68, 106, t, { size: 10 })).join('') + put.fit('sol-naoh', 382, 4, 96, 100).g + label(430, 114, '묽은 수산화', { size: 10.5 }) + label(430, 126, '나트륨 용액', { size: 10.5 }));
+  // 이름이 9pt로 읽히게 물질 사이를 넓게 벌린다.
+  const name = (x, y, t) => label(x, y, t, { size: 18 });
+  return svg(660, 144, put.fit('sol-hcl', 2, 4, 96, 100).g + name(50, 124, '묽은 염산') + names.map((t, i) => `<g transform="translate(${164 + i * 112} 58)">${art[i]}</g>` + name(164 + i * 112, 108, t)).join('') + put.fit('sol-naoh', 562, 4, 96, 100).g + name(610, 120, '묽은 수산화') + name(610, 140, '나트륨 용액'));
 };
 
 export const workbook = {
