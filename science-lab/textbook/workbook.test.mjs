@@ -55,3 +55,10 @@ for (const unit of ['s41-u01', 's62-u03']) test(`${unit} 쪽을 만들면 STEP �
   catch (e) { assert.fail(String(e.stdout) + String(e.stderr)); }
   finally { fs.rmSync(out, { recursive: true, force: true }); }
 });
+// 탐구 뒤에 덧붙는 「한 걸음 더」: 번호 ①~④, STEP 배지·「궁금한 점」·예시 답 없음
+test('덧붙는 「한 걸음 더」 쪽의 짜임', () => {
+  const js = fs.readFileSync(new URL('workbook.js', import.meta.url), 'utf8');
+  const page = js.slice(js.indexOf('function morePage'), js.indexOf('function evenUp'));
+  for (const t of ['한 걸음 더', '하나만 바꿔서 다시 해 봐요', '바꿔 보고 싶은 것', '나의 예상', '해 본 모습', '그림이나 사진으로 남겨요', '알게 된 점', '한 가지만 바꾸고, 나머지는 똑같이 해요.', "doc('B4-encourage'"]) assert.ok(page.includes(t), t);
+  assert.doesNotMatch(page, /궁금한 점|step\(|ans\(/);
+});

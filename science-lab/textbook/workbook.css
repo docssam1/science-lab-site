@@ -150,6 +150,13 @@
 .wb-memo { margin-top: 5mm; }
 .wb-free { margin-bottom: 7mm; }
 
+/* 덧붙는 「한 걸음 더」 쪽: 그림 칸이 남는 자리를 갖는다 */
+.wb-sub small { margin-left: 3mm; vertical-align: .5mm; font: 700 9pt/1.5 var(--sans); color: var(--sec-d); background: var(--sec-t); border-radius: 3mm; padding: .4mm 3mm; }
+.wb-more .wb-body > .wb-box { flex: 1 1 0; height: auto !important; }
+.wb-more-top { display: flex; align-items: flex-end; gap: 4mm; margin-bottom: 1mm; border-bottom: .8mm solid var(--sec-t); }
+.wb-more-top .wb-sub { margin: 0 auto 3mm 0; }
+.wb-more-top .wb-bubble { align-self: center; padding: 1.4mm 3.4mm 1.8mm; }
+
 /* 빠듯한 쪽: 위아래 여백만 줄인다(글자와 쓰는 칸은 그대로) */
 .wb-page.tight .wb-step { margin: 2mm 0 1.4mm; }
 .wb-page.tight .wb-step:first-child { margin-top: 0; }
