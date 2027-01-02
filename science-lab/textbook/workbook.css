@@ -100,6 +100,11 @@
 .wb-lines .wb-a { position: absolute; inset: 0 2.4mm; padding-top: 1.4mm; overflow: hidden; line-height: var(--line); }
 .wb-a { color: var(--red); font-style: normal; font-weight: 700; font-size: 11pt; line-height: 1.4; }
 
+/* 빈칸 문장: 물음 글이 시작하는 자리(번호 7mm + 2mm)에 맞춘다. 줄 간격과 빈칸 높이는 쓰는 줄(--line), 폭은 답 글자 수 × --cw */
+.wb-page .wb-cz { margin: 0 0 .6mm 9mm; line-height: var(--line); word-break: keep-all; text-wrap: pretty; }
+.wb-cz .wb-blank { box-sizing: border-box; min-width: 0; width: max(18mm, calc(var(--n) * var(--cw) + 4mm)); height: var(--line); line-height: var(--line); vertical-align: top; }
+.wb-cz-more { margin-left: 9mm; }
+
 /* 예상 · 그림 칸 */
 .wb-guess { margin-bottom: 4mm; }
 .wb-sketch-row { display: flex; align-items: stretch; gap: 4mm; }
@@ -122,7 +127,8 @@
 .wb-page .wb-table tbody th { background: var(--sec-t); color: var(--sec-d); font-weight: 700; }
 .wb-page .wb-table tbody tr:nth-child(even) td { background: #f7f2e7; }
 .wb-page .wb-vars th { width: 42mm; }
-.wb-page .wb-vars td { text-align: left; }
+/* 실험노트의 모든 표 칸은 가로·세로 가운데(긴 글이 두 줄이 되어도) */
+.wb-page table th, .wb-page table td { text-align: center; vertical-align: middle; }
 
 .wb-draws { display: grid; grid-template-columns: repeat(var(--c), 1fr); gap: 2.6mm; margin-bottom: 2mm; }
 .wb-draws > div { border: .6mm solid var(--edge); border-radius: 3.4mm; overflow: hidden; padding-bottom: 1.4mm; text-align: center; }
@@ -158,6 +164,7 @@
 .wb-more-top { display: flex; align-items: flex-end; gap: 4mm; margin-bottom: 1mm; border-bottom: .8mm solid var(--sec-t); }
 .wb-more-top .wb-sub { margin: 0 auto 3mm 0; }
 .wb-more-top .wb-bubble { align-self: center; padding: 1.4mm 3.4mm 1.8mm; }
+.wb-more-top.wb-cont { margin-top: 5mm; }
 .wb-done .wb-sub small { display: block; width: max-content; margin: 1mm 0 0; }
 /* 시험하기 아래에 이어 담은 고치기 제목 */
 .wb-table + .wb-sub { margin-top: 7mm; }
@@ -175,6 +182,7 @@
 .wb-page.tight .wb-ask.wb-big { margin-top: 0; }
 .wb-page.tight .wb-guess { margin-bottom: 2mm; }
 .wb-page.tight .wb-table { margin-bottom: 1.6mm; }
+.wb-page.tight .wb-cz { margin-bottom: 0; }
 .wb-page.tight .wb-learn { margin-top: 2mm; }
 .wb-page.tight .wb-learn > div { padding: 1.4mm 0 1mm; }
 .wb-page.tight .wb-learn p { margin: .4mm 0 0; line-height: calc(var(--line) + .4mm); }
@@ -217,9 +225,9 @@
 .wb-toc-end .wb-bubble { align-self: center; max-width: 92mm; }
 
 /* 돌아보기 · 안내 */
-.wb-page .wb-self td.t { text-align: left; font-weight: 700; }
+.wb-page .wb-self td.t { font-weight: 700; }
 .wb-page .wb-self th, .wb-page .wb-self td { height: 10mm; font-size: 12.5pt; }
-.wb-page .wb-good th, .wb-page .wb-good td { text-align: left; height: 10mm; font-size: 12.5pt; padding: .8mm 3mm; }
+.wb-page .wb-good th, .wb-page .wb-good td { height: 10mm; font-size: 12.5pt; padding: .8mm 3mm; }
 .wb-page .wb-good th:first-child, .wb-page .wb-good td:first-child { width: 56mm; }
 .wb-page .wb-good td:first-child { color: var(--soft); background: #f3efe6; }
 .wb-page .wb-good td:last-child { font-weight: 700; }
@@ -267,3 +275,119 @@
 .wb-name { left: 15mm; right: 15mm; bottom: 9mm; display: flex; align-items: flex-end; gap: 3mm; background: #fff; border: .8mm solid var(--sec); border-radius: 8mm; padding: 1mm 8mm 3mm; font: 400 12.5pt/1.5 var(--round); }
 .wb-name i { flex: 1; border-bottom: .4mm solid var(--edge); height: 9mm; }
 @media print { .wb-cover { margin: 0; } }
+
+/* ── 중·고등 실험노트(workbook-middle.js, #tb.wbm). 초등 지면에는 걸리지 않는다. */
+/* 고등 제목·이름표는 Jua 대신 GF Sans 800 */
+@font-face { font-family: "GF Head"; src: url("../assets/fonts/gf-sans/gf-sans-extrabold.woff2") format("woff2"); font-weight: 100 900; }
+.wbm-high .wb-page { --round: "GF Head", var(--sans); }
+.wbm .wb-page { font-size: 11.5pt; line-height: 1.65; }
+.wbm .wb-bubble p, .wbm .wb-talk .wb-bubble p { font-size: 11.5pt; line-height: 1.5; }
+.wbm .wb-page .wb-table { font-size: 11.5pt; }
+.wbm .wb-page .wb-good th, .wbm .wb-page .wb-good td, .wbm .wb-page .wb-self th, .wbm .wb-page .wb-self td { height: 9mm; font-size: 11.5pt; }
+.wbm .wb-page .wb-good th:first-child, .wbm .wb-page .wb-good td:first-child { width: 52mm; }
+.wbm .wb-flow li { grid-template-columns: 50mm minmax(0, 1fr); }
+/* 머리띠: 위에 과목·단원, 아래에 탐구 제목(길면 두 줄) */
+.wbm .wb-page .tb-crumb { flex: 1; min-width: 0; white-space: normal; padding-top: 4mm; }
+.wbm .wb-page .tb-crumb > span { flex: 1; min-width: 0; line-height: 1.16; font-size: 19pt; text-wrap: balance; }
+.wbm .wb-page.odd .tb-crumb > span { text-align: right; }
+.wbm .wb-page .tb-unit { position: absolute; top: 2.4mm; left: 33mm; }
+.wbm .wb-page.odd .tb-unit { left: auto; right: 33mm; margin: 0; }
+.wbm .wb-page .wb-badge { margin-top: -4mm; }
+/* 표지 */
+.wbm .wb-talk { bottom: auto; top: 222mm; left: 84mm; }
+.wbm .wb-cover .tb-tab { white-space: nowrap; }
+.wbm .wb-unitname { font-size: 32pt; }
+.wbm .wb-unitname > span { text-wrap: balance; }
+/* 차례 */
+.wbm-3d { display: inline-block; margin-left: 2mm; vertical-align: .4mm; padding: 0 2mm; border: .4mm solid var(--sec); border-radius: 3mm; color: var(--sec-d); background: #fff; font: 700 9pt/1.5 var(--sans); }
+/* STEP 1 */
+.wbm-lab .wb-need > .wb-tag, .wbm-lab .wb-how > .wb-tag, .wbm-lab .wb-safe > .wb-tag { width: 19mm; text-align: center; padding-left: 1mm; padding-right: 1mm; }
+.wbm-lab .wb-safe { margin-left: -3mm; margin-right: -3mm; padding-left: 2.5mm; }
+.wbm-goal { flex: 1; min-width: 0; font-weight: 700; }
+.wbm .wb-fig.wb-before { margin-top: 1mm; }
+.wbm .wb-fig.wb-before svg { max-height: 46mm; }
+/* 분수(교재 표기)는 번호 동그라미·체크 꼴을 받지 않는다 */
+.wbm .wb-page .tb-frac > i { display: block !important; width: auto !important; height: auto !important; margin: 0 !important; border-radius: 0 !important; background: none !important; color: inherit !important; font: inherit !important; line-height: 1.18 !important; }
+/* 쓰는 법 쪽은 자리가 넉넉해 간격을 넓힌다 */
+.wbm .wb-guide .wb-flow { gap: 3mm; }
+.wbm .wb-guide .wb-flow li { padding-top: 2.4mm; padding-bottom: 2.4mm; }
+.wbm .wb-guide .wb-h { margin: 6mm 0 2.4mm; }
+.wbm .wb-guide .wb-safety { padding: 3mm 5mm; }
+.wbm .wbm-lab.wbm-c1 .wb-fig svg { max-height: 34mm; }
+.wbm .wbm-lab.wbm-c3 .wb-fig svg { max-height: 30mm; }
+.wbm-side { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) 72mm; gap: 3mm; align-items: center; }
+.wbm .wbm-side .wb-fig svg { max-height: 48mm; }
+.wbm .wb-page.tight .wb-fig.wb-before svg { max-height: 30mm; }
+/* STEP 2 */
+.wbm .wb-guess { margin-bottom: 2mm; }
+.wbm-var-row { display: flex; align-items: flex-end; gap: 4mm; }
+.wbm-vars { flex: 1; min-width: 0; }
+.wbm-vars .wb-tag { margin-bottom: 1.4mm; }
+.wbm .wb-page .wbm-vars .wb-table { margin: 0; }
+.wbm .wbm-vars th { width: 38mm; }
+.wbm .wbm-var-row > .wb-tip { order: 2; flex-direction: row; align-items: flex-end; width: 80mm; border: 0; gap: 2.6mm; }
+.wbm .wbm-var-row .wb-tip .wb-bubble { align-self: center; flex: 1; }
+/* STEP 3 */
+.wbm .wb-page .wbm-table td .wb-a { font-size: 9.5pt; line-height: 1.15; }
+.wbm .wb-page .wbm-table.many { font-size: 9.5pt; }
+.wbm .wb-page .wbm-table.many th, .wbm .wb-page .wbm-table.many td { padding: .6mm 1mm; }
+.wbm .wb-see { margin-top: 0; min-height: 19mm; }
+.wbm-ex { padding: 11mm 4mm 0; color: var(--red); font-weight: 700; font-size: 10pt; line-height: 1.5; }
+.wbm-ex > b { position: absolute; right: 4mm; top: 2.6mm; }
+.wbm-ex > div { display: flex; gap: 4mm; align-items: flex-start; }
+.wbm-ex > div > div { flex: 1; min-width: 0; }
+.wbm-ex p { margin: 0 0 1mm; }
+.wbm-ex > div > .wb-fig { flex: none; width: 82mm; margin: 0 auto; }
+.wbm .wbm-ex .wb-fig svg { width: 100%; height: auto; max-height: 34mm !important; }   /* 잰 높이와 같게 */
+.wbm-ex figcaption { color: var(--red); }
+.wbm-graph .wb-ask { margin-top: 0; }
+.wbm-axis { display: flex; align-items: flex-end; gap: 2.4mm; margin: 0 0 2mm; font-size: 9pt; font-weight: 700; color: var(--sec-d); }
+.wbm-axis i { flex: 1; height: 9mm; border-bottom: .4mm solid var(--edge); margin-right: 4mm; }
+/* STEP 4 */
+/* 교사용 답: 답 글이 차지하는 높이만큼 종이 바탕을 깔아 쓰는 줄이 글자 뒤로 지나가지 않게 한다. */
+.wbm-a { position: absolute; inset: 0 0 auto; max-height: 100%; overflow: hidden; background: #fff; color: var(--red); font-weight: 500; font-size: 9pt; line-height: 1.25; padding: .6mm 2mm .8mm; }
+.wbm .wb-page .tb-frac { font-size: 1em; }
+.wbm-a p { margin: 0; }
+.wbm-a b { font-weight: 800; }
+.wbm-a .wbm-rub { font-size: 8.6pt; }
+.wbm-given { margin: .6mm 0 1mm 9mm; width: calc(100% - 9mm); font-size: 10pt; }
+.wbm-choices { list-style: none; margin: 0 0 1mm; padding: 0 0 0 9mm; }
+.wbm-choices.wide { display: flex; flex-wrap: wrap; gap: 0 8mm; }
+.wbm-choices i { font-style: normal; margin-right: 1.6mm; }
+.wbm-part > b { display: block; margin-top: 1mm; color: var(--sec-d); font-size: 10.5pt; }
+.wbm .wb-learn { margin-top: 3mm; padding-left: 3mm; }
+.wbm .wb-learn > div { display: flex; align-items: flex-start; gap: 3mm; padding: 1.6mm 0 2.4mm; }
+.wbm .wb-learn > div > .wb-tag { margin-top: 2mm; }
+.wbm .wb-learn > div > .wb-lines { flex: 1; }
+.wbm .wb-learn .wb-lines > i { border-color: var(--sec); }
+.wbm .wb-check { gap: 3mm; }
+.wbm .wb-check .wb-tag { background: none; }
+/* 중학교 빈칸 문장: 결과 해석·결론은 번호가 없어 들여 쓰지 않는다 */
+.wbm .wb-page .wbm-read > .wb-cz, .wbm .wb-page .wb-learn .wb-cz { margin-left: 0; }
+.wbm .wb-page .wb-learn > div > .wb-cz { flex: 1; min-width: 0; margin: 0; font-size: 11.5pt; font-weight: 500; line-height: var(--line); }
+/* 중학교 빈칸 문장 쪽을 두 쪽에 담으려고 조일 때(고등은 그대로) */
+.wbm:not(.wbm-high) .wbm-t.wb-page .wb-cz { margin-bottom: 0; }
+.wbm:not(.wbm-high) .wbm-t.wb-page .wb-ask { margin: .4mm 0 0; }
+.wbm:not(.wbm-high) .wbm-t.wb-page .wb-check { margin-top: 1mm; padding-bottom: .6mm; }
+/* 중학교 쓰는 법 쪽: 아래가 덜 비게 소제목 간격을 조금 더 둔다(고등은 그대로) */
+.wbm:not(.wbm-high) .wb-guide .wb-h { margin-top: 7mm; }
+.wb-page .wbm-cz-red { margin: 0; color: var(--red); font-weight: 500; font-size: 9pt; line-height: 1.6; }
+/* 두 쪽에 담으려고 조인 쪽 */
+.wbm .wbm-t .wb-step { margin: 1mm 0 1.4mm !important; }
+.wbm .wbm-t .wb-qa + .wb-qa > .wb-q { margin-top: 1.4mm; }
+.wbm .wbm-t .wb-learn { margin-top: 1.4mm; }
+.wbm .wbm-t .wb-learn > div { padding: .6mm 0 1.4mm; }
+.wbm .wbm-t .wbm-table { margin-bottom: 1.4mm; }
+.wbm-own-vars th small { display: block; font-size: 9pt; font-weight: 700; }
+.wbm .wb-page .wbm-own-vars th { width: 46mm; }
+/* 표에서 교재가 내준 값 */
+.wbm .wb-page .wbm-table td.wbm-g { font-size: 10pt; line-height: 1.2; }
+.wbm .wb-page .wbm-table.many td.wbm-g { font-size: 9pt; }
+.wbm-why { display: flex; align-items: flex-end; gap: 4mm; }
+.wbm-why > .wb-lines { flex: 1; min-width: 0; }
+.wbm .wbm-why > .wb-tip { flex-direction: row; align-items: flex-end; width: 80mm; border: 0; gap: 2.6mm; padding: 0; margin: 0; }
+.wbm .wbm-why .wb-tip .wb-bubble { align-self: center; flex: 1; }
+/* 표지: 영어 표어, 단원 실험 그림(바탕이 비친 장치 그림은 옅은 바탕에 통째로) */
+.wbm .wb-cover .wb-lead { font: 800 21pt/1.5 var(--sans); letter-spacing: -.01em; }
+.wbm .wb-photo.contain { background: linear-gradient(#fff 30%, #f8f0da); }
+.wbm .wb-photo.contain img { box-sizing: border-box; object-fit: contain; padding: var(--pad, 5mm); border-radius: 0; }
