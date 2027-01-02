@@ -156,6 +156,9 @@
 .wb-more-top { display: flex; align-items: flex-end; gap: 4mm; margin-bottom: 1mm; border-bottom: .8mm solid var(--sec-t); }
 .wb-more-top .wb-sub { margin: 0 auto 3mm 0; }
 .wb-more-top .wb-bubble { align-self: center; padding: 1.4mm 3.4mm 1.8mm; }
+.wb-done .wb-sub small { display: block; width: max-content; margin: 1mm 0 0; }
+/* 시험하기 아래에 이어 담은 고치기 제목 */
+.wb-table + .wb-sub { margin-top: 7mm; }
 
 /* 빠듯한 쪽: 위아래 여백만 줄인다(글자와 쓰는 칸은 그대로) */
 .wb-page.tight .wb-step { margin: 2mm 0 1.4mm; }
@@ -188,6 +191,8 @@
 .wb-make i { position: absolute; left: 2mm; top: 2mm; width: 7mm; height: 7mm; border-radius: 50%; background: var(--sec); color: #fff; font: 400 12.5pt/7mm var(--round); text-align: center; }
 .wb-make svg { display: block; width: 100%; height: auto; max-height: 26mm; margin: 0 auto; }
 .wb-make p { margin: 0; line-height: 1.6; }
+.wb-make.tall > div { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.wb-make.tall svg { max-height: var(--fig); height: var(--fig); }
 .wb-ideas { border-radius: 5mm; background: var(--sec-t); padding: 3mm 5mm; }
 .wb-ideas p { margin: 1mm 0 0; }
 

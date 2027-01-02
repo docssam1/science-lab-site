@@ -196,14 +196,33 @@ function memo(pg, label = '궁금한 점') {
   if (!fits(body)) return el.remove();
   for (let k = 0; k < 30; k++) { addLine(box); if (!fits(body)) { dropLine(box); break; } }
 }
+// 덧붙는 쪽의 번호 제목 + 빈 줄
+const write = (t, n, k, cap = k) => `${num([t], n)}<div class="wb-lines" data-cap="${cap}" style="--n:${k}">${'<i></i>'.repeat(k)}</div>`;
 // 탐구가 홀수 쪽 수로 끝나면 덧붙는 「한 걸음 더」 쪽(STEP은 넷뿐이라 번호 제목). 교사용도 빈 칸이다.
 function morePage(badge, title) {
-  const write = (t, n, k, cap = k) => `${num([t], n)}<div class="wb-lines" data-cap="${cap}" style="--n:${k}">${'<i></i>'.repeat(k)}</div>`;
   const pg = page(badge, title, `<div class="wb-more-top"><h2 class="wb-sub">한 걸음 더<small>하나만 바꿔서 다시 해 봐요</small></h2><div class="wb-bubble right"><b>독쌤</b><p>한 가지만 바꾸고, 나머지는 똑같이 해요.</p></div>${doc('B4-encourage', 24, [15, 645, 640])}</div>
     ${write('바꿔 보고 싶은 것', 1, 2)}${write('나의 예상', 2, 2)}
     ${num(['해 본 모습'], 3)}${drawBox('그림이나 사진으로 남겨요', 60)}
     ${write('알게 된 점', 4, 3, 4)}`, 'wb-more');
   fill(pg);
+}
+// 만들기가 홀수 쪽 수로 끝나면 덧붙는 「완성한 모습」 쪽. 그림 칸이 남는 자리를 갖는다. 교사용도 빈 칸이다.
+function donePage(badge, title, cls) {
+  page(badge, title, `<div class="wb-more-top"><h2 class="wb-sub">완성한 모습<small>사진을 붙이거나 그림으로 남겨요</small></h2><div class="wb-bubble right"><b>독쌤</b><p>끝까지 만들었어요! 완성한 모습을 남겨요.</p></div>${doc('B3-praise', 24, [15, 605, 610])}</div>
+    ${num(['완성한 모습'], 1)}<div class="wb-box"></div>
+    ${write('잘된 점', 2, 2)}${write('아쉬운 점과 다음에 고칠 곳', 3, 3)}`, `wb-more wb-done ${cls}`);
+}
+// 만드는 순서 쪽이 50mm 넘게 비면 그림을 글 위에 놓고 들어가는 만큼 키운다.
+function tallMake(pg) {
+  const body = bodyOf(pg), make = body.querySelector('.wb-make');
+  const zoom = pg.getBoundingClientRect().width / pg.offsetWidth;
+  if (!make || (body.getBoundingClientRect().bottom - body.lastElementChild.getBoundingClientRect().bottom) / zoom <= 50 * MM) return;
+  make.classList.add('tall');
+  const set = h => { make.style.setProperty('--fig', `${h}mm`); make.querySelectorAll('svg').forEach(name); };
+  let h = 26;
+  set(h);
+  if (!fits(body)) { make.classList.remove('tall'); make.querySelectorAll('svg').forEach(name); return; }
+  for (; h < 60; h++) { set(h + 1); if (!fits(body)) { set(h); break; } }
 }
 // 실험·만들기·나의 탐구는 늘 왼쪽 쪽(짝수)에서 시작한다. 홀수 쪽 수로 끝나면 적는 쪽을 덧붙인다.
 function evenUp(badge, title, cls) {
@@ -306,7 +325,7 @@ function labPages(L, i, src) {
 function makePages() {
   const M = book.make, cells = r => `<tr><th>${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join('')}</tr>`;
   const think = M.think.map((q, k) => `<p class="wb-ask wb-q"><i>${k + 1}</i>${esc(q)}</p>${lines(2, M.answers[k], 4)}`).map(h => `<div class="wb-qa">${h}</div>`);
-  const pages = flow(badge('만들기'), M.title, [
+  const groups = [
     `${meta()}<div class="wb-story">${M.story.map(t => `<p>${esc(t)}</p>`).join('')}</div>`,
     `${num(['준비물', '챙긴 것에 표시해요'], 1)}<ul class="wb-kit">${M.kit.map(k => `<li><u></u>${esc(k)}</li>`).join('')}</ul>`,
     `${num(['만드는 순서'], 2)}<div class="wb-make">${M.steps.map((s, i) => `<div><i>${i + 1}</i>${W.figs[s.fig]()}<p>${esc(s.t)}</p></div>`).join('')}</div>`,
@@ -316,9 +335,19 @@ function makePages() {
     `<h2 class="wb-sub">${esc(M.design.title)}</h2><div class="wb-story"><p>${esc(M.design.lead)}</p></div>${drawBox(M.design.draw, 60, 130)}`,
     ...M.design.fields.map(f => `<div class="wb-qa"><p class="wb-ask">${esc(f)}</p>${lines(2, '', 4)}</div>`),
     `${num(['생각해 보기'], 4)}${think[0]}`, ...think.slice(1),
-  ], 'c-green');
+  ];
+  let pages = flow(badge('만들기'), M.title, groups, 'c-green');
+  // 시험하기만 다음 쪽으로 넘어가면, 고치기(설계도)를 그 쪽에 이어 담고 그 뒤에서 쪽을 나눈다.
+  if (pages.length > 2) {
+    pages.forEach(p => p.remove());
+    const k = groups.indexOf(BREAK);
+    pages = flow(badge('만들기'), M.title, [...groups.slice(0, k), groups[k + 1], BREAK, ...groups.slice(k + 2)], 'c-green');
+    // 세 쪽에 펼친 만큼 설계도 칸과 줄이 더 늘어날 수 있다.
+    for (const p of pages.slice(1)) { p.querySelectorAll('[data-max]').forEach(b => { b.dataset.max = 180; }); p.querySelectorAll('.wb-lines').forEach(l => { l.dataset.cap = 6; }); }
+  }
   pages.forEach(fill);
-  evenUp(badge('만들기'), M.title, 'c-green');
+  tallMake(pages[0]);
+  if ($root.children.length % 2 === 0) donePage(badge('만들기'), M.title, 'c-green');
   return pages[0];
 }
 function ownPages() {

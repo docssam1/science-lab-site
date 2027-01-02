@@ -62,3 +62,11 @@ test('덧붙는 「한 걸음 더」 쪽의 짜임', () => {
   for (const t of ['한 걸음 더', '하나만 바꿔서 다시 해 봐요', '바꿔 보고 싶은 것', '나의 예상', '해 본 모습', '그림이나 사진으로 남겨요', '알게 된 점', '한 가지만 바꾸고, 나머지는 똑같이 해요.', "doc('B4-encourage'"]) assert.ok(page.includes(t), t);
   assert.doesNotMatch(page, /궁금한 점|step\(|ans\(/);
 });
+// 만들기 뒤에 덧붙는 「완성한 모습」: 머리·번호 ①~③·줄 수·독쌤 말, 예시 답·STEP 배지 없음
+test('덧붙는 「완성한 모습」 쪽의 짜임', () => {
+  const js = fs.readFileSync(new URL('workbook.js', import.meta.url), 'utf8');
+  const page = js.slice(js.indexOf('function donePage'), js.indexOf('function tallMake'));
+  for (const t of ['완성한 모습', '사진을 붙이거나 그림으로 남겨요', "num(['완성한 모습'], 1)", "write('잘된 점', 2, 2)", "write('아쉬운 점과 다음에 고칠 곳', 3, 3)", '끝까지 만들었어요! 완성한 모습을 남겨요.', "doc('B3-praise'"]) assert.ok(page.includes(t), t);
+  assert.doesNotMatch(page, /궁금한 점|step\(|ans\(/);
+  assert.match(js, /if \(\$root\.children\.length % 2 === 0\) donePage\(badge\('만들기'\)/);
+});
