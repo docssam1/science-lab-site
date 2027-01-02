@@ -91,6 +91,8 @@
 .wb-ask.wb-big { font-size: 14pt; font-weight: 800; margin-top: 0; line-height: 1.6; }
 .wb-q { display: grid; grid-template-columns: 7mm 1fr; gap: 2mm; align-items: start; }
 .wb-q i { display: grid; place-items: center; width: 7mm; height: 7mm; margin-top: .3mm; border-radius: 50%; background: var(--sec); color: #fff; font: 400 12.5pt/1 var(--round); }
+/* 둘째 물음부터: 번호 동그라미가 앞 답의 마지막 줄에서 3mm 떨어지게(빠듯한 쪽도 같다) */
+.wb-page .wb-qa + .wb-qa > .wb-q { margin-top: 2.7mm; }
 
 /* 쓰는 줄: 간격 --line(3·4학년 11mm, 5·6학년 10mm — workbook.js) */
 .wb-lines { position: relative; min-height: calc(var(--n) * var(--line)); }

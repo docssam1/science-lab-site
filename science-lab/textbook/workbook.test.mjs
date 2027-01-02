@@ -55,6 +55,13 @@ for (const unit of ['s41-u01', 's62-u03']) test(`${unit} 쪽을 만들면 STEP �
   catch (e) { assert.fail(String(e.stdout) + String(e.stderr)); }
   finally { fs.rmSync(out, { recursive: true, force: true }); }
 });
+test('수와 단위 사이는 줄이 갈리지 않는다', () => {
+  const js = fs.readFileSync(new URL('workbook.js', import.meta.url), 'utf8');
+  const esc = new Function(`${js.match(/const UNIT = .+;/)[0]}\n${js.match(/const esc = .+;/)[0]}\nreturn esc;`)();
+  assert.equal(esc('10 cm쯤 · 100 mL씩 · 30 ℃ <b>'), '10\u00a0cm쯤 · 100\u00a0mL씩 · 30\u00a0℃ &lt;b&gt;');
+  assert.equal(esc('2개 · 3 more · 1 mirror'), '2개 · 3 more · 1 mirror');
+});
+test('둘째 물음부터 번호가 윗줄에서 떨어진다', () => assert.match(fs.readFileSync(new URL('workbook.css', import.meta.url), 'utf8'), /\.wb-qa \+ \.wb-qa > \.wb-q \{ margin-top: 2\.7mm; \}/));
 // 탐구 뒤에 덧붙는 「한 걸음 더」: 번호 ①~④, STEP 배지·「궁금한 점」·예시 답 없음
 test('덧붙는 「한 걸음 더」 쪽의 짜임', () => {
   const js = fs.readFileSync(new URL('workbook.js', import.meta.url), 'utf8');
