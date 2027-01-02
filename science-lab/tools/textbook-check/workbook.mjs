@@ -25,8 +25,8 @@ for (const mode of modes.split(',')) {
   // 쪽 안 칸에서 내용이 아래로 넘쳐 잘리거나 쪽 번호 줄과 겹치는 곳
   const cut = await p.evaluate(() => [...document.querySelectorAll('.wb-page:not(.wb-cover)')].map(pg => {
     const body = pg.querySelector('.tb-body'); if (!body) return null; const limit = body.getBoundingClientRect().bottom + 2;
-    const hit = [...body.querySelectorAll('p,li,td,th,h3,h4,.wb-learn,.wb-check,.wb-box,.wb-lines.grow,figure,.tb-rail-memo,.tb-rail-tip,.tb-rail-qr,.wb-safe')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.bottom > limit; });
-    const squeezed = [...body.querySelectorAll('.wb-box,.wb-graph,.wb-lines.grow')].find(e => e.getBoundingClientRect().height < 36);
+    const hit = [...body.querySelectorAll('p,li,td,th,h2,h3,h4,.wb-learn,.wb-check,.wb-box,.wb-lines,.wb-lab,.wb-graph,.wb-tip,.wb-memo,.wb-end,figure,.wb-safe')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.bottom > limit; });
+    const squeezed = [...body.querySelectorAll('.wb-box,.wb-graph,.wb-lines')].find(e => e.getBoundingClientRect().height < 36);
     return hit ? `${pg.dataset.no}쪽 넘침「${hit.textContent.trim().slice(0, 16)}」` : squeezed ? `${pg.dataset.no}쪽 쓰는 칸이 좁음` : null;
   }).filter(Boolean).join(' · '));
   // 실제로 그려진 크기(쪽 폭 = 210mm). 줄·표 칸은 10mm 이상, 그림 칸은 60~75mm, 관찰 칸은 30~75mm.
@@ -35,12 +35,45 @@ for (const mode of modes.split(',')) {
     const range = a => a.length ? [Math.min(...a), Math.max(...a)] : null;
     const pages = [...document.querySelectorAll('.tb-page')], labs = {};
     pages.forEach(pg => { const t = pg.querySelector('.tb-crumb b')?.textContent; if (/^\d\d$/.test(t || '')) labs[t] = (labs[t] || 0) + 1; });
-    return { lines: range(h('.wb-lines > i')), memo: range(h('.wb-memo > i')), cells: range(h('.wb-table:not(.wb-toc):not(.wb-self):not(.wb-good) tbody tr > :first-child')), sketch: range(h('.wb-sketch')), see: range(h('.wb-see')),
+    return { lines: range(h('.wb-lines > i')), blanks: range(h('.wb-cells > i')), cells: range(h('.wb-table:not(.wb-toc):not(.wb-self):not(.wb-good) tbody tr > :first-child')), sketch: range(h('.wb-sketch')), see: range(h('.wb-see')),
       three: Object.keys(labs).filter(k => labs[k] > 2), ten: window.__tb.line > 10 ? pages.filter(pg => pg.style.getPropertyValue('--line') === '10mm').map(pg => +pg.dataset.no) : [] };
   });
-  const small = [size.lines, size.memo, size.cells].some(r => r && r[0] < 9.9) || (size.sketch && (size.sketch[0] < 59.9 || size.sketch[1] > 75.1)) || (size.see && (size.see[0] < 29.9 || size.see[1] > 75.1));
+  const small = [size.lines, size.blanks, size.cells].some(r => r && r[0] < 9.9) || (size.sketch && (size.sketch[0] < 59.9 || size.sketch[1] > 75.1)) || (size.see && (size.see[0] < 29.9 || size.see[1] > 75.1));
   // 교사용 답이 쓰는 줄 아래로 잘리는 곳(마지막 줄의 빈 아래 여백 2mm는 봐준다)
   const clipped = await p.evaluate(() => [...document.querySelectorAll('.wb-lines > .wb-a')].filter(a => a.scrollHeight > a.clientHeight + 9).map(a => a.closest('.tb-page').dataset.no + '쪽 답 잘림').join(' · '));
+  // 지면 약속: 실험마다 STEP 1~4, 독쌤(표지·쓰는 법·차례·마무리와 실험마다, 한 쪽에 하나, 글·쓰는 칸을 가리지 않음),
+  // 실험·만들기·나의 탐구는 왼쪽 쪽(짝수)에서 시작, 빈 쪽 없음, 8.5pt보다 작은 글 없음
+  const layout = await p.evaluate(() => {
+    const bad = [], pages = [...document.querySelectorAll('.tb-page')], labs = {}, seen = new Set();
+    pages.forEach(pg => {
+      const no = +pg.dataset.no, badge = pg.querySelector('.tb-crumb .wb-badge'), key = badge?.textContent.trim() + (badge ? pg.querySelector('.tb-crumb > span').textContent : '');
+      const b = badge?.querySelector('b')?.textContent;
+      if (b) labs[b] = labs[b] || [];
+      if (b) labs[b].push(pg);
+      if (badge && (b || /^(만들기|나의탐구)$/.test(badge.textContent.replace(/\s/g, ''))) && !seen.has(key)) { seen.add(key); if (no % 2) bad.push(`${no}쪽: 오른쪽 쪽에서 시작`); }
+      const docs = pg.querySelectorAll('.wb-doc');
+      if (docs.length > 1) bad.push(`${no}쪽 독쌤 ${docs.length}명`);
+      if (badge && !pg.querySelector('.wb-body').innerText.trim()) bad.push(`${no}쪽 빈 쪽`);
+      for (const d of docs) {
+        const r = d.getBoundingClientRect();
+        const hit = [...pg.querySelectorAll('p,li,td,th,h1,h3,h4,.wb-lines,.wb-box,.wb-bubble,.wb-name,.wb-unitname,.wb-check,.wb-cells')].find(e => { if (e.contains(d) || d.contains(e)) return false; const q = e.getBoundingClientRect(); return Math.min(r.right, q.right) - Math.max(r.left, q.left) > 2 && Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) > 2; });
+        if (hit) bad.push(`${no}쪽 독쌤이 「${hit.textContent.trim().slice(0, 12) || hit.className}」를 가림`);
+      }
+    });
+    const cover = ['.wb-unitname', '.wb-photo', '.wb-talk', '.wb-name', '.wb-lead', 'h1'].map(q => [q, pages[0].querySelector(q)?.getBoundingClientRect()]).filter(x => x[1]);
+    cover.forEach(([a, r], i) => cover.slice(i + 1).forEach(([c, q]) => { if (Math.min(r.right, q.right) - Math.max(r.left, q.left) > 2 && Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) > 2) bad.push(`표지 ${a}·${c} 겹침`); }));
+    [1, 2].forEach((no) => { if (!pages[no - 1].querySelector('.wb-doc')) bad.push(`${no}쪽 독쌤 없음`); });
+    if (!pages[2].querySelector('.wb-doc')) bad.push('차례 독쌤 없음');
+    if (!pages.at(-1).querySelector('.wb-doc')) bad.push('마무리 독쌤 없음');
+    for (const [no, list] of Object.entries(labs)) {
+      const steps = new Set(list.flatMap(pg => [...pg.querySelectorAll('[data-step]')].map(e => e.dataset.step)));
+      if ([...steps].sort().join('') !== '1234') bad.push(`탐구 ${no} STEP ${[...steps]}`);
+      if (!list.some(pg => pg.querySelector('.wb-tip .wb-doc')) || !list.some(pg => pg.querySelector('.wb-learn'))) bad.push(`탐구 ${no} 독쌤·알게 된 점 없음`);
+    }
+    const walk = document.createTreeWalker(document.getElementById('tb'), NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) { const e = n.parentElement; if (!n.textContent.trim() || e.closest('svg')) continue; if (parseFloat(getComputedStyle(e).fontSize) < 8.5 * 96 / 72 - .05) bad.push(`작은 글「${n.textContent.trim().slice(0, 12)}」`); }
+    return [...new Set(bad)].slice(0, 12).join(' · ');
+  });
   const words = await p.evaluate(() => (document.getElementById('tb').innerText.match(/모형 값|모형 그림|가상|모형 자료|예시 자료|예시 값|나만의|실제와 다를 수|undefined|NaN|\[object|\{\{|\*\*/g) || []).join(','));
   const shots = [];
   for (const pg of await p.locator('.tb-page').all()) shots.push((await pg.screenshot()).toString('base64'));
@@ -48,8 +81,8 @@ for (const mode of modes.split(',')) {
   await sheet.setContent(`<body style="margin:8px;background:#555;display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${shots.map(s => `<img style="width:100%" src="data:image/png;base64,${s}">`).join('')}</body>`);
   await sheet.screenshot({ path: path.join(out, `${unit}-wb-${mode}.png`), fullPage: true }); await sheet.close();
   await p.emulateMedia({ media: 'print' }); await p.pdf({ path: path.join(out, `${unit}-wb-${mode}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
-  if (info.over?.length || info.broken || errs.length || words || cut || small || clipped || !info.ready) bad++;
-  console.log(mode, JSON.stringify(info), JSON.stringify(size), small ? '칸 크기 규칙 어김' : '', cut || '', clipped, errs.slice(0, 5).join(' | '), words ? '쓰면 안 되는 말: ' + words : '');
+  if (info.over?.length || info.broken || errs.length || words || cut || small || clipped || layout || !info.ready) bad++;
+  console.log(mode, JSON.stringify(info), JSON.stringify(size), small ? '칸 크기 규칙 어김' : '', cut || '', clipped, layout, errs.slice(0, 5).join(' | '), words ? '쓰면 안 되는 말: ' + words : '');
   await p.close();
 }
 await b.close(); server.close(); process.exit(bad ? 1 : 0);

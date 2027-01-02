@@ -3,7 +3,7 @@
 const params = new URLSearchParams(location.search);
 const unit = /^[a-z0-9-]+$/.test(params.get('unit') || '') ? params.get('unit') : 's41-u01';
 const teacher = params.get('mode') === 'teacher';
-const V = '5';
+const V = '7';
 // 아이가 쓰는 줄 간격·표 칸 높이(mm): 3·4학년 11, 5·6학년 10. 쪽이 모자라 줄여도 LINE_MIN 아래로는 안 내린다.
 const LINE_MIN = 10;
 const LINE = /^s[34]/.test(unit) ? 11 : LINE_MIN;
@@ -13,195 +13,299 @@ const SEE = [30, 75];      // 「관찰한 모습」 칸 높이(mm)
 const $root = document.getElementById('tb');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ans = a => teacher ? `<em class="wb-a">${esc(a)}</em>` : '';
-const blank = s => esc(s).replace(/\{\{(.+?)\}\}/g, (_, a) => `<span class="wb-blank" style="--n:${Math.max(3, [...a].length + 1)}">${teacher ? `<em class="wb-a">${a}</em>` : ''}</span>`);
+// 빈칸: 여섯 글자 이하이고 띄어쓰기가 없으면 글자 칸(한 글자에 한 칸), 길면 밑줄. 빈칸 뒤 조사는 빈칸과 한 덩어리.
+const slot = a => [...a].length <= 6 && !/\s/.test(a)
+  ? `<span class="wb-cells">${[...a].map(c => `<i>${teacher ? `<em class="wb-a">${c}</em>` : ''}</i>`).join('')}</span>`
+  : `<span class="wb-blank" style="--n:${Math.max(3, [...a].length + 1)}">${teacher ? `<em class="wb-a">${a}</em>` : ''}</span>`;
+const blank = s => esc(s).replace(/\{\{(.+?)\}\}([^\s{]*)/g, (_, a, tail) => `<span class="nb">${slot(a)}${tail}</span>`);
+// 독쌤(전신 683×1024). crop = [왼쪽, 오른쪽, 아래] 그림 점. 폭(mm)에 맞춰 잘라 보이고, 비율은 그대로.
+const doc = (pose, w, [x0, x1, y1] = [0, 683, 1024]) => { const k = w / (x1 - x0), mm = n => `${Math.round(n * 100) / 100}mm`; return `<span class="wb-doc" style="width:${mm(w)};height:${mm(y1 * k)}"><img src="../assets/docssam-${pose}.webp" alt="독쌤" style="width:${mm(683 * k)};margin-left:${mm(-x0 * k)}"></span>`; };
+// 네 단계 이름표(실험마다 두 쪽에 걸쳐 1~4, 쓰는 법 쪽도 같은 꼴)
+const STEPS = ['실험 알아보기', '예상하기', '실험하고 적기', '알게 된 점'];
+const step = (n, hint, side = '') => `<div class="wb-step" data-step="${n}"><i><small>STEP</small>${n}</i><h3>${STEPS[n - 1]}</h3>${hint ? `<em>${esc(hint)}</em>` : ''}${side}</div>`;
 const cell = c => typeof c === 'string' && c.startsWith('?') ? `<td>${ans(c.slice(1))}</td>` : `<td>${esc(c)}</td>`;
 const table = t => `<table class="tb-table wb-table"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr><th>${esc(r[0])}</th>${r.slice(1).map(cell).join('')}</tr>`).join('')}</tbody></table>`;
 const h = (name, extra = '') => `<h3 class="wb-h">${esc(name)}${extra}</h3>`;
 // 쓰는 칸. grow가 있으면 남는 자리를 차지한다. 줄은 무늬가 아니라 실제 선(뷰어에서 색 면으로 깨지지 않게).
-const lines = (n, a, grow) => `<div class="wb-lines${grow ? ' grow' : ''}" style="--n:${n}">${'<i></i>'.repeat(grow ? 36 : n)}${ans(a || '')}</div>`;
+const lines = (n, a, cap) => `<div class="wb-lines" style="--n:${n}"${cap ? ` data-cap="${cap}"` : ''}>${'<i></i>'.repeat(n)}${ans(a || '')}</div>`;
+const tag = t => `<b class="wb-tag">${esc(t)}</b>`;
 const num = (t, n) => `<h3 class="tb-h wb-h"><i>${n}</i>${esc(t[0])}${t[1] ? `<small>${esc(t[1])}</small>` : ''}</h3>`;
-const part = (label, inner) => `<div class="tb-lab-part wb-part"><span class="tb-pill">${label}</span><div>${inner}</div></div>`;
-const drawBox = (label, cls = 'grow') => `<div class="wb-box ${cls}"><b>${esc(label)}</b></div>`;
-const graph = () => { const v = Array.from({ length: 31 }, (_, i) => `M${i * 6} 0V84`).join(''), h = Array.from({ length: 15 }, (_, i) => `M0 ${i * 6}H180`).join(''); return `<div class="wb-graph grow"><svg viewBox="0 0 180 84" preserveAspectRatio="none"><path d="${v}${h}" fill="none" stroke="#d8ccb0" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 0V84H180" fill="none" stroke="#191511" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg></div>`; };
+const drawBox = (label, h, max, cls = '') => `<div class="wb-box ${cls}" style="height:${h}mm"${max ? ` data-max="${max}"` : ''}><b>${esc(label)}</b></div>`;
+const graph = () => { const v = Array.from({ length: 31 }, (_, i) => `M${i * 6} 0V84`).join(''), h = Array.from({ length: 15 }, (_, i) => `M0 ${i * 6}H180`).join(''); return `<div class="wb-graph"><svg viewBox="0 0 180 84" preserveAspectRatio="none"><path d="${v}${h}" fill="none" stroke="#d8ccb0" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M0 0V84H180" fill="none" stroke="#191511" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg></div>`; };
 
 let book, W, QR = new Map();
 // 쪽을 만드는 대로 화면에 붙인다(칸 수는 실제 높이를 재서 정한다).
 const addPage = html => { $root.insertAdjacentHTML('beforeend', html); return $root.lastElementChild; };
-function page(tab, crumb, body, cls = '') {
-  // cls: 교재와 같은 꼭지 색(c-navy·c-green·c-blue·c-rose)
+function page(badge, title, body, cls = '') {
+  // cls: 교재와 같은 꼭지 색(c-green = 금색 만들기)
   const no = $root.children.length + 1;
   return addPage(`<section class="tb-page wb-page ${no % 2 ? 'odd' : 'even'} ${cls}" data-no="${no}">
-    <header class="tb-head"><div class="tb-tab">${esc(tab)}</div><div class="tb-crumb">${crumb}</div><div class="tb-unit">${esc(book.sem)} · ${book.no}단원 ${esc(book.title)}</div></header>
+    <header class="tb-head"><div class="tb-crumb">${badge}<span>${esc(title)}</span></div><div class="tb-unit">${esc(book.sem)} · ${book.no}단원 ${esc(book.title)}</div></header>
     <div class="tb-body wb-body">${body}</div>
     <footer class="tb-foot"><span class="tb-no">${no}</span><span class="tb-brand">${esc(W.title)} · ${esc(book.sem)}</span>${teacher ? '<span class="tb-ed">교사용</span>' : ''}</footer>
   </section>`);
 }
 const bodyOf = pg => pg.querySelector('.wb-body');
 const setLine = (el, mm) => el.style.setProperty('--line', `${mm}mm`);
-// box 안의 마지막 덩어리가 쪽 본문 안에 들어가는지
-const fits = (box, body = box) => box.lastElementChild.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + .5;
+const fits = body => body.lastElementChild.getBoundingClientRect().bottom + parseFloat(getComputedStyle(body.lastElementChild).marginBottom) <= body.getBoundingClientRect().bottom + .5;
 const addLine = el => { el.append(document.createElement('i')); el.style.setProperty('--n', el.querySelectorAll(':scope > i').length); };
 const dropLine = el => { el.querySelector(':scope > i:last-of-type').remove(); el.style.setProperty('--n', el.querySelectorAll(':scope > i').length); };
-// 남는 높이를 쓰는 줄(과 그림 칸)이 번갈아 한 줄씩 나눠 갖고, 한 줄이 안 되는 자투리는 그림 칸이 갖는다.
-function fill(box, body, areas, draw, [, max], step) {
-  const size = () => parseFloat(draw.style.height);
-  const turns = areas.map(el => [() => { addLine(el); return true; }, () => dropLine(el)]);
-  if (draw && step) turns.unshift([() => { const h = size(); if (h + step > max) return false; draw.dataset.h = h; draw.style.height = `${h + step}mm`; return true; }, () => { draw.style.height = `${draw.dataset.h}mm`; }]);
-  for (let more = turns.length > 0; more;) {
-    more = false;
-    for (const [add, undo] of turns) { if (!add()) continue; if (fits(box, body)) more = true; else undo(); }
+const toEl = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return [...t.content.children]; };
+const BREAK = null;
+// 그림 속 이름표를 9pt까지 키운다(그림 자료는 그대로). 글끼리·다른 그림과 새로 겹치면 줄을 나누거나 조금 덜 키운다.
+const NINE = 12; // 9pt = 12px
+const meet = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+const dark = el => { const [r, g, b] = (getComputedStyle(el).fill.match(/\d+/g) || [255, 255, 255]).map(Number); return r * .3 + g * .6 + b * .1 < 150; };
+function name(svg) {
+  const texts = [...svg.querySelectorAll('text')];
+  for (const t of texts) if (t.dataset.o !== undefined) { t.textContent = t.dataset.o; t.style.fontSize = ''; t.setAttribute('y', t.dataset.y); }
+  svg.style.marginBottom = '';
+  // 그림 둘레의 빈 자리를 잘라 같은 칸 높이에서 크게 보이게 한다.
+  if (svg.closest('.wb-fig') && !svg.dataset.crop && svg.viewBox.baseVal) {
+    const v = svg.viewBox.baseVal, q = svg.getBBox(), x = Math.max(v.x, q.x - 6), y = Math.max(v.y, q.y - 6);
+    const w = Math.min(v.x + v.width, q.x + q.width + 6) - x, h = Math.min(v.y + v.height, q.y + q.height + 6) - y;
+    if (w > 0 && h > 0) svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+    svg.dataset.crop = '1';
   }
-  if (draw) {
-    const free = (body.getBoundingClientRect().bottom - box.lastElementChild.getBoundingClientRect().bottom) / MM - parseFloat(getComputedStyle(box.lastElementChild).marginBottom) / MM;
-    if (free > 0) draw.style.height = `${Math.min(max, size() + Math.floor(free * 10) / 10)}mm`;
+  const named = texts.filter(t => t.textContent.trim() && !t.children.length && dark(t));
+  const list = named.map(t => ({ t, s: parseFloat(getComputedStyle(t).fontSize), y: +t.getAttribute('y'), x: t.getAttribute('x'), text: t.textContent, k: t.getScreenCTM().a }))
+    .filter(l => l.s * l.k < NINE);
+  if (!list.length) return true;
+  list.forEach(l => { l.t.dataset.o = l.text; l.t.dataset.y = l.y; });
+  const marks = [...svg.querySelectorAll('path,rect,circle,ellipse,line,polygon,polyline,image,use,text')].filter(e => !e.closest('defs,marker,clipPath'));
+  const frame = (svg.closest('figure') || svg.parentElement).getBoundingClientRect();
+  const touching = () => { const box = marks.map(e => e.getBoundingClientRect()); return list.map(l => { const r = l.t.getBoundingClientRect(); return new Set(marks.flatMap((e, i) => e !== l.t && meet(r, box[i]) ? [i] : [])); }); };
+  const reset = l => { l.t.textContent = l.text; l.t.style.fontSize = ''; l.t.setAttribute('y', l.y); };
+  const before = touching();
+  const set = (l, size, wrap) => {
+    reset(l);
+    const words = l.text.trim().split(' ');
+    if (wrap && words.length > 1) {
+      const at = Math.ceil(words.length / 2);
+      l.t.textContent = '';
+      [words.slice(0, at), words.slice(at)].forEach((w, i) => { const s = document.createElementNS(svg.namespaceURI, 'tspan'); s.textContent = w.join(' '); if (l.x !== null) s.setAttribute('x', l.x); if (i) s.setAttribute('dy', '1.15em'); l.t.append(s); });
+    }
+    const px = Math.max(l.s, size / l.k);
+    l.t.style.fontSize = `${px}px`;
+    l.t.setAttribute('y', l.y + (px - l.s) * .8);
+  };
+  const ok = () => touching().every((now, i) => { const r = list[i].t.getBoundingClientRect(); return [...now].every(j => before[i].has(j)) && r.left >= frame.left - 1 && r.right <= frame.right + 1; });
+  let got = 0;
+  for (let size = NINE; size > 7 && !got; size -= .5) for (const wrap of [false, true]) { list.forEach(l => set(l, size, wrap)); if (ok()) { got = size; break; } }
+  if (!got) { list.forEach(reset); return false; }
+  // 아래로 넘친 만큼 자리를 비운다
+  const under = Math.max(...list.map(l => l.t.getBoundingClientRect().bottom)) - svg.getBoundingClientRect().bottom;
+  svg.style.overflow = 'visible';
+  if (under > 0) svg.style.marginBottom = `${under}px`;
+  return got === NINE;
+}
+function labels(pg) {
+  for (const svg of pg.querySelectorAll('.wb-body svg:not([data-labels])')) {
+    if (svg.closest('.wb-graph')) continue;
+    svg.dataset.labels = name(svg) ? '' : 'small';
   }
 }
-const crumb = (no, title) => `<b>${no}</b><span>${esc(title)}</span>`;
+// 쪽 나눔이 끝나면(빠듯한 쪽은 그림이 줄어 있다) 마지막 크기에서 이름표를 다시 맞추고, 자리가 남는 쪽만 그림 칸을 키운다.
+function grow(pg) {
+  for (const svg of pg.querySelectorAll('.wb-fig svg[data-labels]')) {
+    if (name(svg) && fits(bodyOf(pg))) continue;
+    for (const mm of [42, 37, 0]) {
+      svg.style.maxHeight = mm ? `${mm}mm` : ''; name(svg);
+      if (fits(bodyOf(pg))) break;
+    }
+  }
+}
+// 덩어리(함께 있어야 하는 요소들)를 차례대로 쪽에 담는다. 안 들어가면 여백을 줄여 보고, 그다음 줄 간격 10mm, 그래도 안 되면 다음 쪽.
+function flow(badge, title, groups, cls = '') {
+  const pages = [];
+  let pg = null;
+  const next = () => { pg = page(badge, title, '', cls); pages.push(pg); };
+  for (const g of groups) {
+    if (g === BREAK) { pg = null; continue; }
+    const els = toEl(g);
+    if (!els.length) continue;
+    if (!pg) next();
+    const body = bodyOf(pg);
+    body.append(...els);
+    labels(pg);
+    if (fits(body)) continue;
+    const had = pg.getAttribute('style'), tight = pg.classList.contains('tight');
+    pg.classList.add('tight');
+    if (fits(body)) continue;
+    setLine(pg, LINE_MIN);
+    if (fits(body)) continue;
+    if (had === null) pg.removeAttribute('style'); else pg.setAttribute('style', had);
+    pg.classList.toggle('tight', tight);
+    if (body.childElementCount === els.length) continue;   // 한 덩어리가 한 쪽보다 크면 그대로(검사에서 잡는다)
+    els.forEach(e => e.remove());
+    next(); bodyOf(pg).append(...els);
+  }
+  return pages;
+}
+// 남는 높이: 그림 칸(data-max까지)과 쓰는 줄(data-cap까지)이 번갈아 나눠 갖는다.
+function fill(pg) {
+  const body = bodyOf(pg);
+  const turns = [...body.querySelectorAll('[data-max]')].map(box => {
+    const size = () => parseFloat(box.style.height);
+    return [() => { if (size() + LINE / 2 > +box.dataset.max) return false; box.dataset.h = size(); box.style.height = `${size() + LINE / 2}mm`; return true; }, () => { box.style.height = `${box.dataset.h}mm`; }];
+  }).concat([...body.querySelectorAll('.wb-lines')].map(el => [() => { if (el.querySelectorAll(':scope > i').length >= +(el.dataset.cap || 6)) return false; addLine(el); return true; }, () => dropLine(el)]));
+  for (let more = turns.length > 0; more;) {
+    more = false;
+    for (const [add, undo] of turns) { if (!add()) continue; if (fits(body)) more = true; else undo(); }
+  }
+}
+// 자리가 넉넉히 남으면 「궁금한 점」 줄을 넣는다.
+function memo(pg, label = '궁금한 점') {
+  const body = bodyOf(pg);
+  const [el] = toEl(`<div class="wb-memo">${tag(label)}<div class="wb-lines"></div></div>`), box = el.lastElementChild;
+  body.append(el); addLine(box); addLine(box);
+  if (!fits(body)) return el.remove();
+  for (let k = 0; k < 30; k++) { addLine(box); if (!fits(body)) { dropLine(box); break; } }
+}
+// 실험·만들기·나의 탐구는 늘 왼쪽 쪽(짝수)에서 시작한다. 홀수 쪽 수로 끝나면 생각을 적는 쪽을 덧붙인다.
+function evenUp(badge, title, cls) {
+  if ($root.children.length % 2 === 1) return;   // 다음 쪽이 짝수
+  const pg = page(badge, title, `<div class="wb-free">${tag('궁금한 점')}<div class="wb-lines" data-cap="9"></div></div><div class="wb-free">${tag('더 해 보고 싶은 것')}<div class="wb-lines" data-cap="30"></div></div>`, cls);
+  pg.querySelectorAll('.wb-lines').forEach(l => { addLine(l); addLine(l); });
+  fill(pg);
+}
+// 머리띠의 둥근 배지: 실험은 「탐구 01」, 나머지는 쪽 이름
+const labBadge = no => `<div class="wb-badge"><small>탐구</small><b>${no}</b></div>`;
+const badge = (...t) => `<div class="wb-badge word">${t.map(x => `<em>${x}</em>`).join('')}</div>`;
 const pad = n => String(n).padStart(2, '0');
 
 function cover() {
+  const talk = book.talk || [], me = talk.find(([n]) => n === '독쌤'), friends = talk.filter(t => t !== me);
   addPage(`<section class="tb-page wb-page wb-cover odd" data-no="1">
-    <div class="wb-cover-top"><span class="tb-tab">과학 ${esc(book.sem)}</span></div>
-    <h1><span>G-Science</span> 실험노트</h1>
-    <p class="wb-unitname"><b>${book.no}</b><span>${esc(book.title)}</span></p>
+    <svg class="wb-cover-bg" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H210V90C170 70 128 82 100 106C70 132 30 134 0 120Z" fill="#f8f0da"/>
+      <path d="M0 196C42 172 82 196 122 208C158 219 188 208 210 192V297H0Z" fill="#e9f0e7"/>
+      <path d="M0 262C50 244 96 268 140 270C172 271 196 262 210 254V297H0Z" fill="#2f6b4a"/>
+    </svg>
+    <span class="tb-tab">과학 ${esc(book.sem)}</span>
+    <h1><span>G-Science</span><b>실험노트</b></h1>
+    <p class="wb-unitname"><b><em>${book.no}</em>단원</b><span>${esc(book.title)}</span></p>
     <figure class="wb-photo"><img src="${esc(book.photo.src)}" alt="${esc(book.photo.alt)}"></figure>
-    <div class="wb-talk">${(book.talk || []).map(([n, t]) => `<div><b>${esc(n)}</b><p>${esc(t)}</p></div>`).join('')}</div>
-    <p class="wb-lead">${esc(W.lead)}</p>
+    <div class="wb-hero">${doc('B3-praise', 70)}</div>
+    <div class="wb-talk">
+      ${me ? `<div class="wb-bubble me"><b>${esc(me[0])}</b><p>${esc(me[1])}</p></div>` : ''}
+      ${friends.map(([n, t]) => `<div class="wb-bubble"><b>${esc(n)}</b><p>${esc(t)}</p></div>`).join('')}
+    </div>
+    <p class="wb-lead">${W.lead.split(/(?<=,)\s+(?=[^,]*$)/).map(t => `<span>${esc(t)}</span>`).join('')}</p>
     <div class="wb-name"><span>학년 · 반</span><i></i><span>이름</span><i></i></div>
   </section>`);
 }
 function guide() {
   const G = W.guide;   // 단원마다 다른 것: 좋은 기록 예시, 만나는 것 그림, 지킬 것
-  page('쓰는 법', `<span>이 노트를 쓰는 방법</span>`, `
-    <ol class="wb-flow">
-      <li><b>예상하기</b><p>실험하기 전에 먼저 적어요. 틀려도 괜찮아요. 예상은 지우지 않아요.</p></li>
-      <li><b>실험하기</b><p>과정을 하나씩 하고 □에 표시해요. 조심할 것을 먼저 읽어요.</p></li>
-      <li><b>본 대로 적기</b><p>짐작하지 않고 눈으로 본 것, 센 것, 잰 것을 적어요.</p></li>
-      <li><b>알게 된 점 쓰기</b><p>표에 적은 결과를 보고 빈칸과 물음에 답해요. 예상과 비교해요.</p></li>
-    </ol>
+  const how = ['준비물을 챙기고 과정을 읽어요. 조심할 것을 먼저 읽어요.', '실험하기 전에 먼저 적어요. 틀려도 괜찮아요. 예상은 지우지 않아요.', '과정을 하나씩 하고 □에 표시해요. 짐작하지 않고 눈으로 본 것, 센 것, 잰 것을 적어요.', '표에 적은 결과를 보고 빈칸과 물음에 답해요. 예상과 비교해요.'];
+  page(badge('쓰는', '법'), '이 노트를 쓰는 방법', `
+    <div class="wb-hello">${doc('A1-mouth-closed', 25, [15, 605, 560])}<div class="wb-bubble left"><b>독쌤</b><p>실험 하나는 네 단계로 해요. 1번부터 차례로 따라와요.</p></div></div>
+    <ol class="wb-flow">${how.map((t, k) => `<li>${step(k + 1)}<p>${t}</p></li>`).join('')}</ol>
     ${num(['이렇게 적으면 좋아요'], 1)}
     <table class="tb-table wb-table wb-good"><thead><tr><th>아쉬운 기록</th><th>좋은 기록</th></tr></thead><tbody>
       ${G.good.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}
     </tbody></table>
     ${G.meet ? `${num([G.meet.title], 2)}<figure class="wb-fig wb-kinds">${W.figs[G.meet.fig]()}</figure>` : ''}
     ${num(['실험할 때 지킬 것'], G.meet ? 3 : 2)}
-    <aside class="wb-safety"><ul>${G.safety.map(t => `<li>${esc(t)}</li>`).join('')}</ul></aside>`, 'c-navy');
+    <aside class="wb-safety"><ul>${G.safety.map(t => `<li>${esc(t)}</li>`).join('')}</ul></aside>`, 'wb-guide');
 }
 // 탐구가 세 쪽이 될 수 있어, 쪽 번호는 뒤 쪽을 다 만든 다음에 채운다.
 function toc() {
-  const rows = [...W.labs.map((L, i) => [pad(i + 1), L.lab]), ['만들기', book.make.title], ['나의 탐구', '내가 정한 탐구']];
-  return page('차례', `<span>나의 탐구 기록</span>`, `<table class="tb-table wb-table wb-toc"><thead><tr><th>탐구</th><th>제목</th><th>쪽</th><th>한 날짜</th><th>확인</th></tr></thead><tbody>
-    ${rows.map(([n, t]) => `<tr><th>${esc(n)}</th><td class="t">${esc(t)}</td><td class="p"></td><td></td><td></td></tr>`).join('')}</tbody></table>`, 'c-navy');
+  const rows = [...W.labs.map((L, i) => [`<small>탐구</small><b>${pad(i + 1)}</b>`, L.lab]), ['<em>만들기</em>', book.make.title], ['<em>나의<br>탐구</em>', '내가 정한 탐구']];
+  return page(badge('차례'), '나의 탐구 기록', `
+    <div class="wb-toc-head"><span>탐구</span><span>제목</span><span>쪽</span><span>한 날짜</span><span>확인</span></div>
+    <ol class="wb-toc">${rows.map(([n, t]) => `<li><div class="n">${n}</div><p class="t">${esc(t)}</p><span class="p"></span><span class="d"></span><span class="s"></span></li>`).join('')}</ol>
+    <div class="wb-toc-end grow"><div class="wb-bubble right"><b>독쌤</b><p>실험을 마치면 한 날짜를 적고 확인을 받아요.</p></div>${doc('B1-surprised', 30, [15, 605, 700])}</div>`);
 }
 const meta = () => `<p class="wb-meta"><span>한 날짜</span><i></i><span>함께 한 친구</span><i></i></p>`;
 function labPages(L, i, src) {
   const no = pad(i + 1), steps = L.steps || src.steps, qr = QR.get(L.lab);
-  const rail = `
-    <div class="tb-rail-sec"><h5>준비물</h5><ul class="wb-kit">${L.kit.map(k => `<li><u></u>${esc(k)}</li>`).join('')}</ul></div>
-    ${L.safe ? `<div class="wb-safe"><b>조심해요</b><p>${esc(L.safe)}</p></div>` : ''}
-    ${qr ? `<div class="tb-rail-qr"><img src="../assets/qr/${esc(qr)}.svg" alt="3D 실험 QR"><b>3D로 해 보기</b><small>휴대폰 카메라로 비춰요</small></div>` : ''}
-    ${L.tip ? `<div class="tb-rail-tip"><span class="tb-face"><img src="../assets/docssam-B2-thinking.webp" alt=""></span><b>독쌤 한마디</b><p>${esc(L.tip)}</p></div>` : ''}
-    <div class="tb-rail-memo"><b>궁금한 점 · 메모</b><div class="wb-memo"><i></i></div></div>`;
   // 예상 답의 첫 문장은 예상 줄에, 나머지는 까닭 줄에 놓는다(교사용).
   const [guess, ...why] = L.predict.a.split(/(?<=\.)\s+/);
-  const first = page('실험노트', crumb(no, L.short), `<div class="tb-concept-grid">
-    <div class="tb-main wb-col">
-      ${meta()}
-      <section class="tb-lab wb-lab"><h4><span>탐구 ${no}</span>${esc(L.lab)}</h4>
-        ${part('과정', `<ol class="wb-steps">${steps.map((t, k) => `<li><u></u><i>${k + 1}</i><span>${esc(t)}</span></li>`).join('')}</ol>`)}
-        ${L.fig ? `<figure class="wb-fig wb-before">${L.fig()}<figcaption>실험하기 전 모습</figcaption></figure>` : ''}
-      </section>
-      <div class="wb-guess"><h4>나의 예상</h4><p class="wb-ask">${esc(L.predict.q)}</p>${lines(2, `예) ${guess}`)}<p class="wb-ask">그렇게 생각한 까닭</p>${lines(2, why.join(' '))}</div>
-      <div class="wb-box wb-sketch" style="height:${SKETCH[0]}mm"><b>예상을 그림으로</b></div>
-    </div>
-    <aside class="tb-rail">${rail}</aside></div>`);
-  fitBefore(first);
-  const result = page('실험노트', crumb(no, L.short), `
-    ${num(['관찰 결과', '본 대로, 센 대로 적어요'], 1)}${table(L.table)}
-    ${L.draw ? `<p class="wb-ask">${esc(L.draw.title)}</p><div class="wb-draws" style="--c:${L.draw.boxes.length}">${L.draw.boxes.map(([n, f]) => `<div><b>${esc(n)}</b>${f()}</div>`).join('')}</div>`
-      : `<div class="wb-box wb-see" style="height:${SEE[0]}mm"><b>관찰한 모습 (이름도 써요)</b></div>`}
-    ${num(['생각해 보기'], 2)}${L.ask.map(([q, a], k) => `<div class="wb-qa"><p class="wb-ask wb-q"><i>${k + 1}</i>${esc(q)}</p>${lines(2, a)}</div>`).join('')}
-    <div class="wb-learn"><b>알게 된 점</b><p>${blank(L.learn)}</p></div>
-    <p class="wb-check"><b>내 예상과 결과는</b><span><u></u>같았어요</span><span><u></u>달랐어요</span><span class="w">다른 까닭</span><i></i></p>`);
-  fitResult(result, no, L);
-}
-// 첫 쪽: 그림 칸은 60~75mm, 남는 자리는 예상·까닭 줄. 그 뒤 왼쪽 날개 메모에 줄을 채운다.
-function fitBefore(pg) {
-  const body = bodyOf(pg), col = pg.querySelector('.wb-col'), draw = col.querySelector('.wb-sketch');
-  if (!fits(col, body)) setLine(pg, LINE_MIN);
-  fill(col, body, [...col.querySelectorAll('.wb-lines')], draw, SKETCH);
-  const memo = pg.querySelector('.wb-memo'), line = memo.firstElementChild.getBoundingClientRect().height;
-  const end = memo.parentNode.getBoundingClientRect().bottom - 1.5 * MM;
-  const n = Math.floor((Math.min(end, body.getBoundingClientRect().bottom) - memo.getBoundingClientRect().top) / line);
-  for (let k = 1; k < n; k++) addLine(memo);
-}
-// 둘째 쪽: 모자라면 관찰 칸 30mm·물음마다 2줄 → (3·4학년) 줄 10mm → 세 쪽. 남으면 관찰 칸(75mm까지)과 줄이 나눠 갖는다.
-function fitResult(pg, no, L) {
-  const body = bodyOf(pg), draw = body.querySelector('.wb-see');
-  const areas = el => [...el.querySelectorAll('.wb-lines')];
-  const fillPage = (p, d = p.querySelector('.wb-see')) => fill(bodyOf(p), bodyOf(p), areas(p), d, SEE, parseFloat(p.style.getPropertyValue('--line')) || LINE);
-  if (!fits(body)) setLine(pg, LINE_MIN);
-  if (fits(body)) return fillPage(pg, draw);
-  // 세 쪽: 둘째 쪽에는 표·관찰과 들어가는 만큼의 물음(마지막 물음은 남긴다), 셋째 쪽에 나머지와 알게 된 점.
-  pg.style.removeProperty('--line');
-  const head = body.querySelector('.wb-qa').previousElementSibling, qa = [...body.querySelectorAll('.wb-qa')], tail = [body.querySelector('.wb-learn'), body.querySelector('.wb-check')];
-  const next = page('실험노트', crumb(no, L.short), ''), rest = bodyOf(next);
-  head.remove(); qa.forEach(q => q.remove()); tail.forEach(t => t.remove());
-  if (!fits(body)) setLine(pg, LINE_MIN);
-  let k = 0;
-  while (k < qa.length - 1) {
-    const add = k ? [qa[k]] : [head, qa[0]];
-    body.append(...add);
-    if (!fits(body)) { add.forEach(e => e.remove()); break; }
-    k++;
+  const tip = L.tip ? `<div class="wb-tip"><div class="wb-bubble down"><b>독쌤 한마디</b><p>${esc(L.tip)}</p></div>${doc('B2-thinking', 24, [100, 520, 500])}</div>` : '';
+  const qa = L.ask.map(([q, a], k) => `<div class="wb-qa"><p class="wb-ask wb-q"><i>${k + 1}</i>${esc(q)}</p>${lines(2, a, 5)}</div>`);
+  const groups = [
+    `${step(1, '', meta())}<section class="wb-lab">
+      ${qr ? `<div class="wb-qr"><b>3D로 해 보기</b><img src="../assets/qr/${esc(qr)}.svg" alt="3D 실험 QR"><small>휴대폰 카메라로 비춰요</small></div>` : ''}
+      <h4>${esc(L.lab)}</h4>
+      <div class="wb-need">${tag('준비물')}<ul class="wb-kit">${L.kit.map(k => `<li><u></u>${esc(k)}</li>`).join('')}</ul></div>
+      ${L.safe ? `<div class="wb-safe">${tag('조심해요')}<p>${esc(L.safe)}</p></div>` : ''}
+      <div class="wb-how">${tag('과정')}<ol class="wb-steps">${steps.map((t, k) => `<li><u></u><i>${k + 1}</i><span>${esc(t)}</span></li>`).join('')}</ol></div>
+      ${L.fig ? `<figure class="wb-fig wb-before">${L.fig()}<figcaption>실험하기 전 모습</figcaption></figure>` : ''}
+    </section>`,
+    `${step(2)}<div class="wb-guess"><p class="wb-ask wb-big">${esc(L.predict.q)}</p>${lines(2, `예) ${guess}`, 4)}<p class="wb-ask">그렇게 생각한 까닭</p>${lines(1, why.join(' '), 3)}</div>`,
+    `<div class="wb-sketch-row">${drawBox('예상을 그림으로', SKETCH[0], SKETCH[1], 'wb-sketch')}${tip}</div>`,
+    `${step(3, '본 대로, 센 대로 적어요')}${table(L.table)}`,
+    L.draw ? `<div class="wb-drawn"><p class="wb-ask">${esc(L.draw.title)}</p><div class="wb-draws" style="--c:${L.draw.boxes.length}">${L.draw.boxes.map(([n, f]) => `<div><b>${esc(n)}</b>${f()}</div>`).join('')}</div></div>`
+      : drawBox('관찰한 모습 (이름도 써요)', SEE[0], SEE[1], 'wb-see'),
+    `${step(4, '생각해 보기')}${qa[0]}`, ...qa.slice(1),
+    `<div class="wb-learn"><div><b class="wb-tag">알게 된 점</b><p>${blank(L.learn)}</p></div>${doc('B3-praise', 25, [15, 605, 610])}</div><p class="wb-check"><b>내 예상과 결과는</b><span><u></u>같았어요</span><span><u></u>달랐어요</span><span class="w">다른 까닭</span><i></i></p>`,
+  ];
+  let pages = flow(labBadge(no), L.short, groups);
+  // 두 쪽을 넘기면 STEP 4는 통째로 새 쪽에서 시작한다(물음과 알게 된 점이 흩어지지 않게).
+  if (pages.length > 2) {
+    pages.forEach(p => p.remove());
+    const k = groups.findIndex(g => g.includes('data-step="4"'));
+    pages = flow(labBadge(no), L.short, [...groups.slice(0, k), BREAK, ...groups.slice(k)]);
   }
-  rest.append(k ? head.cloneNode(true) : head, ...qa.slice(k), ...tail);
-  if (!fits(rest)) setLine(next, LINE_MIN);
-  fillPage(pg); fillPage(next);
+  for (const pg of pages) {
+    // 한 쪽에 독쌤은 하나
+    [...pg.querySelectorAll('.wb-doc')].slice(1).forEach(d => d.remove());
+    grow(pg);
+    fill(pg);
+  }
+  // 세 쪽을 넘는 탐구는 STEP 3 쪽의 남는 자리에 「더 본 것」 줄을 둔다.
+  if (pages.length > 2) memo(pages[1], '더 본 것');
+  memo(pages.at(-1));
+  evenUp(labBadge(no), L.short);
 }
 function makePages() {
-  const M = book.make;
-  const first = page('만들기', crumb('만들기', M.title), `
-    ${meta()}
-    <div class="wb-story">${M.story.map(t => `<p>${esc(t)}</p>`).join('')}</div>
-    ${num(['준비물', '챙긴 것에 표시해요'], 1)}<ul class="wb-kit row">${M.kit.map(k => `<li><u></u>${esc(k)}</li>`).join('')}</ul>
-    ${num(['만드는 순서'], 2)}<div class="wb-make">${M.steps.map((s, i) => `<div><i>${i + 1}</i>${W.figs[s.fig]()}<p>${esc(s.t)}</p></div>`).join('')}</div>
-    <div class="wb-safe wide"><b>${esc(M.safe[0])}</b><p>${esc(M.safe.slice(1).join(' '))}</p></div>
-    ${num(['시험하기'], 3)}<p class="wb-ask">${esc(M.test.lead)}</p>
-    <table class="tb-table wb-table"><thead><tr>${M.test.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${M.test.table.rows.map(r => `<tr><th>${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`, 'c-green');
-  page('만들기', crumb('만들기', M.design.title), `
-    <div class="wb-story"><p>${esc(M.design.lead)}</p></div>
-    ${drawBox(M.design.draw)}
-    ${M.design.fields.map(f => `<p class="wb-ask">${esc(f)}</p>${lines(2)}`).join('')}
-    ${num(['생각해 보기'], 1)}${M.think.map((q, k) => `<p class="wb-ask wb-q"><i>${k + 1}</i>${esc(q)}</p>${lines(2, M.answers[k])}`).join('')}`, 'c-green');
-  return first;
+  const M = book.make, cells = r => `<tr><th>${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join('')}</tr>`;
+  const think = M.think.map((q, k) => `<p class="wb-ask wb-q"><i>${k + 1}</i>${esc(q)}</p>${lines(2, M.answers[k], 4)}`).map(h => `<div class="wb-qa">${h}</div>`);
+  const pages = flow(badge('만들기'), M.title, [
+    `${meta()}<div class="wb-story">${M.story.map(t => `<p>${esc(t)}</p>`).join('')}</div>`,
+    `${num(['준비물', '챙긴 것에 표시해요'], 1)}<ul class="wb-kit">${M.kit.map(k => `<li><u></u>${esc(k)}</li>`).join('')}</ul>`,
+    `${num(['만드는 순서'], 2)}<div class="wb-make">${M.steps.map((s, i) => `<div><i>${i + 1}</i>${W.figs[s.fig]()}<p>${esc(s.t)}</p></div>`).join('')}</div>`,
+    `<div class="wb-safe wide">${tag(M.safe[0])}<p>${esc(M.safe.slice(1).join(' '))}</p></div>`,
+    `${num(['시험하기'], 3)}<p class="wb-ask">${esc(M.test.lead)}</p><table class="tb-table wb-table"><thead><tr>${M.test.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${M.test.table.rows.map(cells).join('')}</tbody></table>`,
+    BREAK,
+    `<h2 class="wb-sub">${esc(M.design.title)}</h2><div class="wb-story"><p>${esc(M.design.lead)}</p></div>${drawBox(M.design.draw, 60, 130)}`,
+    ...M.design.fields.map(f => `<div class="wb-qa"><p class="wb-ask">${esc(f)}</p>${lines(2, '', 4)}</div>`),
+    `${num(['생각해 보기'], 4)}${think[0]}`, ...think.slice(1),
+  ], 'c-green');
+  pages.forEach(fill);
+  evenUp(badge('만들기'), M.title, 'c-green');
+  return pages[0];
 }
 function ownPages() {
-  const O = W.own, E = O.example;
-  const first = page('나의 탐구', crumb('나', '내가 정한 탐구'), `
-    <div class="wb-ideas"><b>이런 것이 궁금할 수 있어요</b>${O.ideas.map(t => `<p>${esc(t)}</p>`).join('')}</div>
-    ${num(['궁금한 점'], 1)}${lines(2, `예) ${E.motive}`)}
-    ${num(['탐구 문제', '「~하면 ~은 어떻게 될까?」'], 2)}${lines(2, `예) ${E.question}`)}
-    ${num(['나의 예상과 그렇게 생각한 까닭'], 3)}${lines(3, `예) ${E.predict}`, true)}
-    ${num(['바꿀 것 · 같게 할 것 · 잴 것', '바꾸는 것은 한 가지만'], 4)}
-    <table class="tb-table wb-table wb-vars"><tbody>${['바꿀 것', '같게 할 것', '잴 것 (셀 것)'].map((n, i) => `<tr><th>${n}</th><td>${ans(`예) ${E.vars[i]}`)}</td></tr>`).join('')}</tbody></table>
-    ${num(['준비물'], 5)}${lines(2)}`);
-  page('나의 탐구', crumb('나', '내가 정한 탐구'), `
-    ${num(['실험 순서', '다른 사람이 따라 할 수 있게'], 6)}${lines(4)}
-    ${num(['결과 표', '세 번 해 보고 적어요'], 7)}<table class="tb-table wb-table"><thead><tr><th>바꾼 것</th><th>1회</th><th>2회</th><th>3회</th></tr></thead><tbody>${'<tr><th></th><td></td><td></td><td></td></tr>'.repeat(3)}</tbody></table>
-    ${num(['그래프로 나타내기', '아래에 바꾼 것, 왼쪽에 잰 수'], 8)}${graph()}
-    ${num(['알게 된 점', '결과 표를 보고 써요'], 9)}${lines(3)}
-    ${num(['더 해 보고 싶은 것'], 10)}${lines(2)}`);
-  return first;
+  const O = W.own, E = O.example, one = (t, n, k, a, cap = 5) => `${num(t, n)}${lines(k, a, cap)}`;
+  const pages = flow(badge('나의', '탐구'), '내가 정한 탐구', [
+    `<div class="wb-ideas">${tag('이런 것이 궁금할 수 있어요')}${O.ideas.map(t => `<p>${esc(t)}</p>`).join('')}</div>`,
+    one(['궁금한 점'], 1, 2, `예) ${E.motive}`),
+    one(['탐구 문제', '「~하면 ~은 어떻게 될까?」'], 2, 2, `예) ${E.question}`),
+    one(['나의 예상과 그렇게 생각한 까닭'], 3, 3, `예) ${E.predict}`, 6),
+    `${num(['바꿀 것 · 같게 할 것 · 잴 것', '바꾸는 것은 한 가지만'], 4)}<table class="tb-table wb-table wb-vars"><tbody>${['바꿀 것', '같게 할 것', '잴 것 (셀 것)'].map((n, i) => `<tr><th>${n}</th><td>${ans(`예) ${E.vars[i]}`)}</td></tr>`).join('')}</tbody></table>`,
+    one(['준비물'], 5, 2),
+    BREAK,
+    one(['실험 순서', '다른 사람이 따라 할 수 있게'], 6, 3, '', 5),
+    `${num(['결과 표', '세 번 해 보고 적어요'], 7)}<table class="tb-table wb-table"><thead><tr><th>바꾼 것</th><th>1회</th><th>2회</th><th>3회</th></tr></thead><tbody>${'<tr><th></th><td></td><td></td><td></td></tr>'.repeat(3)}</tbody></table>`,
+    `${num(['그래프로 나타내기', '아래에 바꾼 것, 왼쪽에 잰 수'], 8)}${graph()}`,
+    one(['알게 된 점', '결과 표를 보고 써요'], 9, 2),
+    one(['더 해 보고 싶은 것'], 10, 1),
+  ]);
+  pages.forEach(fill);
+  evenUp(badge('나의', '탐구'), '내가 정한 탐구');
+  return pages[0];
 }
 function lastPage() {
-  page('마무리', `<span>탐구를 마치며</span>`, `
+  page(badge('마무리'), '탐구를 마치며', `
     ${num(['스스로 돌아보기'], 1)}
     <table class="tb-table wb-table wb-self"><thead><tr><th>나는</th><th>잘했어요</th><th>보통이에요</th><th>더 해 볼래요</th></tr></thead><tbody>
     ${['실험하기 전에 예상을 적었어요.', '본 것과 센 것을 그대로 적었어요.', '결과를 보고 알게 된 점을 썼어요.', '친구와 순서를 지켜 실험했어요.', '실험 도구를 안전하게 다뤘어요.'].map(t => `<tr><td class="t">${t}</td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>
-    ${num(['가장 기억에 남는 탐구와 그 까닭'], 2)}${lines(4, '', true)}
+    ${num(['가장 기억에 남는 탐구와 그 까닭'], 2)}${lines(3, '', 8)}
     ${num(['새로 생긴 궁금한 점'], 3)}${lines(3)}
-    ${drawBox('선생님, 부모님의 한마디', '')}`, 'c-rose');
+    <div class="wb-end"><div class="wb-cheer"><div class="wb-bubble down"><b>독쌤</b><p>끝까지 해냈어요! 새로 궁금한 것도 알아봐요.</p></div>${doc('B4-encourage', 30, [15, 645, 1000])}</div><div class="wb-box"><b>선생님, 부모님의 한마디</b></div></div>`);
+  fill($root.lastElementChild);
 }
 
 async function main() {
@@ -213,17 +317,29 @@ async function main() {
   // 탐구가 실린 쪽 옆단의 QR을 그대로 쓴다.
   for (const l of book.lessons) { const code = l.concept.flatMap(c => c.rail || []).find(r => r.qr)?.qr; for (const c of l.concept) for (const b of c.blocks) if (b.lab && code) QR.set(b.lab.title, code); }
   document.title = `${book.sem} ${book.no}단원 ${book.title} · ${W.title}`;
-  await Promise.all(['500', '700', '800'].map(w => document.fonts.load(`${w} 12px "GF Sans"`)));
+  await Promise.all([...['500', '700', '800'].map(w => `${w} 12px "GF Sans"`), '12px "GF Jua"'].map(f => document.fonts.load(f, '가A1')));
   await document.fonts.ready;
   $root.textContent = '';
   setLine($root, LINE);
   cover(); guide(); const contents = toc();
-  // 탐구마다 두 쪽(하기 전, 결과). 자리가 모자란 탐구만 세 쪽.
+  // 탐구는 두 쪽, 글이 많으면 네 쪽. 늘 왼쪽 쪽에서 시작한다.
   const starts = W.labs.map((L, i) => { const src = srcLabs.get(L.lab); if (!src) throw new Error(`교재에 없는 탐구: ${L.lab}`); const at = $root.children.length + 1; labPages(L, i, src); return at; });
   starts.push(+makePages().dataset.no, +ownPages().dataset.no);
-  contents.querySelectorAll('td.p').forEach((td, i) => { td.textContent = starts[i]; });
+  contents.querySelectorAll('.wb-toc .p').forEach((el, i) => { el.textContent = starts[i]; });
+  // 표지: 말풍선이 길면 위의 둥근 사진을 줄여 겹치지 않게 한다.
+  const photo = $root.querySelector('.wb-photo'), talk = $root.querySelector('.wb-talk');
+  if (photo && talk) {
+    const over = photo.getBoundingClientRect().bottom + 6 - talk.getBoundingClientRect().top;
+    if (over > 0) { const size = photo.offsetWidth - over; photo.style.width = photo.style.height = `${size}px`; }
+  }
+  // 탐구가 많은 단원은 차례 줄을 낮추고, 남는 자리에 맞춰 독쌤 크기를 줄인다.
+  const end = contents.querySelector('.wb-toc-end'), man = end.querySelector('.wb-doc');
+  if (contents.querySelectorAll('.wb-toc li').length > 10) contents.classList.add('many');
+  const k = Math.min(1, end.clientHeight / man.offsetHeight);
+  if (k < 1) for (const [el, props] of [[man, ['width', 'height']], [man.firstElementChild, ['width', 'marginLeft', 'marginTop']]]) for (const q of props) if (el.style[q]) el.style[q] = `${parseFloat(el.style[q]) * k}mm`;
   lastPage();
-  // 나머지 쪽이 넘치면 그 쪽만 줄 간격을 10mm로 줄인다.
+  $root.querySelectorAll('.wb-guide').forEach(b => { const pg = b.closest('.tb-page') || b; labels(pg); grow(pg); });   // 흐름을 거치지 않은 쓰는 법 쪽
+  // 한 쪽짜리가 넘치면 그 쪽만 줄 간격을 10mm로 줄인다.
   $root.querySelectorAll('.wb-body').forEach(b => { if (b.scrollHeight > b.clientHeight + 2) setLine(b.parentNode, LINE_MIN); });
   const over = [...$root.querySelectorAll('.wb-body')].filter(b => b.scrollHeight > b.clientHeight + 2).map(b => +b.parentNode.dataset.no);
   over.forEach(n => $root.querySelector(`.tb-page[data-no="${n}"]`).classList.add('over'));
