@@ -115,9 +115,9 @@ test('초등 빈칸 문장: 빈칸 1~3개, 마침표, 물음표 없음', () => {
   }
   assert.equal(n, 259);
 });
-test('중학교 빈칸 문장: 교재와 길이가 같고, read는 빈칸을 벗기면 교재 문장', async () => {
+test('중·고등 빈칸 문장: 교재와 길이가 같고, read는 빈칸을 벗기면 교재 문장(고등은 결론을 줄에 쓴다)', async () => {
   const ids = [...clozeOf.keys()].sort();
-  assert.equal(ids.length, 23);
+  assert.equal(ids.length, 42);
   for (const id of ids) {
     const { book } = await import(new URL(`../data/textbook/${id}.js`, import.meta.url));
     const list = book.lessons.flatMap(l => l.inquiry || []), cloze = clozeOf.get(id);
@@ -134,7 +134,7 @@ test('중학교 빈칸 문장: 교재와 길이가 같고, read는 빈칸을 벗
       assert.equal(z.items.length, Q.items.length, `${where} items 길이`);
       z.read.forEach((s, k) => { if (s == null) return; assert.equal(s.replace(/\{\{(.+?)\}\}/g, '$1'), read[k], `${where} read ${k + 1}`); check(s, 4); });
       z.items.forEach(s => { if (s != null) check(s, 4); });
-      check(z.concl, 2);
+      if (/^m/.test(id)) check(z.concl, 2); else assert.equal(z.concl, undefined, `${where} 고등은 결론을 줄에 쓴다`);
     });
   }
 });
@@ -243,10 +243,9 @@ test('중·고등 42단원: 탐구가 모두 있고, 답은 교사용에만, 3D 
       assert.deepEqual(student.labs.map((L, i) => (L.qr ? i + 1 : 0)).filter(Boolean), PLAN[id] || [], `${id} QR`);
       assert.equal(student.answers, 0, `${id} 학생용에 답 칸`);
       assert.equal(student.pages, teacher.pages, `${id} 쪽 수`);
-      // 빈칸 문장은 중학교에만: 학생용은 빈칸이 비고, 교사용은 빈칸에 답. 고등은 빈칸 문장이 없다.
+      // 빈칸 문장: 학생용은 빈칸이 비고, 교사용은 빈칸에 답. 고등은 결과 해석과 짧은 물음만 빈칸(결론은 줄).
       const cloze = clozeOf.get(id);
       const sentences = cloze ? list.flatMap((_, i) => { const z = cloze[i + 1]; return [...z.read, ...z.items, z.concl].filter(Boolean); }) : [];
-      if (!/^m/.test(id)) assert.equal(cloze, undefined, `${id} 고등에 빈칸 자료`);
       checkCloze(id, sentences, student.cz, teacher.cz);
       assert.equal(student.say, COVERS[id].say);
       assert.deepEqual(student.lead, ['Predict.', 'Test.', 'Explain.']);
