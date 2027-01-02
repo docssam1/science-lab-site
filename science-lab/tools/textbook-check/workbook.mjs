@@ -29,7 +29,7 @@ for (const mode of modes.split(',')) {
     const squeezed = [...body.querySelectorAll('.wb-box,.wb-graph,.wb-lines')].find(e => e.getBoundingClientRect().height < 36);
     return hit ? `${pg.dataset.no}쪽 넘침「${hit.textContent.trim().slice(0, 16)}」` : squeezed ? `${pg.dataset.no}쪽 쓰는 칸이 좁음` : null;
   }).filter(Boolean).join(' · '));
-  // 실제로 그려진 크기(쪽 폭 = 210mm). 줄·표 칸은 10mm 이상, 그림 칸은 60~75mm, 관찰 칸은 30~75mm.
+  // 실제로 그려진 크기(쪽 폭 = 210mm). 줄·표 칸은 10mm 이상, 그림 칸은 55~75mm(작은 「실험하기 전 모습」을 키운 쪽만 60 아래), 관찰 칸은 30~75mm.
   const size = await p.evaluate(() => {
     const mm = document.querySelector('.tb-page').getBoundingClientRect().width / 210, h = sel => [...document.querySelectorAll(sel)].map(e => Math.round(e.getBoundingClientRect().height / mm * 10) / 10);
     const range = a => a.length ? [Math.min(...a), Math.max(...a)] : null;
@@ -38,7 +38,7 @@ for (const mode of modes.split(',')) {
     return { lines: range(h('.wb-lines > i')), blanks: range(h('.wb-cells > i')), cells: range(h('.wb-table:not(.wb-toc):not(.wb-self):not(.wb-good) tbody tr > :first-child')), sketch: range(h('.wb-sketch')), see: range(h('.wb-see')),
       three: Object.keys(labs).filter(k => labs[k] > 2), ten: window.__tb.line > 10 ? pages.filter(pg => pg.style.getPropertyValue('--line') === '10mm').map(pg => +pg.dataset.no) : [] };
   });
-  const small = [size.lines, size.blanks, size.cells].some(r => r && r[0] < 9.9) || (size.sketch && (size.sketch[0] < 59.9 || size.sketch[1] > 75.1)) || (size.see && (size.see[0] < 29.9 || size.see[1] > 75.1));
+  const small = [size.lines, size.blanks, size.cells].some(r => r && r[0] < 9.9) || (size.sketch && (size.sketch[0] < 54.9 || size.sketch[1] > 75.1)) || (size.see && (size.see[0] < 29.9 || size.see[1] > 75.1));
   // 교사용 답이 쓰는 줄 아래로 잘리는 곳(마지막 줄의 빈 아래 여백 2mm는 봐준다)
   const clipped = await p.evaluate(() => [...document.querySelectorAll('.wb-lines > .wb-a')].filter(a => a.scrollHeight > a.clientHeight + 9).map(a => a.closest('.tb-page').dataset.no + '쪽 답 잘림').join(' · '));
   // 지면 약속: 실험마다 STEP 1~4, 독쌤(표지·쓰는 법·차례·마무리와 실험마다, 한 쪽에 하나, 글·쓰는 칸을 가리지 않음),
