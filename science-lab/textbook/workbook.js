@@ -10,6 +10,8 @@ const LINE = /^s[34]/.test(unit) ? 11 : LINE_MIN;
 const MM = 96 / 25.4;
 const SKETCH = [60, 75];   // 「예상을 그림으로」 칸 높이(mm)
 const SEE = [30, 75];      // 「관찰한 모습」 칸 높이(mm)
+// 작은 「실험하기 전 모습」: 그려진 높이가 under보다 낮고 폭이 칸의 절반이 안 되면 to까지 키운다. 자리가 모자라면 예상 그림 칸을 sketch까지 줄인다(mm).
+const SMALL = { under: 33, to: 40, sketch: 55 };
 const $root = document.getElementById('tb');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ans = a => teacher ? `<em class="wb-a">${esc(a)}</em>` : '';
@@ -68,10 +70,11 @@ function name(svg) {
     svg.dataset.crop = '1';
   }
   const named = texts.filter(t => t.textContent.trim() && !t.children.length && dark(t));
-  const all = named.map(t => ({ t, s: parseFloat(getComputedStyle(t).fontSize), y: +t.getAttribute('y'), x: t.getAttribute('x'), text: t.textContent, k: t.getScreenCTM().a }));
+  const info = t => ({ t, s: parseFloat(getComputedStyle(t).fontSize), y: +t.getAttribute('y'), x: t.getAttribute('x'), text: t.textContent, k: t.getScreenCTM().a });
+  const all = named.map(info);   // 줄이기 전 크기
   const keep = l => { l.t.dataset.o = l.text; l.t.dataset.y = l.y; };
   // 「실험하기 전 모습」은 그림이 크게 늘어나도 이름표가 9pt를 넘지 않는다(글줄 가운데는 그 자리).
-  if (svg.closest('.wb-before')) for (const l of all.filter(l => l.s * l.k > NINE)) {
+  if (svg.closest('.wb-before')) for (const l of texts.filter(t => t.textContent.trim() && !t.children.length).map(info).filter(l => l.s * l.k > NINE)) {
     const px = NINE / l.k;
     keep(l);
     l.t.style.fontSize = `${px}px`;
@@ -121,6 +124,29 @@ function grow(pg) {
       svg.style.maxHeight = mm ? `${mm}mm` : ''; name(svg);
       if (fits(bodyOf(pg))) break;
     }
+  }
+}
+// 그림에서 실제로 그려진 것(이름 글자 포함)이 차지하는 크기(px)
+function drawn(svg) {
+  const r = [...svg.querySelectorAll('path,rect,circle,ellipse,line,polygon,polyline,image,use,text')].filter(e => !e.closest('defs,marker,clipPath'))
+    .map(e => e.getBoundingClientRect()).filter(q => q.width || q.height);
+  return { w: Math.max(...r.map(q => q.right)) - Math.min(...r.map(q => q.left)), h: Math.max(...r.map(q => q.bottom)) - Math.min(...r.map(q => q.top)) };
+}
+// 칸에 비해 작게 그려진 「실험하기 전 모습」을 키운다. 쪽 나눔과 쓰는 줄 수는 그대로 두고, 남는 자리와 예상 그림 칸에서만 자리를 얻는다.
+function enlarge(pg) {
+  const body = bodyOf(pg), sketch = pg.querySelector('.wb-sketch'), zoom = pg.getBoundingClientRect().width / pg.offsetWidth;
+  for (const svg of pg.querySelectorAll('.wb-before svg')) {
+    const d = drawn(svg), box = svg.getBoundingClientRect();
+    if (!(d.h / zoom < SMALL.under * MM && d.w < svg.parentElement.getBoundingClientRect().width / 2)) continue;
+    const had = svg.style.maxHeight, tall = sketch && sketch.style.height, now = box.height / zoom;
+    let done = false;
+    for (let h = now * Math.min(SMALL.to * MM / (d.h / zoom), 2); h > now + MM && !done; h -= MM) {
+      svg.style.maxHeight = `${h}px`; name(svg);
+      done = fits(body);
+      for (let s = parseFloat(tall) - .5; !done && s >= SMALL.sketch; s -= .5) { sketch.style.height = `${s}mm`; done = fits(body); }
+      if (!done && sketch) sketch.style.height = tall;
+    }
+    if (!done) { svg.style.maxHeight = had; name(svg); }
   }
 }
 // 덩어리(함께 있어야 하는 요소들)를 차례대로 쪽에 담는다. 안 들어가면 여백을 줄여 보고, 그다음 줄 간격 10mm, 그래도 안 되면 다음 쪽.
@@ -270,6 +296,7 @@ function labPages(L, i, src) {
     [...pg.querySelectorAll('.wb-doc')].slice(1).forEach(d => d.remove());
     grow(pg);
     fill(pg);
+    enlarge(pg);
   }
   // 세 쪽을 넘는 탐구는 STEP 3 쪽의 남는 자리에 「더 본 것」 줄을 둔다.
   if (pages.length > 2) memo(pages[1], '더 본 것');
