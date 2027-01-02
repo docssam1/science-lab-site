@@ -13,7 +13,9 @@ const SEE = [30, 75];      // 「관찰한 모습」 칸 높이(mm)
 // 작은 「실험하기 전 모습」: 그려진 높이가 under보다 낮고 폭이 칸의 절반이 안 되면 to까지 키운다. 자리가 모자라면 예상 그림 칸을 sketch까지 줄인다(mm).
 const SMALL = { under: 33, to: 40, sketch: 55 };
 const $root = document.getElementById('tb');
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// 수와 단위(10 cm, 100 mL) 사이는 줄바꿈 없는 빈칸으로 바꿔 줄이 갈리지 않게 한다. 그림(SVG) 속 글은 거치지 않는다.
+const UNIT = /(\d) (?=(?:℃|°|%|(?:cm|mm|km|mL|kWh|Wh|ppm|kg|m|g|L|V|A|W|N|h|s|t)(?![A-Za-z극])|(?:초|분|시간|개|번|회|장|방울|숟가락|컵|칸|쪽|명|가지)(?![가-힣])|(?:초|분|시간|개|번|회|장|방울|숟가락|컵|칸|쪽|명|가지)(?:쯤|씩|을|를|이|가|은|는|의|에|도|만|마다|까지|동안|뒤|후)(?![가-힣])))/g;
+const esc = s => String(s ?? '').replace(UNIT, '$1\u00a0').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ans = a => teacher ? `<em class="wb-a">${esc(a)}</em>` : '';
 // 빈칸: 여섯 글자 이하이고 띄어쓰기가 없으면 글자 칸(한 글자에 한 칸), 길면 밑줄. 빈칸 뒤 조사는 빈칸과 한 덩어리.
 const slot = a => [...a].length <= 6 && !/\s/.test(a)
