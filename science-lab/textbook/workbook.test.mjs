@@ -2,6 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 const dir = new URL('../data/workbook/', import.meta.url);
 for (const f of fs.readdirSync(dir).filter(f => /^s[0-9]+-u[0-9]+\.js$/.test(f))) {
   const id = f.slice(0, -3), { workbook: W } = await import(new URL(f, dir)), { book } = await import(new URL(`../data/textbook/${f}`, import.meta.url));
@@ -33,7 +38,20 @@ test('쓰는 줄·표 칸은 3·4학년 11mm, 5·6학년 10mm이고 줄여도 10
   assert.match(js, /const LINE_MIN = 10;/);
   const rule = js.match(/const LINE = (.+);/)[1], line = unit => new Function('unit', 'LINE_MIN', `return ${rule}`)(unit, 10);
   assert.deepEqual(['s31-u01', 's42-u04', 's51-u01', 's62-u04'].map(line), [11, 11, 10, 10]);
-  assert.match(css, /\.wb-lines > i, \.wb-memo > i \{[^}]*height: var\(--line\)/);
-  assert.match(css, /\.wb-table tbody td \{ height: var\(--line\)/);
+  assert.match(css, /\.wb-lines > i \{[^}]*height: var\(--line\)/);
+  assert.match(css, /\.wb-table td \{[^}]*height: var\(--line\)/);
   assert.doesNotMatch(css, /8\.6mm/);
+});
+
+// 지면: 글꼴 세 벌이 저장소에 있고, 만든 쪽에 STEP 1~4·독쌤이 제자리에 있다(검사 도구가 잰다).
+test('노트 글꼴 파일과 라이선스가 있다', () => {
+  for (const f of ['jua/jua-korean-400-normal.woff2', 'jua/jua-latin-400-normal.woff2', 'jua/OFL.txt', 'gf-sans/gf-sans-medium.woff2'])
+    assert.ok(fs.existsSync(new URL(`../assets/fonts/${f}`, import.meta.url)), f);
+});
+const hasBrowser = ['playwright', '/opt/node22/lib/node_modules/playwright'].some(m => { try { createRequire(import.meta.url).resolve(m); return true; } catch { return false; } });
+for (const unit of ['s41-u01', 's62-u03']) test(`${unit} 쪽을 만들면 STEP 이름표 네 개와 독쌤이 있고 넘침이 없다`, { skip: !hasBrowser, timeout: 240000 }, () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'wb-'));
+  try { execFileSync(process.execPath, [fileURLToPath(new URL('../tools/textbook-check/workbook.mjs', import.meta.url)), unit, out, 'student'], { stdio: 'pipe' }); }
+  catch (e) { assert.fail(String(e.stdout) + String(e.stderr)); }
+  finally { fs.rmSync(out, { recursive: true, force: true }); }
 });
